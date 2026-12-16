@@ -24,7 +24,9 @@ Notion'da darsni o'zgartirsangiz, `npm run sync` va `npm run build` ni qayta ish
 
 ## Internetdagi sayt
 
-Sayt GitHub Pages'da turadi: https://s404ruz.github.io (repozitoriy: `s404ruz/s404ruz.github.io`).
+Sayt GitHub Pages'da turadi: https://megabit.uz (repozitoriy: `s404ruz/s404ruz.github.io`; eski manzil https://s404ruz.github.io avtomatik megabit.uz ga yo'naltiradi).
+
+Domen DNS'i ahost.uz da: `megabit.uz` uchun GitHub Pages'ning 4 ta A yozuvi (185.199.108–111.153) va `www` uchun `s404ruz.github.io` ga CNAME. Domen GitHub'da tasdiqlangan (`_github-pages-challenge-s404ruz` TXT yozuvi) — bu yozuvni o'chirmang.
 
 - [.github/workflows/deploy.yml](.github/workflows/deploy.yml) saytni Notion'dan yangilab, qayta quradi: har kuni soat 05:00 da (Toshkent), kod GitHub'ga yuklanganda va qo'lda ishga tushirilganda.
 - Darhol yangilash: GitHub'da repozitoriy → **Actions** → **Saytni yangilash** → **Run workflow**.
