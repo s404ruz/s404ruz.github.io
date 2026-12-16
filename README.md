@@ -34,7 +34,7 @@ Sayt GitHub Pages'da turadi: https://s404ruz.github.io (repozitoriy: `s404ruz/s4
 
 ## Notion sahifalari qanday tanlanadi
 
-- `4-dars. Sarlavha: izoh` yoki `11-mavzu: Sarlavha` ko'rinishidagi sahifalar dars bo'ladi. Birinchi `:` yoki `.` dan keyingi qism izoh sifatida chiqadi.
+- `4-mavzu: Sarlavha. izoh` ko'rinishidagi sahifalar dars bo'ladi (eski `4-dars. ...` yozuvi ham tushuniladi). Sayt manzili sahifa nomidan olinadi: `/dasturlash-1/4-mavzu/`. Birinchi `:` yoki `.` dan keyingi qism izoh sifatida chiqadi.
 - `Deadline 1`, `Topshiriqlar` — topshiriqlar.
 - Nomida `(eski)` yoki `(eski variant)` bor sahifalar va raqamsiz sahifalar o'tkazib yuboriladi; `(yangi variant)` nomdan olib tashlanadi.
 - Bir xil raqamli ikki dars bo'lsa, sarlavhasi to'liqrog'i olinadi.
@@ -58,6 +58,6 @@ Savollar Notion'dagi **Testlar** bazasida turadi (bazani integratsiyaga ulash ke
 
 Matnda Notion'ning `kod` belgisi bilan yozilgan so'zlar saytda ham kod bo'lib chiqadi.
 
-Test har doim alohida sahifada yechiladi (`/dasturlash-1/4-dars/test/`). Unga dars oxiridagi "Testni boshlash" tugmasi yoki menyudagi **Testlar** bo'limi (`/testlar/`) orqali o'tiladi. `/testlar/` sahifasida kurs va mavzu tanlanadi. Kurs bo'yicha aralash test: `/dasturlash-1/testlar/`. Natijalar faqat talabaning brauzerida (localStorage) saqlanadi.
+Test har doim alohida sahifada yechiladi (`/dasturlash-1/4-mavzu/test/`). Unga dars oxiridagi "Testni boshlash" tugmasi yoki menyudagi **Testlar** bo'limi (`/testlar/`) orqali o'tiladi. `/testlar/` sahifasida kurs va mavzu tanlanadi. Kurs bo'yicha aralash test: `/dasturlash-1/testlar/`. Natijalar faqat talabaning brauzerida (localStorage) saqlanadi.
 
 Faqat test savollarini yangilash (darslarsiz, tezroq): `npm run sync:testlar`.
