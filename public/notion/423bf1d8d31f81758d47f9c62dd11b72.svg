@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="576pt" height="324pt" viewBox="0 0 576 324" version="1.1">
+<defs>
+<style type="text/css">*{stroke-linejoin:round;stroke-linecap:butt}text{font-family:Inter,'DejaVu Sans',Arial,sans-serif}.c0{fill:#ffffff}.c1{fill:#1f77b4}.c2{fill:#ff7f0e}.c3{fill:#2ca02c}.c4{stroke:#000000;stroke-width:0.8}.c5{font-size:10px;text-anchor:middle}.c6{font-size:10px;text-anchor:end}.c7{fill:none;stroke:#000000;stroke-width:0.8;stroke-linejoin:miter;stroke-linecap:square}.c8{font-size:10px;text-anchor:start}</style>
+</defs>
+<path d="M 0 324 L 576 324 L 576 0 L 0 0z" class="c0"/>
+<path d="M 44.3 294.1 L 565.2 294.1 L 565.2 28.4 L 44.3 28.4z" class="c0"/>
+<path d="M 66 294.1 L 109.4 294.1 L 109.4 147.6 L 66 147.6z" clip-path="url(#k2)" class="c1"/>
+<path d="M 152.8 294.1 L 196.2 294.1 L 196.2 161.6 L 152.8 161.6z" clip-path="url(#k2)" class="c1"/>
+<path d="M 239.6 294.1 L 283 294.1 L 283 140.6 L 239.6 140.6z" clip-path="url(#k2)" class="c1"/>
+<path d="M 326.4 294.1 L 369.9 294.1 L 369.9 146.6 L 326.4 146.6z" clip-path="url(#k2)" class="c1"/>
+<path d="M 413.3 294.1 L 456.7 294.1 L 456.7 145.1 L 413.3 145.1z" clip-path="url(#k2)" class="c1"/>
+<path d="M 500.1 294.1 L 543.5 294.1 L 543.5 155.5 L 500.1 155.5z" clip-path="url(#k2)" class="c1"/>
+<path d="M 66 147.6 L 109.4 147.6 L 109.4 73.4 L 66 73.4z" clip-path="url(#k2)" class="c2"/>
+<path d="M 152.8 161.6 L 196.2 161.6 L 196.2 95.7 L 152.8 95.7z" clip-path="url(#k2)" class="c2"/>
+<path d="M 239.6 140.6 L 283 140.6 L 283 68.1 L 239.6 68.1z" clip-path="url(#k2)" class="c2"/>
+<path d="M 326.4 146.6 L 369.9 146.6 L 369.9 75.5 L 326.4 75.5z" clip-path="url(#k2)" class="c2"/>
+<path d="M 413.3 145.1 L 456.7 145.1 L 456.7 66.4 L 413.3 66.4z" clip-path="url(#k2)" class="c2"/>
+<path d="M 500.1 155.5 L 543.5 155.5 L 543.5 79.9 L 500.1 79.9z" clip-path="url(#k2)" class="c2"/>
+<path d="M 66 73.4 L 109.4 73.4 L 109.4 47.6 L 66 47.6z" clip-path="url(#k2)" class="c3"/>
+<path d="M 152.8 95.7 L 196.2 95.7 L 196.2 73.3 L 152.8 73.3z" clip-path="url(#k2)" class="c3"/>
+<path d="M 239.6 68.1 L 283 68.1 L 283 43.2 L 239.6 43.2z" clip-path="url(#k2)" class="c3"/>
+<path d="M 326.4 75.5 L 369.9 75.5 L 369.9 50.9 L 326.4 50.9z" clip-path="url(#k2)" class="c3"/>
+<path d="M 413.3 66.4 L 456.7 66.4 L 456.7 41.1 L 413.3 41.1z" clip-path="url(#k2)" class="c3"/>
+<path d="M 500.1 79.9 L 543.5 79.9 L 543.5 56.1 L 500.1 56.1z" clip-path="url(#k2)" class="c3"/>
+<defs>
+<path id="k0" d="M 0 0 L 0 3.5" class="c4"/>
+</defs>
+<use xlink:href="#k0" x="87.7" y="294.1"/>
+<text class="c5" x="87.7" y="310.8">2026-01</text>
+<use xlink:href="#k0" x="174.5" y="294.1"/>
+<text class="c5" x="174.5" y="310.8">2026-02</text>
+<use xlink:href="#k0" x="261.3" y="294.1"/>
+<text class="c5" x="261.3" y="310.8">2026-03</text>
+<use xlink:href="#k0" x="348.1" y="294.1"/>
+<text class="c5" x="348.1" y="310.8">2026-04</text>
+<use xlink:href="#k0" x="435" y="294.1"/>
+<text class="c5" x="435" y="310.8">2026-05</text>
+<use xlink:href="#k0" x="521.8" y="294.1"/>
+<text class="c5" x="521.8" y="310.8">2026-06</text>
+<defs>
+<path id="k1" d="M 0 0 L -3.5 0" class="c4"/>
+</defs>
+<use xlink:href="#k1" x="44.3" y="294.1"/>
+<text class="c6" x="37.3" y="298.9">0</text>
+<use xlink:href="#k1" x="44.3" y="255.4"/>
+<text class="c6" x="37.3" y="260.3">2</text>
+<use xlink:href="#k1" x="44.3" y="216.7"/>
+<text class="c6" x="37.3" y="221.6">4</text>
+<use xlink:href="#k1" x="44.3" y="178"/>
+<text class="c6" x="37.3" y="182.9">6</text>
+<use xlink:href="#k1" x="44.3" y="139.3"/>
+<text class="c6" x="37.3" y="144.2">8</text>
+<use xlink:href="#k1" x="44.3" y="100.7"/>
+<text class="c6" x="37.3" y="105.5">10</text>
+<use xlink:href="#k1" x="44.3" y="62"/>
+<text class="c6" x="37.3" y="66.8">12</text>
+<text class="c5" x="20.5" y="161.3" transform="rotate(-90 20.4 161.2)">mlrd so‘m</text>
+<path d="M 44.3 294.1 L 44.3 28.4" class="c7"/>
+<path d="M 565.2 294.1 L 565.2 28.4" class="c7"/>
+<path d="M 44.3 294.1 L 565.2 294.1" class="c7"/>
+<path d="M 44.3 28.4 L 565.2 28.4" class="c7"/>
+<text style="font-size: 12px; text-anchor: middle" x="304.7" y="22.4">2026-yil tushumi to‘lov usullari bo‘yicha</text>
+<path d="M 482 289.1 L 558.2 289.1 Q 560.2 289.1 560.2 287.1 L 560.2 236.8 Q 560.2 234.8 558.2 234.8 L 482 234.8 Q 480 234.8 480 236.8 L 480 287.1 Q 480 289.1 482 289.1z" style="fill: #ffffff; opacity: 0.8; stroke: #cccccc; stroke-linejoin: miter"/>
+<path d="M 484 248.5 L 504 248.5 L 504 241.5 L 484 241.5z" class="c1"/>
+<text class="c8" x="512" y="248.5">O‘tkazma</text>
+<path d="M 484 265.6 L 504 265.6 L 504 258.6 L 484 258.6z" class="c2"/>
+<text class="c8" x="512" y="265.6">Karta</text>
+<path d="M 484 282.7 L 504 282.7 L 504 275.7 L 484 275.7z" class="c3"/>
+<text class="c8" x="512" y="282.7">Naqd</text>
+<defs>
+<clipPath id="k2">
+<rect x="44.3" y="28.4" width="520.9" height="265.6"/>
+</clipPath>
+</defs>
+</svg>

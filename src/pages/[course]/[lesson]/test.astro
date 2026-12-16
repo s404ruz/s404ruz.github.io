@@ -1,0 +1,45 @@
+---
+// Bitta darsning testi, dars matnisiz: /dasturlash-1/4-dars/test/
+import { getCollection } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import Quiz from '../../../components/Quiz.astro';
+import { courses, kindLabel, lessonUrl, type Lesson } from '../../../lib/lessons';
+import { getLessonQuestions, resultKey, type Question } from '../../../lib/tests';
+
+export async function getStaticPaths() {
+  const all = await getCollection('lessons', (e) => e.data.kind !== 'topshiriq');
+  const paths = [];
+  for (const entry of all) {
+    const questions = await getLessonQuestions(entry.data.course, entry.data.number);
+    if (questions.length) paths.push({ params: { course: entry.data.course, lesson: entry.data.slug }, props: { entry, questions } });
+  }
+  return paths;
+}
+
+const { entry, questions } = Astro.props as { entry: Lesson; questions: Question[] };
+const course = courses.find((c) => c.slug === entry.data.course)!;
+---
+<Base nav="testlar" title={`Test: ${kindLabel(entry)}. ${entry.data.title}`} description={`${entry.data.title} mavzusi bo'yicha o'z-o'zini tekshirish testi`}>
+  <div class="wrap" style="padding-top:40px;padding-bottom:96px">
+    <div style="max-width:860px;margin:0 auto">
+      <div class="card test-card">
+        <nav class="breadcrumb" aria-label="Joylashuv">
+          <a href="/testlar/">Testlar</a><span aria-hidden="true">/</span><a href={`/testlar/#${course.slug}`}>{course.title}</a><span aria-hidden="true">/</span><span>{kindLabel(entry)}</span>
+        </nav>
+        <span class="eyebrow" style="display:block;margin-top:20px">{kindLabel(entry)} · {questions.length} ta savol</span>
+        <h1 class="h1" style="margin-top:8px">{entry.data.title}</h1>
+        <p class="lead" style="margin-top:12px">Barcha savollarga javob belgilang, so'ng pastdagi "Natijani ko'rish" tugmasini bosing.</p>
+        <div style="margin:16px 0 28px;display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;font-weight:500">
+          <a href={lessonUrl(entry)}>← Dars matnini o'qish</a>
+          <a href="/testlar/">Boshqa mavzular testlari</a>
+        </div>
+        <Quiz questions={questions} storageKey={resultKey(course.slug, entry.data.slug)} />
+      </div>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .test-card { padding: 40px 48px 48px; }
+  @media (max-width: 649px) { .test-card { padding: 20px 16px 24px; } }
+</style>

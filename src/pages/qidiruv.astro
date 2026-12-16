@@ -1,0 +1,94 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { courses, kindLabel, lessonUrl } from '../lib/lessons';
+
+const all = await getCollection('lessons');
+const items = all
+  .sort((a, b) => courses.findIndex((c) => c.slug === a.data.course) - courses.findIndex((c) => c.slug === b.data.course) || a.data.number - b.data.number)
+  .map((e) => ({
+    url: lessonUrl(e),
+    label: kindLabel(e),
+    title: e.data.title,
+    subtitle: e.data.subtitle ?? '',
+    course: courses.find((c) => c.slug === e.data.course)?.title ?? '',
+    text: (e.body ?? '').replace(/```[\s\S]*?```/g, ' ').replace(/[#>*_`\[\]()!-]/g, ' ').replace(/\s+/g, ' ').slice(0, 4000),
+  }));
+---
+<Base title="Qidiruv" nav="qidiruv">
+  <main class="wrap" style="padding-top:48px;padding-bottom:96px;max-width:900px">
+    <h1 class="h1">Qidiruv</h1>
+    <form style="margin-top:24px;display:flex;gap:12px" id="search-form">
+      <label for="q" class="sr-only">Qidiruv so'zi</label>
+      <input id="q" class="input" type="search" name="q" placeholder="Masalan: sikl, pointer, lug'at" autofocus />
+      <button class="btn btn-primary" type="submit">Qidirish</button>
+    </form>
+    <p id="count" class="meta" style="margin:16px 0 0" aria-live="polite"></p>
+    <ol id="results" style="margin:16px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px"></ol>
+  </main>
+  <script type="application/json" id="search-data" set:html={JSON.stringify(items).replace(/</g, '\\u003c')} />
+</Base>
+
+<script>
+  type Item = { url: string; label: string; title: string; subtitle: string; course: string; text: string };
+  const data: Item[] = JSON.parse(document.getElementById('search-data')!.textContent!);
+  const input = document.getElementById('q') as HTMLInputElement;
+  const list = document.getElementById('results')!;
+  const count = document.getElementById('count')!;
+  const norm = (s: string) => s.toLowerCase().replace(/[‘’ʻʼ`']/g, "'");
+
+  function run(q: string) {
+    const words = norm(q).split(/\s+/).filter(Boolean);
+    list.replaceChildren();
+    if (!words.length) { count.textContent = `Jami ${data.length} ta dars.`; return; }
+    const scored = data
+      .map((d) => {
+        const head = norm(`${d.title} ${d.subtitle}`);
+        const body = norm(d.text);
+        let score = 0;
+        for (const w of words) {
+          if (head.includes(w)) score += 5;
+          else if (body.includes(w)) score += 1;
+          else return null;
+        }
+        return { d, score };
+      })
+      .filter(Boolean)
+      .sort((a, b) => b!.score - a!.score) as { d: Item }[];
+    count.textContent = scored.length ? `${scored.length} ta natija` : 'Natija topilmadi. Boshqa so\'z bilan urinib ko\'ring.';
+    for (const { d } of scored) {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = d.url;
+      a.className = 'card';
+      a.style.cssText = 'display:flex;flex-direction:column;gap:4px;padding:16px 20px';
+      const meta = document.createElement('span');
+      meta.className = 'meta';
+      meta.textContent = `${d.course} · ${d.label}`;
+      const t = document.createElement('span');
+      t.style.cssText = 'font-weight:600;color:var(--text)';
+      t.textContent = d.title;
+      a.append(meta, t);
+      if (d.subtitle) {
+        const s = document.createElement('span');
+        s.style.cssText = 'font-size:14px;color:var(--text-2)';
+        s.textContent = d.subtitle;
+        a.append(s);
+      }
+      li.append(a);
+      list.append(li);
+    }
+  }
+
+  const q = new URLSearchParams(location.search).get('q') ?? '';
+  input.value = q;
+  const header = document.getElementById('site-q') as HTMLInputElement | null;
+  if (header) header.value = q;
+  run(q);
+  input.addEventListener('input', () => run(input.value));
+  document.getElementById('search-form')!.addEventListener('submit', (e) => {
+    e.preventDefault();
+    history.replaceState(null, '', `?q=${encodeURIComponent(input.value)}`);
+    run(input.value);
+  });
+</script>

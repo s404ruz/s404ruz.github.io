@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="648pt" height="288pt" viewBox="0 0 648 288" version="1.1">
+<defs>
+<style type="text/css">*{stroke-linejoin:round;stroke-linecap:butt}text{font-family:Inter,'DejaVu Sans',Arial,sans-serif}.c0{fill:#ffffff}.c1{fill:none;stroke:#b0b0b0;stroke-opacity:0.3;stroke-width:0.8;stroke-linecap:square}.c2{stroke:#000000;stroke-width:0.8}.c3{font-size:10px;text-anchor:middle}.c4{font-size:10px;text-anchor:end}.c5{fill:none;stroke:#1f77b4;stroke-width:1.5;stroke-linecap:square}.c6{fill:#1f77b4;stroke:#1f77b4}.c7{fill:none;stroke-dasharray:5.55,2.4;stroke-dashoffset:0;stroke:#808080;stroke-width:1.5}.c8{fill:none;stroke:#000000;stroke-width:0.8;stroke-linejoin:miter;stroke-linecap:square}.c9{font-size:10px;text-anchor:start}</style>
+</defs>
+<path d="M 0 288 L 648 288 L 648 0 L 0 0z" class="c0"/>
+<path d="M 44.4 242 L 637.2 242 L 637.2 28.4 L 44.4 28.4z" class="c0"/>
+<path d="M 108 242 L 108 28.4" clip-path="url(#k3)" class="c1"/>
+<defs>
+<path id="k1" d="M 0 0 L 0 3.5" class="c2"/>
+</defs>
+<use xlink:href="#k1" x="108" y="242"/>
+<text class="c3" x="108" y="258.7">2025-05</text>
+<path d="M 180.1 242 L 180.1 28.4" clip-path="url(#k3)" class="c1"/>
+<use xlink:href="#k1" x="180.1" y="242"/>
+<text class="c3" x="180.1" y="258.7">2025-07</text>
+<path d="M 253.4 242 L 253.4 28.4" clip-path="url(#k3)" class="c1"/>
+<use xlink:href="#k1" x="253.4" y="242"/>
+<text class="c3" x="253.4" y="258.7">2025-09</text>
+<path d="M 325.5 242 L 325.5 28.4" clip-path="url(#k3)" class="c1"/>
+<use xlink:href="#k1" x="325.5" y="242"/>
+<text class="c3" x="325.5" y="258.7">2025-11</text>
+<path d="M 397.5 242 L 397.5 28.4" clip-path="url(#k3)" class="c1"/>
+<use xlink:href="#k1" x="397.5" y="242"/>
+<text class="c3" x="397.5" y="258.7">2026-01</text>
+<path d="M 467.3 242 L 467.3 28.4" clip-path="url(#k3)" class="c1"/>
+<use xlink:href="#k1" x="467.3" y="242"/>
+<text class="c3" x="467.3" y="258.7">2026-03</text>
+<path d="M 539.4 242 L 539.4 28.4" clip-path="url(#k3)" class="c1"/>
+<use xlink:href="#k1" x="539.4" y="242"/>
+<text class="c3" x="539.4" y="258.7">2026-05</text>
+<path d="M 611.4 242 L 611.4 28.4" clip-path="url(#k3)" class="c1"/>
+<use xlink:href="#k1" x="611.4" y="242"/>
+<text class="c3" x="611.4" y="258.7">2026-07</text>
+<text class="c3" x="340.8" y="274.8">Oy</text>
+<path d="M 44.4 242 L 637.2 242" clip-path="url(#k3)" class="c1"/>
+<defs>
+<path id="k2" d="M 0 0 L -3.5 0" class="c2"/>
+</defs>
+<use xlink:href="#k2" x="44.4" y="242"/>
+<text class="c4" x="37.4" y="246.8">0</text>
+<path d="M 44.4 211.5 L 637.2 211.5" clip-path="url(#k3)" class="c1"/>
+<use xlink:href="#k2" x="44.4" y="211.5"/>
+<text class="c4" x="37.4" y="216.3">2</text>
+<path d="M 44.4 181 L 637.2 181" clip-path="url(#k3)" class="c1"/>
+<use xlink:href="#k2" x="44.4" y="181"/>
+<text class="c4" x="37.4" y="185.8">4</text>
+<path d="M 44.4 150.5 L 637.2 150.5" clip-path="url(#k3)" class="c1"/>
+<use xlink:href="#k2" x="44.4" y="150.5"/>
+<text class="c4" x="37.4" y="155.3">6</text>
+<path d="M 44.4 120 L 637.2 120" clip-path="url(#k3)" class="c1"/>
+<use xlink:href="#k2" x="44.4" y="120"/>
+<text class="c4" x="37.4" y="124.8">8</text>
+<path d="M 44.4 89.4 L 637.2 89.4" clip-path="url(#k3)" class="c1"/>
+<use xlink:href="#k2" x="44.4" y="89.4"/>
+<text class="c4" x="37.4" y="94.3">10</text>
+<path d="M 44.4 58.9 L 637.2 58.9" clip-path="url(#k3)" class="c1"/>
+<use xlink:href="#k2" x="44.4" y="58.9"/>
+<text class="c4" x="37.4" y="63.8">12</text>
+<path d="M 44.4 28.4 L 637.2 28.4" clip-path="url(#k3)" class="c1"/>
+<use xlink:href="#k2" x="44.4" y="28.4"/>
+<text class="c4" x="37.4" y="33.3">14</text>
+<text class="c3" x="20.5" y="135.2" transform="rotate(-90 20.4 135.2)">mlrd so‘m</text>
+<path d="M 71.4 52.4 L 106.8 55.9 L 143.5 42.9 L 178.9 53.8 L 215.5 44.9 L 252.2 50.6 L 287.6 57.9 L 324.3 46.5 L 359.7 55.5 L 396.4 46.2 L 433 47.6 L 466.1 67.8 L 502.7 44.1 L 538.2 50.2 L 574.8 42.5 L 610.3 54.3" clip-path="url(#k3)" class="c5"/>
+<defs>
+<path id="k0" d="M 0 3 C 0.8 3 1.6 2.7 2.1 2.1 C 2.7 1.6 3 0.8 3 0 C 3 -0.8 2.7 -1.6 2.1 -2.1 C 1.6 -2.7 0.8 -3 0 -3 C -0.8 -3 -1.6 -2.7 -2.1 -2.1 C -2.7 -1.6 -3 -0.8 -3 0 C -3 0.8 -2.7 1.6 -2.1 2.1 C -1.6 2.7 -0.8 3 0 3z" style="stroke: #1f77b4"/>
+</defs>
+<g clip-path="url(#k3)">
+<use xlink:href="#k0" x="71.4" y="52.4" class="c6"/>
+<use xlink:href="#k0" x="106.8" y="55.9" class="c6"/>
+<use xlink:href="#k0" x="143.5" y="42.9" class="c6"/>
+<use xlink:href="#k0" x="178.9" y="53.8" class="c6"/>
+<use xlink:href="#k0" x="215.5" y="44.9" class="c6"/>
+<use xlink:href="#k0" x="252.2" y="50.6" class="c6"/>
+<use xlink:href="#k0" x="287.6" y="57.9" class="c6"/>
+<use xlink:href="#k0" x="324.3" y="46.5" class="c6"/>
+<use xlink:href="#k0" x="359.7" y="55.5" class="c6"/>
+<use xlink:href="#k0" x="396.4" y="46.2" class="c6"/>
+<use xlink:href="#k0" x="433" y="47.6" class="c6"/>
+<use xlink:href="#k0" x="466.1" y="67.8" class="c6"/>
+<use xlink:href="#k0" x="502.7" y="44.1" class="c6"/>
+<use xlink:href="#k0" x="538.2" y="50.2" class="c6"/>
+<use xlink:href="#k0" x="574.8" y="42.5" class="c6"/>
+<use xlink:href="#k0" x="610.3" y="54.3" class="c6"/>
+</g>
+<path d="M 44.4 50.8 L 637.2 50.8" clip-path="url(#k3)" class="c7"/>
+<path d="M 44.4 242 L 44.4 28.4" class="c8"/>
+<path d="M 637.2 242 L 637.2 28.4" class="c8"/>
+<path d="M 44.4 242 L 637.2 242" class="c8"/>
+<path d="M 44.4 28.4 L 637.2 28.4" class="c8"/>
+<text style="font-size: 12px; text-anchor: middle" x="340.8" y="22.4">Yuridik firmaning oylik tushumi</text>
+<path d="M 51.4 237 L 171.8 237 Q 173.8 237 173.8 235 L 173.8 201.8 Q 173.8 199.8 171.8 199.8 L 51.4 199.8 Q 49.4 199.8 49.4 201.8 L 49.4 235 Q 49.4 237 51.4 237z" style="fill: #ffffff; opacity: 0.8; stroke: #cccccc; stroke-linejoin: miter"/>
+<path d="M 53.4 210 L 63.4 210 L 73.4 210" class="c5"/>
+<use xlink:href="#k0" x="63.4" y="210" class="c6"/>
+<text class="c9" x="81.4" y="213.5">Oylik tushum</text>
+<path d="M 53.4 227.1 L 63.4 227.1 L 73.4 227.1" class="c7"/>
+<text class="c9" x="81.4" y="230.6">O‘rtacha: 12.5 mlrd</text>
+<defs>
+<clipPath id="k3">
+<rect x="44.4" y="28.4" width="592.7" height="213.5"/>
+</clipPath>
+</defs>
+</svg>

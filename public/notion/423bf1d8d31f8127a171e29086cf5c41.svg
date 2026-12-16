@@ -1,0 +1,206 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="936pt" height="612pt" viewBox="0 0 936 612" version="1.1">
+<defs>
+<style type="text/css">*{stroke-linejoin:round;stroke-linecap:butt}text{font-family:Inter,'DejaVu Sans',Arial,sans-serif}.c0{fill:#ffffff}.c1{fill:#7f7f7f}.c2{fill:#1f77b4}.c3{stroke:#000000;stroke-width:0.8}.c4{font-size:10px;text-anchor:middle}.c5{font-size:10px;text-anchor:end}.c6{fill:none;stroke:#000000;stroke-width:0.8;stroke-linejoin:miter;stroke-linecap:square}.c7{font-size:12px;text-anchor:middle}.c8{fill:#ffffff;opacity:0.8;stroke:#cccccc;stroke-linejoin:miter}.c9{font-size:10px;text-anchor:start}.c10{fill:#2ca02c}.c11{fill:#9467bd}.c12{fill:#d62728}.c13{fill:#ff7f0e}.c14{fill:#bcbd22}</style>
+</defs>
+<path d="M 0 612 L 936 612 L 936 0 L 0 0z" class="c0"/>
+<path d="M 30.6 296 L 413.4 296 L 413.4 57.4 L 30.6 57.4z" class="c0"/>
+<path d="M 48 296 L 72 296 L 72 199.4 L 48 199.4z" clip-path="url(#k3)" class="c1"/>
+<path d="M 108 296 L 132 296 L 132 145.3 L 108 145.3z" clip-path="url(#k3)" class="c1"/>
+<path d="M 168 296 L 192 296 L 192 110.6 L 168 110.6z" clip-path="url(#k3)" class="c1"/>
+<path d="M 228 296 L 252 296 L 252 114.1 L 228 114.1z" clip-path="url(#k3)" class="c1"/>
+<path d="M 288 296 L 312 296 L 312 101.4 L 288 101.4z" clip-path="url(#k3)" class="c1"/>
+<path d="M 348 296 L 372 296 L 372 112 L 348 112z" clip-path="url(#k3)" class="c1"/>
+<path d="M 72 296 L 96 296 L 96 105.9 L 72 105.9z" clip-path="url(#k3)" class="c2"/>
+<path d="M 132 296 L 156 296 L 156 125.7 L 132 125.7z" clip-path="url(#k3)" class="c2"/>
+<path d="M 192 296 L 216 296 L 216 102.6 L 192 102.6z" clip-path="url(#k3)" class="c2"/>
+<path d="M 252 296 L 276 296 L 276 108.5 L 252 108.5z" clip-path="url(#k3)" class="c2"/>
+<path d="M 312 296 L 336 296 L 336 100.9 L 312 100.9z" clip-path="url(#k3)" class="c2"/>
+<path d="M 372 296 L 396 296 L 396 112.5 L 372 112.5z" clip-path="url(#k3)" class="c2"/>
+<defs>
+<path id="k1" d="M 0 0 L 0 3.5" class="c3"/>
+</defs>
+<use xlink:href="#k1" x="72" y="296"/>
+<text class="c4" x="72" y="312.7">01</text>
+<use xlink:href="#k1" x="132" y="296"/>
+<text class="c4" x="132" y="312.7">02</text>
+<use xlink:href="#k1" x="192" y="296"/>
+<text class="c4" x="192" y="312.7">03</text>
+<use xlink:href="#k1" x="252" y="296"/>
+<text class="c4" x="252" y="312.7">04</text>
+<use xlink:href="#k1" x="312" y="296"/>
+<text class="c4" x="312" y="312.7">05</text>
+<use xlink:href="#k1" x="372" y="296"/>
+<text class="c4" x="372" y="312.7">06</text>
+<defs>
+<path id="k0" d="M 0 0 L -3.5 0" class="c3"/>
+</defs>
+<use xlink:href="#k0" x="30.6" y="296"/>
+<text class="c5" x="23.6" y="300.8">0</text>
+<use xlink:href="#k0" x="30.6" y="266.2"/>
+<text class="c5" x="23.6" y="271">2</text>
+<use xlink:href="#k0" x="30.6" y="236.3"/>
+<text class="c5" x="23.6" y="241.2">4</text>
+<use xlink:href="#k0" x="30.6" y="206.5"/>
+<text class="c5" x="23.6" y="211.3">6</text>
+<use xlink:href="#k0" x="30.6" y="176.7"/>
+<text class="c5" x="23.6" y="181.5">8</text>
+<use xlink:href="#k0" x="30.6" y="146.8"/>
+<text class="c5" x="23.6" y="151.7">10</text>
+<use xlink:href="#k0" x="30.6" y="117"/>
+<text class="c5" x="23.6" y="121.9">12</text>
+<use xlink:href="#k0" x="30.6" y="87.2"/>
+<text class="c5" x="23.6" y="92">14</text>
+<use xlink:href="#k0" x="30.6" y="57.4"/>
+<text class="c5" x="23.6" y="62.2">16</text>
+<path d="M 30.6 296 L 30.6 57.4" class="c6"/>
+<path d="M 30.6 296 L 413.4 296" class="c6"/>
+<text class="c7" x="222" y="51.4">Oylik tushum, mlrd so‘m (o‘tgan yil bilan)</text>
+<path d="M 157.3 82.5 L 286.6 82.5 Q 288.6 82.5 288.6 80.5 L 288.6 64.4 Q 288.6 62.4 286.6 62.4 L 157.3 62.4 Q 155.3 62.4 155.3 64.4 L 155.3 80.5 Q 155.3 82.5 157.3 82.5z" class="c8"/>
+<path d="M 159.3 76.1 L 179.3 76.1 L 179.3 69.1 L 159.3 69.1z" class="c1"/>
+<text class="c9" x="187.3" y="76.1">2025</text>
+<path d="M 231.9 76.1 L 251.9 76.1 L 251.9 69.1 L 231.9 69.1z" class="c2"/>
+<text class="c9" x="259.9" y="76.1">2026</text>
+<path d="M 542.4 296 L 925.2 296 L 925.2 57.4 L 542.4 57.4z" class="c0"/>
+<path d="M 542.4 285.1 L 574.4 285.1 L 574.4 262.9 L 542.4 262.9z" clip-path="url(#k5)" class="c10"/>
+<path d="M 542.4 257.3 L 597.2 257.3 L 597.2 235.1 L 542.4 235.1z" clip-path="url(#k5)" class="c10"/>
+<path d="M 542.4 229.5 L 630.1 229.5 L 630.1 207.3 L 542.4 207.3z" clip-path="url(#k5)" class="c10"/>
+<path d="M 542.4 201.7 L 673.9 201.7 L 673.9 179.5 L 542.4 179.5z" clip-path="url(#k5)" class="c10"/>
+<path d="M 542.4 173.9 L 701.9 173.9 L 701.9 151.6 L 542.4 151.6z" clip-path="url(#k5)" class="c10"/>
+<path d="M 542.4 146.1 L 759.5 146.1 L 759.5 123.8 L 542.4 123.8z" clip-path="url(#k5)" class="c10"/>
+<path d="M 542.4 118.3 L 815.5 118.3 L 815.5 96 L 542.4 96z" clip-path="url(#k5)" class="c10"/>
+<path d="M 542.4 90.5 L 875.3 90.5 L 875.3 68.2 L 542.4 68.2z" clip-path="url(#k5)" class="c10"/>
+<use xlink:href="#k1" x="542.4" y="296"/>
+<text class="c4" x="542.4" y="312.7">0</text>
+<use xlink:href="#k1" x="614.9" y="296"/>
+<text class="c4" x="614.9" y="312.7">5</text>
+<use xlink:href="#k1" x="687.4" y="296"/>
+<text class="c4" x="687.4" y="312.7">10</text>
+<use xlink:href="#k1" x="759.9" y="296"/>
+<text class="c4" x="759.9" y="312.7">15</text>
+<use xlink:href="#k1" x="832.4" y="296"/>
+<text class="c4" x="832.4" y="312.7">20</text>
+<use xlink:href="#k1" x="905" y="296"/>
+<text class="c4" x="905" y="312.7">25</text>
+<use xlink:href="#k0" x="542.4" y="274"/>
+<text class="c5" x="535.4" y="278.8">Hujjat tayyorlash</text>
+<use xlink:href="#k0" x="542.4" y="246.2"/>
+<text class="c5" x="535.4" y="251">Konsultatsiya</text>
+<use xlink:href="#k0" x="542.4" y="218.4"/>
+<text class="c5" x="535.4" y="223.2">Shartnoma ekspertizasi</text>
+<use xlink:href="#k0" x="542.4" y="190.6"/>
+<text class="c5" x="535.4" y="195.4">Mehnat nizolari</text>
+<use xlink:href="#k0" x="542.4" y="162.8"/>
+<text class="c5" x="535.4" y="167.6">Korporativ maslahat</text>
+<use xlink:href="#k0" x="542.4" y="135"/>
+<text class="c5" x="535.4" y="139.8">Intellektual mulk</text>
+<use xlink:href="#k0" x="542.4" y="107.2"/>
+<text class="c5" x="535.4" y="112">Soliq nizolari</text>
+<use xlink:href="#k0" x="542.4" y="79.3"/>
+<text class="c5" x="535.4" y="84.2">Sudda vakillik</text>
+<path d="M 542.4 296 L 542.4 57.4" class="c6"/>
+<path d="M 542.4 296 L 925.2 296" class="c6"/>
+<text class="c9" x="577.4" y="277.6">2.2</text>
+<text class="c9" x="600.2" y="249.8">3.8</text>
+<text class="c9" x="633.1" y="222">6.0</text>
+<text class="c9" x="676.9" y="194.2">9.1</text>
+<text class="c9" x="704.9" y="166.4">11.0</text>
+<text class="c9" x="762.5" y="138.6">15.0</text>
+<text class="c9" x="818.5" y="110.8">18.8</text>
+<text class="c9" x="878.3" y="83">23.0</text>
+<text class="c7" x="733.8" y="51.4">Xizmatlar bo‘yicha sotuv, mlrd so‘m</text>
+<path d="M 30.6 582.1 L 413.4 582.1 L 413.4 343.5 L 30.6 343.5z" class="c0"/>
+<path d="M 48 582.1 L 121.2 582.1 L 121.2 354.9 L 48 354.9z" clip-path="url(#k4)" class="c11"/>
+<path d="M 139.6 582.1 L 212.8 582.1 L 212.8 457.3 L 139.6 457.3z" clip-path="url(#k4)" class="c11"/>
+<path d="M 231.1 582.1 L 304.4 582.1 L 304.4 507.4 L 231.1 507.4z" clip-path="url(#k4)" class="c11"/>
+<path d="M 322.7 582.1 L 396 582.1 L 396 553.5 L 322.7 553.5z" clip-path="url(#k4)" class="c11"/>
+<use xlink:href="#k1" x="84.6" y="582.1"/>
+<text class="c4" x="84.6" y="598.8">A</text>
+<use xlink:href="#k1" x="176.2" y="582.1"/>
+<text class="c4" x="176.2" y="598.8">B</text>
+<use xlink:href="#k1" x="267.8" y="582.1"/>
+<text class="c4" x="267.8" y="598.8">C</text>
+<use xlink:href="#k1" x="359.3" y="582.1"/>
+<text class="c4" x="359.3" y="598.8">D</text>
+<use xlink:href="#k0" x="30.6" y="582.1"/>
+<text class="c5" x="23.6" y="586.9">0</text>
+<use xlink:href="#k0" x="30.6" y="536.6"/>
+<text class="c5" x="23.6" y="541.4">10</text>
+<use xlink:href="#k0" x="30.6" y="491"/>
+<text class="c5" x="23.6" y="495.9">20</text>
+<use xlink:href="#k0" x="30.6" y="445.5"/>
+<text class="c5" x="23.6" y="450.4">30</text>
+<use xlink:href="#k0" x="30.6" y="400"/>
+<text class="c5" x="23.6" y="404.8">40</text>
+<use xlink:href="#k0" x="30.6" y="354.4"/>
+<text class="c5" x="23.6" y="359.3">50</text>
+<path d="M 30.6 582.1 L 30.6 343.5" class="c6"/>
+<path d="M 30.6 582.1 L 413.4 582.1" class="c6"/>
+<text class="c4" x="84.6" y="352.4">49.9%</text>
+<text class="c4" x="176.2" y="454.9">27.4%</text>
+<text class="c4" x="267.8" y="505">16.4%</text>
+<text class="c4" x="359.3" y="551.1">6.3%</text>
+<text class="c7" x="222" y="337.5">Mijozlar segmentlarining qiymatdagi ulushi (har biri — 25 % mijoz)</text>
+<path d="M 542.4 582.1 L 925.2 582.1 L 925.2 343.5 L 542.4 343.5z" class="c0"/>
+<path d="M 559.8 582.1 L 633.1 582.1 L 633.1 500.6 L 559.8 500.6z" clip-path="url(#k2)" class="c12"/>
+<path d="M 651.4 582.1 L 724.6 582.1 L 724.6 546.5 L 651.4 546.5z" clip-path="url(#k2)" class="c12"/>
+<path d="M 743 582.1 L 816.2 582.1 L 816.2 501.4 L 743 501.4z" clip-path="url(#k2)" class="c12"/>
+<path d="M 834.5 582.1 L 907.8 582.1 L 907.8 504.5 L 834.5 504.5z" clip-path="url(#k2)" class="c12"/>
+<path d="M 559.8 500.6 L 633.1 500.6 L 633.1 421.4 L 559.8 421.4z" clip-path="url(#k2)" class="c13"/>
+<path d="M 651.4 546.5 L 724.6 546.5 L 724.6 520.5 L 651.4 520.5z" clip-path="url(#k2)" class="c13"/>
+<path d="M 743 501.4 L 816.2 501.4 L 816.2 449.3 L 743 449.3z" clip-path="url(#k2)" class="c13"/>
+<path d="M 834.5 504.5 L 907.8 504.5 L 907.8 451 L 834.5 451z" clip-path="url(#k2)" class="c13"/>
+<path d="M 559.8 421.4 L 633.1 421.4 L 633.1 394.6 L 559.8 394.6z" clip-path="url(#k2)" class="c14"/>
+<path d="M 651.4 520.5 L 724.6 520.5 L 724.6 499.2 L 651.4 499.2z" clip-path="url(#k2)" class="c14"/>
+<path d="M 743 449.3 L 816.2 449.3 L 816.2 408.1 L 743 408.1z" clip-path="url(#k2)" class="c14"/>
+<path d="M 834.5 451 L 907.8 451 L 907.8 410.1 L 834.5 410.1z" clip-path="url(#k2)" class="c14"/>
+<use xlink:href="#k1" x="596.4" y="582.1"/>
+<text class="c4" x="596.4" y="598.8">0–3 oy</text>
+<use xlink:href="#k1" x="688" y="582.1"/>
+<text class="c4" x="688" y="598.8">3–6 oy</text>
+<use xlink:href="#k1" x="779.6" y="582.1"/>
+<text class="c4" x="779.6" y="598.8">6–12 oy</text>
+<use xlink:href="#k1" x="871.2" y="582.1"/>
+<text class="c4" x="871.2" y="598.8">1 yildan ortiq</text>
+<use xlink:href="#k0" x="542.4" y="582.1"/>
+<text class="c5" x="535.4" y="586.9">0.0</text>
+<use xlink:href="#k0" x="542.4" y="550.7"/>
+<text class="c5" x="535.4" y="555.5">2.5</text>
+<use xlink:href="#k0" x="542.4" y="519.3"/>
+<text class="c5" x="535.4" y="524.2">5.0</text>
+<use xlink:href="#k0" x="542.4" y="487.9"/>
+<text class="c5" x="535.4" y="492.8">7.5</text>
+<use xlink:href="#k0" x="542.4" y="456.5"/>
+<text class="c5" x="535.4" y="461.4">10.0</text>
+<use xlink:href="#k0" x="542.4" y="425.1"/>
+<text class="c5" x="535.4" y="430">12.5</text>
+<use xlink:href="#k0" x="542.4" y="393.7"/>
+<text class="c5" x="535.4" y="398.6">15.0</text>
+<use xlink:href="#k0" x="542.4" y="362.3"/>
+<text class="c5" x="535.4" y="367.2">17.5</text>
+<path d="M 542.4 582.1 L 542.4 343.5" class="c6"/>
+<path d="M 542.4 582.1 L 925.2 582.1" class="c6"/>
+<text class="c7" x="733.8" y="337.5">Qarz shartnoma yoshi va xavf darajasi bo‘yicha, mlrd so‘m</text>
+<path d="M 634.2 385.7 L 833.4 385.7 Q 835.4 385.7 835.4 383.7 L 835.4 350.5 Q 835.4 348.5 833.4 348.5 L 634.2 348.5 Q 632.2 348.5 632.2 350.5 L 632.2 383.7 Q 632.2 385.7 634.2 385.7z" class="c8"/>
+<text class="c9" x="723.2" y="362.2">Xavf</text>
+<path d="M 636.2 379.3 L 656.2 379.3 L 656.2 372.3 L 636.2 372.3z" class="c12"/>
+<text class="c9" x="664.2" y="379.3">yuqori</text>
+<path d="M 714.2 379.3 L 734.2 379.3 L 734.2 372.3 L 714.2 372.3z" class="c13"/>
+<text class="c9" x="742.2" y="379.3">o‘rta</text>
+<path d="M 783 379.3 L 803 379.3 L 803 372.3 L 783 372.3z" class="c14"/>
+<text class="c9" x="811" y="379.3">past</text>
+<text style="font-size: 15px; text-anchor: middle" x="468" y="26.8">Yuridik firma: 2026-yil 1-yarim yillik tahliliy hisobot</text>
+<defs>
+<clipPath id="k3">
+<rect x="30.6" y="57.4" width="382.7" height="238.6"/>
+</clipPath>
+<clipPath id="k5">
+<rect x="542.4" y="57.4" width="382.7" height="238.6"/>
+</clipPath>
+<clipPath id="k4">
+<rect x="30.6" y="343.5" width="382.7" height="238.6"/>
+</clipPath>
+<clipPath id="k2">
+<rect x="542.4" y="343.5" width="382.7" height="238.6"/>
+</clipPath>
+</defs>
+</svg>

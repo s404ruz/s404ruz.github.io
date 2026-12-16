@@ -1,0 +1,203 @@
+---
+// Kurs bo'yicha umumiy test: talaba darslarni va savollar sonini tanlaydi, savollar aralash beriladi.
+import Base from '../../layouts/Base.astro';
+import { courses, getCourseItems, kindLabel } from '../../lib/lessons';
+import { getCourseQuestions, resultKey } from '../../lib/tests';
+
+export function getStaticPaths() {
+  return courses.map((course) => ({ params: { course: course.slug } }));
+}
+
+const course = courses.find((c) => c.slug === Astro.params.course)!;
+const { lessons } = await getCourseItems(course.slug);
+const questions = await getCourseQuestions(course.slug);
+const groups = lessons
+  .map((l) => ({
+    number: l.data.number,
+    label: `${kindLabel(l)}. ${l.data.title}`,
+    key: resultKey(course.slug, l.data.slug),
+    count: questions.filter((q) => q.lesson === l.data.number).length,
+  }))
+  .filter((g) => g.count > 0);
+const data = JSON.stringify(questions).replace(/</g, '\\u003c');
+---
+<Base nav="testlar" title={`Testlar — ${course.title}`} description={`${course.title} kursi bo'yicha o'z-o'zini tekshirish testlari`}>
+  <div class="wrap" style="padding-top:40px;padding-bottom:96px">
+    <div style="max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:32px">
+      <div class="card test-card">
+        <nav class="breadcrumb" aria-label="Joylashuv">
+          <a href="/testlar/">Testlar</a><span aria-hidden="true">/</span><a href={`/testlar/#${course.slug}`}>{course.title}</a><span aria-hidden="true">/</span><span>Aralash test</span>
+        </nav>
+        <span class="eyebrow" style="display:block;margin-top:20px">{course.title} · {questions.length} ta savol</span>
+        <h1 class="h1" style="margin-top:8px">Kurs bo'yicha test</h1>
+        <p class="lead" id="setup-lead" style="margin-top:12px">Takrorlamoqchi bo'lgan darslarni va savollar sonini tanlang. Savollar shu darslardan aralash beriladi.</p>
+
+        {groups.length === 0 ? (
+          <p class="meta" style="margin-top:28px">Bu kurs uchun test savollari hali qo'shilmagan.</p>
+        ) : (
+          <form id="setup" style="margin-top:28px">
+            <fieldset class="setup-block">
+              <legend>Darslar</legend>
+              <div class="setup-actions">
+                <button type="button" class="link-btn" data-all>Hammasini belgilash</button>
+                <button type="button" class="link-btn" data-none>Tozalash</button>
+              </div>
+              <div class="lesson-picks">
+                {groups.map((g) => (
+                  <label class="opt">
+                    <input type="checkbox" name="lesson" value={g.number} checked />
+                    <span class="opt-text">{g.label}</span>
+                    <span class="pick-meta">
+                      <span class="result-badge" data-result={g.key} hidden></span>
+                      <span class="meta">{g.count} ta</span>
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <fieldset class="setup-block">
+              <legend>Savollar soni</legend>
+              <div class="count-picks">
+                {[10, 20, 30].map((n, i) => (
+                  <label class="opt"><input type="radio" name="count" value={n} checked={i === 0} /><span>{n}</span></label>
+                ))}
+                <label class="opt"><input type="radio" name="count" value="all" /><span>Hammasi</span></label>
+              </div>
+            </fieldset>
+
+            <div style="margin-top:24px;display:flex;flex-wrap:wrap;align-items:center;gap:12px">
+              <button type="submit" class="btn btn-primary" style="cursor:pointer">Testni boshlash</button>
+              <span class="meta" id="available" aria-live="polite"></span>
+            </div>
+          </form>
+        )}
+
+        <dl class="chosen" id="chosen" hidden>
+          <div><dt>Savollar soni</dt><dd id="chosen-count"></dd></div>
+          <div><dt>Darslar</dt><dd><ul id="chosen-lessons"></ul></dd></div>
+        </dl>
+        <p class="meta" id="chosen-note" style="margin:16px 0 0" hidden>Barcha savollarga javob belgilang, so'ng sahifa pastidagi "Natijani ko'rish" tugmasini bosing.</p>
+      </div>
+
+      <section class="card test-card" id="run" hidden aria-label="Test">
+        <div id="quiz-root"></div>
+      </section>
+    </div>
+  </div>
+  <script type="application/json" id="course-questions" set:html={data}></script>
+</Base>
+
+<style>
+  .test-card { padding: 40px 48px 48px; }
+  @media (max-width: 649px) { .test-card { padding: 20px 16px 24px; } }
+  .setup-block { margin: 0; padding: 0; border: 0; min-width: 0; }
+  .setup-block + .setup-block { margin-top: 24px; }
+  .setup-block legend { padding: 0; font-family: var(--heading); font-size: 18px; font-weight: 700; }
+  .setup-actions { margin-top: 4px; display: flex; gap: 16px; }
+  .link-btn { padding: 4px 0; border: 0; background: none; font: 500 14px var(--sans); color: var(--action); cursor: pointer; }
+  .link-btn:hover { color: var(--action-hover); }
+  .lesson-picks { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+  .lesson-picks .opt-text { flex: 1; }
+  .pick-meta { display: flex; align-items: center; gap: 8px; flex: none; }
+  .count-picks { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .count-picks .opt { min-width: 88px; }
+  .chosen { margin: 28px 0 0; display: grid; grid-template-columns: 160px 1fr; gap: 16px 24px; padding: 20px 24px; border-radius: 8px; background: var(--bg-soft); }
+  .chosen > div { display: contents; }
+  .chosen dt { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
+  .chosen dd { margin: 0; font-weight: 600; }
+  .chosen ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; font-weight: 500; }
+  @media (max-width: 649px) { .chosen { grid-template-columns: 1fr; gap: 4px; padding: 16px; } .chosen dd { margin-bottom: 12px; } }
+</style>
+
+<script>
+  import { mountQuiz, readResult, shuffle } from '../../scripts/quiz';
+  import type { Question } from '../../lib/tests';
+
+  const all: Question[] = JSON.parse(document.getElementById('course-questions')?.textContent ?? '[]');
+  const form = document.getElementById('setup') as HTMLFormElement | null;
+  const run = document.getElementById('run')!;
+  const root = document.getElementById('quiz-root')!;
+  const available = document.getElementById('available');
+
+  // Har bir dars yonida oxirgi natija
+  document.querySelectorAll<HTMLElement>('[data-result]').forEach((badge) => {
+    const r = readResult(badge.dataset.result!);
+    if (!r) return;
+    badge.textContent = `✓ ${r.correct}/${r.total}`;
+    badge.classList.toggle('low', r.correct / r.total < 0.6);
+    badge.title = 'Shu darsning oxirgi natijasi';
+    badge.hidden = false;
+  });
+
+  if (form) {
+    const lessonBoxes = [...form.querySelectorAll<HTMLInputElement>('input[name="lesson"]')];
+    const pool = () => {
+      const chosen = new Set(lessonBoxes.filter((b) => b.checked).map((b) => Number(b.value)));
+      return all.filter((q) => chosen.has(q.lesson));
+    };
+    const size = () => {
+      const v = (form.querySelector('input[name="count"]:checked') as HTMLInputElement).value;
+      const n = pool().length;
+      return v === 'all' ? n : Math.min(Number(v), n);
+    };
+    const refresh = () => {
+      const n = pool().length;
+      const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+      submit.disabled = n === 0;
+      if (available) available.textContent = n === 0 ? 'Kamida bitta darsni belgilang' : `${size()} ta savol beriladi (jami ${n} ta)`;
+    };
+    form.addEventListener('change', refresh);
+    form.querySelector('[data-all]')!.addEventListener('click', () => { lessonBoxes.forEach((b) => (b.checked = true)); refresh(); });
+    form.querySelector('[data-none]')!.addEventListener('click', () => { lessonBoxes.forEach((b) => (b.checked = false)); refresh(); });
+    refresh();
+
+    const lead = document.getElementById('setup-lead')!;
+    const chosen = document.getElementById('chosen')!;
+    const chosenNote = document.getElementById('chosen-note')!;
+
+    // Test boshlangach tanlash oynasi yopiladi: tugmani qayta bosib testni tasodifan yangilab bo'lmaydi.
+    const showSetup = (on: boolean) => {
+      form.hidden = !on;
+      lead.hidden = !on;
+      chosen.hidden = on;
+      chosenNote.hidden = on;
+      run.hidden = on;
+    };
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const picked = shuffle(pool()).slice(0, size());
+      if (!picked.length) return;
+
+      const used = new Set(picked.map((q) => q.lesson));
+      document.getElementById('chosen-count')!.textContent = `${picked.length} ta`;
+      document.getElementById('chosen-lessons')!.replaceChildren(
+        ...lessonBoxes
+          .filter((b) => used.has(Number(b.value)))
+          .map((b) => {
+            const li = document.createElement('li');
+            li.textContent = b.closest('label')!.querySelector('.opt-text')!.textContent;
+            return li;
+          }),
+      );
+      showSetup(false);
+
+      mountQuiz(root, picked, {
+        onFinish: (_correct, _total, actions) => {
+          const fresh = document.createElement('button');
+          fresh.type = 'button';
+          fresh.className = 'btn btn-secondary';
+          fresh.textContent = 'Yangi test tuzish';
+          fresh.addEventListener('click', () => {
+            showSetup(true);
+            root.replaceChildren();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+          actions.append(fresh);
+        },
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+</script>

@@ -1,0 +1,50 @@
+---
+import '../styles/global.css';
+import site from '../data/site.json';
+
+interface Props {
+  title: string;
+  description?: string;
+  nav?: 'kurslar' | 'qidiruv' | 'testlar';
+}
+const { title, description = site.courses.map((c) => c.title).join(', '), nav = 'kurslar' } = Astro.props;
+---
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title === site.name ? site.name : `${title} — ${site.name}`}</title>
+  <meta name="description" content={description} />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><b>Megabit<i>.</i>uz</b></a>
+      <nav class="nav" aria-label="Asosiy menyu">
+        <a href="/" aria-current={nav === 'kurslar' ? 'page' : undefined}>Kurslar</a>
+        <a href="/testlar/" aria-current={nav === 'testlar' ? 'page' : undefined}>Testlar</a>
+        <a href="/#topshiriqlar">Topshiriqlar</a>
+      </nav>
+      <form class="search" role="search" action="/qidiruv">
+        <label for="site-q" class="sr-only">Mavzu qidirish</label>
+        <input id="site-q" class="input" type="search" name="q" placeholder="Mavzu qidirish: sikllar, OOP, SQL…" />
+      </form>
+    </div>
+  </header>
+
+  <slot />
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span style="font-size:18px;font-weight:600;color:var(--text)">Megabit<span style="color:var(--brand-orange)">.</span>uz</span>
+      <nav aria-label="Pastki menyu" style="display:flex;gap:24px;flex-wrap:wrap">
+        {site.courses.map((c) => <a href={`/${c.slug}/`}>{c.title}</a>)}
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

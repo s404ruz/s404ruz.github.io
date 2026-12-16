@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="504pt" height="324pt" viewBox="0 0 504 324" version="1.1">
+<defs>
+<style type="text/css">*{stroke-linejoin:round;stroke-linecap:butt}text{font-family:Inter,'DejaVu Sans',Arial,sans-serif}.c0{fill:#ffffff}.c1{stroke:#000000;stroke-width:0.8}.c2{font-size:10px;text-anchor:middle}.c3{font-size:10px;text-anchor:end}.c4{fill:none;stroke:#1f1f1f;stroke-linecap:square}.c5{fill:none;stroke:#000000;stroke-linecap:square}.c6{fill-opacity:0;stroke:#000000}.c7{fill:none;stroke:#b4b4b4}.c8{fill:none;stroke:#000000;stroke-width:0.8;stroke-linejoin:miter;stroke-linecap:square}</style>
+</defs>
+<path d="M 0 324 L 504 324 L 504 0 L 0 0z" class="c0"/>
+<path d="M 46.3 278 L 493.2 278 L 493.2 39.2 L 46.3 39.2z" class="c0"/>
+<defs>
+<path id="k0" d="M 0 0 L 0 3.5" class="c1"/>
+</defs>
+<use xlink:href="#k0" x="120.8" y="278"/>
+<text class="c2" x="120.8" y="294.7">1</text>
+<use xlink:href="#k0" x="269.8" y="278"/>
+<text class="c2" x="269.8" y="294.7">2</text>
+<use xlink:href="#k0" x="418.7" y="278"/>
+<text class="c2" x="418.7" y="294.7">3</text>
+<text class="c2" x="269.8" y="310.8">Shartnomadagi xizmatlar soni</text>
+<defs>
+<path id="k2" d="M 0 0 L -3.5 0" class="c1"/>
+</defs>
+<use xlink:href="#k2" x="46.3" y="270.1"/>
+<text class="c3" x="39.3" y="274.9">0</text>
+<use xlink:href="#k2" x="46.3" y="221.2"/>
+<text class="c3" x="39.3" y="226">5</text>
+<use xlink:href="#k2" x="46.3" y="172.3"/>
+<text class="c3" x="39.3" y="177.1">10</text>
+<use xlink:href="#k2" x="46.3" y="123.4"/>
+<text class="c3" x="39.3" y="128.3">15</text>
+<use xlink:href="#k2" x="46.3" y="74.5"/>
+<text class="c3" x="39.3" y="79.4">20</text>
+<text class="c2" x="20.5" y="158.6" transform="rotate(-90 20.4 158.6)">mln so‘m</text>
+<path d="M 83.5 258.3 L 158 258.3 L 158 226.1 L 83.5 226.1 L 83.5 258.3" clip-path="url(#k3)" class="c4"/>
+<path d="M 120.8 258.3 L 120.8 267.1" clip-path="url(#k3)" class="c4"/>
+<path d="M 120.8 226.1 L 120.8 182.1" clip-path="url(#k3)" class="c4"/>
+<path d="M 102.2 267.1 L 139.4 267.1" clip-path="url(#k3)" class="c5"/>
+<path d="M 102.2 182.1 L 139.4 182.1" clip-path="url(#k3)" class="c5"/>
+<path d="M 232.5 235.9 L 307 235.9 L 307 191.9 L 232.5 191.9 L 232.5 235.9" clip-path="url(#k3)" class="c4"/>
+<path d="M 269.8 235.9 L 269.8 262.3" clip-path="url(#k3)" class="c4"/>
+<path d="M 269.8 191.9 L 269.8 133.2" clip-path="url(#k3)" class="c4"/>
+<path d="M 251.1 262.3 L 288.4 262.3" clip-path="url(#k3)" class="c5"/>
+<path d="M 251.1 133.2 L 288.4 133.2" clip-path="url(#k3)" class="c5"/>
+<defs>
+<path id="k1" d="M 0 3 C 0.8 3 1.6 2.7 2.1 2.1 C 2.7 1.6 3 0.8 3 0 C 3 -0.8 2.7 -1.6 2.1 -2.1 C 1.6 -2.7 0.8 -3 0 -3 C -0.8 -3 -1.6 -2.7 -2.1 -2.1 C -2.7 -1.6 -3 -0.8 -3 0 C -3 0.8 -2.7 1.6 -2.1 2.1 C -1.6 2.7 -0.8 3 0 3z" style="stroke: #000000"/>
+</defs>
+<g clip-path="url(#k3)">
+<use xlink:href="#k1" x="269.8" y="108.7" class="c6"/>
+<use xlink:href="#k1" x="269.8" y="123.4" class="c6"/>
+</g>
+<path d="M 381.5 211.4 L 456 211.4 L 456 159.6 L 381.5 159.6 L 381.5 211.4" clip-path="url(#k3)" class="c4"/>
+<path d="M 418.7 211.4 L 418.7 254.4" clip-path="url(#k3)" class="c4"/>
+<path d="M 418.7 159.6 L 418.7 85.3" clip-path="url(#k3)" class="c4"/>
+<path d="M 400.1 254.4 L 437.3 254.4" clip-path="url(#k3)" class="c5"/>
+<path d="M 400.1 85.3 L 437.3 85.3" clip-path="url(#k3)" class="c5"/>
+<g clip-path="url(#k3)">
+<use xlink:href="#k1" x="418.7" y="79.4" class="c6"/>
+<use xlink:href="#k1" x="418.7" y="64.7" class="c6"/>
+<use xlink:href="#k1" x="418.7" y="69.6" class="c6"/>
+<use xlink:href="#k1" x="418.7" y="74.5" class="c6"/>
+<use xlink:href="#k1" x="418.7" y="73.5" class="c6"/>
+<use xlink:href="#k1" x="418.7" y="50.1" class="c6"/>
+</g>
+<path d="M 83.5 246.6 L 158 246.6" clip-path="url(#k3)" class="c7"/>
+<path d="M 232.5 217.3 L 307 217.3" clip-path="url(#k3)" class="c7"/>
+<path d="M 381.5 187 L 456 187" clip-path="url(#k3)" class="c7"/>
+<path d="M 46.3 278 L 46.3 39.2" class="c8"/>
+<path d="M 493.2 278 L 493.2 39.2" class="c8"/>
+<path d="M 46.3 278 L 493.2 278" class="c8"/>
+<path d="M 46.3 39.2 L 493.2 39.2" class="c8"/>
+<text style="font-size: 12px; text-anchor: middle" x="269.8" y="33.2">Shartnoma qiymati xizmatlar soni bo‘yicha</text>
+<defs>
+<clipPath id="k3">
+<rect x="46.3" y="39.2" width="446.8" height="238.7"/>
+</clipPath>
+</defs>
+</svg>

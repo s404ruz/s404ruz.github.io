@@ -1,0 +1,157 @@
+---
+// Barcha testlar: kurs va mavzuni tanlab, o'sha mavzu testiga o'tiladi.
+import Base from '../layouts/Base.astro';
+import { courses, getCourseItems, kindLabel, lessonUrl } from '../lib/lessons';
+import { getCourseQuestions, resultKey } from '../lib/tests';
+
+const sections = await Promise.all(
+  courses.map(async (course) => {
+    const { lessons } = await getCourseItems(course.slug);
+    const questions = await getCourseQuestions(course.slug);
+    const topics = lessons
+      .map((l) => ({
+        label: kindLabel(l),
+        title: l.data.title,
+        url: `${lessonUrl(l)}test/`,
+        key: resultKey(course.slug, l.data.slug),
+        count: questions.filter((q) => q.lesson === l.data.number).length,
+      }))
+      .filter((t) => t.count > 0);
+    return { course, topics, total: questions.length };
+  }),
+);
+const totalQuestions = sections.reduce((s, x) => s + x.total, 0);
+const totalTopics = sections.reduce((s, x) => s + x.topics.length, 0);
+---
+<Base nav="testlar" title="Testlar" description="Mavzular bo'yicha o'z-o'zini tekshirish testlari">
+  <main class="wrap" style="padding-top:48px;padding-bottom:96px">
+    <div style="max-width:960px;margin:0 auto">
+      <section style="display:flex;flex-direction:column;gap:12px">
+        <span class="eyebrow">O'z-o'zini tekshirish</span>
+        <h1 class="h1">Testlar</h1>
+        <p class="lead">Mavzuni tanlang va o'zingizni tekshiring. Hozircha {totalTopics} ta mavzu bo'yicha {totalQuestions} ta savol bor. Natijalar faqat sizning brauzeringizda saqlanadi.</p>
+      </section>
+
+      <div class="filters" role="group" aria-label="Kurs bo'yicha saralash">
+        <button type="button" class="chip" data-filter="" aria-pressed="true">Barchasi</button>
+        {sections.map(({ course }) => (
+          <button type="button" class="chip" data-filter={course.slug} aria-pressed="false">{course.title}</button>
+        ))}
+        <label for="topic-q" class="sr-only">Mavzu nomi bo'yicha qidirish</label>
+        <input id="topic-q" class="input topic-search" type="search" placeholder="Mavzu nomi…" />
+      </div>
+
+      <p class="meta" id="no-results" style="margin:24px 0 0" hidden>Qidiruvga mos mavzu topilmadi.</p>
+      <div style="margin-top:24px;display:flex;flex-direction:column;gap:24px">
+        {sections.map(({ course, topics, total }) => (
+          <section class="card course-tests" id={course.slug} data-course={course.slug} aria-labelledby={`h-${course.slug}`}>
+            <header class="course-head">
+              <div style="min-width:0">
+                <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="badge">{course.lang}</span><span class="badge badge-info">{course.level}</span></div>
+                <h2 class="h5" id={`h-${course.slug}`} style="margin-top:8px">{course.title}</h2>
+                <p class="meta" style="margin:2px 0 0">{topics.length} ta mavzu · {total} ta savol</p>
+              </div>
+              {total > 0 && <a class="btn btn-secondary" href={`/${course.slug}/testlar/`}>Aralash test →</a>}
+            </header>
+            {topics.length === 0 ? (
+              <p class="meta empty">Bu kurs uchun testlar hali qo'shilmagan.</p>
+            ) : (
+              <ol class="topic-list">
+                {topics.map((t) => (
+                  <li data-topic={`${t.label} ${t.title}`.toLowerCase()}>
+                    <a href={t.url} class="topic">
+                      <span class="topic-label">{t.label}</span>
+                      <span class="topic-title">{t.title}</span>
+                      <span class="topic-meta">
+                        <span class="result-badge" data-result={t.key} hidden></span>
+                        <span class="meta">{t.count} ta savol</span>
+                      </span>
+                      <span class="topic-go">Testni boshlash →</span>
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            )}
+            <p class="meta empty" data-nothing hidden>Bu kursda qidiruvga mos mavzu topilmadi.</p>
+          </section>
+        ))}
+      </div>
+    </div>
+  </main>
+</Base>
+
+<style>
+  .filters { margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .chip { min-height: 40px; padding: 0 16px; border: 1px solid var(--border); border-radius: 4px; background: var(--surface); font: 500 14px var(--sans); color: var(--text-2); cursor: pointer; }
+  .chip:hover { border-color: var(--action-light); }
+  .chip[aria-pressed='true'] { background: var(--blue-soft); border-color: var(--action); color: var(--action); }
+  .topic-search { margin-left: auto; flex: 0 1 260px; height: 40px; }
+  .course-tests { padding: 0; overflow: hidden; scroll-margin-top: 80px; }
+  .course-head { padding: 20px 24px; border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
+  .empty { margin: 0; padding: 24px; }
+  .topic-list { margin: 0; padding: 0; list-style: none; }
+  .topic-list li + li { border-top: 1px solid var(--border-subtle); }
+  .topic { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; padding: 14px 24px; min-height: 56px; color: var(--text); }
+  .topic:hover { background: var(--blue-soft); color: var(--text); }
+  .topic-label { flex: none; min-width: 72px; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--brand-ink); }
+  .topic-title { flex: 1 1 240px; min-width: 0; font-weight: 500; }
+  .topic-meta { display: flex; align-items: center; gap: 8px; flex: none; }
+  .topic-go { flex: none; font-size: 14px; font-weight: 600; color: var(--action); }
+  @media (max-width: 649px) {
+    .topic-search { margin-left: 0; flex-basis: 100%; }
+    .course-head, .topic { padding-left: 16px; padding-right: 16px; }
+    .topic-label { min-width: 0; }
+    .topic-title { flex-basis: 100%; order: 1; }
+    .topic-meta { order: 2; }
+    .topic-go { order: 3; margin-left: auto; }
+  }
+</style>
+
+<script>
+  import { readResult } from '../scripts/quiz';
+
+  document.querySelectorAll<HTMLElement>('[data-result]').forEach((badge) => {
+    const r = readResult(badge.dataset.result!);
+    if (!r) return;
+    badge.textContent = `✓ ${r.correct}/${r.total}`;
+    badge.classList.toggle('low', r.correct / r.total < 0.6);
+    badge.title = 'Oxirgi natijangiz';
+    badge.hidden = false;
+  });
+
+  const chips = [...document.querySelectorAll<HTMLButtonElement>('.chip')];
+  const sections = [...document.querySelectorAll<HTMLElement>('.course-tests')];
+  const search = document.getElementById('topic-q') as HTMLInputElement;
+  let course = '';
+
+  function apply() {
+    const q = search.value.trim().toLowerCase();
+    sections.forEach((s) => {
+      const rows = [...s.querySelectorAll<HTMLElement>('[data-topic]')];
+      let shown = 0;
+      rows.forEach((li) => {
+        const ok = !q || li.dataset.topic!.includes(q);
+        li.hidden = !ok;
+        if (ok) shown++;
+      });
+      const nothing = s.querySelector<HTMLElement>('[data-nothing]')!;
+      nothing.hidden = !(q && rows.length && shown === 0);
+      // Kurs tanlangan bo'lsa faqat o'sha kurs; "Barchasi"da qidiruvga mos mavzusi yo'q kurslar yashiriladi
+      s.hidden = course !== '' ? s.dataset.course !== course : q !== '' && shown === 0;
+    });
+    document.getElementById('no-results')!.hidden = sections.some((s) => !s.hidden);
+  }
+
+  chips.forEach((chip) =>
+    chip.addEventListener('click', () => {
+      course = chip.dataset.filter ?? '';
+      chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+      apply();
+    }),
+  );
+  search.addEventListener('input', apply);
+
+  // /testlar/#dasturlash-1 havolasi bilan kelganda shu kursni tanlab qo'yamiz
+  const fromHash = chips.find((c) => c.dataset.filter && c.dataset.filter === location.hash.slice(1));
+  if (fromHash) fromHash.click();
+</script>

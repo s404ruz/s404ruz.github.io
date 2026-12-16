@@ -1,0 +1,165 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import site from '../../data/site.json';
+import { courses, getCourseItems, kindLabel, lessonUrl, type Lesson } from '../../lib/lessons';
+import { getLessonQuestions, resultKey } from '../../lib/tests';
+
+export async function getStaticPaths() {
+  const all = await getCollection('lessons');
+  return all.map((entry) => ({ params: { course: entry.data.course, lesson: entry.data.slug }, props: { entry } }));
+}
+
+const { entry } = Astro.props as { entry: Lesson };
+const course = courses.find((c) => c.slug === entry.data.course)!;
+const { Content, headings } = await render(entry);
+const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
+
+const { lessons } = await getCourseItems(course.slug);
+const i = lessons.findIndex((l) => l.id === entry.id);
+const prev = i > 0 ? lessons[i - 1] : undefined;
+const next = i >= 0 && i < lessons.length - 1 ? lessons[i + 1] : undefined;
+const updated = entry.data.updated
+  ? new Date(entry.data.updated).toLocaleDateString('uz-UZ', { day: 'numeric', month: 'long', year: 'numeric' })
+  : undefined;
+const questions = entry.data.kind === 'topshiriq' ? [] : await getLessonQuestions(course.slug, entry.data.number);
+---
+<Base title={`${kindLabel(entry)}. ${entry.data.title}`} description={entry.data.subtitle ?? entry.data.title}>
+  <div class="wrap" style="padding-top:40px;padding-bottom:96px;display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start">
+    <aside class="lesson-aside">
+      <a href={`/${course.slug}/`} style="font-size:14px;font-weight:500">← {course.title}</a>
+      {toc.length > 0 && (
+        <details class="toc card" id="toc" open>
+          <summary>
+            <span>Mundarija</span>
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4" /></svg>
+          </summary>
+          <nav aria-label="Dars mundarijasi">
+            {toc.map((h) => <a href={`#${h.slug}`} data-depth={h.depth}>{h.text}</a>)}
+          </nav>
+        </details>
+      )}
+    </aside>
+
+    <article style="flex:999 1 560px;min-width:0;max-width:860px">
+      <div class="card article-card">
+      <nav class="breadcrumb" aria-label="Joylashuv">
+        <a href="/">Kurslar</a><span aria-hidden="true">/</span><a href={`/${course.slug}/`}>{course.title}</a><span aria-hidden="true">/</span><span>{kindLabel(entry)}</span>
+      </nav>
+      <span class="eyebrow" style="display:block;margin-top:20px">{kindLabel(entry)}</span>
+      <h1 class="h1" style="margin-top:8px">{entry.data.title}</h1>
+      {entry.data.subtitle && <p class="lead" style="margin-top:12px">{entry.data.subtitle}</p>}
+      <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:8px">
+        <span class="badge">{course.lang}</span>
+        <span class="badge">Muallif: {site.author}</span>
+        {toc.length > 0 && <span class="badge">{toc.filter((h) => h.depth === 2).length || toc.length} bo'lim</span>}
+        {questions.length > 0 && <a class="badge badge-info" href={`${lessonUrl(entry)}test/`}>{questions.length} ta test savoli</a>}
+        {updated && <span class="badge">Yangilangan: {updated}</span>}
+      </div>
+
+      <div class="prose" style="margin-top:32px"><Content /></div>
+      </div>
+
+      {questions.length > 0 && (
+        <section class="card test-cta" id="test" aria-labelledby="test-title">
+          <div style="flex:1 1 280px;min-width:0">
+            <h2 class="h5" id="test-title">O'zingizni tekshiring</h2>
+            <p class="meta" style="margin:4px 0 0">
+              Shu mavzu bo'yicha {questions.length} ta savol.{' '}
+              <span data-result={resultKey(course.slug, entry.data.slug)} hidden></span>
+            </p>
+          </div>
+          <a class="btn btn-primary" href={`${lessonUrl(entry)}test/`}>Testni boshlash →</a>
+        </section>
+      )}
+
+      {(prev || next) && (
+        <nav aria-label="Darslar orasida" style="margin-top:48px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px">
+          {prev ? (
+            <a class="card" href={lessonUrl(prev)} style="display:flex;flex-direction:column;gap:4px;padding:16px 20px">
+              <span style="font-size:12px;color:var(--muted)">← Oldingi dars</span>
+              <span style="font-weight:600">{prev.data.number}. {prev.data.title}</span>
+            </a>
+          ) : <span />}
+          {next && (
+            <a class="card" href={lessonUrl(next)} style="display:flex;flex-direction:column;gap:4px;padding:16px 20px;text-align:right">
+              <span style="font-size:12px;color:var(--muted)">Keyingi dars →</span>
+              <span style="font-weight:600">{next.data.number}. {next.data.title}</span>
+            </a>
+          )}
+        </nav>
+      )}
+    </article>
+  </div>
+</Base>
+
+<style>
+  .lesson-aside { flex: 1 1 240px; max-width: 300px; display: flex; flex-direction: column; gap: 16px; }
+  .toc { padding: 12px; }
+  .toc summary { list-style: none; display: flex; align-items: center; justify-content: space-between; padding: 4px 12px 8px; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); cursor: pointer; }
+  .toc summary::-webkit-details-marker { display: none; }
+  .toc summary svg { display: none; transition: transform .15s; }
+  .toc[open] summary svg { transform: rotate(180deg); }
+  /* Tor ekranda mundarija dars ustida, yig'iladigan blok bo'ladi */
+  @media (max-width: 899px) {
+    .lesson-aside { flex-basis: 100%; max-width: none; }
+    .toc summary { min-height: 44px; padding: 0 12px; font-size: 14px; letter-spacing: 0; text-transform: none; color: var(--text); }
+    .toc summary svg { display: block; }
+    .toc nav { max-height: 60vh; overflow-y: auto; padding-top: 4px; border-top: 1px solid var(--border-subtle); }
+  }
+  .article-card { padding: 40px 48px 48px; }
+  .test-cta { margin-top: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; padding: 24px 48px; border-left: 4px solid var(--action); }
+  @media (max-width: 649px) { .test-cta { padding: 16px; } .test-cta .btn { width: 100%; } }
+  @media (max-width: 649px) { .article-card { padding: 20px 16px 24px; } }
+  .toc a { display: block; padding: 8px 12px; border-radius: 4px; color: var(--text-2); font-size: 14px; }
+  .toc a[data-depth='3'] { padding-left: 24px; font-size: 13px; }
+  .toc a:hover, .toc a.active { background: var(--blue-soft); color: var(--action); }
+</style>
+
+<script>
+  import { readResult } from '../../scripts/quiz';
+  // Testni avval yechgan bo'lsa, oxirgi natijani ko'rsatamiz
+  const resultEl = document.querySelector<HTMLElement>('[data-result]');
+  const last = resultEl && readResult(resultEl.dataset.result!);
+  if (resultEl && last) {
+    resultEl.textContent = `Oxirgi natijangiz: ${last.correct}/${last.total}.`;
+    resultEl.hidden = false;
+  }
+
+  // Kod bloklariga "Nusxa olish" tugmasi
+  document.querySelectorAll<HTMLPreElement>('.prose pre').forEach((pre) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'copy-btn';
+    btn.textContent = 'Nusxa olish';
+    btn.addEventListener('click', async () => {
+      await navigator.clipboard.writeText(pre.querySelector('code')?.innerText ?? pre.innerText);
+      btn.textContent = 'Nusxalandi';
+      setTimeout(() => (btn.textContent = 'Nusxa olish'), 1500);
+    });
+    pre.appendChild(btn);
+  });
+
+  // Tor ekranda mundarija yopiq holda ochiladi, havola bosilganda yana yopiladi
+  const tocBox = document.getElementById('toc') as HTMLDetailsElement | null;
+  const narrow = matchMedia('(max-width: 899px)');
+  if (tocBox) {
+    const sync = () => { tocBox.open = !narrow.matches; };
+    sync();
+    narrow.addEventListener('change', sync);
+    tocBox.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => { if (narrow.matches) tocBox.open = false; }));
+    tocBox.querySelector('summary')!.addEventListener('click', (e) => { if (!narrow.matches) e.preventDefault(); });
+  }
+
+  // Mundarijada joriy bo'limni belgilash
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.toc a')];
+  const targets = links.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1)))).filter(Boolean) as HTMLElement[];
+  if (targets.length) {
+    const io = new IntersectionObserver((items) => {
+      const visible = items.filter((x) => x.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+      if (!visible) return;
+      links.forEach((a) => a.classList.toggle('active', a.hash.slice(1) === visible.target.id));
+    }, { rootMargin: '-80px 0px -70% 0px' });
+    targets.forEach((t) => io.observe(t));
+  }
+</script>

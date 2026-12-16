@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="576pt" height="324pt" viewBox="0 0 576 324" version="1.1">
+<defs>
+<style type="text/css">*{stroke-linejoin:round;stroke-linecap:butt}text{font-family:Inter,'DejaVu Sans',Arial,sans-serif}.c0{fill:#ffffff}.c1{fill:#2ca02c}.c2{stroke:#000000;stroke-width:0.8}.c3{font-size:10px;text-anchor:middle}.c4{font-size:10px;text-anchor:end}.c5{fill:none;stroke:#000000;stroke-width:0.8;stroke-linejoin:miter;stroke-linecap:square}.c6{font-size:10px;text-anchor:start}</style>
+</defs>
+<path d="M 0 324 L 576 324 L 576 0 L 0 0z" class="c0"/>
+<path d="M 129 278 L 565.2 278 L 565.2 28.4 L 129 28.4z" class="c0"/>
+<path d="M 129 266.7 L 167.2 266.7 L 167.2 243.4 L 129 243.4z" clip-path="url(#k2)" class="c1"/>
+<path d="M 129 237.6 L 193.2 237.6 L 193.2 214.3 L 129 214.3z" clip-path="url(#k2)" class="c1"/>
+<path d="M 129 208.5 L 232.1 208.5 L 232.1 185.2 L 129 185.2z" clip-path="url(#k2)" class="c1"/>
+<path d="M 129 179.4 L 282.6 179.4 L 282.6 156.1 L 129 156.1z" clip-path="url(#k2)" class="c1"/>
+<path d="M 129 150.3 L 318.2 150.3 L 318.2 127 L 129 127z" clip-path="url(#k2)" class="c1"/>
+<path d="M 129 121.2 L 382.8 121.2 L 382.8 97.9 L 129 97.9z" clip-path="url(#k2)" class="c1"/>
+<path d="M 129 92.1 L 450.9 92.1 L 450.9 68.9 L 129 68.9z" clip-path="url(#k2)" class="c1"/>
+<path d="M 129 63 L 518.5 63 L 518.5 39.8 L 129 39.8z" clip-path="url(#k2)" class="c1"/>
+<defs>
+<path id="k1" d="M 0 0 L 0 3.5" class="c2"/>
+</defs>
+<use xlink:href="#k1" x="129" y="278"/>
+<text class="c3" x="129" y="294.7">0</text>
+<use xlink:href="#k1" x="185.9" y="278"/>
+<text class="c3" x="185.9" y="294.7">10</text>
+<use xlink:href="#k1" x="242.7" y="278"/>
+<text class="c3" x="242.7" y="294.7">20</text>
+<use xlink:href="#k1" x="299.6" y="278"/>
+<text class="c3" x="299.6" y="294.7">30</text>
+<use xlink:href="#k1" x="356.4" y="278"/>
+<text class="c3" x="356.4" y="294.7">40</text>
+<use xlink:href="#k1" x="413.3" y="278"/>
+<text class="c3" x="413.3" y="294.7">50</text>
+<use xlink:href="#k1" x="470.1" y="278"/>
+<text class="c3" x="470.1" y="294.7">60</text>
+<use xlink:href="#k1" x="527" y="278"/>
+<text class="c3" x="527" y="294.7">70</text>
+<text class="c3" x="347.1" y="310.8">mlrd so‘m</text>
+<defs>
+<path id="k0" d="M 0 0 L -3.5 0" class="c2"/>
+</defs>
+<use xlink:href="#k0" x="129" y="255"/>
+<text class="c4" x="122" y="259.9">Hujjat tayyorlash</text>
+<use xlink:href="#k0" x="129" y="225.9"/>
+<text class="c4" x="122" y="230.8">Konsultatsiya</text>
+<use xlink:href="#k0" x="129" y="196.8"/>
+<text class="c4" x="122" y="201.7">Shartnoma ekspertizasi</text>
+<use xlink:href="#k0" x="129" y="167.8"/>
+<text class="c4" x="122" y="172.6">Mehnat nizolari</text>
+<use xlink:href="#k0" x="129" y="138.7"/>
+<text class="c4" x="122" y="143.5">Korporativ maslahat</text>
+<use xlink:href="#k0" x="129" y="109.6"/>
+<text class="c4" x="122" y="114.4">Intellektual mulk</text>
+<use xlink:href="#k0" x="129" y="80.5"/>
+<text class="c4" x="122" y="85.3">Soliq nizolari</text>
+<use xlink:href="#k0" x="129" y="51.4"/>
+<text class="c4" x="122" y="56.2">Sudda vakillik</text>
+<path d="M 129 278 L 129 28.4" class="c5"/>
+<path d="M 129 278 L 565.2 278" class="c5"/>
+<text class="c6" x="170.2" y="258.7">6.7</text>
+<text class="c6" x="196.2" y="229.6">11.3</text>
+<text class="c6" x="235.1" y="200.5">18.1</text>
+<text class="c6" x="285.6" y="171.4">27.0</text>
+<text class="c6" x="321.2" y="142.3">33.3</text>
+<text class="c6" x="385.8" y="113.2">44.6</text>
+<text class="c6" x="453.9" y="84.1">56.6</text>
+<text class="c6" x="521.5" y="55">68.5</text>
+<text style="font-size: 12px; text-anchor: middle" x="347.1" y="22.4">Xizmatlar bo‘yicha sotuv (2025-yil yanvar – 2026-yil iyun)</text>
+<defs>
+<clipPath id="k2">
+<rect x="129" y="28.4" width="436.1" height="249.5"/>
+</clipPath>
+</defs>
+</svg>

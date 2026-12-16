@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="720pt" height="288pt" viewBox="0 0 720 288" version="1.1">
+<defs>
+<style type="text/css">*{stroke-linejoin:round;stroke-linecap:butt}text{font-family:Inter,'DejaVu Sans',Arial,sans-serif}.c0{fill:#ffffff}.c1{fill:#d62728}.c2{stroke:#000000;stroke-width:0.8}.c3{font-size:10px;text-anchor:middle}.c4{font-size:10px;text-anchor:end}.c5{fill:none;stroke:#000000;stroke-width:0.8;stroke-linejoin:miter;stroke-linecap:square}.c6{font-size:12px;text-anchor:middle}.c7{fill:#1f77b4}</style>
+</defs>
+<path d="M 0 288 L 720 288 L 720 0 L 0 0z" class="c0"/>
+<path d="M 53.4 258.1 L 359.1 258.1 L 359.1 28.4 L 53.4 28.4z" class="c0"/>
+<path d="M 67.3 2899.4 L 146.7 2899.4 L 146.7 235.1 L 67.3 235.1z" clip-path="url(#k2)" class="c1"/>
+<path d="M 166.5 2899.4 L 245.9 2899.4 L 245.9 120.3 L 166.5 120.3z" clip-path="url(#k2)" class="c1"/>
+<path d="M 265.8 2899.4 L 345.2 2899.4 L 345.2 51.4 L 265.8 51.4z" clip-path="url(#k2)" class="c1"/>
+<defs>
+<path id="k1" d="M 0 0 L 0 3.5" class="c2"/>
+</defs>
+<use xlink:href="#k1" x="107" y="258.1"/>
+<text class="c3" x="107" y="274.8">Rahimov</text>
+<use xlink:href="#k1" x="206.2" y="258.1"/>
+<text class="c3" x="206.2" y="274.8">Sobirova</text>
+<use xlink:href="#k1" x="305.5" y="258.1"/>
+<text class="c3" x="305.5" y="274.8">Qodirov</text>
+<defs>
+<path id="k0" d="M 0 0 L -3.5 0" class="c2"/>
+</defs>
+<use xlink:href="#k0" x="53.4" y="235.1"/>
+<text class="c4" x="46.4" y="240">11.6</text>
+<use xlink:href="#k0" x="53.4" y="189.2"/>
+<text class="c4" x="46.4" y="194">11.8</text>
+<use xlink:href="#k0" x="53.4" y="143.3"/>
+<text class="c4" x="46.4" y="148.1">12.0</text>
+<use xlink:href="#k0" x="53.4" y="97.3"/>
+<text class="c4" x="46.4" y="102.2">12.2</text>
+<use xlink:href="#k0" x="53.4" y="51.4"/>
+<text class="c4" x="46.4" y="56.2">12.4</text>
+<text class="c3" x="20.5" y="143.3" transform="rotate(-90 20.4 143.2)">Tushum, mlrd so‘m</text>
+<path d="M 53.4 258.1 L 53.4 28.4" class="c5"/>
+<path d="M 359.1 258.1 L 359.1 28.4" class="c5"/>
+<path d="M 53.4 258.1 L 359.1 258.1" class="c5"/>
+<path d="M 53.4 28.4 L 359.1 28.4" class="c5"/>
+<text class="c3" x="107" y="232.7">11.6</text>
+<text class="c3" x="206.2" y="117.9">12.1</text>
+<text class="c3" x="305.5" y="49">12.4</text>
+<text class="c6" x="206.2" y="22.4">Chalg‘ituvchi: y o‘qi 11,5 dan boshlanadi</text>
+<path d="M 403.5 258.1 L 709.2 258.1 L 709.2 28.4 L 403.5 28.4z" class="c0"/>
+<path d="M 417.4 258.1 L 496.8 258.1 L 496.8 67.8 L 417.4 67.8z" clip-path="url(#k3)" class="c7"/>
+<path d="M 516.7 258.1 L 596.1 258.1 L 596.1 59.6 L 516.7 59.6z" clip-path="url(#k3)" class="c7"/>
+<path d="M 615.9 258.1 L 695.3 258.1 L 695.3 54.7 L 615.9 54.7z" clip-path="url(#k3)" class="c7"/>
+<use xlink:href="#k1" x="457.1" y="258.1"/>
+<text class="c3" x="457.1" y="274.8">Rahimov</text>
+<use xlink:href="#k1" x="556.4" y="258.1"/>
+<text class="c3" x="556.4" y="274.8">Sobirova</text>
+<use xlink:href="#k1" x="655.6" y="258.1"/>
+<text class="c3" x="655.6" y="274.8">Qodirov</text>
+<use xlink:href="#k0" x="403.5" y="258.1"/>
+<text class="c4" x="396.5" y="262.9">0</text>
+<use xlink:href="#k0" x="403.5" y="225.3"/>
+<text class="c4" x="396.5" y="230.1">2</text>
+<use xlink:href="#k0" x="403.5" y="192.5"/>
+<text class="c4" x="396.5" y="197.3">4</text>
+<use xlink:href="#k0" x="403.5" y="159.7"/>
+<text class="c4" x="396.5" y="164.5">6</text>
+<use xlink:href="#k0" x="403.5" y="126.9"/>
+<text class="c4" x="396.5" y="131.7">8</text>
+<use xlink:href="#k0" x="403.5" y="94"/>
+<text class="c4" x="396.5" y="98.9">10</text>
+<use xlink:href="#k0" x="403.5" y="61.2"/>
+<text class="c4" x="396.5" y="66.1">12</text>
+<use xlink:href="#k0" x="403.5" y="28.4"/>
+<text class="c4" x="396.5" y="33.3">14</text>
+<text class="c3" x="379.6" y="143.3" transform="rotate(-90 379.5 143.2)">Tushum, mlrd so‘m</text>
+<path d="M 403.5 258.1 L 403.5 28.4" class="c5"/>
+<path d="M 709.2 258.1 L 709.2 28.4" class="c5"/>
+<path d="M 403.5 258.1 L 709.2 258.1" class="c5"/>
+<path d="M 403.5 28.4 L 709.2 28.4" class="c5"/>
+<text class="c3" x="457.1" y="65.4">11.6</text>
+<text class="c3" x="556.4" y="57.2">12.1</text>
+<text class="c3" x="655.6" y="52.3">12.4</text>
+<text class="c6" x="556.4" y="22.4">To‘g‘ri: y o‘qi 0 dan boshlanadi</text>
+<defs>
+<clipPath id="k2">
+<rect x="53.4" y="28.4" width="305.6" height="229.6"/>
+</clipPath>
+<clipPath id="k3">
+<rect x="403.5" y="28.4" width="305.6" height="229.6"/>
+</clipPath>
+</defs>
+</svg>

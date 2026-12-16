@@ -1,0 +1,114 @@
+---
+import Base from '../../layouts/Base.astro';
+import site from '../../data/site.json';
+import { courses, getCourseItems, lessonUrl, type Course } from '../../lib/lessons';
+import { getCourseQuestions, resultKey } from '../../lib/tests';
+
+export function getStaticPaths() {
+  return courses.map((course) => ({ params: { course: course.slug }, props: { course } }));
+}
+
+const { course } = Astro.props as { course: Course };
+const { lessons, assignments } = await getCourseItems(course.slug);
+const idx = courses.findIndex((c) => c.slug === course.slug);
+const next = courses[idx + 1];
+const questions = await getCourseQuestions(course.slug);
+const hasTest = (n: number) => questions.some((q) => q.lesson === n);
+---
+<Base title={course.title} description={course.desc}>
+  <main class="wrap" style="padding-top:48px;padding-bottom:96px">
+    <nav class="breadcrumb" aria-label="Joylashuv"><a href="/">Kurslar</a><span aria-hidden="true">/</span><span>{course.title}</span></nav>
+
+    <section style="margin-top:16px;display:flex;flex-direction:column;gap:12px;max-width:820px">
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="badge">{course.lang}</span><span class="badge badge-info">{course.level}</span></div>
+      <h1 class="h1">{course.title}</h1>
+      <p class="lead">{course.about}</p>
+      <p class="meta" style="margin:0">Muallif: <span style="color:var(--text);font-weight:600">{site.author}</span></p>
+    </section>
+
+    <div style="margin-top:40px;display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+      <section aria-labelledby="darslar" class="card" style="flex:999 1 560px;min-width:0;padding:0;overflow:hidden">
+        <div style="padding:20px 24px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap">
+          <h2 id="darslar" class="h5">Darslar</h2>
+          <span class="meta">{lessons.length} ta dars</span>
+        </div>
+        {lessons.length === 0 ? (
+          <div style="padding:48px 24px;text-align:center;background:var(--bg-soft)">
+            <p style="margin:0;font-size:22px;font-weight:600">Darslar hali yuklanmagan</p>
+            <p class="meta" style="margin:8px 0 0">Notion'dan yuklash uchun <code>npm run sync</code> buyrug'ini ishga tushiring.</p>
+          </div>
+        ) : (
+          <ol class="lesson-list" style="margin:0;padding:0;list-style:none">
+            {lessons.map((l) => (
+              <li style="border-bottom:1px solid var(--border-subtle)">
+                <a href={lessonUrl(l)} style="display:flex;align-items:center;gap:16px;padding:14px 24px;min-height:44px;color:var(--text)">
+                  <span style="flex:none;width:32px;height:32px;border-radius:4px;background:var(--bg-soft);color:var(--text-2);display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums">{l.data.number}</span>
+                  <span style="flex:1;min-width:0;display:flex;flex-direction:column">
+                    <span style="font-weight:500">{l.data.title}</span>
+                    {l.data.subtitle && <span class="meta">{l.data.subtitle}</span>}
+                  </span>
+                  {hasTest(l.data.number) && <span class="result-badge" data-result={resultKey(course.slug, l.data.slug)} hidden></span>}
+                  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="color:var(--muted);flex:none"><path d="M6 3l5 5-5 5" /></svg>
+                </a>
+              </li>
+            ))}
+          </ol>
+        )}
+      </section>
+
+      <aside style="flex:1 1 300px;display:flex;flex-direction:column;gap:20px">
+        <div class="card" style="display:flex;flex-direction:column;gap:16px">
+          <h2 class="h5">Kurs haqida</h2>
+          <dl style="margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px">
+            <div><dt style="font-size:12px;color:var(--muted)">Darslar</dt><dd style="margin:0" class="stat-value">{lessons.length}</dd></div>
+            <div><dt style="font-size:12px;color:var(--muted)">Topshiriqlar</dt><dd style="margin:0" class="stat-value">{assignments.length}</dd></div>
+            <div><dt style="font-size:12px;color:var(--muted)">Til</dt><dd style="margin:0;font-weight:600">{course.lang}</dd></div>
+            <div><dt style="font-size:12px;color:var(--muted)">Daraja</dt><dd style="margin:0;font-weight:600">{course.level}</dd></div>
+          </dl>
+          {lessons[0] && <a class="btn btn-primary" href={lessonUrl(lessons[0])}>Birinchi darsdan boshlash →</a>}
+        </div>
+
+        {questions.length > 0 && (
+          <div class="card" style="display:flex;flex-direction:column;gap:12px">
+            <h2 class="h5">O'zingizni tekshiring</h2>
+            <p class="meta" style="margin:0">{questions.length} ta test savoli. Darslarni tanlab, aralash savollar bilan takrorlang.</p>
+            <a class="btn btn-secondary" href={`/${course.slug}/testlar/`}>Kurs bo'yicha test →</a>
+          </div>
+        )}
+
+        {assignments.length > 0 && (
+          <div class="card" id="topshiriqlar" style="display:flex;flex-direction:column;gap:12px">
+            <h2 class="h5">Topshiriqlar</h2>
+            {assignments.map((a) => (
+              <a href={lessonUrl(a)} style="display:flex;align-items:center;min-height:44px;padding:0 12px;border:1px solid var(--border);border-radius:4px;color:var(--text);font-size:14px;font-weight:500">{a.data.title}</a>
+            ))}
+          </div>
+        )}
+
+        {next && (
+          <a href={`/${next.slug}/`} style="background:var(--premium);color:#fff;border-radius:8px;padding:24px;display:flex;flex-direction:column;gap:8px">
+            <span style="font-size:12px;font-weight:600;letter-spacing:.08em">KEYINGI KURS</span>
+            <span style="font-size:18px;font-weight:600">{next.title}</span>
+            <span style="font-size:14px;opacity:.85">{next.desc}</span>
+          </a>
+        )}
+      </aside>
+    </div>
+  </main>
+</Base>
+<style>
+  .lesson-list a:hover { background: var(--blue-soft); }
+</style>
+
+<script>
+  import { readResult } from '../../scripts/quiz';
+  // Talaba shu brauzerda yechgan testlarning oxirgi natijasi
+  document.querySelectorAll<HTMLElement>('[data-result]').forEach((badge) => {
+    const r = readResult(badge.dataset.result!);
+    if (!r) return;
+    badge.textContent = `✓ ${r.correct}/${r.total}`;
+    badge.classList.toggle('low', r.correct / r.total < 0.6);
+    badge.title = 'Testning oxirgi natijasi';
+    badge.hidden = false;
+  });
+</script>

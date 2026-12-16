@@ -1,0 +1,56 @@
+# Saytni Notion'dan yangilab, GitHub Pages'ga chiqaradi.
+# Qachon ishlaydi: kod yuklanganda, har kuni soat 05:00 da (Toshkent vaqti) va
+# GitHub'dagi Actions bo'limidan "Run workflow" bosilganda (savol yoki dars qo'shgandan keyin darhol yangilash uchun).
+name: Saytni yangilash
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '0 0 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Notion'dan darslar va testlarni yuklash
+        run: npm run sync
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+        # Notion ishlamay qolsa, sayt repozitoriydagi oxirgi nusxa bilan quriladi
+        continue-on-error: true
+
+      - run: npm run build
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

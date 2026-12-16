@@ -1,0 +1,25 @@
+---
+// Bitta darsning testi. Savollar JSON ko'rinishida sahifaga qo'yiladi, brauzerda quiz.ts chizadi.
+import type { Question } from '../lib/tests';
+
+interface Props {
+  questions: Question[];
+  storageKey: string;
+}
+const { questions, storageKey } = Astro.props;
+const data = JSON.stringify(questions).replace(/</g, '\\u003c');
+---
+<div data-quiz data-key={storageKey}>
+  <script type="application/json" set:html={data}></script>
+  <div data-quiz-root>
+    <noscript><p class="meta">Testni yechish uchun brauzerda JavaScript yoqilgan bo'lishi kerak.</p></noscript>
+  </div>
+</div>
+
+<script>
+  import { mountQuiz } from '../scripts/quiz';
+  document.querySelectorAll<HTMLElement>('[data-quiz]').forEach((box) => {
+    const questions = JSON.parse(box.querySelector('script[type="application/json"]')!.textContent ?? '[]');
+    mountQuiz(box.querySelector<HTMLElement>('[data-quiz-root]')!, questions, { storageKey: box.dataset.key });
+  });
+</script>

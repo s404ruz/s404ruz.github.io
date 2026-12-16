@@ -1,0 +1,40 @@
+{
+  "name": "Megabit.uz",
+  "author": "Shohruz Turgunaliev",
+  "testsDatabaseId": "438bf1d8d31f81adb495f190958077d6",
+  "courses": [
+    {
+      "slug": "dasturlash-1",
+      "title": "Dasturlash 1",
+      "notionId": "26abf1d8d31f8003914bcb929cff2301",
+      "testLabel": "Dasturlash-1",
+      "lang": "C++",
+      "level": "1-semestr",
+      "initials": "D1",
+      "desc": "C++ asoslari: sintaksis, shartlar, sikllar, funksiyalar, massivlar, ko'rsatkichlar va fayllar.",
+      "about": "C++ tilida dasturlash asoslari: muhitni o'rnatishdan boshlab funksiyalar, massivlar, ko'rsatkichlar, dinamik xotira va fayllar bilan ishlashgacha. Kurs konsol loyiha taqdimoti bilan yakunlanadi."
+    },
+    {
+      "slug": "dasturlash-2",
+      "title": "Dasturlash 2",
+      "notionId": "2f4bf1d8d31f802aad3ed1f8dac2f2b8",
+      "testLabel": "Dasturlash-2",
+      "lang": "C++",
+      "level": "2-semestr",
+      "initials": "D2",
+      "desc": "Struct va Enum, OOP tamoyillari, shablonlar, STL konteynerlar, ko'p oqimlilik va Qt bilan GUI.",
+      "about": "Obyektga yo'naltirilgan dasturlash: sinflar, inkapsulyatsiya, merosxo'rlik va polimorfizm. Keyin shablonlar, STL konteynerlari, ko'p oqimli dasturlash va Qt yordamida grafik interfeys yaratish."
+    },
+    {
+      "slug": "dasturlash-asoslari",
+      "title": "Dasturlash asoslari",
+      "notionId": "2f4bf1d8d31f808c8eccc29449b76852",
+      "testLabel": "Dasturlash asoslari",
+      "lang": "Python",
+      "level": "Boshlang'ich",
+      "initials": "DA",
+      "desc": "Python sintaksisi, ma'lumot tuzilmalari, funksiyalar, fayllar, SQLite va ma'lumotlar tahlili.",
+      "about": "Python tilida dasturlashga kirish: sintaksis, shartlar va sikllar, ro'yxat, lug'at va to'plamlar, funksiyalar, modullar, fayllar, SQLite ma'lumotlar bazasi va kutubxonalar yordamida ma'lumotlar tahlili."
+    }
+  ]
+}

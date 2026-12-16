@@ -1,0 +1,72 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../data/site.json';
+import { courses, getCourseItems, lessonUrl } from '../lib/lessons';
+
+const data = await Promise.all(courses.map(async (c) => ({ course: c, ...(await getCourseItems(c.slug)) })));
+const langs = [...new Set(courses.map((c) => c.lang))];
+const first = data.find((d) => d.lessons.length)?.lessons[0];
+---
+<Base title={site.name}>
+  <main class="wrap" style="padding-top:64px;padding-bottom:96px">
+    <section style="display:flex;flex-direction:column;gap:16px;max-width:760px">
+      <span class="eyebrow">O'quv qo'llanmalar</span>
+      <h1 class="h1">Dasturlashni bosqichma-bosqich o'rganing.</h1>
+      <p class="lead">{langs.join(' va ')} bo'yicha darslar: nazariya, kod misollari, dastur natijalari va mustaqil topshiriqlar bir joyda.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:8px">
+        {first && <a class="btn btn-primary" href={lessonUrl(first)}>Darslarni boshlash →</a>}
+        <a class="btn btn-secondary" href="#kurslar">Kurslarni ko'rish</a>
+      </div>
+    </section>
+
+    <section id="kurslar" style="margin-top:64px">
+      <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:24px">
+        <h2 class="h2">Kurslar</h2>
+        <span class="meta">Tavsiya etilgan tartib: chapdan o'ngga</span>
+      </div>
+      <div class="grid-auto">
+        {data.map(({ course, lessons, assignments }) => (
+          <a class="card" href={`/${course.slug}/`} style="display:flex;flex-direction:column;gap:16px">
+            <div style="display:flex;align-items:center;gap:12px">
+              <span style="width:44px;height:44px;border-radius:9999px;background:var(--blue-soft);color:var(--action);display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:600">{course.initials}</span>
+              <span class="badge">{course.lang}</span>
+              <span style="font-size:12px;color:var(--muted);margin-left:auto">{course.level}</span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <h3 class="h5">{course.title}</h3>
+              <p style="margin:0;font-size:14px;color:var(--text-2)">{course.desc}</p>
+            </div>
+            {lessons.length > 0 && (
+              <ul style="margin:0;padding:16px 0 0;list-style:none;display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--text-2);border-top:1px solid var(--border-subtle)">
+                {lessons.slice(0, 3).map((l) => (
+                  <li style="display:flex;gap:8px"><span style="color:var(--muted);font-variant-numeric:tabular-nums;min-width:20px">{l.data.number}</span><span>{l.data.title}</span></li>
+                ))}
+              </ul>
+            )}
+            <div style="margin-top:auto;display:flex;align-items:center;justify-content:space-between;font-size:14px">
+              <span style="color:var(--muted)">{lessons.length} dars{assignments.length ? ` · ${assignments.length} topshiriq` : ''}</span>
+              <span style="color:var(--action);font-weight:600">Ochish →</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section id="topshiriqlar" class="card" style="margin-top:64px;padding:32px;display:flex;flex-direction:column;gap:20px">
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <h2 style="margin:0;font-size:22px;line-height:1.35;font-weight:600;letter-spacing:-.01em">Topshiriqlar</h2>
+        <p style="margin:0;color:var(--text-2);max-width:70ch">Har bir kursda nazorat topshiriqlari bor. Ular o'tilgan mavzular bo'yicha amaliy masalalardan iborat.</p>
+      </div>
+      <div class="grid-auto" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
+        {data.filter((d) => d.assignments.length).map(({ course, assignments }) => (
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <span style="font-size:14px;font-weight:600">{course.title}</span>
+            <div style="display:flex;flex-wrap:wrap;gap:8px">
+              {assignments.map((a) => <a class="badge badge-info" href={lessonUrl(a)} style="padding:8px 10px">{a.data.title}</a>)}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  </main>
+</Base>

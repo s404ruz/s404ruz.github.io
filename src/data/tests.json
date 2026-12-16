@@ -1,0 +1,89 @@
+[
+  {
+    "id": "438bf1d8d31f8104a6e2da11d18542b7",
+    "course": "dasturlash-1",
+    "lesson": 1,
+    "question": "IDE qisqartmasi nimani anglatadi?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Internal Data Engine"
+      },
+      {
+        "key": "B",
+        "text": "Integrated Development Environment"
+      },
+      {
+        "key": "C",
+        "text": "Interactive Debugging Editor"
+      },
+      {
+        "key": "D",
+        "text": "Integrated Design Element"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "IDE — Integrated Development Environment, ya'ni integratsiyalashgan dasturlash muhiti. U matn muharriri, kompilyator va debugger kabi vositalarni bitta oynada birlashtiradi."
+  },
+  {
+    "id": "438bf1d8d31f8146b751f9836650af41",
+    "course": "dasturlash-1",
+    "lesson": 1,
+    "question": "Quyidagilardan qaysilari IDE tarkibidagi yoki u bilan integratsiyalanadigan vositalar?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Matn muharriri"
+      },
+      {
+        "key": "B",
+        "text": "Kompilyator va bog'lovchi"
+      },
+      {
+        "key": "C",
+        "text": "Nosozliklarni bartaraf etish vositasi (debugger)"
+      },
+      {
+        "key": "D",
+        "text": "Operatsion tizim yadrosi"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "explanation": "IDE matn muharriri, kompilyator, bog'lovchi va debuggerni bitta interfeysda bog'laydi. Operatsion tizim yadrosi IDE ning qismi emas."
+  },
+  {
+    "id": "438bf1d8d31f81759dd5f36da289fceb",
+    "course": "dasturlash-1",
+    "lesson": 1,
+    "question": "Quyidagi kod bajarilgandan keyin c o'zgaruvchisining qiymati nechaga teng?",
+    "code": "int a = 2;\nint b = 3;\nint c = a + b;",
+    "options": [
+      {
+        "key": "A",
+        "text": "2"
+      },
+      {
+        "key": "B",
+        "text": "3"
+      },
+      {
+        "key": "C",
+        "text": "5"
+      },
+      {
+        "key": "D",
+        "text": "23"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "a = 2, b = 3, demak c = a + b = 5. Kompilyator bu amalni LOAD, ADD va STORE kabi mashina buyruqlariga aylantiradi."
+  }
+]
