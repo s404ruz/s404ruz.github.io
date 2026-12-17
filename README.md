@@ -1,65 +1,61 @@
+<div align="center">
+
 # Megabit.uz
 
-Notion'dagi o'quv qo'llanmalardan qurilgan statik sayt (Astro). Ko'rinishi Olimlar.uz dizayn tizimiga asoslangan.
+**Dasturlashni bosqichma-bosqich o'rganish uchun o'quv qo'llanmalar va testlar**
 
-## Notion bilan bog'lash (bir marta)
+[![Sayt](https://img.shields.io/badge/sayt-megabit.uz-0056d6?style=flat-square)](https://megabit.uz)
+[![Saytni yangilash](https://github.com/s404ruz/s404ruz.github.io/actions/workflows/deploy.yml/badge.svg)](https://github.com/s404ruz/s404ruz.github.io/actions/workflows/deploy.yml)
+[![Astro](https://img.shields.io/badge/Astro-static-ff5d01?style=flat-square&logo=astro&logoColor=white)](https://astro.build)
 
-1. https://www.notion.so/profile/integrations sahifasida **New integration** → turi *Internal*, nomi masalan "Darsliklar sayti". Ruxsatlardan faqat **Read content** yetarli.
-2. Integration tokenini nusxalang.
-3. Loyiha papkasida `.env.example` faylini `.env` nomi bilan nusxalang va `NOTION_TOKEN=` dan keyin tokenni yozing. Bu fayl hech kimga yuborilmaydi va gitga tushmaydi.
-4. Notion'da uchta kurs sahifasining har birida: `•••` → **Connections** → yaratgan integrationingizni qo'shing (ichki darslar avtomatik ulashiladi):
-   - Dasturlash 1
-   - Dasturlash 2
-   - Dasturlash asoslari
+[**Saytni ochish →**](https://megabit.uz)
 
-## Ishlatish
+</div>
 
-```powershell
-npm run sync      # Notion'dan darslarni yuklab olish (src/content/lessons)
-npm run dev       # http://localhost:4321 da ko'rish
-npm run build     # dist/ papkasiga tayyor sayt
+## Saytda nimalar bor
+
+- **Darslar** — har bir mavzu bo'yicha matn, kod namunalari (rangli belgilash bilan) va rasmlar.
+- **Testlar** — har bir mavzu bo'yicha o'z-o'zini tekshirish testi hamda kurs bo'yicha aralash test. Natijalar talabaning brauzerida saqlanadi.
+- **Qidiruv** — barcha darslar bo'yicha.
+- **Telefonga moslashgan** ko'rinish.
+
+## Qanday ishlaydi
+
+Darsliklar va test savollari Notion'da yoziladi. Sayt ulardan avtomatik quriladi va har kuni yangilanadi.
+
+```mermaid
+flowchart LR
+    A["Notion<br/>darslar va testlar"] -->|har kuni 05:00| B["GitHub Actions<br/>sinxronlash"]
+    B --> C["Astro<br/>statik sayt"]
+    C --> D["GitHub Pages"]
+    D --> E(["megabit.uz"])
 ```
 
-Notion'da darsni o'zgartirsangiz, `npm run sync` va `npm run build` ni qayta ishga tushiring.
+## Loyiha tuzilmasi
 
-## Internetdagi sayt
+```text
+├── scripts/sync-notion.mjs     Notion'dan darslar va testlarni yuklash
+├── src/
+│   ├── content/lessons/        darslar (sinxronlashda avtomatik yoziladi)
+│   ├── data/site.json          kurslar, tavsiflar, muallif
+│   ├── data/tests.json         test savollari (avtomatik yoziladi)
+│   ├── pages/                  sayt sahifalari
+│   ├── scripts/quiz.ts         test yechish mantiqi
+│   └── styles/global.css       ko'rinish
+├── public/notion/              darslardagi rasmlar
+└── .github/workflows/          kunlik yangilash va joylash
+```
 
-Sayt GitHub Pages'da turadi: https://megabit.uz (repozitoriy: `s404ruz/s404ruz.github.io`; eski manzil https://s404ruz.github.io avtomatik megabit.uz ga yo'naltiradi).
+## Ishga tushirish
 
-Domen DNS'i ahost.uz da: `megabit.uz` uchun GitHub Pages'ning 4 ta A yozuvi (185.199.108–111.153) va `www` uchun `s404ruz.github.io` ga CNAME. Domen GitHub'da tasdiqlangan (`_github-pages-challenge-s404ruz` TXT yozuvi) — bu yozuvni o'chirmang.
+```powershell
+npm install
+npm run sync      # Notion'dan yuklash (NOTION_TOKEN kerak)
+npm run dev       # http://localhost:4321
+```
 
-- [.github/workflows/deploy.yml](.github/workflows/deploy.yml) saytni Notion'dan yangilab, qayta quradi: har kuni soat 05:00 da (Toshkent), kod GitHub'ga yuklanganda va qo'lda ishga tushirilganda.
-- Darhol yangilash: GitHub'da repozitoriy → **Actions** → **Saytni yangilash** → **Run workflow**.
-- Notion tokeni GitHub'da `NOTION_TOKEN` nomli maxfiy o'zgaruvchida (Settings → Secrets and variables → Actions) saqlanadi.
-- Notion ishlamay qolsa ham sayt quriladi: repozitoriydagi oxirgi darslar nusxasi ishlatiladi.
-- GitHub repozitoriyda 60 kun hech o'zgarish bo'lmasa, kunlik avtomatik ishga tushirishni o'chirib qo'yadi. Unda Actions sahifasida uni qayta yoqish kerak.
+Notion'ni ulash, test bazasi ustunlari, domen va avtomatik yangilanish haqida batafsil: **[docs/QOLLANMA.md](docs/QOLLANMA.md)**.
 
-## Notion sahifalari qanday tanlanadi
+## Muallif
 
-- `4-mavzu: Sarlavha. izoh` ko'rinishidagi sahifalar dars bo'ladi (eski `4-dars. ...` yozuvi ham tushuniladi). Sayt manzili sahifa nomidan olinadi: `/dasturlash-1/4-mavzu/`. Birinchi `:` yoki `.` dan keyingi qism izoh sifatida chiqadi.
-- `Deadline 1`, `Topshiriqlar` — topshiriqlar.
-- Nomida `(eski)` yoki `(eski variant)` bor sahifalar va raqamsiz sahifalar o'tkazib yuboriladi; `(yangi variant)` nomdan olib tashlanadi.
-- Bir xil raqamli ikki dars bo'lsa, sarlavhasi to'liqrog'i olinadi.
-
-Kurs nomlari, tavsiflari va muallif ma'lumotlari: `src/data/site.json`.
-
-## Testlar
-
-Savollar Notion'dagi **Testlar** bazasida turadi (bazani integratsiyaga ulash kerak: ••• → Connections). `npm run sync` ularni `src/data/tests.json` ga yozadi.
-
-| Ustun | Nima yoziladi |
-|---|---|
-| Savol | Savol matni |
-| Kurs | Dasturlash-1, Dasturlash-2 yoki Dasturlash asoslari |
-| Dars | Dars yoki mavzu raqami (masalan 4) |
-| A, B, C, D | Variantlar, kamida ikkitasi |
-| Javob | To'g'ri variant(lar). Bitta harf — bitta javobli, bir nechta — ko'p javobli savol |
-| Izoh | Javobdan keyin chiqadigan tushuntirish (ixtiyoriy) |
-| Kod | Savolga tegishli kod parchasi (ixtiyoriy) |
-| Holat | Saytga faqat **Tayyor** savollar chiqadi |
-
-Matnda Notion'ning `kod` belgisi bilan yozilgan so'zlar saytda ham kod bo'lib chiqadi.
-
-Test har doim alohida sahifada yechiladi (`/dasturlash-1/4-mavzu/test/`). Unga dars oxiridagi "Testni boshlash" tugmasi yoki menyudagi **Testlar** bo'limi (`/testlar/`) orqali o'tiladi. `/testlar/` sahifasida kurs va mavzu tanlanadi. Kurs bo'yicha aralash test: `/dasturlash-1/testlar/`. Natijalar faqat talabaning brauzerida (localStorage) saqlanadi.
-
-Faqat test savollarini yangilash (darslarsiz, tezroq): `npm run sync:testlar`.
+**Shohruz Turgunaliev** — darsliklar muallifi.
