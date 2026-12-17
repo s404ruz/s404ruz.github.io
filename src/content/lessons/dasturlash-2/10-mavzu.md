@@ -13,9 +13,9 @@ C++ standart kutubxonasining eng muhim qismlaridan biri — **STL (Standard Temp
 
 ---
 
-# 1-bob. Ketma-ket konteynerlarga kirish
+## 1-bob. Ketma-ket konteynerlarga kirish
 
-## 1.1. Konteyner nima?
+### 1.1. Konteyner nima?
 
 Dasturlashda **konteyner** — bu bir nechta ma'lumotlarni bitta ob'yekt ichida tartibli saqlash imkonini beradigan ma'lumotlar tuzilmasidir. C++ standart kutubxonasida konteynerlar uchta asosiy guruhga bo'linadi:
 
@@ -25,13 +25,13 @@ Dasturlashda **konteyner** — bu bir nechta ma'lumotlarni bitta ob'yekt ichida 
 
 Bu qo'llanmada biz faqat birinchi guruh — **ketma-ket konteynerlar** bilan ishlaymiz.
 
-## 1.2. Ketma-ket konteynerlar nima uchun kerak?
+### 1.2. Ketma-ket konteynerlar nima uchun kerak?
 
 Dastur yozish jarayonida ma'lumotlarni tartibli saqlash zarurati doimo paydo bo'ladi: talabalar ro'yxati, buyurtmalar ketma-ketligi, musiqa playlisti, brauzer tab'lari va boshqalar. Bu kabi holatlarda elementlarning **qo'shilish tartibi saqlanishi** muhim bo'ladi.
 
 Ketma-ket konteynerlar aynan shu ehtiyojni qondiradi — ular elementlarni dasturchi belgilagan tartibda saqlaydi va bu tartibni o'zgartirmaydi (agar dasturchi o'zi maxsus tartiblashtirmasa).
 
-## 1.3. Uchta asosiy ketma-ket konteyner
+### 1.3. Uchta asosiy ketma-ket konteyner
 
 C++ standart kutubxonasi bir nechta ketma-ket konteynerlarni taqdim etsa-da, amaliyotda eng ko'p ishlatiladigan uchtasi quyidagilar:
 
@@ -41,7 +41,7 @@ C++ standart kutubxonasi bir nechta ketma-ket konteynerlarni taqdim etsa-da, ama
 | `std::list`   | Ikki tomonlama bog'langan ro'yxat | Istalgan joyga tez qo'shish/o'chirish |
 | `std::deque`  | Blokli dinamik massiv             | Ikkala uchdan tez qo'shish            |
 
-## 1.4. Qaysi konteyner qachon ishlatiladi?
+### 1.4. Qaysi konteyner qachon ishlatiladi?
 
 Umumiy ko'rsatma sifatida quyidagi oddiy qoidaga amal qilish mumkin:
 
@@ -53,9 +53,9 @@ Bu qoidaning ortidagi sabablarni keyingi boblarda batafsil ko'rib chiqamiz.
 
 ---
 
-# 2-bob. `std::vector` — Dinamik massiv
+## 2-bob. `std::vector` — Dinamik massiv
 
-## 2.1. `vector` nima?
+### 2.1. `vector` nima?
 
 `std::vector` — bu C++ standart kutubxonasidagi eng ko'p ishlatiladigan konteynerdir. U aslida **dinamik massiv** bo'lib, oddiy C-massivdan farqli o'laroq, hajmini dastur ishlash vaqtida avtomatik o'zgartira oladi. Yangi element qo'shilsa — o'zi kengayadi, element o'chirilsa — hajmi kamayadi.
 
@@ -70,7 +70,7 @@ vector<string> ismlar = {"Ali", "Vali", "Sami"};  // Boshlang'ich qiymatlar
 vector<double> baholar(5, 0.0);  // 5 ta element, hammasi 0.0
 ```
 
-## 2.2. Xotirada joylashuvi: uzluksiz xotira bloki
+### 2.2. Xotirada joylashuvi: uzluksiz xotira bloki
 
 `vector` ning eng muhim xususiyati shundaki, uning barcha elementlari xotirada **uzluksiz (contiguous)** joylashadi — ya'ni bir-birining yonida, ketma-ket tartibda. Bu xuddi oddiy C-massivdek ishlaydi.
 
@@ -81,7 +81,7 @@ Bu xususiyat ikki muhim afzallik beradi:
 - **Tez murojaat:** Istalgan elementga bir zumda (O(1)) murojaat qilish mumkin — chunki manzilni hisoblash juda oddiy: `boshlanish_manzili + index * element_hajmi`.
 - **Kesh samadorligi (cache-friendliness):** Protsessor keshi ketma-ket joylashgan ma'lumotlarni bir yo'la yuklay oladi, bu esa `vector` ni eng tez konteynerga aylantiradi.
 
-## 2.3. `size()` va `capacity()` farqi
+### 2.3. `size()` va `capacity()` farqi
 
 `vector` da ikkita muhim tushuncha bor — **hajm** va **sig'im**:
 
@@ -103,7 +103,7 @@ cout << "Sig'im: " << v.capacity() << endl;  // 4 (yoki undan ko'p)
 
 `capacity()` har doim `size()` ga teng yoki undan katta bo'ladi. Kompilyator kelajakda element qo'shilishi mumkinligini hisobga olib, qo'shimcha joy ajratib qo'yadi.
 
-## 2.4. Elementlarni qo'shish va o'chirish
+### 2.4. Elementlarni qo'shish va o'chirish
 
 ```cpp
 vector<int> v = {10, 20, 30};
@@ -126,7 +126,7 @@ v.emplace_back(50);           // {10, 15, 30, 50}
 
 Oxirga qo'shish (`push_back`) va oxirgini o'chirish (`pop_back`) juda tez (O(1)) bo'ladi. Lekin o'rtaga yoki boshiga qo'shish/o'chirish **sekin** (O(n)), chunki qolgan barcha elementlarni surish kerak bo'ladi.
 
-## 2.5. Sig'im kengayishi mexanizmi (Reallocation)
+### 2.5. Sig'im kengayishi mexanizmi (Reallocation)
 
 Qachonki `size()` miqdori `capacity()` ga teng bo'lib qolsa va yangi element qo'shilsa, vektor quyidagi ishlarni bajaradi:
 
@@ -138,7 +138,7 @@ Bu jarayon **reallocation** (qayta ajratish) deb ataladi. U qimmatbaho operatsiy
 
 Shuning uchun `push_back` ning vaqt murakkabligi **amortizatsiyalangan O(1)** deb ataladi — ko'p hollarda O(1), lekin vaqti-vaqti bilan reallocation sodir bo'lganda O(n).
 
-## 2.6. `reserve()` va `shrink_to_fit()`
+### 2.6. `reserve()` va `shrink_to_fit()`
 
 Agar oldindan qancha element bo'lishini bilsangiz, `reserve()` yordamida sig'imni oldindan belgilash mumkin. Bu reallocation sonini kamaytiradi va dasturni tezlashtiradi:
 
@@ -157,7 +157,7 @@ cout << "Sig'im: " << v.capacity() << endl;  // 1000
 v.shrink_to_fit();  // capacity() ni size() ga teng qilishga harakat qiladi
 ```
 
-## 2.7. Elementlarga murojaat
+### 2.7. Elementlarga murojaat
 
 `vector` da elementlarga bir nechta usulda murojaat qilish mumkin:
 
@@ -182,7 +182,7 @@ cout << ptr[0] << endl;      // 10
 
 `operator[]` tezroq ishlaydi, lekin xavfli — chegaradan chiqsa ham xato bermaydi (undefined behavior). `at()` esa xavfsizroq — chegaradan chiqsa `out_of_range` istisnosi otadi.
 
-## 2.8. Iterator invalidation
+### 2.8. Iterator invalidation
 
 `vector` bilan ishlashda eng ko'p xato qilinadigan jihat — **iteratorlarning yaroqsiz bo'lishi (iterator invalidation)**. Quyidagi holatlarda vektor iteratorlari yaroqsiz bo'ladi:
 
@@ -198,7 +198,7 @@ v.push_back(40);  // Reallocation bo'lishi mumkin!
 // Endi 'it' YAROQSIZ — uni ishlatish xavfli!
 ```
 
-## 2.9. Ishlash tezligi (Big-O)
+### 2.9. Ishlash tezligi (Big-O)
 
 | **Operatsiya**                  | **Murakkablik**              | **Izoh**                    |
 | ------------------------------- | ---------------------------- | --------------------------- |
@@ -209,7 +209,7 @@ v.push_back(40);  // Reallocation bo'lishi mumkin!
 | O'rtaga qo'shish/o'chirish      | **O(n)**                     | Keyingi elementlar suriladi |
 | Qidirish                        | **O(n)**                     | Ketma-ket ko'rib chiqish    |
 
-## 2.10. Amaliy kod misoli
+### 2.10. Amaliy kod misoli
 
 ```cpp
 #include <iostream>
@@ -267,9 +267,9 @@ Sig'im: 8
 
 ---
 
-# 3-bob. `std::list` — Ikki tomonlama bog'langan ro'yxat
+## 3-bob. `std::list` — Ikki tomonlama bog'langan ro'yxat
 
-## 3.1. `list` nima?
+### 3.1. `list` nima?
 
 `std::list` — bu **ikki tomonlama bog'langan ro'yxat (doubly linked list)** asosida qurilgan konteynerdir. `vector` dan butunlay boshqacha tuzilishga ega — elementlar xotirada bir-biridan alohida joylarda saqlanadi va ular **ko'rsatkichlar** orqali bir-biriga bog'langan.
 
@@ -283,13 +283,13 @@ list<int> sonlar;                           // Bo'sh ro'yxat
 list<string> ismlar = {"Ali", "Vali", "Sami"}; // Boshlang'ich qiymatlar
 ```
 
-## 3.2. Xotirada joylashuvi: tarqoq tugunlar
+### 3.2. Xotirada joylashuvi: tarqoq tugunlar
 
 `vector` dan farqli o'laroq, `list` elementlari xotirada **tarqoq (non-contiguous)** holda joylashadi. Har bir element alohida xotira blokida (tugun — node) saqlanadi va tugunlar bir-biriga ko'rsatkichlar orqali bog'langan.
 
 Buni hayotiy misolga o'xshatish mumkin: `vector` — bu bitta uzun javondagi kitoblar (yonma-yon turadi). `list` esa turli xonalarga tarqalib ketgan kitoblar bo'lib, har bir kitobda "keyingi kitob falonchi xonada" degan yozuv bor.
 
-## 3.3. Tugun (Node) tuzilishi
+### 3.3. Tugun (Node) tuzilishi
 
 Har bir tugun uchta qismdan iborat:
 
@@ -305,7 +305,7 @@ Har bir tugun uchta qismdan iborat:
 
 Birinchi tugunning `prev` ko'rsatkichi va oxirgi tugunning `next` ko'rsatkichi `nullptr` ga ishora qiladi (yoki sentinel node ga, kompilyatorga qarab).
 
-## 3.4. Elementlarni qo'shish va o'chirish
+### 3.4. Elementlarni qo'shish va o'chirish
 
 `list` ning eng kuchli tomoni — istalgan joyga element qo'shish yoki o'chirish **O(1)** vaqtda bajariladi (agar iteratoringiz shu joyda turgan bo'lsa):
 
@@ -337,7 +337,7 @@ l.erase(it);                // {10, 15, 30}
 
 `list` da qo'shish/o'chirish paytida boshqa elementlar **surilmaydi** — faqat ko'rsatkichlar o'zgartiriladi. Bu juda muhim afzallik.
 
-## 3.5. `splice()` — elementlarni bir ro'yxatdan boshqasiga ko'chirish
+### 3.5. `splice()` — elementlarni bir ro'yxatdan boshqasiga ko'chirish
 
 `list` ning o'ziga xos va juda kuchli metodi — `splice()`. U elementlarni bir ro'yxatdan boshqasiga **nusxa ko'chirmasdan, shunchaki ko'rsatkichlarni qayta bog'lash** orqali ko'chiradi. Bu O(1) vaqtda bajariladi:
 
@@ -351,7 +351,7 @@ l1.splice(l1.begin(), l2);
 // l2: {} (bo'sh qoladi)
 ```
 
-## 3.6. `list` ga xos maxsus metodlar
+### 3.6. `list` ga xos maxsus metodlar
 
 `list` boshqa konteynerlardan farqli o'laroq, o'zining **ichki** `sort()`, `merge()`, `unique()`, `reverse()` va `remove()` metodlariga ega:
 
@@ -373,7 +373,7 @@ l.reverse();               // {50, 40, 20, 10}
 
 > 💡 Nima uchun `list` da o'zining `sort()` metodi bor? Chunki STL ning `std::sort()` algoritmi **Random Access Iterator** talab qiladi. `list` iteratorlari esa faqat **Bidirectional** — ya'ni faqat oldinga va orqaga yura oladi, tasodifiy sakrash mumkin emas. Shu sababli `list` o'z ichki saralash algoritmi (merge sort) ni ishlatadi.
 
-## 3.7. Elementlarga murojaat
+### 3.7. Elementlarga murojaat
 
 `list` da **tasodifiy murojaat (random access) yo'q!** Ya'ni `l[3]` yoki `l.at(3)` deb yozib bo'lmaydi. Faqat birinchi va oxirgi elementga tez murojaat qilish mumkin:
 
@@ -391,7 +391,7 @@ cout << *it << endl;  // 30
 
 Bu `list` ning eng katta kamchiligidir — istalgan elementga kirishda ro'yxatni boshidan (yoki oxiridan) bosqichma-bosqich yurish kerak.
 
-## 3.8. Iterator invalidation
+### 3.8. Iterator invalidation
 
 `list` da iterator invalidation xavfi **juda kam**. Faqat o'chirilgan element iteratori yaroqsiz bo'ladi. Qolgan barcha iteratorlar amal qilishda davom etadi — chunki boshqa elementlarning xotiradagi manzili o'zgarmaydi:
 
@@ -405,7 +405,7 @@ l.push_front(5);      // ✅ it hali ham yaroqli
 
 Bu `vector` dan muhim afzallik — `vector` da har qanday qo'shish/o'chirish iteratorlarni buzishi mumkin.
 
-## 3.9. Ishlash tezligi (Big-O)
+### 3.9. Ishlash tezligi (Big-O)
 
 | **Operatsiya**             | **Murakkablik** | **Izoh**                               |
 | -------------------------- | --------------- | -------------------------------------- |
@@ -415,11 +415,11 @@ Bu `vector` dan muhim afzallik — `vector` da har qanday qo'shish/o'chirish ite
 | O'rtaga qo'shish/o'chirish | **O(1)**        | Iterator bo'lsa — faqat ko'rsatkichlar |
 | Qidirish                   | **O(n)**        | Ketma-ket ko'rib chiqish               |
 
-## 3.10. `std::forward_list` haqida qisqacha
+### 3.10. `std::forward_list` haqida qisqacha
 
 C++11 da `std::forward_list` — **bir tomonlama bog'langan ro'yxat (singly linked list)** ham kiritilgan. U `list` ga o'xshash, lekin har bir tugunda faqat `next` ko'rsatkich bor (`prev` yo'q). Bu kamroq xotira sarflaydi, lekin faqat oldinga yurish mumkin.
 
-## 3.11. Amaliy kod misoli
+### 3.11. Amaliy kod misoli
 
 ```cpp
 #include <iostream>
@@ -482,9 +482,9 @@ Umumiy: 4 ta qo'shiq
 
 ---
 
-# 4-bob. `std::deque` — Ikki tomonlama navbat
+## 4-bob. `std::deque` — Ikki tomonlama navbat
 
-## 4.1. `deque` nima?
+### 4.1. `deque` nima?
 
 `std::deque` ("deck" deb o'qiladi, Double-Ended Queue) — bu **ikkala uchidan tez qo'shish va o'chirish** imkonini beradigan konteynerdir. U `vector` va `list` ning eng yaxshi xususiyatlarini birlashtirgan o'ziga xos tuzilmaga ega.
 
@@ -498,7 +498,7 @@ deque<int> d;                           // Bo'sh deque
 deque<string> buyruqlar = {"ochish", "yopish"};  // Boshlang'ich qiymatlar
 ```
 
-## 4.2. Xotirada joylashuvi: blokli tuzilma
+### 4.2. Xotirada joylashuvi: blokli tuzilma
 
 `deque` xotirada **bir nechta alohida bloklar (chunks)** shaklida saqlanadi. Bu bloklar o'z navbatida **markaziy xarita (map)** deb ataladigan ko'rsatkichlar massivi orqali boshqariladi.
 
@@ -510,7 +510,7 @@ Bu tuzilmaning afzalliklari:
 - Oxiriga element qo'shish ham yangi blok qo'shish bilan hal bo'ladi.
 - Tasodifiy murojaat ham mumkin — chunki markaziy xarita orqali kerakli blok va undagi indeks hisoblanadi.
 
-## 4.3. Ikki tomondan tez qo'shish
+### 4.3. Ikki tomondan tez qo'shish
 
 `deque` ning boshqa konteynerlardan asosiy farqi — **ikkala uchdan** O(1) vaqtda qo'shish/o'chirish:
 
@@ -532,7 +532,7 @@ d.pop_front();            // {20, 30}
 
 Bu `vector` dan muhim afzallik — `vector` da boshiga qo'shish/o'chirish O(n) bo'ladi, chunki barcha elementlarni surish kerak. `deque` da esa bu O(1).
 
-## 4.4. O'rtaga qo'shish va o'chirish
+### 4.4. O'rtaga qo'shish va o'chirish
 
 ```cpp
 deque<int> d = {10, 20, 30, 40};
@@ -546,7 +546,7 @@ d.erase(d.begin() + 1);        // {10, 25, 30, 40}
 
 O'rtaga qo'shish/o'chirish `vector` kabi O(n) bo'ladi — chunki elementlarni surish kerak.
 
-## 4.5. Elementlarga murojaat
+### 4.5. Elementlarga murojaat
 
 `deque` da `vector` kabi **tasodifiy murojaat (random access)** mavjud:
 
@@ -561,14 +561,14 @@ cout << d.back() << endl;    // 50 — O(1)
 
 Lekin `deque` da `data()` metodi yo'q — chunki elementlar xotirada uzluksiz emas.
 
-## 4.6. Iterator invalidation
+### 4.6. Iterator invalidation
 
 `deque` da iterator invalidation `vector` ga o'xshash, lekin ba'zi farqlari bor:
 
 - **Boshiga yoki oxirga qo'shishda** — barcha iteratorlar yaroqsiz bo'lishi mumkin, lekin **referenslar yaroqli qoladi**.
 - **O'rtaga qo'shish/o'chirishda** — barcha iteratorlar va referenslar yaroqsiz bo'ladi.
 
-## 4.7. Ishlash tezligi (Big-O)
+### 4.7. Ishlash tezligi (Big-O)
 
 | **Operatsiya**              | **Murakkablik** | **Izoh**                 |
 | --------------------------- | --------------- | ------------------------ |
@@ -578,7 +578,7 @@ Lekin `deque` da `data()` metodi yo'q — chunki elementlar xotirada uzluksiz em
 | O'rtaga qo'shish/o'chirish  | **O(n)**        | Elementlar suriladi      |
 | Qidirish                    | **O(n)**        | Ketma-ket ko'rib chiqish |
 
-## 4.8. Amaliy kod misoli
+### 4.8. Amaliy kod misoli
 
 ```cpp
 #include <iostream>
@@ -635,9 +635,9 @@ Qolgan tab'lar: Google YouTube
 
 ---
 
-# 5-bob. Xotirada joylashuv farqlari
+## 5-bob. Xotirada joylashuv farqlari
 
-## 5.1. `vector` xotira modeli
+### 5.1. `vector` xotira modeli
 
 ```javascript
   Uzluksiz xotira bloki
@@ -650,7 +650,7 @@ begin()                  size=5   capacity=7
 
 Barcha elementlar **bitta uzluksiz xotira bloki**da joylashadi. `size` — hozirgi elementlar soni, `capacity` — ajratilgan umumiy joy.
 
-## 5.2. `list` xotira modeli
+### 5.2. `list` xotira modeli
 
 ```javascript
 ┌─────────┐    ┌─────────┐    ┌─────────┐
@@ -664,7 +664,7 @@ Barcha elementlar **bitta uzluksiz xotira bloki**da joylashadi. `size` — hozir
 
 Har bir element **alohida tugun**da, xotiraning turli joylarida saqlanadi. Tugunlar `prev` va `next` ko'rsatkichlar orqali bog'langan.
 
-## 5.3. `deque` xotira modeli
+### 5.3. `deque` xotira modeli
 
 ```javascript
 Markaziy xarita (Map)
@@ -681,7 +681,7 @@ Blok1   Blok2   Blok3
 
 Elementlar **bir nechta kichik bloklarda** saqlanadi. Bloklar o'z ichida uzluksiz, lekin bloklar bir-biridan alohida joylashgan. Markaziy xarita bloklarning manzillarini saqlaydi.
 
-## 5.4. Cache-friendliness (Kesh samadorligi)
+### 5.4. Cache-friendliness (Kesh samadorligi)
 
 Zamonaviy protsessorlar xotiradan ma'lumot o'qiganda, faqat so'ralgan baytni emas, balki uning atrofidagi butun bir blokni (cache line — odatda 64 bayt) kesh xotirasiga yuklaydi. Shuning uchun **ketma-ket joylashgan** ma'lumotlar bilan ishlash **tarqoq** joylashgan ma'lumotlarga qaraganda ancha tezroq.
 
@@ -689,7 +689,7 @@ Zamonaviy protsessorlar xotiradan ma'lumot o'qiganda, faqat so'ralgan baytni ema
 - **`deque`** — o'rtacha kesh samadorligi. Blok ichidagi elementlar ketma-ket, lekin bloklar o'rtasida sakrash bo'ladi.
 - **`list`** — eng yomon kesh samadorligi. Har bir element xotiraning boshqa joyida, shuning uchun har bir murojaat kesh xatosiga (cache miss) olib kelishi mumkin.
 
-## 5.5. Element boshiga qo'shimcha xotira sarfi
+### 5.5. Element boshiga qo'shimcha xotira sarfi
 
 | **Konteyner** | **Element boshiga qo'shimcha xotira** | **Izoh**                        |
 | ------------- | ------------------------------------- | ------------------------------- |
@@ -701,9 +701,9 @@ Zamonaviy protsessorlar xotiradan ma'lumot o'qiganda, faqat so'ralgan baytni ema
 
 ---
 
-# 6-bob. Ishlash tezligi farqlari — Amaliy taqqoslash
+## 6-bob. Ishlash tezligi farqlari — Amaliy taqqoslash
 
-## 6.1. Umumiy Big-O murakkablik jadvali
+### 6.1. Umumiy Big-O murakkablik jadvali
 
 | **Operatsiya**           | **vector**       | **list**        | **deque**  |
 | ------------------------ | ---------------- | --------------- | ---------- |
@@ -719,11 +719,11 @@ _\_ amortizatsiyalangan — reallocation paytida O(n)*
 
 _† iterator allaqachon shu pozitsiyada turgan bo'lsa_
 
-## 6.2. Oxiriga element qo'shish tezligi
+### 6.2. Oxiriga element qo'shish tezligi
 
 Uchala konteyner ham oxiriga element qo'shishni O(1) da bajaradi. Lekin amaliyotda `vector` biroz tezroq ishlaydi — chunki kesh samadorligi yuqori va elementlar ketma-ket joylashgan.
 
-## 6.3. Boshiga element qo'shish tezligi
+### 6.3. Boshiga element qo'shish tezligi
 
 Bu operatsiyada `vector` aniq yutqazadi:
 
@@ -731,20 +731,20 @@ Bu operatsiyada `vector` aniq yutqazadi:
 - **`list`** — faqat bitta tugun yaratib, ko'rsatkichlarni o'zgartirish → O(1).
 - **`deque`** — blok boshida joy bo'lsa, shunchaki element yoziladi → O(1).
 
-## 6.4. O'rtaga element qo'shish/o'chirish tezligi
+### 6.4. O'rtaga element qo'shish/o'chirish tezligi
 
 - **`list`** — bu operatsiyada eng tez. Faqat ko'rsatkichlarni qayta bog'lash → O(1). Lekin qo'shish joyigacha yetib borish O(n) vaqt oladi.
 - **`vector`** va **`deque`** — elementlarni surish kerak → O(n).
 
 > ⚠️ Muhim nuance: `list` da o'rtaga qo'shish O(1) deyiladi, lekin bu — **agar iterator allaqachon shu pozitsiyada turgan bo'lsa**. Kerakli pozitsiyaga yetib borish uchun O(n) vaqt ketadi. Shuning uchun umumiy holda `list` da o'rtaga qo'shish **O(n) qidirish + O(1) qo'shish** = O(n) bo'ladi.
 
-## 6.5. Elementga tasodifiy murojaat tezligi
+### 6.5. Elementga tasodifiy murojaat tezligi
 
 - **`vector`** — eng tez. Manzil = boshlanish + index × hajm → O(1).
 - **`deque`** — tez. Markaziy xarita orqali blok topiladi → O(1), lekin `vector` dan biroz sekinroq.
 - **`list`** — eng sekin. Boshidan ketma-ket yurish kerak → O(n).
 
-## 6.6. Iteratsiya tezligi — Cache ta'siri
+### 6.6. Iteratsiya tezligi — Cache ta'siri
 
 Barcha elementlarni ko'rib chiqish (iteratsiya) nazariy jihatdan har uchala konteynerda O(n). Lekin amaliyotda kesh samadorligi tufayli tezlik **sezilarli darajada** farq qiladi:
 
@@ -756,9 +756,9 @@ Real testlarda `list` bo'ylab iteratsiya `vector` ga nisbatan **5-10 marta sekin
 
 ---
 
-# 7-bob. Umumiy metodlar va iteratorlar
+## 7-bob. Umumiy metodlar va iteratorlar
 
-## 7.1. Barcha konteynerlarga umumiy metodlar
+### 7.1. Barcha konteynerlarga umumiy metodlar
 
 Uchala konteyner ham STL standartiga muvofiq bir xil interfeysdagi metodlarga ega:
 
@@ -776,7 +776,7 @@ v.back();       // Oxirgi element
 v.swap(v2);     // Ikki konteynerni almashtirish
 ```
 
-## 7.2. Iterator turlari
+### 7.2. Iterator turlari
 
 ```cpp
 vector<int> v = {10, 20, 30};
@@ -794,7 +794,7 @@ vector<int>::reverse_iterator rit = v.rbegin();
 auto it2 = v.begin();  // Kompilyator turni o'zi aniqlaydi
 ```
 
-## 7.3. Range-based for loop
+### 7.3. Range-based for loop
 
 C++11 dan boshlab barcha konteynerlar bilan `range-based for` ishlatish mumkin:
 
@@ -808,7 +808,7 @@ for (const string &s : l)  cout << s << " ";       // Ali Vali
 for (double x : d)         cout << x << " ";       // 1.1 2.2 3.3
 ```
 
-## 7.4. STL algoritmlari bilan ishlash
+### 7.4. STL algoritmlari bilan ishlash
 
 ```cpp
 #include <algorithm>
@@ -830,7 +830,7 @@ list<int> l = {30, 10, 20};
 l.sort();  // {10, 20, 30} — list ning ichki metodi
 ```
 
-## 7.5. Nima uchun `list` da `std::sort()` ishlamaydi?
+### 7.5. Nima uchun `list` da `std::sort()` ishlamaydi?
 
 `std::sort()` algoritmi **Random Access Iterator** talab qiladi — ya'ni iterator istalgan pozitsiyaga O(1) da sakray olishi kerak (`it + 5`, `it - 3` kabi). `vector` va `deque` iteratorlari buni qo'llab-quvvatlaydi.
 
@@ -838,9 +838,9 @@ l.sort();  // {10, 20, 30} — list ning ichki metodi
 
 ---
 
-# 8-bob. Qaysi konteyner qachon ishlatiladi?
+## 8-bob. Qaysi konteyner qachon ishlatiladi?
 
-## 8.1. Qaror qabul qilish algoritmi
+### 8.1. Qaror qabul qilish algoritmi
 
 Quyidagi savollarga javob berib, to'g'ri konteynerni tanlash mumkin:
 
@@ -854,7 +854,7 @@ Quyidagi savollarga javob berib, to'g'ri konteynerni tanlash mumkin:
     - Ha → `deque`
     - Yo'q → `vector`
 
-## 8.2. `vector` tanlash kerak bo'lgan holatlar
+### 8.2. `vector` tanlash kerak bo'lgan holatlar
 
 `vector` — **standart tanlov**. Agar qaysi konteynerni ishlatishni bilmasangiz, `vector` dan boshlang. U quyidagi holatlarda eng yaxshi ishlaydi:
 
@@ -865,7 +865,7 @@ Quyidagi savollarga javob berib, to'g'ri konteynerni tanlash mumkin:
 
 **Real misol:** Talabalar baholar jadvali, harid ro'yxati, sensor ma'lumotlari.
 
-## 8.3. `list` tanlash kerak bo'lgan holatlar
+### 8.3. `list` tanlash kerak bo'lgan holatlar
 
 `list` quyidagi holatlarda `vector` dan ustun turadi:
 
@@ -875,7 +875,7 @@ Quyidagi savollarga javob berib, to'g'ri konteynerni tanlash mumkin:
 
 **Real misol:** Musiqa playlisti (qo'shiqlarni o'rtaga qo'yish/olib tashlash), matn muharriri (satrlarni qo'shish/o'chirish).
 
-## 8.4. `deque` tanlash kerak bo'lgan holatlar
+### 8.4. `deque` tanlash kerak bo'lgan holatlar
 
 `deque` quyidagi holatlarda eng mos tanlov:
 
@@ -884,7 +884,7 @@ Quyidagi savollarga javob berib, to'g'ri konteynerni tanlash mumkin:
 
 **Real misol:** Brauzer tab'lari (birinchi va oxirgi tabni tez yopish), Undo/Redo tarixchasi, sliding window algoritmlari.
 
-## 8.5. Xulosa: real loyihalardagi tanlov
+### 8.5. Xulosa: real loyihalardagi tanlov
 
 | **Loyiha**              | **Eng mos konteyner** | **Sababi**                                         |
 | ----------------------- | --------------------- | -------------------------------------------------- |
@@ -897,7 +897,7 @@ Quyidagi savollarga javob berib, to'g'ri konteynerni tanlash mumkin:
 
 ---
 
-# 9-bob. Amaliy loyiha — Talabalar ro'yxatini boshqarish
+## 9-bob. Amaliy loyiha — Talabalar ro'yxatini boshqarish
 
 Keling, uchala konteynerni bitta vazifada solishtiramiz. Har birining afzalliklari va kamchiliklarini amalda ko'ramiz:
 
@@ -1013,9 +1013,9 @@ Oxirgi: Sami
 
 ---
 
-# 10-bob. Xulosa va tavsiyalar
+## 10-bob. Xulosa va tavsiyalar
 
-## 10.1. Uchta konteyner — umumiy qiyosiy jadval
+### 10.1. Uchta konteyner — umumiy qiyosiy jadval
 
 | **Xususiyat**          | **`vector`**                 | **`list`**                         | **`deque`**                |
 | ---------------------- | ---------------------------- | ---------------------------------- | -------------------------- |
@@ -1029,7 +1029,7 @@ Oxirgi: Sami
 | **Xotira sarfi**       | Kam                          | Yuqori (+16 bayt/element)          | O'rtacha                   |
 | **Qachon tanlash**     | 90% hollarda standart tanlov | O'rtaga tez-tez qo'shish/o'chirish | Ikkala uchdan tez qo'shish |
 
-## 10.2. Eng ko'p yo'l qo'yiladigan xatolar
+### 10.2. Eng ko'p yo'l qo'yiladigan xatolar
 
 1. **`list`** **da** **`operator[]`** **ishlatishga urinish** — `list` da tasodifiy murojaat yo'q. `at()` yoki `[]` ishlamaydi. Faqat iterator bilan yurish mumkin.
 2. **`vector`** **da boshiga tez-tez element qo'shish** — bu O(n) operatsiya. Agar boshiga tez-tez qo'shish kerak bo'lsa, `deque` yoki `list` ishlating.
@@ -1037,7 +1037,7 @@ Oxirgi: Sami
 4. **`list`** **ni har doim** **`vector`** **dan tez deb o'ylash** — nazariy Big-O tahlili `list` ni afzal ko'rsatsa ham, amaliyotda kesh samadorligi tufayli `vector` ko'p hollarda tezroq ishlaydi.
 5. **`reserve()`** **ni unutish** — agar oldindan qancha element bo'lishini bilsangiz, `vector` da `reserve()` ishlatish dasturni sezilarli darajada tezlashtiradi.
 
-## 10.3. Mustaqil mashqlar
+### 10.3. Mustaqil mashqlar
 
 **1-mashq (oson):** `vector<int>` yarating, 10 ta son qo'shing, saralang va teskari tartibda chiqaring.
 

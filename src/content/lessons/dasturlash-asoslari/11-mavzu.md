@@ -8,7 +8,7 @@ notionId: "42abf1d8-d31f-81cf-8df3-d787ad4e4418"
 updated: "2026-12-02T13:47:00.000Z"
 ---
 
-## Mundarija
+### Mundarija
 
 1. Ma’lumotlar bazasi nima va u nima uchun kerak — fayl va ma’lumotlar bazasi farqi, MBBT, relyatsion model: jadval, satr, ustun, bizning “Universitet” loyihamiz.
 2. SQLite va DB Browser for SQLite — SQLite nima, u qanday ishlaydi, DB Browser dasturi oynasi, loyiha papkasini tayyorlash.
@@ -18,15 +18,15 @@ updated: "2026-12-02T13:47:00.000Z"
 
 ---
 
-# 1-bob. Ma’lumotlar bazasi nima va u nima uchun kerak
+## 1-bob. Ma’lumotlar bazasi nima va u nima uchun kerak
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Oldingi mavzuda ma’lumotlarni matnli va CSV fayllarda saqlashni o‘rgandik. Ushbu bobda nima uchun tashkilotlar ma’lumotlarni oddiy fayllarda emas, balki ma’lumotlar bazasida saqlashi, ma’lumotlar bazasi va uni boshqaradigan dastur (MBBT) nima ekani hamda relyatsion modelning asosiy tushunchalari ko‘rib chiqiladi.
 
 Bob yakunida talaba ma’lumotlar bazasi va MBBT ni farqlay olishi, jadval, satr va ustun tushunchalarini tushuntira olishi hamda butun mavzu davomida quriladigan “Universitet” loyihasining tuzilishini bilishi kerak.
 
-## 1.1. Fayldan ma’lumotlar bazasiga
+### 1.1. Fayldan ma’lumotlar bazasiga
 
 Tasavvur qiling, dekanat talabalar ro‘yxatini `talabalar.csv` faylida saqlaydi. Talabalar soni kam bo‘lganda bu qulay. Lekin ish ko‘paygach, quyidagi muammolar paydo bo‘ladi:
 
@@ -64,7 +64,7 @@ Dastur to‘g‘ri ishladi, lekin talabani topish uchun faylni satrma-satr o‘q
 
 **Muhim:** ma’lumotlar bazasi bu muammolarni hal qiladi: ma’lumotni tez topadi, takrorlanishni kamaytiradi, noto‘g‘ri qiymatlarni qabul qilmaydi va bir vaqtda ko‘p foydalanuvchiga xizmat qiladi.
 
-## 1.2. Ma’lumotlar bazasi va MBBT
+### 1.2. Ma’lumotlar bazasi va MBBT
 
 **Ma’lumotlar bazasi** — o‘zaro bog‘liq ma’lumotlarning tartibli to‘plami. Masalan, universitetning talabalari, guruhlari, fanlari va baholari.
 
@@ -82,7 +82,7 @@ Bu buyruq “talabalar jadvalidan 1-guruhdagi talabalarning familiyasi va ismini
 
 Mashhur MBBT lar: **SQLite**, **PostgreSQL**, **MySQL**, **Microsoft SQL Server**, **Oracle**. Biz SQLite bilan ishlaymiz, chunki u Python bilan birga keladi va hech qanday sozlashni talab qilmaydi.
 
-## 1.3. Relyatsion model: jadval, satr, ustun
+### 1.3. Relyatsion model: jadval, satr, ustun
 
 Eng keng tarqalgan ma’lumotlar bazalari **relyatsion** ma’lumotlar bazalaridir. Ularda ma’lumotlar **jadvallarda** saqlanadi. Jadval Excel varag‘iga o‘xshaydi:
 
@@ -130,7 +130,7 @@ ID | Familiya  | Ism    | Yil
 
 Har bir kortej (tuple) — bitta satr, kortejdagi har bir element — bitta ustun qiymati. Ma’lumotlar bazasidagi jadval ham xuddi shunday ko‘rinadi, faqat u xotirada emas, diskdagi faylda saqlanadi va dastur yopilgandan keyin ham yo‘qolmaydi.
 
-## 1.4. Bizning loyiha: “Universitet”
+### 1.4. Bizning loyiha: “Universitet”
 
 11-, 12- va 13-mavzular davomida bitta kichik loyiha — **“Universitet”** ma’lumotlar bazasi va uning bilan ishlaydigan dasturni quramiz. Loyihada to‘rtta jadval bo‘ladi:
 
@@ -154,11 +154,11 @@ universitet/
 
 Har bir mavzuda loyiha bir qadam o‘sadi: 11-mavzuda jadvallarni yaratamiz, 12-mavzuda ma’lumot qo‘shish, o‘qish, o‘zgartirish va o‘chirishni o‘rganamiz, 13-mavzuda esa ma’lumotlardan hisobotlar olamiz. Har bir qadamni ikki tomondan ko‘ramiz: Python kodida va **DB Browser for SQLite** dasturida.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Ma’lumotlarni oddiy fayllarda saqlash kichik vazifalar uchun yetarli, lekin ma’lumot ko‘paygach qidirish, takrorlanish va xatolar muammosi paydo bo‘ladi. Ma’lumotlar bazasi bu muammolarni hal qiladi, MBBT esa baza bilan ishlash uchun dasturdir. Relyatsion bazada ma’lumotlar jadvallarda saqlanadi: jadval satr va ustunlardan iborat. Mavzu davomida “Universitet” bazasini quramiz.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. Ma’lumotlarni CSV faylda saqlashning qanday kamchiliklari bor?
 2. Ma’lumotlar bazasi va MBBT o‘rtasidagi farq nimada?
@@ -166,7 +166,7 @@ Ma’lumotlarni oddiy fayllarda saqlash kichik vazifalar uchun yetarli, lekin ma
 4. Jadval, satr va ustun tushunchalarini universitet misolida tushuntiring.
 5. “Universitet” loyihasida qaysi jadvallar bor va ularning har biri nimani saqlaydi?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** O‘z guruhingizdagi 5 ta talaba haqida `familiya`, `ism`, `tugilgan_yil` ustunlaridan iborat jadvalni daftarga chizing.
 
@@ -178,15 +178,15 @@ Ma’lumotlarni oddiy fayllarda saqlash kichik vazifalar uchun yetarli, lekin ma
 
 ---
 
-# 2-bob. SQLite va DB Browser for SQLite
+## 2-bob. SQLite va DB Browser for SQLite
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda biz ishlatadigan MBBT — SQLite bilan va ma’lumotlar bazasini ko‘z bilan ko‘rish imkonini beradigan DB Browser for SQLite dasturi bilan tanishamiz. Shuningdek, SQLite ichki tomondan qanday ishlashini soddalashtirilgan holda ko‘rib chiqamiz va loyiha papkasini tayyorlaymiz.
 
 Bob yakunida talaba SQLite ning asosiy xususiyatlarini aytib bera olishi, DB Browser dasturining asosiy bo‘limlarini bilishi va Python yordamida birinchi baza faylini yarata olishi kerak.
 
-## 2.1. SQLite nima
+### 2.1. SQLite nima
 
 **SQLite** — kichik, tez va ishonchli MBBT. Uning asosiy xususiyatlari:
 
@@ -197,7 +197,7 @@ Bob yakunida talaba SQLite ning asosiy xususiyatlarini aytib bera olishi, DB Bro
 
 **Eslatma:** SQLite kichik va o‘rta hajmdagi loyihalar uchun juda qulay. Minglab foydalanuvchi bir vaqtda yozadigan katta tizimlarda (masalan, bank) odatda server MBBT lar ishlatiladi.
 
-## 2.2. SQLite qanday ishlaydi
+### 2.2. SQLite qanday ishlaydi
 
 Dastur SQLite ga SQL buyrug‘ini yuboradi. SQLite buyruqni bir necha bosqichda bajaradi va natijani qaytaradi:
 
@@ -226,7 +226,7 @@ Dastur SQLite ga SQL buyrug‘ini yuboradi. SQLite buyruqni bir necha bosqichda 
 
 Bu ichki ishlarni bilish shart emas: biz faqat SQL buyrug‘ini yuboramiz va natijani olamiz. Lekin xato xabarlari aynan shu qismlardan kelishini bilish foydali.
 
-## 2.3. DB Browser for SQLite dasturi
+### 2.3. DB Browser for SQLite dasturi
 
 **DB Browser for SQLite** — SQLite bazalari bilan ishlash uchun bepul dastur. U bazadagi jadvallarni Excel kabi ko‘rsatadi, shuning uchun Python kodi bazada nimani o‘zgartirganini ko‘z bilan ko‘rish mumkin.
 
@@ -256,7 +256,7 @@ Oynaning asosiy qismida to‘rtta bo‘lim (tab) bor:
 
 **Diqqat:** DB Browser’da biror o‘zgarish qilsangiz, uni **Write Changes** tugmasi bilan saqlang. Saqlanmagan o‘zgarish bo‘lsa, baza band (qulflangan) bo‘ladi va Python dasturi unga yoza olmaydi.
 
-## 2.4. Loyiha papkasini tayyorlash
+### 2.4. Loyiha papkasini tayyorlash
 
 Kompyuteringizda ikkita papka yarating:
 
@@ -305,11 +305,11 @@ Fayl bormi? True
 
 **Diqqat:** agar baza fayli kutilmagan joyda (masalan, foydalanuvchi papkasida) paydo bo‘lsa, demak dastur boshqa papkadan ishga tushirilgan. Muharrirda loyiha papkasini ochib, qayta ishga tushiring.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 SQLite — serversiz ishlaydigan, butun bazani bitta faylda saqlaydigan MBBT. Python’da u bilan `sqlite3` moduli orqali ishlanadi. SQLite buyruqni tahlil qiladi, rejalashtiradi, bajaradi va faylga yozadi. DB Browser for SQLite dasturi bazani ko‘z bilan ko‘rish imkonini beradi: tuzilma, ma’lumotlar, sozlamalar va SQL oynasi. `sqlite3.connect()` baza fayliga ulanadi va fayl bo‘lmasa, uni yaratadi.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. SQLite ning server MBBT lardan asosiy farqi nimada?
 2. SQLite bazasi qanday saqlanadi?
@@ -317,7 +317,7 @@ SQLite — serversiz ishlaydigan, butun bazani bitta faylda saqlaydigan MBBT. Py
 4. DB Browser’ning to‘rtta asosiy bo‘limini va ularning vazifasini ayting.
 5. `sqlite3.connect()` funksiyasi fayl mavjud bo‘lmasa nima qiladi?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** DB Browser for SQLite dasturini o‘rnating va oching.
 
@@ -329,15 +329,15 @@ SQLite — serversiz ishlaydigan, butun bazani bitta faylda saqlaydigan MBBT. Py
 
 ---
 
-# 3-bob. Jadval yaratish: ustunlar, turlar va kalitlar
+## 3-bob. Jadval yaratish: ustunlar, turlar va kalitlar
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda ma’lumotlar bazasida jadval yaratishni uch xil usulda o‘rganamiz: DB Browser’da qo‘lda, SQL buyrug‘i bilan va Python kodi bilan. Shuningdek, SQLite ma’lumot turlari, birlamchi kalit va jadvalni noto‘g‘ri ma’lumotlardan himoya qiladigan cheklovlar ko‘rib chiqiladi.
 
 Bob yakunida talaba jadval uchun ustunlar va ularning turlarini tanlay olishi, `CREATE TABLE` buyrug‘ini yoza olishi, birlamchi kalit va `NOT NULL`, `UNIQUE`, `CHECK`, `DEFAULT` cheklovlarini qo‘llay olishi kerak.
 
-## 3.1. SQLite ma’lumot turlari
+### 3.1. SQLite ma’lumot turlari
 
 Har bir ustun uchun unda qanday ma’lumot saqlanishi belgilanadi. SQLite da asosiy turlar to‘rtta:
 
@@ -350,7 +350,7 @@ Har bir ustun uchun unda qanday ma’lumot saqlanishi belgilanadi. SQLite da aso
 
 **Eslatma:** telefon raqami son bo‘lib ko‘rinsa ham, uni `TEXT` sifatida saqlash to‘g‘ri, chunki u bilan hisob-kitob qilinmaydi va `+998` kabi belgilar bor. Sana ham SQLite da odatda `TEXT` ko‘rinishida (`2026-09-01`) saqlanadi.
 
-## 3.2. Jadvalni DB Browser’da qo‘lda yaratish
+### 3.2. Jadvalni DB Browser’da qo‘lda yaratish
 
 Avval `guruhlar` jadvalini hech qanday kod yozmasdan yaratamiz.
 
@@ -380,7 +380,7 @@ Katakchalarning ma’nosi:
 | **Default** | —             | Qiymat berilmasa, qo‘yiladigan standart qiymat     |
 | **Check**   | —             | Qiymat uchun shart                                 |
 
-## 3.3. Jadvalni SQL buyrug‘i bilan yaratish
+### 3.3. Jadvalni SQL buyrug‘i bilan yaratish
 
 Jadvalni qo‘lda yaratish o‘rniga SQL buyrug‘ini yozish mumkin. Jadval yaratish buyrug‘i — `CREATE TABLE`:
 
@@ -408,7 +408,7 @@ Buyruqni bajarish uchun ▶ tugmasini yoki `Ctrl+Enter` ni bosing. Pastki oynada
 
 **Eslatma:** SQL buyruqlari katta-kichik harfni farqlamaydi: `create table` ham ishlaydi. Lekin SQL kalit so‘zlarini katta harflarda yozish odat tusiga kirgan, shunda ular jadval va ustun nomlaridan ajralib turadi.
 
-## 3.4. Jadvalni Python kodi bilan yaratish
+### 3.4. Jadvalni Python kodi bilan yaratish
 
 Endi xuddi shu ishni Python’da qilamiz. Python’dan SQL buyrug‘ini yuborish uchun to‘rt qadam kerak:
 
@@ -448,7 +448,7 @@ Buyruq bajarildi.
 
 **Amaliy tavsiya:** jadval yaratadigan dasturlarda doim `CREATE TABLE IF NOT EXISTS` yozing. Shunda dasturni necha marta ishga tushirsangiz ham xato chiqmaydi.
 
-## 3.5. Birlamchi kalit
+### 3.5. Birlamchi kalit
 
 **Birlamchi kalit** (primary key) — jadvaldagi har bir satrni boshqalaridan ajratib turadigan ustun. U ikki qoidaga bo‘ysunadi:
 
@@ -517,7 +517,7 @@ Bu safar `guruh_id` qiymatini yozmadik. `INTEGER PRIMARY KEY` ustuni bo‘sh qol
 
 > 📷 RASM: 11_guruhlar_browse — Browse Data bo‘limidagi guruhlar jadvali
 
-## 3.6. Cheklovlar: NOT NULL, UNIQUE, CHECK, DEFAULT
+### 3.6. Cheklovlar: NOT NULL, UNIQUE, CHECK, DEFAULT
 
 **Cheklov** (constraint) — ustunga qo‘yiladigan qoida. Qoidani buzadigan ma’lumotni SQLite qabul qilmaydi. Shu tariqa baza noto‘g‘ri ma’lumotlardan himoyalanadi.
 
@@ -587,11 +587,11 @@ Rad etildi: CHECK constraint failed: ball BETWEEN 0 AND 100
 
 **Muhim:** cheklovlar xatolarni dastur darajasida emas, baza darajasida ushlaydi. Ma’lumot qaysi dasturdan (Python, DB Browser yoki boshqa) kelmasin, qoida baribir ishlaydi.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 SQLite da asosiy ma’lumot turlari: `INTEGER`, `REAL`, `TEXT` va `NULL`. Jadvalni DB Browser’da qo‘lda, **Execute SQL** bo‘limida `CREATE TABLE` buyrug‘i bilan yoki Python kodi bilan yaratish mumkin; uchala usul ham bir xil natija beradi. Birlamchi kalit har bir satrni noyob qiladi va `INTEGER PRIMARY KEY` avtomatik to‘ldiriladi. `NOT NULL`, `UNIQUE`, `CHECK`, `DEFAULT` cheklovlari bazani noto‘g‘ri ma’lumotlardan himoya qiladi, qoida buzilganda `sqlite3.IntegrityError` chiqadi.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. SQLite ning asosiy ma’lumot turlarini va ularning Python’dagi mosligini ayting.
 2. Nima uchun telefon raqamini `TEXT` turida saqlash ma’qul?
@@ -599,7 +599,7 @@ SQLite da asosiy ma’lumot turlari: `INTEGER`, `REAL`, `TEXT` va `NULL`. Jadval
 4. `CREATE TABLE IF NOT EXISTS` oddiy `CREATE TABLE` dan nimasi bilan farq qiladi?
 5. `NOT NULL`, `UNIQUE`, `CHECK` va `DEFAULT` cheklovlarining har biriga misol keltiring.
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** DB Browser’da `mashq.db` ichida `oqituvchilar` jadvalini qo‘lda yarating: `oqituvchi_id` (PK), `familiya` (NN), `kafedra` (NN).
 
@@ -611,15 +611,15 @@ SQLite da asosiy ma’lumot turlari: `INTEGER`, `REAL`, `TEXT` va `NULL`. Jadval
 
 ---
 
-# 4-bob. Jadvallararo bog‘lanishlar
+## 4-bob. Jadvallararo bog‘lanishlar
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Haqiqiy ma’lumotlar bazasi bitta jadvaldan iborat bo‘lmaydi: talabalar guruhlarga, baholar talabalar va fanlarga tegishli. Ushbu bobda ma’lumotlarni nima uchun bir nechta jadvalga bo‘lish kerakligi, jadvallar tashqi kalit orqali qanday bog‘lanishi va bog‘lanish turlari ko‘rib chiqiladi.
 
 Bob yakunida talaba takrorlanish muammosini tushuntira olishi, tashqi kalitni yarata olishi, “bir-ga-ko‘p”, “ko‘p-ga-ko‘p” va “bir-ga-bir” bog‘lanishlarni universitet misolida ajrata olishi kerak.
 
-## 4.1. Nima uchun bitta jadval yetmaydi
+### 4.1. Nima uchun bitta jadval yetmaydi
 
 Faraz qilaylik, barcha ma’lumotni bitta jadvalga yozdik:
 
@@ -680,7 +680,7 @@ Endi yo‘nalish nomi bitta joyda saqlanadi va uni bitta joyda o‘zgartirish ki
 - har bir ma’lumot faqat bir joyda saqlanadi;
 - har bir jadval faqat bitta narsa haqida (talabalar, guruhlar, fanlar).
 
-## 4.2. Tashqi kalit
+### 4.2. Tashqi kalit
 
 `talabalar` jadvalidagi `guruh_id` ustuni `guruhlar` jadvalidagi satrga ishora qiladi. Boshqa jadvalning birlamchi kalitiga ishora qiluvchi ustun **tashqi kalit** (foreign key) deyiladi.
 
@@ -754,7 +754,7 @@ Tekshiruv o‘chiq bo‘lgani uchun mavjud bo‘lmagan 9-guruhdagi talaba qabul 
 
 **Amaliy tavsiya:** bazaga ulangandan keyin birinchi qatorda doim `PRAGMA foreign_keys = ON` ni yozing.
 
-## 4.3. “Bir-ga-ko‘p” bog‘lanish
+### 4.3. “Bir-ga-ko‘p” bog‘lanish
 
 Bitta guruhda ko‘p talaba o‘qiydi, lekin har bir talaba faqat bitta guruhda. Bunday bog‘lanish **“bir-ga-ko‘p”** (1:N) deyiladi.
 
@@ -795,7 +795,7 @@ O‘chirilmadi: FOREIGN KEY constraint failed
 
 1-guruhda Karimov o‘qiydi. Agar guruh o‘chirilsa, Karimov mavjud bo‘lmagan guruhga “osilib” qolardi. SQLite bunga yo‘l qo‘ymadi.
 
-## 4.4. “Ko‘p-ga-ko‘p” bog‘lanish va oraliq jadval
+### 4.4. “Ko‘p-ga-ko‘p” bog‘lanish va oraliq jadval
 
 Bitta talaba ko‘p fandan o‘qiydi, bitta fanni esa ko‘p talaba o‘qiydi. Bu **“ko‘p-ga-ko‘p”** (N:M) bog‘lanish.
 
@@ -844,7 +844,7 @@ Rad etildi: UNIQUE constraint failed: baholar.talaba_id, baholar.fan_id
 
 1-talaba 1-fandan bir marta baho oldi. Ikkinchi marta xuddi shu juftlik uchun baho qo‘yishga urinish `UNIQUE` cheklovi tufayli rad etildi. Bahoni o‘zgartirish kerak bo‘lsa, yangi satr qo‘shilmaydi, balki mavjud satr yangilanadi (12-mavzu).
 
-## 4.5. “Bir-ga-bir” bog‘lanish
+### 4.5. “Bir-ga-bir” bog‘lanish
 
 Agar bir jadvaldagi har bir satrga ikkinchi jadvalda ko‘pi bilan bitta satr mos kelsa, bu **“bir-ga-bir”** (1:1) bog‘lanish. Masalan, har bir talabaning bitta pasporti bor, har bir pasport bitta talabaga tegishli. Pasport ma’lumotlari maxfiy bo‘lgani uchun ular alohida jadvalda saqlanishi mumkin. Bunday jadvalda tashqi kalit ustuniga `UNIQUE` qo‘yiladi, shunda bitta talabaga ikkita pasport yozib bo‘lmaydi.
 
@@ -856,7 +856,7 @@ Amalda “bir-ga-bir” bog‘lanish kam uchraydi, shuning uchun loyihamizda u y
 | Bir-ga-ko‘p (1:N)  | Guruh — talabalar  | “Ko‘p” tomonda tashqi kalit |
 | Ko‘p-ga-ko‘p (N:M) | Talabalar — fanlar | Oraliq jadval (`baholar`)   |
 
-## 4.6. “Universitet” bazasining sxemasi
+### 4.6. “Universitet” bazasining sxemasi
 
 Barcha jadvallar va ularning bog‘lanishlarini bitta rasmda ko‘rsatish **baza sxemasi** deyiladi. Bizning loyihamiz sxemasi:
 
@@ -875,11 +875,11 @@ Barcha jadvallar va ularning bog‘lanishlarini bitta rasmda ko‘rsatish **baza
 
 Sxemani “o‘qish”: bitta guruhda ko‘p talaba (1:N); bitta talabaning ko‘p bahosi (1:N); bitta fandan ko‘p baho (1:N); natijada talabalar va fanlar `baholar` orqali “ko‘p-ga-ko‘p” bog‘langan.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Barcha ma’lumotni bitta jadvalda saqlash takrorlanish va xatolarga olib keladi, shuning uchun ma’lumotlar mavzular bo‘yicha alohida jadvallarga bo‘linadi (normallashtirish). Jadvallar tashqi kalit orqali bog‘lanadi; Python’da uning tekshiruvi `PRAGMA foreign_keys = ON` bilan yoqiladi. “Bir-ga-ko‘p” bog‘lanishda tashqi kalit “ko‘p” tomonda turadi, “ko‘p-ga-ko‘p” bog‘lanish oraliq jadval orqali, “bir-ga-bir” esa tashqi kalit va `UNIQUE` orqali quriladi.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. Barcha ma’lumotni bitta jadvalda saqlashning qanday kamchiliklari bor?
 2. Normallashtirishning uchta oddiy qoidasini ayting.
@@ -887,7 +887,7 @@ Barcha ma’lumotni bitta jadvalda saqlash takrorlanish va xatolarga olib keladi
 4. Nima uchun Python’da `PRAGMA foreign_keys = ON` buyrug‘ini yozish kerak?
 5. “Bir-ga-ko‘p” va “ko‘p-ga-ko‘p” bog‘lanishlarga universitetdan misol keltiring. Ular qanday quriladi?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** Quyidagi jadvaldagi takrorlanishni toping va uni ikkita jadvalga bo‘ling: `(familiya, fakultet, dekan)` — `(Karimov, Iqtisodiyot, Usmonov)`, `(Aliyev, Iqtisodiyot, Usmonov)`, `(Saidov, Huquq, Rasulova)`.
 
@@ -899,19 +899,19 @@ Barcha ma’lumotni bitta jadvalda saqlash takrorlanish va xatolarga olib keladi
 
 ---
 
-# 5-bob. Amaliy mashg‘ulot: “Universitet” bazasini yaratish
+## 5-bob. Amaliy mashg‘ulot: “Universitet” bazasini yaratish
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda oldingi boblarda o‘rganilganlarni jamlab, “Universitet” loyihasining ma’lumotlar bazasini yaratamiz. Jadvallarni Python fayli yaratadi, natijani DB Browser’da tekshiramiz, birinchi ma’lumotlarni qo‘lda kiritamiz va cheklovlar ishlayotganini sinaymiz. Shu bobda yaratilgan `universitet.db` fayli 12- va 13-mavzularda ishlatiladi.
 
 Bob yakunida talaba loyiha bazasini mustaqil yarata olishi, uni DB Browser’da tekshira olishi va jadvallar orasidagi bog‘lanishlar qanday ishlashini amalda ko‘rsata olishi kerak.
 
-## 5.1. Jadvallarni yaratuvchi fayl
+### 5.1. Jadvallarni yaratuvchi fayl
 
 `universitet` papkasida `jadvallar.py` faylini yarating va quyidagi kodni yozing. Bu yerda `execute()` o‘rniga `executescript()` ishlatilgan: u bir nechta SQL buyrug‘ini bittada bajaradi.
 
-**1-misol.** [**jadvallar.py**](http://jadvallar.py/)
+**1-misol.** **jadvallar.py**
 
 ```python
 # jadvallar.py — "Universitet" bazasining jadvallarini yaratadi
@@ -971,7 +971,7 @@ Kodning har bir qismi oldingi boblardan tanish:
 
 Faylni yana bir marta ishga tushiring: `IF NOT EXISTS` tufayli xato chiqmaydi va jadvallar o‘zgarmaydi.
 
-## 5.2. Bazani DB Browser’da tekshirish
+### 5.2. Bazani DB Browser’da tekshirish
 
 DB Browser’da **Open Database** orqali `universitet/universitet.db` faylini oching. **Database Structure** bo‘limida to‘rtta jadval ko‘rinadi. Jadval nomi yonidagi ▸ belgisini bossangiz, uning ustunlari va turlari ochiladi.
 
@@ -1008,7 +1008,7 @@ Jadval: fanlar
 Jadval: baholar
 ```
 
-## 5.3. Ma’lumotni qo‘lda kiritish
+### 5.3. Ma’lumotni qo‘lda kiritish
 
 Kod bilan ma’lumot qo‘shishni 12-mavzuda o‘rganamiz. Hozir esa `guruhlar` jadvaliga uchta guruhni DB Browser’da qo‘lda kiritamiz:
 
@@ -1052,7 +1052,7 @@ Natija:
 
 Bu so‘rovni 12-mavzuda batafsil o‘rganamiz. Asosiysi: DB Browser’da qilingan va saqlangan o‘zgarish Python dasturida darhol ko‘rinadi.
 
-## 5.4. Yaxlitlikni sinash
+### 5.4. Yaxlitlikni sinash
 
 Cheklovlar haqiqatan ishlayotganini DB Browser’ning **Execute SQL** bo‘limida tekshiramiz. Mavjud bo‘lmagan 9-guruhga talaba qo‘shishga urinib ko‘ring:
 
@@ -1073,7 +1073,7 @@ Pastki oynada `FOREIGN KEY constraint failed` xabari chiqadi: baza mavjud bo‘l
 
 **Diqqat:** sinovlardan keyin **Write Changes** emas, **Revert Changes** tugmasini bosing yoki DB Browser’ni yopayotganda o‘zgarishlarni saqlamang. Aks holda baza band bo‘lib qolishi mumkin.
 
-## 5.5. Mustaqil topshiriqlar
+### 5.5. Mustaqil topshiriqlar
 
 **1-topshiriq.** `fanlar` jadvaliga DB Browser’da qo‘lda ikkita fan qo‘shing: biriga kredit yozing, ikkinchisiga yozmang. Ikkinchi fanning krediti nechaga teng bo‘ldi?
 
@@ -1085,7 +1085,7 @@ Pastki oynada `FOREIGN KEY constraint failed` xabari chiqadi: baza mavjud bo‘l
 
 **5-topshiriq.** `universitet` papkasini nusxalab, boshqa joyga qo‘ying va nusxadagi `universitet.db` ni DB Browser’da oching. Ma’lumotlar saqlanib qolganini tekshiring.
 
-## Yakuniy nazorat savollari
+### Yakuniy nazorat savollari
 
 1. Ma’lumotlar bazasi oddiy CSV fayldan nimasi bilan afzal?
 2. SQLite bazasi qayerda saqlanadi va uni boshqa kompyuterga qanday ko‘chirish mumkin?

@@ -9,7 +9,7 @@ notionId: "305bf1d8-d31f-80cb-948c-e21d9d80c599"
 updated: "2026-12-16T12:36:00.000Z"
 ---
 
-## Mundarija
+### Mundarija
 
 1. `const` a’zo funksiyalar. Getterni `const&` orqali chaqirib bo‘lmaydigan joy, va’da qavslardan keyin, `const` zanjiri, o‘zgarmas obyektlar, `const` va oddiy juftlik, `mutable`.
 2. `static` a’zolar. Global hisoblagich muammosi, sinfga tegishli maydon, uning xotiradagi joyi va umri, `inline static`, nusxalashda adashadigan hisoblagich, sinf o‘zgarmaslari, `this` siz funksiyalar.
@@ -22,15 +22,15 @@ updated: "2026-12-16T12:36:00.000Z"
 
 ---
 
-# 1-bob. `const` a’zo funksiyalar
+## 1-bob. `const` a’zo funksiyalar
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 3-darsning oxirida bitta noqulaylik ochiq qolgan edi: obyektni `const&` orqali olgan funksiya uning oddiy getterini ham chaqira olmaydi. Kompilyator funksiya obyektni o‘zgartirmasligini qayerdan bilishi kerak? Bu bobda shu savolga javob beramiz. A’zo funksiyani «o‘qish uchun» deb belgilash, bunday funksiyaning ichida nima mumkin va nima mumkin emasligi, `const` obyektlar, bir funksiyaning `const` va oddiy juftligi hamda `mutable` maydonlar ko‘rib chiqiladi.
 
 Bobdan keyin har bir a’zo funksiyaga qarab, u `const` bo‘lishi kerakmi yoki yo‘qmi, aniq ayta olishingiz kerak. Bu C++ dasturchisi har kuni beradigan savol.
 
-## 1.1. Getterni chaqirib bo‘lmaydigan joy
+### 1.1. Getterni chaqirib bo‘lmaydigan joy
 
 Talabalar ro‘yxatini chop etadigan funksiya yozyapmiz. Talaba katta obyekt (ismi satr), shuning uchun uni nusxalamaslik kerak. Funksiya talabani o‘zgartirmasligi ham kerak. 1-darsdan bilamizki, bu ikki talabni `const&` parametr bajaradi. Unda nima uchun quyidagi kod kompilyatsiya qilinmaydi?
 
@@ -74,7 +74,7 @@ Bu xabarni 3-darsning 7-bobida ko‘rgan edik. Endi uni oxirigacha tushunamiz. H
 
 Xabardagi «discards qualifiers» iborasi aynan shuni aytadi: chaqiruv `const` belgisini «tashlab yuborishi» kerak edi, kompilyator esa bunday qilmaydi.
 
-## 1.2. Va’da qavslardan keyin yoziladi
+### 1.2. Va’da qavslardan keyin yoziladi
 
 Funksiya obyektni o‘zgartirmasligini kompilyatorga qanday aytamiz? Parametrlar qavsidan keyin `const` so‘zi yoziladi:
 
@@ -142,7 +142,7 @@ int Talaba::kursi() const {           // ta’rif — const bu yerda ham bor
 
 Ta’rifda `const` yozilmasa, kompilyator buni boshqa funksiya deb hisoblaydi va «`int Talaba::kursi()` sinfda e’lon qilinmagan» deb xato beradi. Bu xatoni birinchi ko‘rganda talabalar ko‘pincha hayron bo‘ladi: «e’lon qilingan-ku!». Yo‘q, e’lon qilingani `const` li funksiya edi.
 
-## 1.3. Va’dani buzib bo‘lmaydi
+### 1.3. Va’dani buzib bo‘lmaydi
 
 Kimdir `const` deb belgilangan funksiyaning ichida maydonni o‘zgartirib qo‘ysa-chi? Masalan, «chop etilgan» degan belgini qo‘ymoqchi bo‘lsa:
 
@@ -182,7 +182,7 @@ main.cpp:8:9: error: increment of member ‘Talaba::sorovlar’ in read-only obj
 
 Hisoblagich misoli ataylab tanlandi, unga 1.7-bo‘limda qaytamiz.
 
-## 1.4. `const` funksiya kimni chaqira oladi?
+### 1.4. `const` funksiya kimni chaqira oladi?
 
 `const` funksiyaning ichidan boshqa a’zo funksiyani chaqirish kerak bo‘lsa-chi? Masalan, o‘rtacha bahoni hisoblaydigan funksiya yig‘indini hisoblaydigan yordamchi funksiyani chaqiradi:
 
@@ -235,7 +235,7 @@ Qoidalarni bitta jadvalda yig‘amiz:
 
 Oxirgi qatorga e’tibor bering. `const` faqat `this` ga tegishli, ya’ni funksiya chaqirilgan obyektga. Funksiyaga oddiy havola orqali boshqa obyekt berilsa, uni o‘zgartirish mumkin. Masalan, 3-dars loyihasidagi `yaxshiroqmi(Ishtirokchi& b)` funksiyasini `const` qilsak ham, `b` ochiq qoladi. Shuning uchun parametr ham `const Ishtirokchi&` bo‘lishi kerak.
 
-## 1.5. O‘zgarmas obyektlar
+### 1.5. O‘zgarmas obyektlar
 
 Obyektning o‘zini `const` deb e’lon qilsak, u bilan nima qilish mumkin? Masalan, dasturda o‘zgarmasligi kerak bo‘lgan sana bor: universitet tashkil topgan kun.
 
@@ -291,7 +291,7 @@ Amalda `const` obyektni o‘zingiz kamdan-kam e’lon qilasiz. Ko‘pincha `cons
 
 Xotirada nima bo‘ladi? Hech narsa. `const` obyekt oddiy obyektdan bitta bayt ham farq qilmaydi, `const` a’zo funksiya esa oddiy funksiya kabi bir xil mashina buyruqlariga aylanadi. Bu tekshiruv 2-darsdagi `private` kabi faqat kompilyatsiya vaqtida ishlaydi. Dastur ishga tushgach, `const` haqida hech qanday ma’lumot qolmaydi. Demak `const` dasturni sekinlashtirmaydi, lekin u xotiradagi ma’lumotni himoya qiladigan qulf ham emas. U dasturchilar orasidagi kelishuvni kompilyator tekshiradigan qilib qo‘yadi.
 
-## 1.6. Bir funksiya, ikki ko‘rinish
+### 1.6. Bir funksiya, ikki ko‘rinish
 
 3-darsning 7-bobida getter yopiq maydonga oddiy havola qaytarsa, inkapsulyatsiya buzilishini ko‘rgan edik. Lekin ba’zan elementni joyida o‘zgartirish chindan kerak bo‘ladi, masalan, baholar jurnalida bitta bahoni tuzatish. Bitta funksiya o‘zgaruvchan obyekt uchun yozishga, o‘zgarmas obyekt uchun esa faqat o‘qishga ruxsat bera oladimi?
 
@@ -342,7 +342,7 @@ Natija:
 
 Bu usul keyinroq qayta-qayta uchraydi. 7-bobda `[]` operatorini yozganda aynan shunday juftlik kerak bo‘ladi, standart kutubxonadagi konteynerlar ham shunday ishlaydi (10-dars).
 
-## 1.7. Hisoblagich `const` funksiyada: `mutable`
+### 1.7. Hisoblagich `const` funksiyada: `mutable`
 
 3-misolga qaytamiz. Getter necha marta chaqirilganini sanash obyektning «ma’noli» holatini o‘zgartiradimi? Talabaning ismi ham, kursi ham o‘zgarmaydi. Hisoblagich esa ichki statistika. Bunday maydon uchun C++ da istisno bor: `mutable` deb belgilangan maydonni `const` funksiya ichida ham o‘zgartirish mumkin.
 
@@ -393,11 +393,11 @@ Natija 3 ekaniga e’tibor bering: `t.ismi()` oxirgi satrda ham chaqirildi.
 
 `mutable` ni ishlatishdan oldin bitta savol bering: bu maydon o‘zgarsa, obyektdan foydalanuvchi buni sezadimi? Hisoblagich, ishlash vaqtini o‘lchash, oldin hisoblangan natijani eslab qolish — sezmaydi, `mutable` o‘rinli. Ism, ball, balans — sezadi. Bunday maydonni `mutable` qilish `const` va’dasini aldash bo‘ladi. Men talabalar ishida ba’zan butun sinf maydonlari `mutable` qilinganini ko‘raman, faqat kompilyator xato bermasin deb. Bunday kodda `const` so‘zi hech narsani kafolatlamaydi.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Parametrlar qavsidan keyin yozilgan `const` a’zo funksiya chaqirilgan obyektni o‘zgartirmasligini va’da qiladi. Uning ichida `this` o‘zgarmas obyektni ko‘rsatadi, shuning uchun maydonlarni o‘zgartirish va `const` bo‘lmagan a’zo funksiyalarni chaqirish kompilyatsiya xatosi. `const` obyektlarda va `const&` parametrlarda faqat `const` funksiyalarni chaqirish mumkin. Shuning uchun obyektni o‘zgartirmaydigan har bir funksiya sinf yozilayotgandayoq `const` qilinishi kerak, aks holda xato zanjir bo‘ylab tarqaladi. `const` imzoning qismi: bir nomli `const` va oddiy funksiyalar juftligi o‘zgarmas obyekt uchun o‘qishni, oddiy obyekt uchun yozishni beradi. `mutable` maydon `const` funksiyada ham o‘zgaradi va faqat foydalanuvchi sezmaydigan ichki ma’lumot uchun ishlatiladi. `const` faqat kompilyatsiya vaqtidagi tekshiruv, u dasturni sekinlashtirmaydi va xotirani himoya qilmaydi.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. 1-misoldagi xabarda «passing 'const Talaba' as 'this' argument» deyilgan. Bu yerda `this` qaysi obyekt va nima uchun u `const`?
 2. `const` a’zo funksiya ichida `this` ning turi qanday? Bu turdan qaysi cheklovlar kelib chiqadi?
@@ -406,7 +406,7 @@ Parametrlar qavsidan keyin yozilgan `const` a’zo funksiya chaqirilgan obyektni
 5. 6-misolda `baho` nomli ikki funksiyadan qaysi biri chaqirilishini kompilyator nimaga qarab hal qiladi? `const` versiya nima uchun havola emas, nusxa qaytaradi?
 6. Qaysi maydonni `mutable` qilish o‘rinli, qaysi birini qilish noto‘g‘ri? Har biriga bittadan misol keltiring.
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 1. 3-darsdagi `Hisob` sinfini oling (egasi, balans tiyinda). Barcha getterlarni `const` qiling va `void hisobotChiqarish(const Hisob& h)` funksiyasini yozing. `hisobotChiqarish` ichida `h.pulQoyish(100)` chaqirib ko‘ring va xabarni o‘qing.
 2. `Tortburchak` sinfini yozing: eni, bo‘yi; `yuza()`, `perimetr()`, `kvadratmi()` va `kattalashtir(double k)`. Qaysi funksiyalar `const` bo‘lishini o‘zingiz hal qiling. `const Tortburchak` obyekt yaratib, har bir funksiyani chaqirib tekshiring.
@@ -415,15 +415,15 @@ Parametrlar qavsidan keyin yozilgan `const` a’zo funksiya chaqirilgan obyektni
 5. `Doira` sinfida `yuza()` funksiyasi `const` bo‘lsin, lekin u natijani birinchi chaqiruvda hisoblab, `mutable` maydonda eslab qolsin. Radiusni o‘zgartiradigan funksiya eslab qolingan natijani bekor qilsin. Hisob necha marta haqiqatan bajarilganini chiqarib tekshiring.
 6. Quyidagi sinfdagi har bir funksiya `const` bo‘lishi kerakmi? Javobingizni asoslang va kod bilan tekshiring: `Navbat` (kutayotganlar soni, `qoshish()`, `chiqarish()`, `bosmi()`, `soni()`, `birinchisiniKorsat()`, `tozalash()`).
 
-# 2-bob. `static` a’zolar
+## 2-bob. `static` a’zolar
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Hozirgacha sinfning har bir maydoni har bir obyektda alohida edi: ikki talabaning ikki ismi, ikki hisobning ikki balansi. Lekin ba’zi ma’lumot bitta obyektga emas, butun sinfga tegishli bo‘ladi. Masalan, nechta hisob ochilgan, keyingi hisob qaysi raqamni oladi, bitta guruhda nechta talaba bo‘lishi mumkin. Bunday ma’lumot qayerda saqlanadi? Bu bobda sinfga tegishli maydonlar va funksiyalar, ularning xotiradagi joyi va umri, sinf o‘zgarmaslari hamda statik hisoblagich bilan bog‘liq keng tarqalgan xato ko‘rib chiqiladi.
 
 Bobdan keyin har bir ma’lumot uchun «bu obyektga tegishlimi yoki sinfga?» degan savolga javob berib, uni to‘g‘ri joyga qo‘ya olishingiz kerak.
 
-## 2.1. Nechta hisob ochildi?
+### 2.1. Nechta hisob ochildi?
 
 Bankda hozir nechta hisob ochiq ekanini bilmoqchimiz. 3-darsning 5-bobida xuddi shunday hisoblagich yozgan edik: `Bufer` obyektlari sonini global `ochiqBloklar` o‘zgaruvchisi sanardi. Bu yondashuvning qayeri yomon?
 
@@ -470,7 +470,7 @@ Haqiqatda uchta hisob ochiq, hisoblagich esa bittani ko‘rsatyapti. Global o‘
 
 Hisoblagichni oddiy maydon qilib, sinfning ichiga kiritsak-chi? Unda har bir hisobning o‘z hisoblagichi bo‘ladi va har biri faqat o‘zini sanaydi. Bizga esa sinf ichida turadigan, lekin bitta nusxada mavjud bo‘lgan o‘zgaruvchi kerak.
 
-## 2.2. Sinfga tegishli maydon
+### 2.2. Sinfga tegishli maydon
 
 Maydon oldiga `static` so‘zi yozilsa, u statik maydon bo‘ladi. Statik maydon sinfning a’zosi, unga `private` va `public` qoidalari ishlaydi, lekin u bitta obyektga emas, butun sinfga tegishli. Obyektlar nechta bo‘lishidan qat’i nazar (hatto birorta ham bo‘lmasa ham), u bitta nusxada mavjud.
 
@@ -519,7 +519,7 @@ Uchta yangi narsa bor. Birinchisi, sinf ichida `static int ochiq;` faqat e’lon
 
 Endi `ochiq` yopiq maydon. 1-misoldagi `hisobot()` funksiyasi uni o‘zgartira olmaydi, faqat konstruktor va destruktor o‘zgartiradi. Hisoblagichni buzish yo‘li yopildi.
 
-## 2.3. Statik maydon obyekt ichida emas
+### 2.3. Statik maydon obyekt ichida emas
 
 Statik maydon obyektning bir qismi bo‘lmasa, u qayerda turadi? Avval o‘lchab ko‘ramiz:
 
@@ -558,7 +558,7 @@ sizeof(Statikli) = 4
 
 Demak statik maydon aslida global o‘zgaruvchining o‘zi, faqat uning nomi sinf ichiga «yashirilgan» va unga murojaat sinf qoidalari bilan nazorat qilinadi.
 
-## 2.4. Ta’rifni unutsangiz
+### 2.4. Ta’rifni unutsangiz
 
 Talabalar statik maydonni sinf ichida e’lon qiladi va ta’rifni yozishni unutadi. Kompilyator nima deydi?
 
@@ -632,7 +632,7 @@ Natija:
 
 Ikkala usul ham to‘g‘ri. Qo‘llanmada ikkalasini ham uchratasiz: tashqaridagi ta’rif eski kitoblarda va kodlarda ko‘p, `inline static` esa zamonaviy kodda.
 
-## 2.5. Statik maydon qachon tug‘iladi va qachon o‘ladi?
+### 2.5. Statik maydon qachon tug‘iladi va qachon o‘ladi?
 
 3-darsning 4-bobida global obyekt `main` dan oldin yaratilib, undan keyin yo‘q qilinishini ko‘rgan edik. Statik maydon ham statik xotirada turadi. Uning umri ham shundaymi? Ba’zi qo‘llanmalarda «statik o‘zgaruvchi hech qachon yo‘q qilinmaydi» deb yoziladi. Tekshirib ko‘ramiz. Statik maydon sifatida destruktori xabar chiqaradigan obyektni olamiz:
 
@@ -679,7 +679,7 @@ main tugayapti
 
 Statik maydon `main` boshlanmasdan oldin yaratildi va `main` tugagandan keyin, lokal obyektdan keyin yo‘q qilindi. Ya’ni u yo‘q qilinadi, faqat dastur oxirida. Bu muhim: statik maydon resursga egalik qilsa (fayl, xotira), uni destruktor qaytaradi. «Hech qachon yo‘q qilinmaydi» degan gap noto‘g‘ri.
 
-## 2.6. Nusxalanganda hisoblagich adashadi
+### 2.6. Nusxalanganda hisoblagich adashadi
 
 2-misoldagi hisoblagich to‘g‘ri ishlayaptimi? Uchta obyekt yaratdik, u uchtani ko‘rsatdi. Endi hisobni funksiyaga qiymat bo‘yicha uzatib ko‘ramiz:
 
@@ -735,7 +735,7 @@ Hisob(const Hisob& asl) : egasi_(asl.egasi_) { ochiq++; }
 
 Bu qo‘shilsa, natija `2`, `1`, `2` bo‘ladi (amaliy topshiriqda tekshirasiz). Bundan bitta qoida chiqadi: konstruktorda statik hisoblagichni o‘zgartirsangiz, sinfning barcha konstruktorlarini ko‘rib chiqing. Bunday xatolar qiyin topiladi, chunki dastur qulamaydi, shunchaki noto‘g‘ri son chiqaradi. Hisobotdagi noto‘g‘ri son esa ba’zan qulashdan ham yomonroq.
 
-## 2.7. Sinf o‘zgarmaslari
+### 2.7. Sinf o‘zgarmaslari
 
 Olimpiadada masalalar soni 5 ta. 3-dars loyihasida bu son global `const int MASALALAR = 5;` edi. U `Ishtirokchi` sinfiga tegishli ma’lumot, demak sinf ichida turgani ma’qul. Sinf ichida o‘zgarmasni qanday e’lon qilamiz va uni massiv o‘lchami sifatida ishlata olamizmi?
 
@@ -782,7 +782,7 @@ Internetda ba’zan «`static const` sekinroq, massiv o‘lchami bo‘la olmaydi
 
 Nega oddiy `const` maydon emas, `static const`? Oddiy `const int MASALALAR = 5;` maydoni har bir obyektda alohida 4 bayt egallardi, qiymati esa hammasida bir xil. Sinfga tegishli o‘zgarmas sinfga tegishli bo‘lishi kerak.
 
-## 2.8. `this` siz funksiyalar
+### 2.8. `this` siz funksiyalar
 
 Statik maydonni o‘qish uchun obyekt yaratish kerakmi? 2-misolda `Hisob::ochiqlarSoni()` obyektsiz chaqirildi. Bunday funksiyaning ichida qaysi obyekt bilan ishlanadi?
 
@@ -870,11 +870,11 @@ Natija:
 
 Statik funksiyani obyekt orqali ham chaqirish mumkin: `a.raqamTogrimi(1002)`. Bunday yozuv ishlaydi, lekin chalg‘itadi: o‘qigan odam funksiya `a` bilan ishlaydi deb o‘ylaydi. Statik a’zolarga `Sinf::` orqali murojaat qiling.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 `static` deb e’lon qilingan maydon bitta obyektga emas, butun sinfga tegishli va bitta nusxada mavjud. U obyekt ichida emas, statik xotirada turadi, shuning uchun obyekt hajmiga kirmaydi. Sinf ichidagi `static int x;` faqat e’lon. Ta’rif sinfdan tashqarida `int Sinf::x = 0;` shaklida yoziladi, aks holda bog‘lovchi «undefined reference» xatosini beradi. C++17 dan `inline static` bilan sinf ichida ta’riflash mumkin. Statik maydon `main` dan oldin yaratiladi va undan keyin yo‘q qilinadi. Hisoblagichni konstruktorda oshirsangiz, nusxa konstruktorini ham unutmang. `static const` butun son va `static constexpr` sinf ichida qiymat oladi va kompilyatsiya vaqtidagi o‘zgarmas hisoblanadi. Statik a’zo funksiyada `this` yo‘q, u faqat statik a’zolar bilan ishlaydi va `Sinf::funksiya()` shaklida chaqiriladi.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. 1-misoldagi global hisoblagich bilan statik maydonning farqi nimada? Ikkalasi ham xotiraning qaysi sohasida turadi?
 2. Sinf ichidagi `static int ochiq;` va sinfdan tashqaridagi `int Hisob::ochiq = 0;` satrlarining har biri nima qiladi? Ikkinchisi unutilsa, xatoni kim beradi va nima uchun aynan u?
@@ -883,7 +883,7 @@ Statik funksiyani obyekt orqali ham chaqirish mumkin: `a.raqamTogrimi(1002)`. Bu
 5. `static const int`, `static constexpr double` va oddiy `const int` maydonning farqi nimada? Qaysi biri har bir obyektda joy egallaydi?
 6. Statik a’zo funksiya nima uchun oddiy maydonga murojaat qila olmaydi va `const` bo‘la olmaydi?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 1. 7-misolga nusxa konstruktorini qo‘shing va natija `2`, `1`, `2` bo‘lishini tekshiring. So‘ng `korish` parametrini `const Hisob&` ga almashtiring. Nusxa konstruktori endi necha marta chaqiriladi?
 2. `Talaba` sinfiga ikkita statik hisoblagich qo‘shing: hozir tirik talabalar soni va dastur boshidan beri jami yaratilgan talabalar soni. Bloklar ichida talabalar yaratib, ikkala sonni kuzating.
@@ -892,15 +892,15 @@ Statik funksiyani obyekt orqali ham chaqirish mumkin: `a.raqamTogrimi(1002)`. Bu
 5. `Avtomobil` sinfini yozing: modeli, davlat raqami va ijarada ekanligi. Ijaradagi avtomobillar sonini statik maydon sanasin; `ijaragaBerish()` va `qaytarish()` uni to‘g‘ri o‘zgartirsin (bir mashinani ikki marta ijaraga berib bo‘lmasin). Statik `ijaradagilar()` funksiyasini yozing.
 6. 10-misoldagi `Hisob` ni nusxalashni `= delete` bilan taqiqlang. `Hisob b = a;` qanday xato beradi? Nusxalash taqiqlangan bo‘lsa, 2.6-bo‘limdagi hisoblagich muammosi qoladimi?
 
-# 3-bob. `friend` va inkapsulyatsiya chegarasi
+## 3-bob. `friend` va inkapsulyatsiya chegarasi
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 2-darsdan beri qoida oddiy edi: yopiq maydonlarni faqat sinfning a’zo funksiyalari ko‘radi. Lekin ba’zi amallar bitta sinfga tegishli emas. Ikki xil sinf obyekti bilan baravar ishlaydigan funksiya qaysi sinfning a’zosi bo‘lishi kerak? Bu bobda shunday holatlar uchun C++ beradigan vosita, do‘st funksiya va do‘st sinf bilan tanishamiz. Do‘stlikni kim beradi, u qaysi tomonga ishlaydi va inkapsulyatsiyani buzadimi yoki yo‘q — shu savollarga javob beramiz.
 
 Bobdan keyin `friend` qachon o‘rinli, qachon esa oddiy ochiq interfeys yetarli ekanini ajrata olishingiz kerak. Bu bilim 6-bobda chiqarish operatorini yozganda bevosita kerak bo‘ladi.
 
-## 3.1. Bu funksiya kimniki?
+### 3.1. Bu funksiya kimniki?
 
 Yugurish musobaqasi dasturida ikki sinf bor: `Masofa` (ichida metrlarda) va `Vaqt` (ichida soniyalarda). Ikkalasining ham ichki tasviri yopiq. Endi o‘rtacha tezlikni km/soatda hisoblaydigan funksiya kerak. U `Masofa` ning a’zosi bo‘lsinmi yoki `Vaqt` ning? Ikkalasi ham bir xil darajada asosli, demak hech biri emas. Oddiy funksiya yozamiz:
 
@@ -944,7 +944,7 @@ main.cpp:20:36: error: ‘int Vaqt::soniya_’ is private within this context
 
 Kutilgan natija: `tezlik` hech qaysi sinfning a’zosi emas, shuning uchun yopiq maydonlarni ko‘ra olmaydi. Ikki yo‘l bor. Birinchisi, ikkala sinfga ochiq getter qo‘shish. Lekin ba’zan sinf muallifi ichki tasvirni umuman ko‘rsatmoqchi emas. Masalan, `Vaqt` ichida soniyalar saqlanishini hech kim bilmasligi kerak, ertaga u millisoniyalarga o‘tishi mumkin. Ikkinchi yo‘l — shu bitta funksiyaga yopiq maydonlarni ko‘rishga ruxsat berish.
 
-## 3.2. Do‘st funksiya
+### 3.2. Do‘st funksiya
 
 Sinf ichida `friend` so‘zi bilan funksiya e’lon qilinsa, u funksiya sinfning do‘sti bo‘ladi: sinfning a’zosi bo‘lmasa ham, uning yopiq va himoyalangan a’zolarini ko‘ra oladi.
 
@@ -995,7 +995,7 @@ Har ikkala sinf `tezlik` ni o‘z do‘sti deb e’lon qildi, shuning uchun funk
 
 Bir nechta narsaga e’tibor bering. `tezlik` a’zo funksiya emas: u `tezlik(m, v)` deb chaqiriladi, `m.tezlik(v)` deb emas, unda `this` ham yo‘q. Ta’rifda `Masofa::` yozilmaydi. `friend` e’loni `public` yoki `private` bo‘limda turishi farq qilmaydi: bu e’lon a’zo emas, murojaat darajasi unga ta’sir qilmaydi. Odatda uni sinfning boshiga yoki ochiq qismiga, ko‘zga ko‘rinadigan joyga yozishadi.
 
-## 3.3. Do‘stlikni kim beradi?
+### 3.3. Do‘stlikni kim beradi?
 
 Agar istalgan funksiya o‘zini sinfning do‘sti deb e’lon qila olsa, `private` ning ma’nosi qolmasdi. Do‘stlikni kim beradi va uni tashqaridan olish mumkinmi?
 
@@ -1003,7 +1003,7 @@ Do‘stlikni faqat sinfning o‘zi beradi, ya’ni `friend` e’loni faqat sinfn
 
 Shu nuqtai nazardan `tezlik` funksiyasi `Masofa` va `Vaqt` interfeysining bir qismi, faqat sinf tashqarisida yozilgan. Agar ertaga `Vaqt` millisoniyalarga o‘tsa, o‘zgartirish kerak bo‘ladigan funksiyalar ro‘yxati aniq: `Vaqt` ning a’zo funksiyalari va uning do‘stlari. Boshqa hech qanday kod bu o‘zgarishdan ta’sirlanmaydi.
 
-## 3.4. Do‘st sinf
+### 3.4. Do‘st sinf
 
 Ba’zan bitta funksiya emas, butun sinf boshqa sinfning ichini ko‘rishi kerak bo‘ladi. Bankda auditor hisoblarning barcha ichki yozuvlarini tekshiradi, lekin oddiy mijozlar bu yozuvlarni ko‘rmasligi kerak. Auditorning har bir funksiyasini alohida do‘st qilib e’lon qilish noqulay. Shuning uchun butun sinfni do‘st qilish mumkin:
 
@@ -1116,7 +1116,7 @@ main.cpp:16:18: error: ‘int Auditor::tekshiruvlar_’ is private within this c
 
 Xato faqat bitta joyda: `Hisob` ichidan `Auditor` ning yopiq maydoniga murojaatda. `Auditor::tekshirish` ichidagi `h.tiyin_` esa muammosiz kompilyatsiya qilindi. Bu misolda yana bir texnik narsa bor: `Auditor::tekshirish` ning tanasi `Hisob` sinfidan keyin yozildi, chunki `h.tiyin_` ga murojaat qilish uchun kompilyator `Hisob` ning to‘liq tuzilishini bilishi kerak. Oldindan e’lon (`class Hisob;`) faqat nomni beradi.
 
-## 3.5. Do‘st invariantni buza oladimi?
+### 3.5. Do‘st invariantni buza oladimi?
 
 Do‘st funksiya yopiq maydonga yozishi ham mumkinmi yoki faqat o‘qiydimi? Agar yoza olsa, sinf invarianti uchun javobgarlik kimda?
 
@@ -1161,7 +1161,7 @@ Do‘st funksiya yopiq maydonga xuddi a’zo funksiya kabi yoza oladi va invaria
 
 Xotirada esa hech narsa o‘zgarmaydi. `private` va `const` kabi `friend` ham faqat kompilyatsiya vaqtidagi tekshiruv. Dastur ishga tushganda do‘st funksiya oddiy funksiyadan farq qilmaydi, obyekt ham bir bayt kattalashmaydi.
 
-## 3.6. Qachon do‘st kerak emas
+### 3.6. Qachon do‘st kerak emas
 
 Talabalar `friend` ni bilib olgach, ba’zan uni hamma joyda ishlatishni boshlaydi: getter yozish o‘rniga funksiyani do‘st qilib qo‘yishadi. Har safar do‘st e’lon qilishdan oldin o‘zingizga savol bering: sinfning ochiq interfeysi bu ish uchun yetarli emasmi?
 
@@ -1210,11 +1210,11 @@ Natija bir xil, lekin endi `tezlik` sinflarning ichki tuzilishiga bog‘liq emas
 
 Oddiy amaliy qoida: avval ochiq interfeys bilan yozishga harakat qiling. Do‘st faqat ikki holatda kerak bo‘ladi: amal ikki sinfning ichki tuzilishiga chindan bog‘liq bo‘lsa va uni ochiq interfeysga chiqarish noo‘rin bo‘lsa, yoki amalni a’zo funksiya sifatida yozib bo‘lmasa. Ikkinchi holat juda tez-tez uchraydi, 4 va 6-boblarda ko‘ramiz: `2 + kasr` va `std::cout &lt;&lt; kasr` ifodalarida chap tomonda bizning sinfimiz yo‘q, shuning uchun operatorni a’zo qilib bo‘lmaydi.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 `friend` e’loni sinf a’zosi bo‘lmagan funksiyaga yoki boshqa sinfga sinfning yopiq a’zolarini ko‘rish huquqini beradi. Do‘stlikni faqat sinfning o‘zi beradi, tashqaridan uni olib bo‘lmaydi. U bir tomonlama, zanjir bo‘ylab o‘tmaydi va merosga o‘tmaydi. Do‘st funksiya a’zo emas: unda `this` yo‘q, u oddiy funksiya kabi chaqiriladi, `friend` e’lonining sinfning qaysi bo‘limida turgani ahamiyatsiz. Ikki sinfga tegishli funksiya uchun ulardan birini oldindan e’lon qilish kerak bo‘ladi. Do‘st funksiya yopiq maydonlarni o‘zgartira oladi, shuning uchun u sinf interfeysining bir qismi va invariantni saqlash mas’uliyati unda ham bor. Ochiq interfeys yetarli bo‘lsa, do‘st kerak emas. Bu tekshiruv ham faqat kompilyatsiya vaqtida ishlaydi.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. 1-misoldagi `tezlik` funksiyasini nima uchun `Masofa` yoki `Vaqt` ning a’zosi qilish noqulay?
 2. 2-misolda `class Vaqt;` satri nima uchun kerak? U olib tashlansa, qaysi satrda xato chiqadi?
@@ -1223,7 +1223,7 @@ Oddiy amaliy qoida: avval ochiq interfeys bilan yozishga harakat qiling. Do‘st
 5. 5-misoldagi xato uchun kim javobgar: `Hisob` ning muallifimi yoki `tuzatish` ning? Javobingizni inkapsulyatsiya chegarasi tushunchasi bilan izohlang.
 6. Qaysi hollarda do‘st funksiya o‘rniga ochiq getterlar bilan ishlash yaxshiroq? Do‘stsiz ishlab bo‘lmaydigan holatga misol keltiring.
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 1. 1-misolni ikki xil yo‘l bilan tuzating: do‘st funksiya bilan va getterlar bilan. So‘ng `Vaqt` ning ichki tasvirini millisoniyaga o‘zgartiring (`long long millisoniya_`). Har bir yechimda nechta funksiyani o‘zgartirishga to‘g‘ri keldi?
 2. `Talaba` (ism, baholar massivi) va `Fan` (nomi, kredit) sinflarini yozing. Ikkalasining yopiq ma’lumotlarini ishlatadigan `void transkript(const Talaba&, const Fan[], int n)` funksiyasini do‘st qilib yozing.
@@ -1232,15 +1232,15 @@ Oddiy amaliy qoida: avval ochiq interfeys bilan yozishga harakat qiling. Do‘st
 5. 5-misoldagi `tuzatish` ni invariantni saqlaydigan qilib qayta yozing: balans manfiy bo‘lib qolsa, tuzatish rad etilsin va `false` qaytarilsin.
 6. `Matritsa2x2` va `Vektor2` sinflarini yozing (elementlar yopiq). Matritsani vektorga ko‘paytiradigan `Vektor2 kopaytirish(const Matritsa2x2&, const Vektor2&)` funksiyasini ikkala sinfning do‘sti qilib yozing va natijani tekshiring.
 
-# 4-bob. Operatorlarni qayta yuklash
+## 4-bob. Operatorlarni qayta yuklash
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 `int` larni `a + b * c` deb yozamiz va bu formula maktab matematikasi kabi o‘qiladi. O‘zimiz yozgan sinf obyektlari bilan esa hozircha faqat `a.qoshish(b.kopaytirish(c))` deb yozish mumkin. O‘z sinfimiz uchun ham `+` va `*` ni ishlatsa bo‘ladimi? Bu bobda operatorlarni qayta yuklash bilan tanishamiz: operator aslida maxsus nomli funksiya ekanini ko‘ramiz, uni a’zo yoki tashqi funksiya sifatida qachon yozish kerakligini, qaysi qoidalarni o‘zgartirib bo‘lmasligini va bir operandli operatorlarni o‘rganamiz. Butun bob davomida misol sifatida oddiy kasrlar sinfi `Kasr` ishlatiladi.
 
 Bobdan keyin o‘z sinfingiz uchun arifmetik operatorlarni to‘g‘ri imzo bilan yozib, `2 + k` kabi ifodalar nima uchun ishlamasligi mumkinligini tushuntira olishingiz kerak.
 
-## 4.1. Formula funksiyalar zanjiriga aylanganda
+### 4.1. Formula funksiyalar zanjiriga aylanganda
 
 `Kasr` sinfini yozamiz: surat va maxraj yopiq, konstruktor maxraj nol emasligini tekshiradi va kasrni qisqartiradi. Qo‘shish va ko‘paytirish uchun a’zo funksiyalar bor. Bitta oddiy formulani hisoblaymiz: (1/2 + 1/3) · 3/5.
 
@@ -1315,7 +1315,7 @@ Sinf to‘g‘ri ishlayapti: 5/6 · 3/5 = 1/2, 6/(−8) esa −3/4 ko‘rinishig
 
 Yana bir narsaga e’tibor bering. Konstruktor `explicit` emas va parametrlari sukut bo‘yicha qiymatga ega. Demak `Kasr k = 2;` yozuvi 2/1 kasrini yaratadi (3-darsning 2-bobidagi yashirin o‘girish). Bu bu yerda ataylab qilingan: butun son haqiqatan ham kasrning xususiy holi. Bu xususiyat 4.5-bo‘limda kerak bo‘ladi.
 
-## 4.2. `operator+` — maxsus nomli funksiya
+### 4.2. `operator+` — maxsus nomli funksiya
 
 Kompilyator `a + b` ni ko‘rganda, `a` va `b` `Kasr` bo‘lsa, nima qiladi? U `operator+` nomli funksiyani qidiradi. Bunday funksiyani o‘zimiz yozishimiz mumkin. Nomida faqat `operator` so‘zi va belgi bor, qolgani oddiy funksiya:
 
@@ -1392,7 +1392,7 @@ Ikkinchi qatorga ham qarang: `a + b * c` da avval ko‘paytirish bajarildi (3/15
 
 Xotirada `a + b` ham, `a.operator+(b)` ham aynan bir xil funksiya chaqiruviga aylanadi. Operator yozuvi faqat dasturchi uchun qulaylik. Ish vaqtida u hech qanday qo‘shimcha xarajat bermaydi.
 
-## 4.3. O‘zgartirib bo‘lmaydigan qoidalar
+### 4.3. O‘zgartirib bo‘lmaydigan qoidalar
 
 Operator funksiya bo‘lsa, istalgan belgini yangi operatorga aylantirsa bo‘ladimi? Masalan, darajaga ko‘tarish uchun `**`? Yoki `int` larni qo‘shishni o‘zgartirib qo‘ysa-chi?
 
@@ -1426,7 +1426,7 @@ main.cpp:1:5: error: ‘int operator+(int, int)’ must have an argument of clas
 
 Kompilyator talab qilmaydigan, lekin undan kam bo‘lmagan muhim qoida ham bor: operator kutilgan ma’noni saqlashi kerak. `operator+` ichida ayirish yozsangiz, kompilyator indamaydi, lekin kodni o‘qigan har bir odam adashadi. `&amp;&amp;` va `||` ni qayta yuklamang ham: o‘rnatilgan versiyasi ikkinchi operandni kerak bo‘lmasa hisoblamaydi, qayta yuklangani esa doim ikkalasini hisoblaydi.
 
-## 4.4. `const` esdan chiqsa
+### 4.4. `const` esdan chiqsa
 
 2-misolda operatorlar `const` edi. Ko‘p qo‘llanmalarda va talabalar kodida `Kasr operator+(const Kasr& b)` ni oxirida `const` siz uchratasiz. Kod ishlaydi-ku, nima farqi bor?
 
@@ -1466,7 +1466,7 @@ main.cpp:19:24: error: passing ‘const Kasr’ as ‘this’ argument discards 
 
 1-bobdagi xato aynan shu yerda qaytdi. `yarim + yarim` bu `yarim.operator+(yarim)`, `yarim` esa o‘zgarmas, `operator+` esa obyektni o‘zgartirmaslikka va’da bermagan. `const&` parametrli `ikkiBaravar` ichida ham xuddi shunday. `a + b` hech qachon `a` ni o‘zgartirmasligi kerak, demak bunday operator har doim `const` bo‘ladi. Parametr ham `const Kasr&`: o‘ng operand ham o‘zgarmaydi, nusxalanmaydi ham.
 
-## 4.5. `k + 2` ishlaydi, `2 + k` esa yo‘q
+### 4.5. `k + 2` ishlaydi, `2 + k` esa yo‘q
 
 Konstruktor `int` dan `Kasr` yasay olishini 4.1-bo‘limda eslatgan edik. Demak `k + 2` va `2 + k` ikkalasi ham ishlashi kerakdek. Tekshiramiz:
 
@@ -1558,7 +1558,7 @@ Qachon a’zo, qachon tashqi? Amaliy qoida:
 | `=`, `[]`                            | Faqat a’zo      | Til shuni talab qiladi (7-bob)                               |
 | `&lt;&lt;`, `&gt;&gt;`               | Faqat tashqi    | Chap operand `std::ostream` (6-bob)                          |
 
-## 4.6. Avval `+=`, keyin `+`
+### 4.6. Avval `+=`, keyin `+`
 
 `k += x` ham kerak bo‘ladi, `k = k + x` deb yozish noqulay. Lekin `+` va `+=` da bir xil formulani ikki marta yozish takrorlanish va xato manbai. Qaysi biri ikkinchisi orqali yozilishi kerak?
 
@@ -1663,7 +1663,7 @@ Bu yondashuvning afzalliklari bor. Formula bitta joyda yozilgan. `+` do‘stlikk
 
 `+=` nima uchun `Kasr&` qaytaradi? `int` lar uchun `(a += b) += c` va `x = (a += b)` yozish mumkin, o‘z sinfimiz ham shunday ishlashi kerak. 3-darsning 6-bobidagi zanjirli chaqiruvni eslang: `*this` ni havola orqali qaytarish keyingi amal aynan shu obyekt ustida bajarilishini ta’minlaydi.
 
-## 4.7. Bir operandli operatorlar: `-k` va `++k`
+### 4.7. Bir operandli operatorlar: `-k` va `++k`
 
 Unar minus va inkrement bitta operandga ega. Ular a’zo funksiya sifatida yozilsa, parametri umuman bo‘lmaydi: yagona operand `this`. Lekin `++k` va `k++` ikkalasi ham `operator++`. Kompilyator ularni qanday farqlaydi?
 
@@ -1752,7 +1752,7 @@ main.cpp:15:6: error: no ‘operator++(int)’ declared for postfix ‘++’ [-f
 
 «Postfiks `++` uchun `operator++(int)` e’lon qilinmagan». Kompilyator prefiks va postfiksni chalkashtirib yubormaydi, faqat yetishmayotgan funksiyani so‘raydi.
 
-## 4.8. Kasr juda katta bo‘lsa
+### 4.8. Kasr juda katta bo‘lsa
 
 Kasrning surati va maxraji `long long`. Ko‘p qo‘llanmalarda ular `int` bo‘ladi va bu ko‘pincha sezilmaydi. Qachon seziladi? Ko‘paytirishda surat va maxraj tez o‘sadi. Bir xil formulani `int` va `long long` bilan hisoblab ko‘ramiz:
 
@@ -1803,11 +1803,11 @@ Xotirada nima bo‘ldi? `int` 32 bit. Protsessor ko‘paytmaning faqat pastki 32
 
 Kiberxavfsizlik yo‘nalishi talabalari uchun bu ahamiyatli: butun son to‘lib ketishi (CWE-190) xalqaro zaifliklar ro‘yxatining doimiy a’zosi. Hisoblangan o‘lcham to‘lib ketib kichik songa aylansa, dastur kerakligidan kichik xotira ajratadi, keyin unga ko‘proq yozadi. `long long` chegarani 9·10¹⁸ gacha suradi, lekin muammoni butunlay yo‘qotmaydi. Shuning uchun keyingi boblarda kasrlarni taqqoslashda ham ko‘paytmalar hajmini yodda tutamiz.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Operatorni qayta yuklash — `operator+` kabi maxsus nomli funksiya yozish. Kompilyator `a + b` ni a’zo funksiya bo‘lsa `a.operator+(b)` ga, tashqi funksiya bo‘lsa `operator+(a, b)` ga aylantiradi. Faqat mavjud operatorlarni qayta yuklash mumkin. Ustuvorlik va operandlar soni o‘zgarmaydi, kamida bitta operand foydalanuvchi turida bo‘ladi, `::`, `.`, `.*`, `?:`, `sizeof`, `typeid` qayta yuklanmaydi. Operandlarni o‘zgartirmaydigan operator `const` bo‘ladi, aks holda o‘zgarmas obyektlarda ishlamaydi. A’zo operatorda chap operand o‘girilmaydi, shuning uchun simmetrik operatorlar (`+`, `*`, `==`) tashqi funksiya sifatida yoziladi. Odatda avval a’zo `+=` yoziladi va u `*this` ni havola orqali qaytaradi, keyin tashqi `+` uni nusxa ustida chaqiradi. Unar operatorlar a’zo funksiya bo‘lib parametrsiz yoziladi. Postfiks `++`/`--` ishlatilmaydigan `int` parametri bilan farqlanadi va eski qiymatning nusxasini qaytaradi. Sonli maydonlarning to‘lib ketishi jim xato bo‘lib, kompilyator uni ogohlantirmaydi.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. `a * b` ifodasini kompilyator qanday funksiya chaqiruviga aylantiradi: (a) `operator*` a’zo bo‘lsa; (b) tashqi bo‘lsa?
 2. Nima uchun `operator**` yozib bo‘lmaydi? `int operator+(int, int)` nima uchun taqiqlangan?
@@ -1816,7 +1816,7 @@ Operatorni qayta yuklash — `operator+` kabi maxsus nomli funksiya yozish. Komp
 5. Nima uchun `+=` `Kasr&` ni, `+` esa `Kasr` ni qaytaradi? Teskarisi qilinsa nima bo‘lardi?
 6. Prefiks va postfiks `++` ning imzolari qanday farq qiladi? Nima uchun postfiks shakl qimmatroq?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 1. 7-misoldagi `Kasr` ga `-=`, `/=` va ular orqali tashqi `-` va `/` operatorlarini qo‘shing. Nolga bo‘lishda `std::invalid_argument` chiqsin. 1/2 − 1/3 : 2/5 ni hisoblang va natijani qo‘lda tekshiring.
 2. `Vektor2` sinfini yozing (x, y — `double`): `+`, `-`, unar `-`, songa ko‘paytirish (`v * 2` va `2 * v` ikkalasi ham ishlasin), `+=`. Qaysi operatorlar a’zo, qaysilari tashqi bo‘lganini izohda yozing.
@@ -1825,15 +1825,15 @@ Operatorni qayta yuklash — `operator+` kabi maxsus nomli funksiya yozish. Komp
 5. `Pul` sinfi tiyinlarda `long long` saqlasin. `+`, `-`, `+=`, `-=` va songa ko‘paytirishni yozing. Ikki `Pul` ni bir-biriga ko‘paytirish ma’noga egami? Bunday operatorni yozasizmi?
 6. 10-misolda `KichikKasr(46341, 1)` va `KichikKasr(46340, 1)` ni o‘ziga ko‘paytiring. Natijalarni `2147483647` bilan solishtirib tushuntiring. `KattaKasr` uchun qaysi son ko‘paytmada to‘lib ketishni boshlaydi?
 
-# 5-bob. Taqqoslash operatorlari
+## 5-bob. Taqqoslash operatorlari
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ikki kasr qachon teng? 1/2 va 2/4 tengmi? Ikki sanadan qaysi biri oldin? Bu savollarga `int` uchun javob tayyor, o‘z sinfimiz uchun esa javobni o‘zimiz yozishimiz kerak. Bu bobda `==`, `!=`, `&lt;`, `&gt;`, `&lt;=`, `&gt;=` operatorlarini yozamiz, oltitasini ikkita asosiy operator orqali ifodalaymiz, sanalarni taqqoslashdagi keng tarqalgan xatoni ko‘ramiz va taqqoslash operatorlari bir-biriga mos bo‘lishi nimani anglatishini tushunamiz. Oxirida o‘z sinfimiz obyektlarini `&lt;` yordamida saralaymiz.
 
 Bobdan keyin taqqoslash operatorlarini to‘g‘ri imzo bilan yozib, ularning natijalari bir-biriga zid emasligini tekshira olishingiz kerak.
 
-## 5.1. 1/2 va 2/4 tengmi?
+### 5.1. 1/2 va 2/4 tengmi?
 
 Matematikada albatta teng. Dasturda-chi? Eng sodda yo‘l — maydonlarni birma-bir solishtirish. Ikki sinfni yonma-yon qo‘yamiz: biri kasrni qisqartirmaydi, ikkinchisi qisqartiradi.
 
@@ -1908,7 +1908,7 @@ Bu darsning muhim kuzatuvlaridan biri. Operatorning to‘g‘riligi ko‘pincha 
 
 `std::boolalpha` — `bool` qiymatlarni `1`/`0` emas, `true`/`false` ko‘rinishida chiqarish uchun.
 
-## 5.2. Olti operator, ikkita formula
+### 5.2. Olti operator, ikkita formula
 
 Taqqoslash operatorlari oltita. Har birini alohida formula bilan yozish kerakmi?
 
@@ -2009,7 +2009,7 @@ Qolgan to‘rttasini `==` va `&lt;` orqali yozish faqat yozuvni qisqartirish uch
 
 C++20 da `&lt;=&gt;` («kosmik kema») operatori paydo bo‘ldi, u oltitasini bittada yozishga imkon beradi. Bu kursda C++17 ishlatiladi, shuning uchun uni faqat eslatib o‘tamiz.
 
-## 5.3. 1-fevral 15-yanvardan oldinmi?
+### 5.3. 1-fevral 15-yanvardan oldinmi?
 
 Sanalarni taqqoslash eng ko‘p uchraydigan vazifalardan biri, va unda talabalar deyarli har yili bir xil xatoga yo‘l qo‘yadi. Quyidagi `&lt;` ga qarang. U to‘g‘riga o‘xshaydi:
 
@@ -2069,7 +2069,7 @@ To‘g‘ri yondashuv lug‘atdagi so‘zlar tartibi kabi ishlaydi: avval eng mu
 
 Xatoni qanday sezish mumkin edi? Natijada ko‘rinib turibdi: `a &lt; b` va `b &lt; a` bir vaqtda rost bo‘lishi mumkin emas. Har qanday `&lt;` ni yozgach, shu oddiy sinovni o‘tkazing.
 
-## 5.4. Teng emas, lekin hech biri kichik ham emas
+### 5.4. Teng emas, lekin hech biri kichik ham emas
 
 Tekislikdagi nuqtalar uchun `==` ni koordinatalar bo‘yicha, `&lt;` ni esa koordinata boshidan masofa bo‘yicha yozdik. Har biri o‘zicha mantiqli. Birgalikda-chi?
 
@@ -2121,7 +2121,7 @@ Qoida: `!(a &lt; b) &amp;&amp; !(b &lt; a)` va `a == b` bir xil javob berishi ke
 
 Ba’zi sinflar uchun tabiiy tartib umuman yo‘q. Ikki rangdan qaysi biri «kichik»? Ikki talabadan-chi? Bunday sinflarga `==` yetarli, `&lt;` ni zo‘rlab o‘ylab topish shart emas.
 
-## 5.5. O‘z sinfimizni saralash
+### 5.5. O‘z sinfimizni saralash
 
 Taqqoslash operatorlari bo‘lsa, Dasturlash 1 da sonlar uchun yozgan saralash algoritmini o‘z sinfimiz obyektlari uchun ishlata olamizmi?
 
@@ -2191,11 +2191,11 @@ Bu safar `operator&lt;` getterlar orqali emas, do‘st funksiya sifatida yozildi
 
 9-darsda shu saralash funksiyasi istalgan tur uchun bitta qilib yoziladi (shablonlar), 11-darsda esa standart kutubxonadagi `std::sort` ishlatiladi. Ikkalasi ham elementlardan faqat `&lt;` ni talab qiladi. Bugun yozgan operatoringiz o‘shanda ham ishlaydi.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Taqqoslash operatorlari tashqi funksiyalar sifatida yoziladi, `bool` qaytaradi va ikkala parametrni `const&` orqali oladi. Odatda faqat `==` va `&lt;` formulasi yoziladi, qolgan to‘rttasi ular orqali ifodalanadi. Shunda ular hech qachon bir-biriga zid javob bermaydi. Sinf invarianti (kasr qisqargan, maxraj musbat) taqqoslash formulalarini soddalashtiradi va to‘g‘riligini ta’minlaydi. Ko‘p maydonli obyektlar leksikografik tartibda taqqoslanadi: muhimroq maydon teng bo‘lgandagina keyingisiga o‘tiladi. Maydonlarni `||` bilan mustaqil taqqoslash xato. `&lt;` va `==` bir-biriga mos bo‘lishi kerak: `!(a &lt; b) &amp;&amp; !(b &lt; a)` faqat `a == b` bo‘lganda rost. Tabiiy tartib bo‘lmasa, `&lt;` yozilmaydi. `operator&lt;` bo‘lsa, o‘z sinfimiz obyektlarini odatiy saralash algoritmlari bilan saralash mumkin.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. 1-misolda bir xil matnli ikki `operator==` har xil natija berdi. Nima uchun? Bunda konstruktorning roli qanday?
 2. `a/b &lt; c/d` ni `a·d &lt; c·b` ga almashtirish qaysi shartda to‘g‘ri? `Kasr` sinfi bu shartni qanday kafolatlaydi?
@@ -2204,7 +2204,7 @@ Taqqoslash operatorlari tashqi funksiyalar sifatida yoziladi, `bool` qaytaradi v
 5. 4-misoldagi `Nuqta` uchun «mos kelmaydigan» taqqoslash nimani anglatadi? Uni qanday ikki usulda tuzatish mumkin?
 6. 5-misoldagi saralash funksiyasi `Sana` haqida qaysi bitta narsani bilishi kerak? `operator&lt;` noto‘g‘ri yozilsa (3-misoldagidek), saralash natijasi qanday bo‘ladi?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 1. 2-misoldagi `Kasr` ga 4-bobdagi arifmetik operatorlarni qo‘shing va 1/2, 1/3, 1/4, ... 1/10 kasrlarining yig‘indisi 2 dan kichik ekanini `&lt;` yordamida tekshiring.
 2. `Vaqt` sinfi (soat, daqiqa) uchun oltita taqqoslash operatorini yozing. Ikki vaqtning har bir juftligi uchun «`&lt;`, `==`, `&gt;` dan aynan bittasi rost» shartini barcha 24·60 ta vaqtdan tasodifiy olingan 1000 juftlikda tekshiradigan sinov yozing.
@@ -2213,15 +2213,15 @@ Taqqoslash operatorlari tashqi funksiyalar sifatida yoziladi, `bool` qaytaradi v
 5. 4-misoldagi `Nuqta` ning `&lt;` operatorini `==` ga mos qilib qayta yozing va masofa bo‘yicha taqqoslashni `yaqinroqmi` nomli funksiyaga chiqaring. 5 ta nuqtani ikkala mezon bo‘yicha alohida saralang.
 6. `Kasr` ning `operator&lt;` ida `a.surati() * b.maxraji()` ko‘paytmasi qaysi qiymatlarda `long long` chegarasidan chiqadi? Ikkita shunday kasr toping va taqqoslash natijasi noto‘g‘ri chiqishini dastur bilan ko‘rsating.
 
-# 6-bob. Chiqarish va kiritish operatorlari
+## 6-bob. Chiqarish va kiritish operatorlari
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Kasrlarni qo‘shish va taqqoslashni o‘rgandik, lekin natijani ekranga chiqarish uchun hali ham alohida `chiqarish()` funksiyasini chaqiramiz. `std::cout &lt;&lt; k` deb yozish uchun nima kerak? Bu bobda `&lt;&lt;` operatori nima uchun sinf a’zosi bo‘la olmasligini, uning to‘g‘ri imzosini, oqimni havola orqali qaytarish nima berishini va operator ichida nimalarni yozmaslik kerakligini ko‘ramiz. Keyin teskari amal, `&gt;&gt;` bilan kasrni klaviaturadan o‘qiymiz va noto‘g‘ri kiritishni to‘g‘ri qayta ishlaymiz.
 
 Bobdan keyin istalgan sinfingiz uchun `&lt;&lt;` va `&gt;&gt;` ni yozib, ularni `int` kabi zanjirda ishlata olishingiz kerak.
 
-## 6.1. `chiqarish()` nimasi bilan yomon?
+### 6.1. `chiqarish()` nimasi bilan yomon?
 
 Kasrni gap ichida chiqarish kerak: «Natija: 5/6 (taxminan 0.833333)». `chiqarish()` bilan bu uchta alohida satr bo‘ladi. `std::cout` zanjiriga qo‘shib ko‘ramiz:
 
@@ -2260,7 +2260,7 @@ Kompilyator `&lt;&lt;` ning chap tomonida `std::ostream` ni (xabardagi `std::bas
 
 `chiqarish()` ning yana bir kamchiligi bor: u qattiq `std::cout` ga bog‘langan. Kasrni xatolar oqimi `std::cerr` ga yoki faylga yozish kerak bo‘lsa, yangi funksiya yozishga to‘g‘ri keladi.
 
-## 6.2. A’zo qilib ko‘ramiz
+### 6.2. A’zo qilib ko‘ramiz
 
 4-bobda binar operatorni a’zo funksiya sifatida yozdik. `&lt;&lt;` ni ham `Kasr` ning a’zosi qilsak bo‘ladimi?
 
@@ -2300,7 +2300,7 @@ Kompilyatsiya qilindi va ishladi, lekin `k &lt;&lt; std::cout` yozuvi teskari. A
 
 Xulosa: `&lt;&lt;` faqat tashqi funksiya bo‘la oladi. 4-bobdagi `2 + k` bilan bir xil vaziyat, faqat bu yerda boshqa yo‘l umuman yo‘q.
 
-## 6.3. To‘g‘ri shakl
+### 6.3. To‘g‘ri shakl
 
 Tashqi `operator&lt;&lt;` ikki parametr oladi: chapda oqim, o‘ngda bizning obyekt. U nimani qaytarishi kerak?
 
@@ -2356,7 +2356,7 @@ Natijada uchinchi satr ko‘rinmayapti, chunki `std::cerr` boshqa oqim. Terminal
 
 `Kasr` surat va maxrajni getter orqali bermaydi, shuning uchun operator do‘st qilib e’lon qilindi. Agar sinfda getterlar bo‘lsa, `friend` kerak emas (3-bob, 3.6). Ko‘p kitoblarda «`&lt;&lt;` doim `friend` bo‘ladi» deb yoziladi. Bu noaniq. U doim tashqi funksiya bo‘ladi, do‘stlik esa faqat yopiq maydonlar kerak bo‘lsa kerak.
 
-## 6.4. Nima uchun oqimni qaytaramiz?
+### 6.4. Nima uchun oqimni qaytaramiz?
 
 `operator&lt;&lt;` `void` qaytarsa ham bitta kasrni chiqarardi. Unda nima yo‘qoladi?
 
@@ -2402,7 +2402,7 @@ main.cpp:19:34: error: invalid operands of types ‘void’ and ‘const char [2
 
 «`void` va `const char [2]` turidagi operandlar binar `operator&lt;&lt;` uchun yaroqsiz». Bu aynan `(void) &lt;&lt; "\n"`: chap tomonda qiymat yo‘q. Oqimni havola orqali qaytarish zanjirni davom ettiradi. 3-darsdagi zanjirli chaqiruv (`*this` ni havola orqali qaytarish) va 4-bobdagi `+=` bilan bir xil g‘oya, faqat bu yerda qaytariladigan obyekt bizniki emas, oqimniki.
 
-## 6.5. Operator ichida `std::endl` yozmang
+### 6.5. Operator ichida `std::endl` yozmang
 
 Talabalar ko‘pincha `operator&lt;&lt;` ichiga chiroyli bo‘lsin deb sarlavha, yangi satr yoki `std::endl` qo‘shishadi. Kasrni ro‘yxatda, jadvalda, qavs ichida chiqarmoqchi bo‘lsak nima bo‘ladi?
 
@@ -2442,7 +2442,7 @@ Natija:
 
 Operator kasrni qanday kontekstda chiqarishini bilmaydi va bilmasligi kerak. Satr qayerda tugashi, oldida qanday so‘z turishi — buni chaqiruvchi hal qiladi. `int` uchun `std::cout &lt;&lt; 5` faqat `5` ni chiqaradi, yangi satr qo‘shmaydi. O‘z sinfingizning operatori ham xuddi shunday tutsin: faqat obyektning o‘zini, ortiqcha belgilarsiz.
 
-## 6.6. Kasrni klaviaturadan o‘qish
+### 6.6. Kasrni klaviaturadan o‘qish
 
 `&gt;&gt;` ni xuddi shu sxema bo‘yicha yozamiz: tashqi funksiya, chapda `std::istream&`, o‘ngda obyekt, qaytariladigan qiymat — oqim. Farqi bitta: obyekt o‘zgaradi, shuning uchun u `const` emas. Lekin foydalanuvchi «3/4» o‘rniga «abc» yoki «5/0» kiritsa-chi?
 
@@ -2531,11 +2531,11 @@ Bir nechta tafsilot. `oqim &gt;&gt; s &gt;&gt; chiziq &gt;&gt; m` bo‘shliqlarn
 
 «Kasr kiriting:» so‘rovi operatorning ichida emas, `main` da yozilganiga e’tibor bering. Ba’zi qo‘llanmalarda `operator&gt;&gt;` ichida `std::cout &lt;&lt; "x ni kiriting"` yoziladi. Bu xato: `&gt;&gt;` fayldan yoki boshqa oqimdan o‘qiganda ham ekranga so‘rov chiqaradi. 6.5-bo‘limdagi qoida bu yerda ham ishlaydi: operator faqat o‘z ishini qiladi, muloqotni esa chaqiruvchi boshqaradi.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 `&lt;&lt;` va `&gt;&gt;` operatorlarining chap operandi oqim, shuning uchun ular faqat tashqi funksiya bo‘la oladi. Chiqarish operatorining imzosi `std::ostream& operator&lt;&lt;(std::ostream&, const T&)`, kiritishniki `std::istream& operator&gt;&gt;(std::istream&, T&)`. Oqim havola orqali olinadi va havola orqali qaytariladi, shu tufayli zanjir ishlaydi: `void` qaytaruvchi operator bilan `std::cout &lt;&lt; a &lt;&lt; "\n"` kompilyatsiya qilinmaydi. Funksiya ichida `std::cout` emas, parametr sifatida kelgan oqim ishlatiladi, shunda operator istalgan oqim bilan ishlaydi. `friend` faqat yopiq maydonlarga murojaat kerak bo‘lsa yoziladi. Chiqarish operatori faqat obyektning o‘zini chiqaradi, yangi satr va bezaklarni chaqiruvchi qo‘shadi. Kiritish operatori avval vaqtinchalik o‘zgaruvchilarga o‘qiydi va tekshiradi, xato bo‘lsa obyektga tegmasdan `setstate(std::ios::failbit)` bilan oqimni xato holatiga o‘tkazadi. So‘rovlar operator ichida emas, uni chaqiruvchi kodda yoziladi.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. Nima uchun `operator&lt;&lt;` ni `Kasr` ning a’zosi qilib, `std::cout &lt;&lt; k` ko‘rinishida ishlatib bo‘lmaydi?
 2. `std::ostream& operator&lt;&lt;(std::ostream& oqim, const Kasr& k)` imzosidagi uchta `&` belgisining har biri nima uchun kerak?
@@ -2544,7 +2544,7 @@ Bir nechta tafsilot. `oqim &gt;&gt; s &gt;&gt; chiziq &gt;&gt; m` bo‘shliqlarn
 5. 5-misoldagi operator qanday noqulaylik tug‘dirdi? Shunday operator bilan kasrlar jadvalini chiqarishga harakat qilsangiz nima bo‘ladi?
 6. 6-misoldagi `operator&gt;&gt;` xato kiritishda `k` ni nima uchun o‘zgartirmaydi? `std::cin.clear()` va `std::cin.ignore(...)` qatorlari olib tashlansa nima bo‘ladi?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 1. 4-bobdagi `Vektor2` sinfiga `&lt;&lt;` ni qo‘shing: `(1.5, -2)` ko‘rinishida chiqarsin. Getterlar bilan va `friend` bilan, ikki usulda yozing.
 2. 5-bobdagi `Sana` uchun `&lt;&lt;` va `&gt;&gt;` yozing. Kiritish formati «15.01.2026». Oy 1..12, kun o‘sha oy uchun to‘g‘ri bo‘lmasa, kiritish rad etilsin va sana o‘zgarmasin. Kabisa yilini ham hisobga oling.
@@ -2553,15 +2553,15 @@ Bir nechta tafsilot. `oqim &gt;&gt; s &gt;&gt; chiziq &gt;&gt; m` bo‘shliqlarn
 5. `Talaba` sinfiga (ism, guruh, o‘rtacha baho) `&lt;&lt;` ni yozing. So‘ng 5 talabadan iborat massivni ustunlari tekis jadval shaklida chiqaring. Jadval chizig‘i va sarlavha operatorning ichida emas, `main` da bo‘lsin.
 6. Ba’zi qo‘llanmalardagi kabi `operator&gt;&gt;` ning ichida `std::cout &lt;&lt; "surat: "` so‘rovini yozing. Kasrlarni fayldan yoki `echo "1/2 3/4" | ./dastur` bilan o‘qib, natijani ko‘ring. Nima uchun bu yomon g‘oya?
 
-# 7-bob. O‘zlashtirish operatori va uchlik qoidasi
+## 7-bob. O‘zlashtirish operatori va uchlik qoidasi
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 3-darsning 5-bobida `Bufer` sinfi uchun chuqur nusxa konstruktorini yozdik, lekin `b = a;` baribir dasturni qulatdi. O‘shanda «uchlik qoidasi»ning uchinchi a’zosi, o‘zlashtirish operatori keyinga qoldirilgan edi. Endi uni yozish uchun barcha bilim bor. Bu bobda nusxa konstruktori va o‘zlashtirish qachon chaqirilishini aniq ajratamiz, chuqur nusxali `operator=` ni yozamiz, `a = a` holatini tekshiramiz va xavfsiz amallar tartibini ko‘ramiz. Bob oxirida `Bufer` ga `[]` operatorini qo‘shib, 1-bobdagi `const` juftligiga qaytamiz.
 
 Bobdan keyin resursga egalik qiladigan sinf uchun uchala maxsus funksiyani (destruktor, nusxa konstruktori, `operator=`) to‘g‘ri yoza olishingiz yoki nusxalashni ongli ravishda taqiqlay olishingiz kerak.
 
-## 7.1. Ikki xil «=» belgisi
+### 7.1. Ikki xil «=» belgisi
 
 `Bufer b = a;` va `b = a;` ikkalasida ham «=» bor. Ikkalasi bir xil ishmi? 3-darsda ulardan biri nusxa konstruktori ekanini ko‘rgan edik. Har bir holatda qaysi funksiya chaqirilishini aniq ko‘rish uchun sinfga xabar chiqaradigan nusxa konstruktori va `operator=` qo‘shamiz:
 
@@ -2622,7 +2622,7 @@ Qoida oddiy: yangi obyekt paydo bo‘layotgan bo‘lsa, nusxa konstruktori ishla
 
 Bu farq aynan nusxalash qiyin bo‘lgan joyda muhim. Nusxa konstruktori bo‘sh joyni to‘ldiradi. O‘zlashtirish esa avval obyektda nima bor edi, shuni hisobga olishi kerak. Agar obyekt xotiraga egalik qilsa, eski xotira bilan nima qilish kerak?
 
-## 7.2. Chuqur nusxali `operator=`
+### 7.2. Chuqur nusxali `operator=`
 
 3-darsdagi `Bufer` ni olamiz: konstruktor `new int[n]` qiladi, destruktor `delete[]`, nusxa konstruktori esa chuqur nusxa oladi. `b = a;` to‘g‘ri ishlashi uchun `operator=` nima qilishi kerak? `b` ning eski massivi kerak emas, uni qaytarish kerak. `a` ning ma’lumotlari esa yangi, `b` ga tegishli massivga ko‘chirilishi kerak.
 
@@ -2713,7 +2713,7 @@ Imzoni ko‘rib chiqamiz. `Bufer& operator=(const Bufer& boshqa)`:
 - Qaytarish turi `Bufer&`, qaytariladigan qiymat `*this`. Shu tufayli `d = c = a;` ishladi. O‘zlashtirish o‘ngdan chapga guruhlanadi, `c = a` ning natijasi (`c` ning o‘zi) `d` ga beriladi. `int` lar bilan ham xuddi shunday.
 - Funksiya `const` emas, uning vazifasi aynan obyektni o‘zgartirish.
 
-## 7.3. `a = a` va amallar tartibi
+### 7.3. `a = a` va amallar tartibi
 
 2-misoldagi oxirgi o‘zlashtirish `a = a` g‘alati ko‘rinadi. Kim ham shunday yozadi? To‘g‘ridan-to‘g‘ri hech kim. Lekin `royxat[i] = royxat[j];` da `i` va `j` teng bo‘lib qolishi, yoki ikki havola bitta obyektni ko‘rsatishi oddiy holat. Ko‘p qo‘llanmalardagi kabi amallar tartibini teskari qilsak nima bo‘ladi: avval eski xotirani bo‘shatib, keyin yangisini olsak?
 
@@ -2789,7 +2789,7 @@ Ikkinchisi, 2-misoldagi tartib: avval yangi xotira, nusxa, keyin eskisini bo‘s
 
 Ko‘pincha ikkalasini birga ishlatishadi: tekshiruv keraksiz ishni tejaydi, tartib esa xavfsizlikni ta’minlaydi.
 
-## 7.4. Uchlik qoidasi to‘liq
+### 7.4. Uchlik qoidasi to‘liq
 
 Endi 3-darsda boshlangan qoidani yakunlash mumkin. Resursga egalik qiladigan sinf uchun uchta funksiya bir-biri bilan bog‘liq:
 
@@ -2836,7 +2836,7 @@ Eng yaxshi holat esa uchalasini umuman yozmaslik. 3-darsdagi `Ishtirokchi` kabi,
 
 C++11 dan boshlab nusxalashdan tashqari ko‘chirish (move) amallari ham paydo bo‘ldi va qoida «beshlik qoidasi»ga kengaydi. Bu kurs doirasida ko‘chirish o‘rganilmaydi. Ularni yozmasangiz, nusxalash ishlatiladi va dastur to‘g‘ri ishlaydi.
 
-## 7.5. `[]` operatori
+### 7.5. `[]` operatori
 
 `Bufer` ning elementlariga hozircha `qoyish(i, x)` va `olish(i)` orqali murojaat qilamiz. Massiv kabi `b[i] = x` deb yozish mumkinmi? Va `const Bufer&` orqali kelgan buferda `b[i] = x` taqiqlanishi uchun nima qilish kerak?
 
@@ -2916,11 +2916,11 @@ Xato: indeks chegaradan tashqarida
 
 Tekshiruvning narxi bor: har bir murojaatda bitta taqqoslash. Ko‘pincha bu sezilmaydi. Standart kutubxonada ikkala variant ham mavjud: `std::vector` ning `[]` operatori tekshirmaydi, `at()` funksiyasi esa tekshiradi (10-dars).
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Yangi obyekt boshqasidan yaratilganda nusxa konstruktori, mavjud obyektga boshqasi berilganda esa `operator=` chaqiriladi; «=» belgisi borligi muhim emas. `operator=` faqat a’zo funksiya, uning imzosi `T& operator=(const T&)` va u `*this` ni qaytaradi, shuning uchun `a = b = c` ishlaydi. Resursga egalik qiladigan sinfda u eski resursni qaytarib, yangi nusxa oladi. Xavfsiz tartib: avval yangi xotira va nusxa, keyin eskisini bo‘shatish. Bu tartib `a = a` ni ham, `new` muvaffaqiyatsizligini ham to‘g‘ri ko‘taradi. Teskari tartibda o‘ziga o‘zlashtirish ma’lumotni jimgina yo‘qotadi. Uchlik qoidasi: destruktor, nusxa konstruktori va `operator=` dan birini yozsangiz, qolganlarini ham yozing yoki `= delete` bilan taqiqlang. Eng yaxshisi esa resursni bitta sinfga topshirib, qolgan sinflarda uchalasini umuman yozmaslik. `[]` operatori ham faqat a’zo; `const` va oddiy juftligi o‘zgarmas obyekt uchun o‘qishni, oddiy obyekt uchun yozishni beradi va indeksni tekshirish imkonini beradi.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. 1-misoldagi to‘rtta holatning har birida qaysi funksiya chaqirildi? Qoidani bir gap bilan ayting.
 2. `operator=` nusxa konstruktoridan qaysi jihati bilan qiyinroq? U qo‘shimcha nimani hisobga olishi kerak?
@@ -2929,7 +2929,7 @@ Yangi obyekt boshqasidan yaratilganda nusxa konstruktori, mavjud obyektga boshqa
 5. «Avval yangi, keyin eskisini bo‘shatish» tartibi qaysi ikki muammoni hal qiladi?
 6. Uchlik qoidasini ayting. «Nol qoidasi» nima va nima uchun u ko‘pincha eng yaxshi yechim?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 1. 3-misolga `if (this == &boshqa)` tekshiruvini qo‘shing va natijani solishtiring. Keyin tekshiruvni olib tashlab, 2-misoldagi tartibga o‘ting. Ikkala usulda ham `a = xuddiShu` to‘g‘ri ishlashini ko‘rsating.
 2. 3-darsdagi `Jurnal` (dinamik massivda satrlar, kengayadi) sinfiga `operator=` yozing. `j1 = j2` dan keyin `j2` ga yozuv qo‘shilsa, `j1` o‘zgarmasligini tekshiring. Sig‘imlari har xil jurnallar bilan sinang.
@@ -2938,15 +2938,15 @@ Yangi obyekt boshqasidan yaratilganda nusxa konstruktori, mavjud obyektga boshqa
 5. `Matritsa` sinfi qatorlar va ustunlar sonini hamda `Bufer` ni saqlasin. `m(i, j)` o‘rniga `m.element(i, j)` funksiyasining `const` va oddiy juftligini yozing, chegaradan chiqishda `std::out_of_range` chiqsin.
 6. 2-misoldagi `operator=` da `new int[boshqa.hajm]` ni `new int[-1]` deb ataylab buzing (yoki juda katta son bering) va `try/catch` bilan ushlang. Xatodan keyin `b` eski qiymatlarini saqlaganini ko‘rsating. 3-misoldagi tartibda xuddi shu tajriba nima beradi?
 
-# 8-bob. Kompleks loyiha: olimpiada reestri — to‘liq interfeys
+## 8-bob. Kompleks loyiha: olimpiada reestri — to‘liq interfeys
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 3-darsda olimpiada reestri obyekt umrini to‘liq boshqaradigan bo‘ldi: ishtirokchi faqat konstruktor orqali paydo bo‘ladi, reestr xotirasini o‘zi oladi va qaytaradi. Lekin 3-darsning oxirida uchta zaif joy qolgan edi: reestrni boshqa reestrga o‘zlashtirsa dastur qulaydi, getterlarni `const&` orqali kelgan obyektda chaqirib bo‘lmaydi, ishtirokchilarni solishtirish va chop etish uchun maxsus funksiyalar kerak. Shu darsning barcha vositalari bilan bu bo‘shliqlarni yopish mumkinmi? Bu bobda loyihani qayta ko‘rib chiqamiz va har bir o‘zgarish qaysi bobga tayanishini kuzatamiz.
 
 Loyihani o‘qiyotganda har bir a’zo funksiyaga qarab ikki savol bering: u obyektni o‘zgartiradimi (`const` kerakmi?) va u bitta obyektga tegishlimi yoki butun sinfga (`static` kerakmi?).
 
-## 8.1. Vazifa
+### 8.1. Vazifa
 
 2–3-darslardagi barcha talablar saqlanadi: ro‘yxatga olish, musobaqa holatlari, 0..100 ball, jarima, reyting, sig‘imi cheklanmagan reestr, `main` da birorta ham `delete` yo‘q. Yangi talablar:
 
@@ -2956,7 +2956,7 @@ Loyihani o‘qiyotganda har bir a’zo funksiyaga qarab ikki savol bering: u oby
 4. Reestrdagi ishtirokchiga o‘rni bo‘yicha `r[i]` deb murojaat qilish mumkin bo‘lsin, noto‘g‘ri o‘rin xato bersin.
 5. Dastur xotirada nechta `Ishtirokchi` obyekti borligini istalgan paytda ayta olsin. Dastur oxirida bu son nol bo‘lishi kerak: bu xotira oqmaganini tekshirish usuli.
 
-## 8.2. 3-dars yechimidan nimalar o‘zgaradi
+### 8.2. 3-dars yechimidan nimalar o‘zgaradi
 
 | 3-dars yechimi                                 | Muammo                                      | 4-dars yechimi                                                                             |
 | ---------------------------------------------- | ------------------------------------------- | ------------------------------------------------------------------------------------------ |
@@ -2969,7 +2969,7 @@ Loyihani o‘qiyotganda har bir a’zo funksiyaga qarab ikki savol bering: u oby
 | `zaxira = r;` — qulash                         | Uchlik qoidasining uchinchi a’zosi yo‘q     | Chuqur nusxali, xavfsiz tartibli `Reestr::operator=` (7-bob)                               |
 | O‘rin bo‘yicha murojaat yo‘q                   | —                                           | Chegarasi tekshiriladigan `operator[]` juftligi (7.5)                                      |
 
-## 8.3. Dastur
+### 8.3. Dastur
 
 **1-misol. Olimpiada reestri — to‘liq interfeys**
 
@@ -3407,7 +3407,7 @@ Xotirada Ishtirokchi obyektlari: 8
 Reestrlar yopilgandan keyin: 0
 ```
 
-## 8.4. Natijada nimalar ko‘rinadi
+### 8.4. Natijada nimalar ko‘rinadi
 
 Boshlanishi 3-darsdagidek: oltita qo‘shish urinishidan ikkitasi rad etildi, 900 ball qabul qilinmadi. Farqlar keyin boshlanadi.
 
@@ -3429,7 +3429,7 @@ Oxirgi uch satr. Reestrlar yaratilish tartibiga teskari tartibda yopildi va oxir
 
 `Ishtirokchi` ga ham `operator=` yozilganiga e’tibor bering, garchi loyihada u ishlatilmasa ham. Sababi uchlik qoidasi: hisoblagich uchun nusxa konstruktori va destruktor yozildi, demak o‘zlashtirish ham ko‘rib chiqilishi kerak edi. Bu yerda hech qanday resurs yo‘q, shuning uchun `operator=` faqat maydonlarni ko‘chiradi va hisoblagichga tegmaydi: o‘zlashtirishda yangi obyekt paydo bo‘lmaydi.
 
-## 8.5. `const` endi ishlaydi
+### 8.5. `const` endi ishlaydi
 
 `const Reestr&` orqali olingan reestrda kimdir ball qo‘ymoqchi bo‘lsa-chi? 3-darsda bunday kafolatni berib bo‘lmas edi, chunki `const` havola bilan umuman ishlab bo‘lmasdi. Tekshiramiz:
 
@@ -3479,7 +3479,7 @@ main.cpp:25:20: error: passing ‘const Ishtirokchi’ as ‘this’ argument di
 
 Shuni ham aytish kerak: `const` faqat sinfning o‘z interfeysi orqali kafolatlanadi. Agar `Reestr` ning `const` funksiyasi oddiy `Ishtirokchi*` qaytarganida, kafolat buzilardi. Shuning uchun `topish` va `operator[]` ning `const` versiyalari `const` ko‘rsatkich va havola qaytaradi.
 
-## 8.6. Keyingi mavzuga ko‘prik
+### 8.6. Keyingi mavzuga ko‘prik
 
 Loyiha endi C++ sinfining deyarli barcha asosiy vositalarini ishlatadi. Lekin dastur kattalashsa, yangi muammo paydo bo‘ladi. Olimpiadada faqat ishtirokchilar emas, hakamlar va tashkilotchilar ham bor. Ularning hammasida ism, id va `&lt;&lt;` bilan chop etish bor, lekin har birining o‘z qo‘shimcha ma’lumoti va qoidalari ham bor. Umumiy qismni uch marta yozish kerakmi?
 
@@ -3491,7 +3491,7 @@ Loyiha endi C++ sinfining deyarli barcha asosiy vositalarini ishlatadi. Lekin da
 | Ko‘rsatkichlar massivini qo‘lda kengaytirish                                           | 10-dars: `std::vector`                                       |
 | O‘zimiz yozgan saralash                                                                | 11-dars: `std::sort` va taqqoslash mezoni                    |
 
-## 8.7. Mustaqil kompleks topshiriqlar
+### 8.7. Mustaqil kompleks topshiriqlar
 
 **1-topshiriq.** `Reestr` ga `==` operatorini qo‘shing: ikki reestr bir xil id li ishtirokchilardan iborat bo‘lsa (tartibidan qat’i nazar) teng. `zaxira = r;` dan keyin `zaxira == r`, ball qo‘yilgandan keyin ham teng bo‘lib qolishini tekshiring. Bu to‘g‘rimi? Agar «teng» degani ballar ham teng bo‘lishi kerak bo‘lsa, `==` qanday o‘zgaradi?
 
@@ -3505,7 +3505,7 @@ Loyiha endi C++ sinfining deyarli barcha asosiy vositalarini ishlatadi. Lekin da
 
 **6-topshiriq.** `Hakam` sinfini yozing (id, ism, toifasi), unga `&lt;&lt;` va `==` qo‘shing. Har bir hakam bir nechta ishtirokchini tekshiradi: `Hakam` da ishtirokchilar id lari dinamik massivda saqlansin, uchlik qoidasi bajarilsin. `Ishtirokchi` va `Hakam` da qaysi kod takrorlanganini yozib chiqing — 5-darsda shu ro‘yxat bilan ishlaymiz.
 
-## 8.8. Yakuniy nazorat savollari
+### 8.8. Yakuniy nazorat savollari
 
 1. `Ishtirokchi` ning qaysi funksiyalari `const`, qaysilari yo‘q? Har bir guruhdan ikkitadan misol keltirib, sababini ayting.
 2. `tirik` hisoblagichi nima uchun `static`? Nusxa konstruktori yozilmaganida natijadagi «8» va «0» qanday bo‘lardi?
@@ -3514,6 +3514,6 @@ Loyiha endi C++ sinfining deyarli barcha asosiy vositalarini ishlatadi. Lekin da
 5. `Reestr::operator=` qanday qadamlardan iborat? `zaxira = zaxira;` nima uchun xavfsiz?
 6. `topish` va `operator[]` nima uchun ikki versiyada yozildi? `golibniElonQilish` funksiyasida qaysi versiyalar chaqirildi?
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Loyiha 4-darsning barcha mavzularini birlashtirdi. O‘qiydigan funksiyalar `const` bo‘ldi va reestrni faqat o‘qiydigan funksiyalar uni `const&` orqali oladi; `topish` va `operator[]` ning `const` juftligi bu kafolatni ichki obyektlarga ham uzaytiradi. Masalalar soni va maksimal ball sinf o‘zgarmaslari bo‘ldi, statik hisoblagich esa xotirada nechta ishtirokchi borligini ko‘rsatib, oqish yo‘qligini isbotladi. Ishtirokchi do‘st `operator&lt;&lt;` bilan istalgan oqimga chiqariladi, `==` id bo‘yicha solishtiradi, reyting esa `==` ga zid kelmasligi uchun nomli funksiya bilan tuziladi. `Reestr` uchlik qoidasini to‘liq bajaradi: nusxa konstruktori, `operator=` va destruktor umumiy yopiq yordamchilardan foydalanadi, `operator=` esa avval nusxa olib, keyin eskisini qaytaradi, shuning uchun o‘ziga o‘zlashtirish ham xavfsiz. Keyingi mavzuda turli xil shaxslarning umumiy qismini bitta bazaviy sinfga chiqarishni o‘rganamiz.

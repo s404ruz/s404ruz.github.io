@@ -9,7 +9,7 @@ notionId: "305bf1d8-d31f-8042-b006-d2f34df49dcf"
 updated: "2026-12-16T12:36:00.000Z"
 ---
 
-## Mundarija
+### Mundarija
 
 1. Nima uchun merosxo‘rlik kerak. Ikki sinfdagi takroriy kod, umumiy qismni bazaviy sinfga ajratish, hosila obyekt ichida nima bor, talaba shaxs kutilgan joyga sig‘adi, teskarisi va kesib olish, bazaviy sinfga nima tushadi.
 2. `protected` va meros qilingan a’zolarga murojaat. Maydon bor, lekin ko‘rinmaydi, `protected` ning vazifasi va narxi, `private` maydon va `protected` funksiya, `protected` ning chegarasi.
@@ -19,15 +19,15 @@ updated: "2026-12-16T12:36:00.000Z"
 6. Merosxo‘rlikni qachon qo‘llash va qachon qo‘llamaslik. «Is-a» sinovining ikki yarmi, kompozitsiya, kvadrat va to‘rtburchak, stek va ro‘yxat, qaror qabul qilish tartibi.
 7. Kompleks loyiha: bank hisoblari. Jamg‘arma va kredit hisoblari, himoyalangan balans, mijoz va uning hisoblari, loyihadagi teshik va keyingi mavzuga ko‘prik.
 
-# 1-bob. Nima uchun merosxo‘rlik kerak
+## 1-bob. Nima uchun merosxo‘rlik kerak
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Universitet tizimida talabalar ham, o‘qituvchilar ham bor. Ikkalasida id, ism va telefon bor, ikkalasini ham bir xil chop etamiz. Shu qismni ikki sinfda alohida yozish kerakmi? Bu bobda takrorlangan kodning narxini ko‘ramiz va umumiy qismni bitta sinfga ajratib, qolgan sinflarni undan «meros qilib» yaratamiz. Hosila obyekt ichida nima borligi, hosila obyektni bazaviy sinf kutgan joyga berish mumkinligi va teskarisi nima uchun mumkin emasligi ko‘rib chiqiladi.
 
 Bobdan keyin ikki sinfga qarab, ularning umumiy qismi nima, uni ajratish kerakmi va qaysi sinf qaysinisidan hosila bo‘lishi kerakligini ayta olishingiz kerak.
 
-## 1.1. Ikki sinf, bir xil qatorlar
+### 1.1. Ikki sinf, bir xil qatorlar
 
 Quyidagi ikki sinfni 2–4-darslarda o‘rgangan vositalar bilan yozdik. Ularga diqqat bilan qarang.
 
@@ -97,7 +97,7 @@ Takrorlangan kodning narxi uni yozayotganda emas, keyinroq to‘lanadi. Ertaga d
 
 Muammo faqat qatorlar sonida emas. Kodda «talaba ham, o‘qituvchi ham shaxs» degan haqiqat hech qayerda yozilmagan. Bu bilim faqat dasturchining boshida. Kompilyator uchun `Talaba` va `Oqituvchi` bir-biriga hech qanday aloqasi yo‘q ikki tur.
 
-## 1.2. Umumiy qismni ajratamiz
+### 1.2. Umumiy qismni ajratamiz
 
 Umumiy qismni alohida `Shaxs` sinfiga yig‘amiz. `Talaba` esa «`Shaxs` ning hammasi va yana kurs» bo‘ladi. C++ da buni sinf nomidan keyin ikki nuqta bilan yozamiz:
 
@@ -169,7 +169,7 @@ Ikki nuqtadan keyingi `public` so‘zi meros turi. Hozircha har doim `public` yo
 
 Bu misolda konstruktor o‘rniga `tanishtir()` funksiyasi ishlatilganini sezgandirsiz. 3-darsdan bilamizki, bu yaxshi uslub emas: obyekt bir lahza ismsiz yashaydi. Hosila sinfda bazaviy sinf konstruktorini qanday chaqirish 4-bobning mavzusi. Undan oldin merosxo‘rlikning o‘zini tushunib olaylik, shuning uchun hozircha soddaroq yo‘l tanladik.
 
-## 1.3. Hosila obyekt ichida nima bor
+### 1.3. Hosila obyekt ichida nima bor
 
 `Talaba t;` yozilganda xotirada nima paydo bo‘ladi? Bitta yaxlit obyekt, uning ichida esa to‘liq `Shaxs` qismi va `Talaba` ning o‘z maydonlari:
 
@@ -189,7 +189,7 @@ Xotira nuqtai nazaridan bu 1-darsdagi ichma-ich strukturaga juda o‘xshaydi: `T
 
 Funksiyalar esa obyekt ichida saqlanmaydi (2-dars, 2-bob). `Shaxs::id()` xotirada bitta nusxada turadi va uni `Shaxs` obyekti ham, `Talaba` obyekti ham chaqiradi. Unga `this` sifatida `Talaba` obyektining ichidagi `Shaxs` qismining manzili beriladi.
 
-## 1.4. Talaba shaxs kutilgan joyga sig‘adi
+### 1.4. Talaba shaxs kutilgan joyga sig‘adi
 
 Merosxo‘rlik faqat qatorlarni tejash emas. Kompilyator endi «talaba — bu shaxs» ekanini biladi va bundan foydalanadi. Faqat `Shaxs` ni biladigan funksiya yozamiz:
 
@@ -251,7 +251,7 @@ p orqali: Madina Karimova
 
 Hosila obyektni bazaviy sinf havolasi yoki ko‘rsatkichiga bog‘lash yuqoriga o‘girish (upcasting) deyiladi va u avtomatik bajariladi. 6-darsda ko‘rasizki, polimorfizm aynan shu imkoniyat ustiga quriladi.
 
-## 1.5. Teskarisi ishlamaydi
+### 1.5. Teskarisi ishlamaydi
 
 Har bir talaba — shaxs. Lekin har bir shaxs talaba emas. Kompilyator ham shunday fikrlaydi:
 
@@ -299,7 +299,7 @@ Shaxs s = t;   // kompilyatsiya bo‘ladi, lekin s — oddiy shaxs, kursi yo‘q
 
 Buni obyektni «kesib olish» (slicing) deyiladi. Hozircha qoidani eslab qoling: hosila obyektni bazaviy tur kutgan funksiyaga berganda parametrni `const Shaxs&` yoki `Shaxs&` qiling, `Shaxs` emas. Bu qoida 6-darsda yanada muhim bo‘ladi.
 
-## 1.6. Bazaviy sinf o‘z hosilalarini bilmaydi
+### 1.6. Bazaviy sinf o‘z hosilalarini bilmaydi
 
 Uchinchi turdagi shaxs kerak bo‘ldi: xodim, uning lavozimi bor. `Shaxs` ga nima qo‘shish kerak?
 
@@ -363,7 +363,7 @@ Sinflar orasidagi bunday bog‘liqlikni ierarxiya deyiladi va odatda daraxt ko�
 
 Bir hosila sinf o‘z navbatida boshqa sinfga bazaviy bo‘lishi ham mumkin: magistrant — bu talaba, unda ilmiy rahbar bor. `class Magistrant : public Talaba` yozsak, magistrantda `Shaxs` ning ham, `Talaba` ning ham hamma narsasi bo‘ladi. Bunday zanjirlar 3 va 4-boblarda uchraydi.
 
-## 1.7. Loyihalash qarori: bazaviy sinfga nima tushadi
+### 1.7. Loyihalash qarori: bazaviy sinfga nima tushadi
 
 Umumiy qismni ajratish qaroridagi eng ko‘p uchraydigan xato — bazaviy sinfga «ko‘pchilikka kerak» bo‘lgan narsani qo‘yish. Masalan, universitetdagi shaxslarning ko‘pchiligi talaba, shuning uchun `kurs_` ni ham `Shaxs` ga qo‘yaylik, o‘qituvchida u shunchaki 0 bo‘lib turadi, deb o‘ylash. Natijada `o.kurs()` kompilyatsiya bo‘ladi va 0 qaytaradi, lekin bu ma’nosiz: o‘qituvchining kursi yo‘q, «0-kurs» ham emas. Bu kod endi yolg‘on gapiradi.
 
@@ -371,11 +371,11 @@ Qoida oddiy: bazaviy sinfga faqat barcha hosilalar uchun bir xil ma’noda to‘
 
 Ikkinchi savol: umumiy qism umuman bormi? Ikki sinfda bir xil nomli maydon borligi hali «is-a» munosabati degani emas. `Talaba` da ham, `Kitob` da ham `nom_` bo‘lishi mumkin, lekin kitob talaba emas va ikkalasi ham bir xil narsa emas. Merosxo‘rlikni qachon qo‘llamaslik 6-bobda batafsil ko‘riladi.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Bir nechta sinfda takrorlangan maydon va funksiyalar keyinchalik ularni sinxron saqlash muammosini keltirib chiqaradi. Merosxo‘rlik umumiy qismni bitta bazaviy sinfga ajratadi: `class Talaba : public Shaxs` yozuvida `Talaba` hosila sinf bo‘lib, `Shaxs` ning barcha a’zolariga ega bo‘ladi va o‘zinikini qo‘shadi. Hosila obyekt xotirada bitta yaxlit obyekt bo‘lib, uning ichida to‘liq bazaviy qism yotadi. Shuning uchun hosila obyektni bazaviy sinf havolasi yoki ko‘rsatkichiga avtomatik bog‘lash mumkin, teskarisi esa mumkin emas. Qiymat bo‘yicha nusxalashda hosila qism kesib tashlanadi. Bazaviy sinf o‘z hosilalarini bilmaydi, yangi hosila qo‘shish uchun uni o‘zgartirish shart emas. Bazaviy sinfga faqat barcha hosilalar uchun bir xil ma’noda to‘g‘ri bo‘lgan narsa tushadi.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. 1-misoldagi ikki sinfda qaysi qatorlar takrorlangan? Takrorlanish qanday aniq xatolarga olib kelishi mumkin?
 2. `class Talaba : public Shaxs` yozuvidagi har bir so‘zning ma’nosini tushuntiring. Qaysi sinf bazaviy, qaysi hosila?
@@ -384,7 +384,7 @@ Bir nechta sinfda takrorlangan maydon va funksiyalar keyinchalik ularni sinxron 
 5. `Shaxs s = t;` qatorida nima yo‘qoladi va nima uchun? Bu xatoning oldini qanday olish mumkin?
 6. `Shaxs` ga `kurs_` maydonini qo‘yish nima uchun noto‘g‘ri qaror? Bazaviy sinfga nima tushishi kerakligini qanday aniqlaysiz?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 1. (Oson) 2-misoldagi `Shaxs` ga telefon raqami maydoni, uning getteri va setterini qo‘shing. `Talaba` va `Oqituvchi` ga hech narsa qo‘shmasdan ikkalasida telefon ishlashini tekshiring.
 2. (Oson) 3-misolga `Magistrant : public Talaba` sinfini qo‘shing (ilmiy rahbar ismi). Magistrantni `ruxsatnomaChiqar` ga bering. Nima uchun ishladi? Magistrant obyektining xotiradagi chizmasini 1.3 dagidek chizing.
@@ -393,15 +393,15 @@ Bir nechta sinfda takrorlangan maydon va funksiyalar keyinchalik ularni sinxron 
 5. (Injenerlik) Kutubxona tizimida `Kitob` (muallif, sahifalar soni, ISBN), `Jurnal` (son raqami, oyi, ISSN) va `Dissertatsiya` (muallif, ilmiy rahbar, himoya yili) bor. Uchalasida nom va javon raqami ham bor. Qaysi maydonlar bazaviy sinfga tushadi? «Muallif» ni bazaviyga qo‘yish kerakmi? Ierarxiyani chizing, qaroringizni 1.7 dagi qoida asosida yozma asoslang va kodda amalga oshiring.
 6. (Injenerlik) Hamkoringiz `Talaba` va `Avtomobil` sinflarida ikkalasida ham `nom_` va `raqam_` borligini ko‘rib, ularni `NomliNarsa` bazaviy sinfiga ajratishni taklif qildi. Bu taklifga qarshi kamida ikki dalil keltiring. Qaysi holatda bunday umumiy bazaviy sinf baribir o‘rinli bo‘lishi mumkin?
 
-# 2-bob. `protected` va meros qilingan a’zolarga murojaat
+## 2-bob. `protected` va meros qilingan a’zolarga murojaat
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 1-bobda hosila sinflar bazaviy sinfning faqat ochiq funksiyalarini chaqirdi. Lekin `Talaba` o‘zining chop etish funksiyasida `ism_` ni to‘g‘ridan-to‘g‘ri ishlatmoqchi bo‘lsa-chi? Maydon talaba obyektining ichida turibdi-ku. Bu bobda `private` a’zolar merosda nima bo‘lishini, 2-darsda faqat nomi aytilgan `protected` ning haqiqiy vazifasini va uning narxini ko‘ramiz.
 
 Bobdan keyin bazaviy sinfning har bir a’zosiga qarab, u `public`, `protected` yoki `private` bo‘lishi kerakligini asoslab ayta olishingiz kerak.
 
-## 2.1. Maydon bor, lekin ko‘rinmaydi
+### 2.1. Maydon bor, lekin ko‘rinmaydi
 
 Talabaning ma’lumotini bitta qatorda chiqaradigan funksiya yozamiz va undagi ismni bazaviy sinf maydonidan olamiz:
 
@@ -458,7 +458,7 @@ void chiqar() const {
 
 Ko‘p hollarda shu yetarli va bundan yaxshisi kerak emas. Agar bazaviy sinf kerakli narsani ochiq funksiya orqali bersa, hosila sinf ham uni xuddi boshqa kod kabi ishlatadi.
 
-## 2.2. `protected`: oila uchun ochiq eshik
+### 2.2. `protected`: oila uchun ochiq eshik
 
 2-darsning 4-bobida `Xodim` sinfidagi `maosh` maydoni misolida `protected` ni ko‘rgan edik va «hosila sinflarga ochiq» degan edik. Endi shu gapni kodda tekshiramiz. Ba’zi ma’lumotni tashqi kodga ochish kerak emas, lekin hosila sinflarga kerak:
 
@@ -520,7 +520,7 @@ Uchala murojaat darajasini bitta jadvalda yig‘amiz:
 
 2-darsdagi kabi, bu tekshiruvlar faqat kompilyatsiya vaqtida bajariladi. Tayyor dasturda `protected` maydon oddiy maydondan hech narsa bilan farq qilmaydi: obyekt ichida xuddi shu joyda, xuddi shu o‘lchamda turadi.
 
-## 2.3. `protected` maydonning narxi
+### 2.3. `protected` maydonning narxi
 
 2-misol qulay ko‘rindi. Endi kimdir boshqa hosila sinf yozadi. Firmada qoida bor: maosh eng kam ish haqidan kam bo‘lmasligi kerak. `Xodim` konstruktori buni tekshiradi. Lekin hosila sinf `maosh_` ga to‘g‘ridan-to‘g‘ri kira oladi:
 
@@ -578,7 +578,7 @@ Aziz: 500000
 
 Boshqacha aytganda, `protected` maydon tashqi kod uchun yopiq, lekin hosila sinflar uchun `public` bilan bir xil. Hosila sinf yozish esa har kimning qo‘lidan keladi.
 
-## 2.4. Maydon yopiq, funksiya himoyalangan
+### 2.4. Maydon yopiq, funksiya himoyalangan
 
 Hosilaga ma’lumotni o‘zgartirish imkonini beraylik, lekin qoidani o‘zimiz nazorat qilaylik. Maydonni `private` qoldiramiz, hosilalar uchun esa tekshiruvli `protected` funksiya beramiz:
 
@@ -646,7 +646,7 @@ Endi qoida bitta joyda: `maoshniOzgartir` ichida. Hosila sinf qanchalik noto‘g
 
 `protected` funksiya — bu bazaviy sinfning ikkinchi interfeysi. Birinchisi (`public`) hamma uchun, ikkinchisi hosila sinflar uchun. Ikkalasini ham ochiq interfeys kabi o‘ylab loyihalash kerak: unga nima kiradi, qanday tekshiruvlar bor, nima qaytaradi.
 
-## 2.5. `protected` ning chegarasi
+### 2.5. `protected` ning chegarasi
 
 `protected` «hosila sinf bazaviy sinfning himoyalangan a’zolarini ko‘radi» degani. Lekin qaysi obyektda? Quyidagi kodda `Dasturchi` boshqa xodimning maoshini ko‘rmoqchi:
 
@@ -689,7 +689,7 @@ main.cpp:16:23: error: ‘int Xodim::maosh_’ is protected within this context
 
 Nima uchun shunday? Agar bunga ruxsat berilganda, istalgan odam `class Josus : public Xodim {}` yozib, uning ichidan har qanday xodimning himoyalangan ma’lumotini o‘qiy olardi. `protected` «mening oilam a’zolari o‘z ichki qismini ko‘radi» degani, «oila a’zolari bir-birining cho‘ntagini ko‘radi» degani emas. Bu holatda to‘g‘ri yechim `Xodim` ga ochiq `maosh()` getteri qo‘shish.
 
-## 2.6. Loyihalash qarori: maydonlar odatda `private`
+### 2.6. Loyihalash qarori: maydonlar odatda `private`
 
 Bobning amaliy xulosasi bitta qoidaga sig‘adi: bazaviy sinfdagi maydonlar `private` bo‘ladi, hosila sinflarga kerak bo‘lgan imkoniyatlar `protected` funksiyalar orqali beriladi. `protected` maydon faqat invarianti yo‘q, har qanday qiymati to‘g‘ri bo‘lgan ma’lumot uchun qabul qilinadi.
 
@@ -697,11 +697,11 @@ Talabalarning ko‘pchiligi buning teskarisini qiladi: «keyin meros olinadi» d
 
 Qaror qabul qilishda bitta savol yordam beradi: «agar hosila sinf bu maydonga ixtiyoriy qiymat yozsa, bazaviy sinf to‘g‘ri ishlashda davom etadimi?» Javob «yo‘q» bo‘lsa, maydon `private`.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Bazaviy sinfning `private` a’zolari meros bo‘ladi va hosila obyekt ichida joylashadi, lekin hosila sinfning a’zo funksiyalari ularga nomi bilan murojaat qila olmaydi: hosila sinf bazaviyga nisbatan tashqi kod. `protected` a’zo tashqi kod uchun yopiq, hosila sinflar uchun ochiq. Hosila sinf `protected` a’zoga faqat o‘z turidagi obyekt orqali murojaat qiladi. `protected` maydon bazaviy sinfning invariantini barcha hosila sinflarga ishonib topshiradi, shuning uchun maydonlar odatda `private` qoldiriladi, hosilalarga esa tekshiruvli `protected` funksiyalar beriladi. Murojaat darajalari faqat kompilyatsiya vaqtida tekshiriladi.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. «`private` maydonlar meros bo‘lmaydi» degan gap nima uchun noto‘g‘ri? Bazaviy sinfning `private` maydoni hosila obyektning qayerida joylashadi?
 2. `public`, `protected` va `private` a’zoga sinfning o‘zi, hosila sinf va tashqi kod murojaat qila oladimi? Jadvalni xotiradan to‘ldiring.
@@ -710,7 +710,7 @@ Bazaviy sinfning `private` a’zolari meros bo‘ladi va hosila obyekt ichida jo
 5. 5-misolda `maosh_` ishlaydi, `boshqa.maosh_` esa yo‘q. Qoidani va uning sababini tushuntiring.
 6. Qaysi turdagi maydonni `protected` qilish maqbul? Bitta misol keltiring va nima uchun bu maydonda invariant yo‘qligini ko‘rsating.
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 1. (Oson) 1-misoldagi xatoni ikki usulda tuzating: getter orqali va `ism_` ni `protected` qilib. Ikkala variantni ishlatib ko‘ring va qaysi biri yaxshiroq ekanini bir jumlada yozing.
 2. (Oson) 2-misoldagi `main` ga `d.maosh_ = 0;` qatorini qo‘shing. Kompilyator xabarini 1-misoldagi xabar bilan solishtiring: nima farq qiladi?
@@ -719,15 +719,15 @@ Bazaviy sinfning `private` a’zolari meros bo‘ladi va hosila obyekt ichida jo
 5. (Injenerlik) Kutubxona tizimida `Nashr` bazaviy sinfi bor: nomi, sahifalar soni, nusxalar soni, qo‘ldagi nusxalar soni. Har bir maydon uchun `public`/`protected`/`private` va kerak bo‘lsa `protected` funksiyalarni tanlang. Invariantlarni yozing (masalan, qo‘ldagi nusxalar soni 0 va jami nusxalar orasida). Har bir qarorni 2.6 dagi savol bilan asoslang va kodda amalga oshiring.
 6. (Injenerlik) Jamoadoshingiz «keyinchalik kimdir meros olishi mumkin, qulay bo‘lsin» deb barcha maydonlarni `protected` qildi. Uni boshqacha yo‘lga ko‘ndiradigan qisqa izoh yozing (5–7 jumla): qanday xavf bor, uni qanday kod misoli bilan ko‘rsatasiz, qanday muqobil taklif qilasiz.
 
-# 3-bob. Merosxo‘rlik turlari
+## 3-bob. Merosxo‘rlik turlari
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Shu paytgacha ikki nuqtadan keyin har doim `public` yozdik. Bu so‘z nima uchun kerak, uning o‘rniga yana nima yozish mumkin va umuman yozmasa nima bo‘ladi? Bu bobda `public`, `protected` va `private` merosni, ular bazaviy sinf a’zolarining murojaat darajasini qanday o‘zgartirishini va eng ko‘p uchraydigan xato — meros turini yozishni unutishni ko‘ramiz. Bob oxirida ierarxiyalarning shakllari, jumladan bir nechta sinfdan meros olish qisqacha ko‘rib chiqiladi.
 
 Bobdan keyin har qanday `class B : ... A` yozuviga qarab, `A` ning qaysi a’zolari `B` orqali kimga ko‘rinishini ayta olishingiz kerak.
 
-## 3.1. Ikki xil savol
+### 3.1. Ikki xil savol
 
 2-bobda bitta savolga javob berdik: hosila sinf bazaviy sinfning qaysi a’zolarini ko‘radi? Javob meros turiga bog‘liq emas: `public` va `protected` a’zolarni ko‘radi, `private` ni ko‘rmaydi.
 
@@ -741,13 +741,13 @@ Meros turi boshqa savolga javob beradi: bazaviy sinfdan kelgan a’zolar hosila 
 
 Jadvalni yodlash shart emas, qoidasi bitta: meros turi a’zolarning ochiqligini faqat kamaytiradi, hech qachon oshirmaydi. Har bir a’zo «o‘z darajasi» va «meros turi» dan qaysi biri yopiqroq bo‘lsa, o‘shani oladi.
 
-## 3.2. `public` meros: interfeys saqlanadi
+### 3.2. `public` meros: interfeys saqlanadi
 
 `public` merosda bazaviy sinfning ochiq interfeysi hosila sinfda ham ochiq qoladi. 1-bobdagi barcha misollar shunday edi: `t.ism()` ishladi, talabani `const Shaxs&` ga berish mumkin edi. Bu «`Talaba` — bu `Shaxs`» degan gapning kodda yozilishi: shaxs bajara oladigan hamma narsani talaba ham bajaradi va bu hamma uchun ko‘rinadi.
 
 Amalda merosxo‘rlikning deyarli hammasi aynan shu tur. Real loyihalarda boshqa turlarni yilda bir-ikki marta ko‘rasiz. Shuning uchun quyidagi bo‘limlarni ular nima ekanini tanish, lekin o‘zingiz kamdan-kam yozish uchun o‘qing.
 
-## 3.3. `private` meros: ichkarida ishlatish uchun
+### 3.3. `private` meros: ichkarida ishlatish uchun
 
 Stek yozmoqchimiz. Bizda tayyor, tekshirilgan `Royxat` sinfi bor: oxiriga qo‘shish, oxiridan olish, o‘rni bo‘yicha o‘qish va istalgan o‘ringa qo‘yish. Stekka faqat dastlabki ikkitasi kerak. Agar `public` meros olsak, stekdan foydalanuvchi o‘rtadagi elementni ham o‘zgartira oladi va bu endi stek emas. `private` meros boshqacha ishlaydi:
 
@@ -839,7 +839,7 @@ main.cpp:20:16: error: ‘Royxat’ is not an accessible base of ‘Stek’
 
 Ikkala xabar ham 1-xatoli qatorga tegishli. Birinchisi kutilgan: `ornigaQoy` `Stek` da `private` bo‘lib qoldi (jadvaldagi uchinchi ustun). Ikkinchisi muhimroq: «`Royxat` — `Stek` ning ochiq bazasi emas». 2-xatoli qator (`tozala(s)`) ham xuddi shu sababli xato beradi: «`'Royxat' is an inaccessible base of 'Stek'`». Ya’ni tashqi kod uchun `Stek` va `Royxat` o‘rtasida hech qanday bog‘liqlik yo‘q, stekni ro‘yxat kutgan joyga berib bo‘lmaydi. `private` meros «stek — bu ro‘yxat» degan gapni bildirmaydi. U «stek ichida ro‘yxat bor va u stekni amalga oshirish uchun ishlatiladi» degan gapni bildiradi. 6-bobda ko‘rasizki, bu gapni yanada aniqroq ifodalaydigan oddiyroq vosita bor — kompozitsiya.
 
-## 3.4. `protected` meros
+### 3.4. `protected` meros
 
 `protected` meros `private` ga o‘xshaydi, bitta farqi bor: bazaviy sinfning ochiq a’zolari tashqi kod uchun yopiladi, lekin keyingi hosila sinflarga ko‘rinib qoladi.
 
@@ -879,7 +879,7 @@ main.cpp:16:31: error: ‘int Royxat::soni() const’ is private within this con
 
 `MaxsusStekP` «nabira» sinf sifatida `soni()` ni ko‘radi, `MaxsusStekX` esa yo‘q. Amalda `protected` meros juda kam uchraydi. Uni ko‘rsangiz, ma’nosini jadvaldan tiklay olsangiz yetarli.
 
-## 3.5. Meros turini unutish
+### 3.5. Meros turini unutish
 
 Endi o‘quv yilining birinchi haftasida deyarli har bir guruhda uchraydigan xato:
 
@@ -916,7 +916,7 @@ Talaba bu xabarni o‘qib, «`ism()` `public` bo‘limda turibdi-ku!» deb hayro
 
 Bu farq tufayli hech qachon meros turini tushirib qoldirmang, `struct` da ham. `public` so‘zini har doim yozish o‘quvchiga niyatingizni aniq aytadi va bu xatoni butunlay yo‘qotadi.
 
-## 3.6. Ierarxiya shakllari
+### 3.6. Ierarxiya shakllari
 
 Shu paytgacha ko‘rgan ierarxiyalarimiz bir necha shaklda edi. Darsliklarda ular ko‘pincha «merosxo‘rlik turlari» deb ham ataladi, shuning uchun nomlarini bilib qo‘ying:
 
@@ -1006,7 +1006,7 @@ Kompilyator qaysi `holat()` nazarda tutilganini bilmaydi va taxmin qilmaydi. Biz
 
 Ko‘p sinfdan merosning yana bir mashhur muammosi bor. Agar `Printer` ham, `Skaner` ham umumiy `Qurilma` sinfidan hosila bo‘lsa, qurilma ichida ikkita `Qurilma` qismi paydo bo‘ladi. Ierarxiya chizmasi olmosga o‘xshagani uchun buni «olmos muammosi» (diamond problem) deyiladi. Uning yechimi (`virtual` meros) bu kursda o‘tilmaydi. Amaliy maslahat shu: ko‘p sinfdan merosni faqat bazaviy sinflar bir-biriga aloqasi yo‘q, kichik va maydonsiz bo‘lganda ishlating. 7-darsda interfeyslar bilan aynan shunday holatni ko‘rasiz.
 
-## 3.7. Loyihalash qarori: deyarli har doim `public`
+### 3.7. Loyihalash qarori: deyarli har doim `public`
 
 Meros turini tanlash aslida munosabatni tanlash:
 
@@ -1016,11 +1016,11 @@ Meros turini tanlash aslida munosabatni tanlash:
 
 Shuning uchun men talabalardan `private` yoki `protected` meros ko‘rsam, birinchi savolim doim bir xil: «Bu yerda nima uchun maydon emas?» Javob tayyor bo‘lsa, qaror qabul qilingan. Bo‘lmasa, kompozitsiyaga o‘ting.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Meros turi bazaviy sinfdan kelgan a’zolarning hosila sinf orqali tashqi kodga qanday ko‘rinishini belgilaydi va ochiqlikni faqat kamaytiradi. `public` merosda bazaviy interfeys saqlanadi va hosila obyektni bazaviy tur kutgan joyga berish mumkin: bu «is-a» munosabati va deyarli barcha merosxo‘rlik shu turda. `private` merosda bazaviy sinf hosila ichida ishlatiladi, tashqi kod uchun esa ular orasida bog‘liqlik yo‘q. `protected` meros bazaviy a’zolarni faqat keyingi hosilalar uchun ochiq qoldiradi. `class` da meros turi yozilmasa `private`, `struct` da `public` bo‘ladi, shuning uchun uni har doim aniq yozish kerak. Ierarxiyalar yakka, ko‘p darajali, ierarxik va ko‘p sinfdan bo‘lishi mumkin. Ko‘p sinfdan merosda nomlar to‘qnashuvi va olmos muammosi bor, uni ehtiyotkorlik bilan ishlatish kerak.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. 2-bobda «hosila sinf nimani ko‘radi?» savoliga javob berdik. Meros turi qaysi boshqa savolga javob beradi?
 2. `Shaxs` ning `public` funksiyasi `private` merosdan keyin `Talaba` da qanday darajaga ega bo‘ladi? `protected` merosdan keyin-chi?
@@ -1029,7 +1029,7 @@ Meros turi bazaviy sinfdan kelgan a’zolarning hosila sinf orqali tashqi kodga 
 5. Ierarxiyaning to‘rt shaklini ayting va har biriga universitet hayotidan misol keltiring.
 6. Ko‘p sinfdan merosda nomlar to‘qnashuvi qanday yuzaga keladi va qanday hal qilinadi? «Olmos muammosi» nima?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 1. (Oson) 4-misoldagi xatoni tuzating. So‘ng `class` ni `struct` ga almashtirib (`public` yozmasdan) yana kompilyatsiya qiling. Natijani 3.5 dagi qoida bilan tushuntiring.
 2. (Oson) 6-misoldagi to‘qnashuvni `q.Printer::holat()` va `q.Skaner::holat()` bilan hal qiling, ikkala holatni chiqaring.
@@ -1038,15 +1038,15 @@ Meros turi bazaviy sinfdan kelgan a’zolarning hosila sinf orqali tashqi kodga 
 5. (Injenerlik) Universitetda «talaba-xodim» bor: u ham talaba (kursi bor), ham xodim (lavozimi va maoshi bor). `class TalabaXodim : public Talaba, public Xodim` yozilsa, `Talaba` va `Xodim` ikkalasi `Shaxs` dan hosila bo‘lgani uchun qanday muammo paydo bo‘ladi? Obyekt ichida nechta ism bo‘ladi? Kodda tekshiring va ko‘p sinfdan merossiz muqobil loyiha taklif qiling.
 6. (Injenerlik) Quyidagi uch holat uchun `public` meros, `private` meros yoki kompozitsiyadan birini tanlang va bir-ikki jumlada asoslang: a) `Kvartira` va `Xona`; b) `ElektronKitob` va `Kitob`; c) `Parol` va `std::string`.
 
-# 4-bob. Konstruktor va destruktorlarning chaqirilish tartibi
+## 4-bob. Konstruktor va destruktorlarning chaqirilish tartibi
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 1-bobda hosila sinflar konstruktorsiz yozildi va ism `tanishtir()` bilan berildi. 3-darsdan bilamizki, bu yomon: obyekt bir lahza ismsiz yashaydi. Hosila sinfga konstruktor yozsak, u bazaviy sinfning `private` maydonlarini qanday to‘ldiradi? Bu bobda hosila obyekt qanday tartibda quriladi va buziladi, bazaviy sinf konstruktori qanday chaqiriladi, ko‘p darajali zanjirda nima bo‘ladi va hosila sinfda nusxalashni qo‘lda yozganda qanday xato yashirinadi — shularni ko‘ramiz.
 
 Bobdan keyin har qanday ierarxiya uchun obyekt yaratilganda va yo‘q qilinganda qaysi konstruktor va destruktorlar qaysi tartibda ishlashini oldindan yoza olishingiz kerak.
 
-## 4.1. Tartibni ko‘zimiz bilan ko‘ramiz
+### 4.1. Tartibni ko‘zimiz bilan ko‘ramiz
 
 Har bir konstruktor va destruktor o‘z nomini chiqarsin. Talabaning ichida yana bir a’zo obyekt — talaba guvohnomasi — ham bo‘lsin:
 
@@ -1107,7 +1107,7 @@ Bu tartib tasodifiy emas. Hosila konstruktorining tanasi ishlay boshlaganda u ba
 
 3-darsdagi stek qoidasini eslang: bir blokdagi obyektlar yaratilgan tartibga teskari tartibda yo‘q qilinadi. Hosila obyekt ichida ham xuddi shu qoida ishlaydi: bazaviy qism birinchi yaratilgan, shuning uchun oxirgi bo‘lib yo‘q qilinadi.
 
-## 4.2. Bazaviy sinfda standart konstruktor bo‘lmasa
+### 4.2. Bazaviy sinfda standart konstruktor bo‘lmasa
 
 1-misolda barcha konstruktorlar parametrsiz edi va kompilyator `Shaxs()` ni o‘zi chaqirdi. Endi `Shaxs` to‘g‘ri yozilgan: ismsiz shaxs yaratib bo‘lmaydi.
 
@@ -1151,7 +1151,7 @@ Talaba o‘zicha mantiqli ish qildi: konstruktor maydonlarni initsializatsiya ro
 
 Xabarlar ro‘yxatini oxirigacha o‘qisangiz, yana bir xato bor: `no matching function for call to 'Shaxs::Shaxs()'`. Biz bazaviy konstruktorni chaqirmadik, kompilyator standart konstruktorni chaqirmoqchi bo‘ldi va topmadi. Talabalar ko‘pincha aynan shu xabarni ko‘radi (masalan, maydonlarni konstruktor tanasida o‘zlashtirganda) va «`Shaxs()` ni hech qayerda chaqirmadim-ku» deb hayron bo‘ladi. Chaqirdingiz: yozmagan bo‘lsangiz, kompilyator o‘zi yozadi.
 
-## 4.3. Bazaviy konstruktorni chaqirish
+### 4.3. Bazaviy konstruktorni chaqirish
 
 To‘g‘ri yo‘l: initsializatsiya ro‘yxatining boshida bazaviy sinf nomi va qavs ichida uning konstruktoriga argumentlar. 2-bobning 2-misolida bu yozuvni ko‘rgan edik:
 
@@ -1216,7 +1216,7 @@ Noma’lum, 1-kurs
 
 Initsializatsiya ro‘yxatida bazaviy sinfni qayerga yozmang, u baribir birinchi quriladi. `: kurs_(kurs), Shaxs(id, ism)` deb yozsangiz ham tartib o‘zgarmaydi, faqat `-Wall` bilan kompilyator «tartib boshqacha» deb ogohlantiradi. Shuning uchun uni har doim birinchi yozing: kod haqiqiy tartibni aks ettirsin.
 
-## 4.4. Ko‘p darajali zanjir
+### 4.4. Ko‘p darajali zanjir
 
 Magistrant — talaba, talaba — shaxs. `Magistrant` konstruktori kimni chaqiradi?
 
@@ -1288,7 +1288,7 @@ Har bir sinf faqat o‘zining to‘g‘ridan-to‘g‘ri bazaviy sinfining konst
 
 `~Magistrant` ichida `ism()` chaqirildi va ishladi. Bu 4.1 dagi tartibning amaliy foydasi: hosila destruktori ishlayotganda bazaviy qism hali butun.
 
-## 4.5. Hosila sinfda nusxalash
+### 4.5. Hosila sinfda nusxalash
 
 Agar hosila sinfda nusxa konstruktori va `operator=` yozilmasa, kompilyator yaratganlari to‘g‘ri ishlaydi: ular avval bazaviy qismni bazaviy sinfning nusxa konstruktori (yoki `operator=`) bilan, keyin hosilaning maydonlarini birma-bir nusxalaydi. Muammo ularni qo‘lda yozganda paydo bo‘ladi. Masalan, nusxa olinganini kuzatmoqchimiz:
 
@@ -1356,7 +1356,7 @@ Talaba(const Talaba& boshqa) : Shaxs(boshqa), kurs_(boshqa.kurs_) {
 
 Eng yaxshi yechim esa umuman yozmaslik. 4-darsning 7-bobidagi «nol qoidasi» ni eslang: agar sinf resurs boshqarmasa, nusxa konstruktori, `operator=` va destruktorni kompilyatorga qoldiring. Faqat «nusxalandi» deb chiqarish uchun nusxa konstruktorini yozish odatda arzimaydi.
 
-## 4.6. Konstruktorlarni meros qilib olish
+### 4.6. Konstruktorlarni meros qilib olish
 
 Ba’zan hosila sinf yangi maydon qo‘shmaydi, faqat yangi funksiya qo‘shadi. Bunda bazaviy sinfning barcha konstruktorlarini qayta yozish zerikarli:
 
@@ -1403,7 +1403,7 @@ Xush kelibsiz, Tom Brown #17!
 
 1-bobda «konstruktorlar meros bo‘lmaydi» degan edik. Bu hamon to‘g‘ri: odatiy holatda ular meros bo‘lmaydi. `using Shaxs::Shaxs;` — buni aniq so‘rash usuli. Faqat hosila sinfda initsializatsiya talab qiladigan yangi maydon bo‘lmaganda ishlating, aks holda bu maydonlar initsializatsiyasiz qoladi.
 
-## 4.7. Loyihalash qarori: hosila bazaviyning maydonlarini emas, konstruktorini chaqiradi
+### 4.7. Loyihalash qarori: hosila bazaviyning maydonlarini emas, konstruktorini chaqiradi
 
 Bu bobdagi qoidalar ortida bitta tamoyil turibdi: har bir sinf o‘z qismini o‘zi quradi va o‘zi buzadi. Hosila sinf bazaviy qismni qanday qurishni bilmaydi va bilishi shart emas. U faqat «shu ma’lumot bilan qur» deydi, qolganini bazaviy konstruktor bajaradi: tekshiradi, standart qiymat qo‘yadi, kerak bo‘lsa resurs oladi.
 
@@ -1411,11 +1411,11 @@ Natijasi amaliy: `Shaxs` ning ism tekshiruvi o‘zgarsa, o‘nta hosila sinfdan 
 
 Shuning uchun bazaviy sinfga konstruktor yozayotganda uni hosila sinflar uchun interfeys deb o‘ylang: qaysi ma’lumotsiz bu qismni qurib bo‘lmaydi? Shu ma’lumotlar konstruktor parametrlari bo‘ladi. Standart konstruktorni «hosilalarga qulay bo‘lsin» deb qo‘shmang, agar standart obyektning ma’nosi bo‘lmasa: 5-misol ko‘rsatganidek, u xatolarni yashiradi.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Hosila obyekt quyidagi tartibda quriladi: bazaviy qism, a’zo obyektlar (e’lon tartibida), hosila konstruktorining tanasi. Yo‘q qilish teskari tartibda. Hosila konstruktori bazaviy sinfning maydonlarini initsializatsiya qila olmaydi, u bazaviy konstruktorni initsializatsiya ro‘yxatida chaqiradi: `: Shaxs(id, ism)`. Chaqirilmasa, kompilyator standart konstruktorni chaqiradi, u bo‘lmasa xato beradi. Ko‘p darajali zanjirda har bir sinf faqat to‘g‘ridan-to‘g‘ri bazaviy sinf konstruktorini chaqiradi. Hosilada qo‘lda yozilgan nusxa konstruktori va `operator=` bazaviy qismni ham nusxalashi kerak, aks holda nusxa jim buziladi. `using Baza::Baza;` bazaviy konstruktorlarni hosilaga olib o‘tadi. Har bir sinf o‘z qismini o‘zi quradi: bu inkapsulyatsiyaning merosdagi ko‘rinishi.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. 1-misoldagi to‘rt qatorli qurilish va to‘rt qatorli buzilish tartibini tushuntiring. Nima uchun a’zo obyekt bazaviy qismdan keyin, lekin hosila tanasidan oldin quriladi?
 2. 2-misolda kompilyator qanday sabablarga ko‘ra rad etdi? `id_` `protected` bo‘lganda nima o‘zgarardi?
@@ -1424,7 +1424,7 @@ Hosila obyekt quyidagi tartibda quriladi: bazaviy qism, a’zo obyektlar (e’lo
 5. 5-misoldagi xato nima uchun «jim» xato? Uni qanday tuzatish mumkin va qanday qilib umuman oldini olish mumkin?
 6. `using Shaxs::Shaxs;` qachon o‘rinli va qachon xavfli?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 1. (Oson) 3-misoldagi initsializatsiya ro‘yxatini `: kurs_(kurs), Shaxs(id, ism)` tartibida yozing va `-Wall` bilan kompilyatsiya qiling. Ogohlantirishni o‘qing va chiqish natijasi o‘zgarganmi, tekshiring.
 2. (Oson) 4-misolga `Magistrant` ichida `Guvohnoma` a’zo obyektini qo‘shing (1-misoldagidek, o‘z konstruktor va destruktor xabarlari bilan). Avval natijani qog‘ozda yozing, keyin dasturni ishga tushirib solishtiring.
@@ -1433,15 +1433,15 @@ Hosila obyekt quyidagi tartibda quriladi: bazaviy qism, a’zo obyektlar (e’lo
 5. (Injenerlik) Hamkoringiz `Shaxs` ga bo‘sh standart konstruktor qo‘shishni taklif qildi: «shunda hosila sinflarda `: Shaxs(...)` yozish shart bo‘lmaydi, ismni keyin setter bilan berish mumkin». Bu taklifning foyda va zararlarini 5-misol va 4.7 asosida yozing. Qaysi holatda standart konstruktor baribir o‘rinli?
 6. (Injenerlik) Uch darajali ierarxiya loyihalang: `Transport` (davlat raqami — bo‘sh bo‘lmasligi kerak), `Avtomobil` (o‘rinlar soni 1..9), `Taksi` (litsenziya raqami). Har bir sinfning konstruktori qanday parametrlarni oladi va nimani tekshiradi? Qurilish va buzilish tartibini chiqaradigan dastur yozing va natijani oldindan bashorat qilib, keyin tekshiring.
 
-# 5-bob. Hosila sinfda funksiyani qayta aniqlash
+## 5-bob. Hosila sinfda funksiyani qayta aniqlash
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 `Shaxs` da `chiqar()` funksiyasi bor: id va ismni chop etadi. Talaba uchun bu yetarli emas, kursi ham chiqishi kerak. O‘qituvchi uchun kafedrasi. Har bir hosila sinf «chiqar» degan bir xil buyruqni o‘zicha bajarishi kerak. Bu bobda hosila sinfda bazaviy sinfdagi funksiyani qayta aniqlashni, bazaviy versiyani chaqirib uni takrorlamasdan kengaytirishni va bu bilan bog‘liq ikki tuzoqni — cheksiz rekursiya va nomni yashirishni ko‘ramiz. Bob oxirida qayta aniqlashning bitta muhim chegarasiga duch kelamiz, u 6-darsning boshlang‘ich nuqtasi bo‘ladi.
 
 Bobdan keyin qayta yuklash (overloading), qayta aniqlash (redefinition) va nomni yashirishni farqlay olishingiz, hosila obyektda qaysi funksiya chaqirilishini aniq ayta olishingiz kerak.
 
-## 5.1. Bir xil buyruq, turli bajarilish
+### 5.1. Bir xil buyruq, turli bajarilish
 
 **1-misol. Hosila sinfda** **`chiqar()`** **ni qayta aniqlash**
 
@@ -1494,7 +1494,7 @@ Kompilyator qaysi funksiyani chaqirishni qanday hal qiladi? U nomni qidiradi: av
 
 Lekin natijada bir narsa yetishmaydi: talabaning ismi va id si chiqmadi. Ular `Shaxs` ning `private` maydonlarida, `Talaba::chiqar` ularni ko‘rmaydi.
 
-## 5.2. Bazaviy versiyani chaqirib kengaytirish
+### 5.2. Bazaviy versiyani chaqirib kengaytirish
 
 Id va ismni chiqarish uchun getterlar qo‘shib, `Talaba::chiqar` da formatni takrorlash mumkin. Lekin bu 1-bobdagi takrorlanish muammosining qaytishi: ertaga shaxsni chiqarish formati o‘zgarsa, uni har bir hosila sinfda alohida o‘zgartirish kerak bo‘ladi. Yaxshiroq yo‘l — bazaviy sinfning tayyor funksiyasini chaqirish va unga qo‘shish. Buning uchun funksiya nomi oldiga sinf nomi va `::` qo‘yiladi:
 
@@ -1566,7 +1566,7 @@ Natija:
 
 Oxirgi qatordagi `t.Shaxs::chiqar()` xuddi shu yozuvni tashqaridan ishlatadi. Bu mumkin, lekin kamdan-kam kerak bo‘ladi: odatda talabani so‘raganda talaba versiyasi ishlashi kerak.
 
-## 5.3. Birinchi tuzoq: `Shaxs::` ni unutish
+### 5.3. Birinchi tuzoq: `Shaxs::` ni unutish
 
 2-misolni qo‘lda yozayotgan talaba ko‘pincha bitta narsani tushirib qoldiradi:
 
@@ -1617,7 +1617,7 @@ Funksiya bu safar sinfdan tashqarida ta’riflandi (2-dars, 3-bob), bu natijaga 
 
 Bu yerda kompilyator yordam berdi: g++ «cheksiz rekursiya aniqlandi» deb ogohlantirdi. Ogohlantirishlarni o‘chirib ishlaydigan talabalar buni ko‘rmaydi va qulash sababini uzoq qidiradi. `-Wall -Wextra` bilan ishlash va har bir ogohlantirishni o‘qish odati shunday soatlarni tejaydi.
 
-## 5.4. Ikkinchi tuzoq: nomni yashirish
+### 5.4. Ikkinchi tuzoq: nomni yashirish
 
 `Shaxs` da tabriklash uchun ikki funksiya bor: oddiy va matnli. `Talaba` faqat oddiysini qayta aniqladi:
 
@@ -1676,7 +1676,7 @@ Endi `t.tabrikla()` talabaning versiyasini, `t.tabrikla("Yangi yil")` esa shaxsn
 
 Yashirishning yanada xavfliroq ko‘rinishi ham bor: agar bazaviy funksiya `tabrikla(int yil)` bo‘lsa va hosilada `tabrikla(double)` yozilsa, `t.tabrikla(2025)` xato bermaydi, jim `double` ga o‘girilib hosila versiyasini chaqiradi. Bunday kodni o‘qiyotgan odam boshqa funksiya chaqirilayapti deb o‘ylaydi.
 
-## 5.5. Uch xil narsa, o‘xshash nomlar
+### 5.5. Uch xil narsa, o‘xshash nomlar
 
 Talabalar eng ko‘p chalkashtiradigan uch tushunchani bir joyga yig‘amiz:
 
@@ -1689,7 +1689,7 @@ Talabalar eng ko‘p chalkashtiradigan uch tushunchani bir joyga yig‘amiz:
 
 Qayta aniqlash aslida nomni yashirishning bir holati: bir xil imzoli funksiya yozib, bazaviy versiyani ataylab yashirdik. Farq niyatda: qayta aniqlashda biz aynan shu funksiyani almashtirmoqchimiz, yashirishda esa ko‘pincha bilmasdan boshqa funksiyalarni ham berkitib qo‘yamiz.
 
-## 5.6. Bazaviy havola orqali chaqirsak
+### 5.6. Bazaviy havola orqali chaqirsak
 
 1-bobning 1.4-bo‘limida talaba va o‘qituvchini `const Shaxs&` parametrli funksiyaga bergan edik. Endi ularda qayta aniqlangan `chiqar()` bor. Shunday funksiya ichida `chiqar()` ni chaqirsak, qaysi versiya ishlaydi?
 
@@ -1761,7 +1761,7 @@ Shu paytgacha ko‘rgan qayta aniqlash, demak, faqat obyekt o‘z turi bilan cha
 
 Ingliz tilidagi adabiyotda bu bobning mavzusi ko‘pincha «overriding» deb ataladi. Aslida C++ da overriding atamasi faqat `virtual` funksiyalarga tegishli va u aynan yuqoridagi muammoni hal qiladi: chaqiruv havola turiga emas, obyektning haqiqiy turiga qarab ish vaqtida tanlanadi. Hosila sinfda `override` kalit so‘zini ham yozish mumkin, lekin bizning funksiyamizga qo‘ysak, kompilyator «`marked 'override', but does not override`» deb rad etadi, chunki bazaviy funksiya `virtual` emas. Bu mavzu 6-darsda to‘liq o‘rganiladi.
 
-## 5.7. Loyihalash qarori: qayta aniqlash ma’noni o‘zgartirmaydi
+### 5.7. Loyihalash qarori: qayta aniqlash ma’noni o‘zgartirmaydi
 
 Qayta aniqlashda bajarilish o‘zgaradi, ma’no esa saqlanishi kerak. `Shaxs::chiqar` «shaxs haqidagi ma’lumotni chop et» degan va’da beradi. `Talaba::chiqar` ham shu va’dani bajarishi kerak, faqat to‘liqroq. Agar kimdir `Talaba::chiqar` da chop etish o‘rniga talabani ro‘yxatdan o‘chirib yuborsa, kod kompilyatsiya bo‘ladi, lekin `chiqar` ni chaqirgan har bir odam aldanadi.
 
@@ -1769,11 +1769,11 @@ Ikkinchi amaliy qoida: kengaytirish uchun bazaviy versiyani chaqiring, uning kod
 
 Uchinchisi: bazaviy sinfda bir nomli bir nechta funksiya bo‘lsa, hosilada ulardan birini qayta aniqlashdan oldin `using` kerakligini o‘ylang (5.4). Bu savolni kod yozayotganda o‘zingizga bermasangiz, uni sizga kompilyator yoki, yomonroq holatda, foydalanuvchi beradi.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Hosila sinfda bazaviy sinf funksiyasini bir xil imzo bilan qayta yozish qayta aniqlash deyiladi: hosila obyekt uchun hosila versiyasi chaqiriladi, chunki kompilyator nomni avval obyektning o‘z sinfida qidiradi va birinchi topilgan joyda to‘xtaydi. `Baza::funksiya()` yozuvi bazaviy versiyani chaqiradi va bu kengaytirishning asosiy usuli. Uni unutish cheksiz rekursiyaga olib keladi. Hosila sinfdagi nom bazaviy sinfdagi shu nomli barcha funksiyalarni yashiradi; ularni `using Baza::funksiya;` qaytaradi. Qayta yuklash, qayta aniqlash va nomni yashirish uch xil narsa. Bazaviy havola yoki ko‘rsatkich orqali chaqirilganda funksiya kompilyatsiya paytida havola turiga qarab tanlanadi, shuning uchun bazaviy versiya ishlaydi; obyektning haqiqiy turiga qarab tanlash 6-darsdagi virtual funksiyalarning vazifasi. Qayta aniqlangan funksiya bazaviy versiyaning ma’nosini saqlashi kerak.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. Kompilyator `t.chiqar()` chaqiruvi uchun qaysi funksiyani qanday qidiradi? Qidiruv qachon to‘xtaydi?
 2. 2-misolda `Shaxs::chiqar()` nima uchun kerak? Getterlar orqali formatni takrorlashdan nimasi yaxshi?
@@ -1782,7 +1782,7 @@ Hosila sinfda bazaviy sinf funksiyasini bir xil imzo bilan qayta yozish qayta an
 5. Qayta yuklash, qayta aniqlash va nomni yashirishning farqini o‘z misolingiz bilan tushuntiring.
 6. 5-misolda bitta talaba obyekti uchun nima uchun ikki xil natija chiqdi? Bu qaysi turdagi masalalarda muammo bo‘ladi?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 1. (Oson) 2-misolga `Xodim` sinfini qo‘shing (lavozimi) va uning `chiqar()` ini `Shaxs::chiqar()` orqali kengaytiring.
 2. (Oson) 4-misolni `using` bilan tuzating. Keyin `Talaba` dagi `tabrikla()` ni o‘chirib tashlang va `using` ni qoldiring. Natija qanday o‘zgaradi?
@@ -1791,15 +1791,15 @@ Hosila sinfda bazaviy sinf funksiyasini bir xil imzo bilan qayta yozish qayta an
 5. (Injenerlik) Universitet tizimi barcha shaxslarni bitta massivda saqlashi va ularni har birining turiga mos ravishda chop etishi kerak. 5-misol asosida `Shaxs` lar massivi bilan buni nima uchun bajarib bo‘lmasligini tushuntiring. Shu darsdagi vositalar bilan muqobil yechim taklif qiling (masalan, har bir tur uchun alohida massiv) va uning kamchiliklarini sanang. Bu kamchiliklar 6-darsda qanday hal qilinishini taxmin qiling.
 6. (Injenerlik) `Fayl` sinfida `saqlash()` funksiyasi bor. Hamkoringiz `FaqatOqishFayli` hosila sinfida `saqlash()` ni bo‘sh funksiya qilib qayta aniqladi («saqlash kerak emas»). 5.7 asosida bu qarorni baholang: `saqlash()` ni chaqirgan kod nima kutadi va nimaga duch keladi? Yaxshiroq loyiha taklif qiling.
 
-# 6-bob. Merosxo‘rlikni qachon qo‘llash va qachon qo‘llamaslik
+## 6-bob. Merosxo‘rlikni qachon qo‘llash va qachon qo‘llamaslik
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Merosxo‘rlikni o‘rgangan talaba ko‘pincha uni hamma joyda ko‘ra boshlaydi: ikki sinfda umumiy narsa bormi — demak, biri ikkinchisidan meros olishi kerak. Avtomobil dvigatelning hamma xususiyatiga ega bo‘lsin deb `class Avtomobil : public Dvigatel` yozadi. Kod ishlaydi. Qayerda xato? Bu bobda merosxo‘rlikni to‘g‘ri tanlash uchun sinovni, uning asosiy muqobili — kompozitsiyani va kitoblarda klassik bo‘lib qolgan ikki noto‘g‘ri ierarxiyani ko‘ramiz. Bu bobda yangi sintaksis yo‘q, faqat qarorlar bor.
 
 Bobdan keyin ikki sinf orasidagi munosabatga qarab meros, kompozitsiya yoki umuman bog‘lamaslikdan birini tanlay olishingiz va tanlovingizni kod misoli bilan asoslay olishingiz kerak.
 
-## 6.1. «Is-a» sinovi va uning ikkinchi yarmi
+### 6.1. «Is-a» sinovi va uning ikkinchi yarmi
 
 1-bobdan beri `public` merosni «B — bu A» gapi bilan tekshirdik. Talaba — shaxs: to‘g‘ri. Avtomobil — dvigatel: noto‘g‘ri, avtomobilda dvigatel bor. Bu sinov ko‘p xatolarni darhol ushlaydi.
 
@@ -1807,7 +1807,7 @@ Lekin sinovning birinchi yarmi gap tuzishga, ya’ni tilga tayanadi. Tilda esa �
 
 Bu talabni ilmiy adabiyotda Liskov o‘rniga qo‘yish tamoyili (Liskov substitution principle) deyiladi. Nomini eslab qolish shart emas, mazmuni muhim: hosila obyekt bazaviy obyektning o‘rniga qo‘yilganda hech kim farqni sezib, aldanib qolmasligi kerak.
 
-## 6.2. Kompozitsiya: «ichida bor»
+### 6.2. Kompozitsiya: «ichida bor»
 
 Avtomobil va dvigatel misolini kodda ko‘ramiz. Avval noto‘g‘ri variant:
 
@@ -1902,7 +1902,7 @@ Bir sinfning obyektini boshqa sinf ichida maydon sifatida saqlash kompozitsiya d
 
 Xotirada ikkala variant deyarli bir xil ko‘rinadi: ikkalasida ham dvigatel avtomobil obyektining ichida yotadi (1-bob, 1.3 ni 4-bobdagi a’zo obyekt bilan solishtiring). Farq faqat kompilyatorga nima va’da qilinganida. Kompozitsiyada avtomobil dvigatel kutilgan joyga sig‘maydi va avtomobil dvigatelning qaysi imkoniyatlarini tashqariga ochishni o‘zi tanlaydi.
 
-## 6.3. Kvadrat to‘rtburchakmi?
+### 6.3. Kvadrat to‘rtburchakmi?
 
 Geometriyada kvadrat — to‘rtburchakning xususiy holi. Shuning uchun `Kvadrat : public Tortburchak` tabiiy ko‘rinadi. `Tortburchak` ning eni va bo‘yi alohida o‘zgaradi. Kvadratda esa ular har doim teng bo‘lishi kerak, buni kvadrat o‘z setterlarida ta’minlaydi:
 
@@ -1964,7 +1964,7 @@ Bu yerda «virtual funksiya ishlatilmagani uchun shunday bo‘ldi» deb o‘ylas
 
 Yechimlar bir nechta va ularning hammasi «kvadrat to‘rtburchakdan meros olmaydi» degan xulosaga keladi: ikkalasi umumiy `Shakl` dan alohida hosila bo‘ladi; yoki to‘rtburchak o‘zgarmas qilinadi (setterlar yo‘q, faqat yangi obyekt yaratish), shunda «o‘zgartirish» va’dasi yo‘qoladi; yoki kvadrat alohida sinf, unda `Tortburchak` ga aylantiruvchi funksiya bo‘ladi.
 
-## 6.4. Stek ro‘yxatmi?
+### 6.4. Stek ro‘yxatmi?
 
 3-bobda stekni `private` meros bilan yozgan edik. Agar talaba bu yerda `public` meros tanlasa nima bo‘ladi?
 
@@ -2018,7 +2018,7 @@ To‘g‘ri yechim — kompozitsiya: stek ichida ro‘yxat maydoni, tashqariga f
 
 Standart kutubxonaning o‘zi ham shunday qiladi: `std::stack` ichida boshqa konteyner saqlaydi, undan meros olmaydi. Buni 10–12-darslarda ko‘rasiz.
 
-## 6.5. Kodni qayta ishlatish uchun meros
+### 6.5. Kodni qayta ishlatish uchun meros
 
 Uchinchi keng tarqalgan xato motivning o‘zida. Talaba `Sana` sinfida yaxshi funksiyalar (kunlar farqi, formatlash) borligini ko‘radi va `Talaba` da tug‘ilgan sana kerak bo‘lgani uchun `class Talaba : public Shaxs, public Sana` yozadi. Endi talabani sana kutilgan joyga berish mumkin, `t.yil()` talabaning tug‘ilgan yilimi yoki o‘qishga kirgan yilimi — noma’lum, ikkinchi sana (o‘qishga kirgan sana) kerak bo‘lganda esa ierarxiya qulaydi.
 
@@ -2026,7 +2026,7 @@ Merosxo‘rlikning maqsadi kodni qayta ishlatish emas, turlarni bir-biriga bog�
 
 Yana bir kuzatuv: chuqur ierarxiyalar (beshta-oltita daraja) amalda kamdan-kam o‘zini oqlaydi. Har bir daraja o‘quvchiga yana bir sinfni yodda tutishni talab qiladi, chunki obyekt nima qilishini tushunish uchun butun zanjir bo‘ylab yuqoriga ko‘tarilish kerak. Agar ierarxiyangiz uch darajadan oshib ketsa, to‘xtab qayta o‘ylang.
 
-## 6.6. Qaror qabul qilish tartibi
+### 6.6. Qaror qabul qilish tartibi
 
 Ikki sinf `A` va `B` orasidagi munosabatni tanlashda quyidagi savollarni ketma-ket bering:
 
@@ -2041,11 +2041,11 @@ Shubha bo‘lsa, kompozitsiyani tanlang. Kompozitsiyadan merosga keyinroq o‘ti
 
 Bu ehtiyotkorlik merosxo‘rlikdan voz kechish degani emas. To‘g‘ri tanlangan ierarxiya (shaxs va uning turlari, hisob va uning turlari, 7-bobdagi kabi) kodni qisqartiradi va dasturni tushunarli qiladi. 6–7-darslarda ko‘rasizki, polimorfizm va interfeyslar aynan to‘g‘ri tanlangan `public` meros ustiga quriladi.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 `public` meros «B — bu A» va «A bilan ishlaydigan har qanday kod B bilan ham to‘g‘ri ishlaydi» degan va’da. Faqat birinchi yarmini tekshirish yetarli emas: kvadrat geometriyada to‘rtburchak, lekin o‘zgaruvchan `Tortburchak` ning va’dasini bajara olmaydi va uning invarianti to‘rtburchak kutgan funksiyada buziladi. «Ichida bor» (has-a) munosabati kompozitsiya, ya’ni maydon bilan ifodalanadi: avtomobilda dvigatel bor, stekda ro‘yxat bor. Kompozitsiyada sinf boshqa sinfning faqat kerakli imkoniyatlarini ochadi va ichki tuzilmani keyin almashtirish oson. Merosning maqsadi kodni qayta ishlatish emas, turlarni bog‘lash. Shubha bo‘lsa, kompozitsiya tanlanadi, ierarxiyalar sayoz saqlanadi.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. «Is-a» sinovining ikki yarmi nima? Nima uchun birinchi yarmi yetarli emas?
 2. 1-misoldagi `Avtomobil : public Dvigatel` qaroridan kelib chiqadigan uchta muammoni sanang.
@@ -2054,7 +2054,7 @@ Bu ehtiyotkorlik merosxo‘rlikdan voz kechish degani emas. To‘g‘ri tanlanga
 5. 4-misoldagi stekka `public` meros qanday ortiqcha imkoniyatlar berdi? Kompozitsiya yechimi 3-bobdagi `private` merosdan nimasi bilan yaxshi?
 6. Nima uchun «shubha bo‘lsa, kompozitsiyani tanlang» deyiladi? Kompozitsiyadan merosga va merosdan kompozitsiyaga o‘tishning qiyinligini solishtiring.
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 1. (Oson) 4-misoldagi `Stek` ni kompozitsiya bilan qayta yozing. `tarix.ornigaQoy(0, 99);` qatori endi qanday xato berishini tekshiring.
 2. (Oson) Quyidagi juftliklar uchun meros, kompozitsiya yoki hech qanday bog‘lanishdan birini tanlang (bir jumla bilan asoslang): `Universitet`–`Fakultet`, `Talaba`–`Magistrant`, `Telefon`–`Kamera`, `Fayl`–`MatnliFayl`, `Buyurtma`–`Mijoz`, `Doira`–`Ellips`.
@@ -2063,15 +2063,15 @@ Bu ehtiyotkorlik merosxo‘rlikdan voz kechish degani emas. To‘g‘ri tanlanga
 5. (Injenerlik) Universitet tizimida `Talaba` va `Sportchi` bor. Ba’zi talabalar sportchi, ba’zi sportchilar esa talaba emas. Talaba sportchi bo‘lib qolishi yoki sportni tashlashi mumkin. Merosga asoslangan ikki variantni (`SportchiTalaba : public Talaba` va ko‘p sinfdan meros) va kompozitsiyaga asoslangan bir variantni (`Talaba` ichida sport ma’lumoti) solishtiring. Har biri uchun «talaba sportni tashladi» holatini qanday amalga oshirasiz? Tanlovingizni asoslang.
 6. (Injenerlik) `Ellips` (ikki yarim o‘q, ikkalasini alohida o‘zgartirish mumkin) va `Doira` uchun 3-misoldagidek `Doira : public Ellips` ni yozing va doiraning invariantini buzadigan funksiya toping. So‘ng `Ellips` va `Doira` o‘zgarmas (setterlarsiz) bo‘lsa, muammo qolishini yoki yo‘qolishini kodda tekshiring va tushuntiring.
 
-# 7-bob. Kompleks loyiha: bank hisoblari
+## 7-bob. Kompleks loyiha: bank hisoblari
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Bankda bir necha turdagi hisob bor. Jamg‘arma hisobiga oyiga foiz qo‘shiladi, lekin undan oyiga faqat ikki marta pul yechish mumkin. Kredit hisobidan limitgacha qarzga pul olish mumkin, qarzga esa foiz yoziladi. Ularning hammasida raqam, egasi, balans, pul qo‘yish va yechish bor va eng muhimi, hammasida balans qoidaga zid holatga tushmasligi kerak. Bu qoidani har bir turda alohida yozmasdan, bitta joyda qanday ushlab turamiz? Bu bobda shu darsning barcha vositalari — umumiy qismni ajratish, `protected` funksiya, konstruktor zanjiri, qayta aniqlash va kompozitsiya — bitta loyihada ishlaydi. Bob oxirida loyihada ataylab qoldirilgan teshikni topamiz: u keyingi darsga ko‘prik bo‘ladi.
 
 Loyihani o‘qiyotganda har bir sinf va funksiya uchun o‘zingizga ikki savol bering: bu shu darsning qaysi bobidagi qaror va uning muqobili nima edi?
 
-## 7.1. Vazifa
+### 7.1. Vazifa
 
 1. Har bir hisobning raqami, egasi va balansi bor (so‘mda, butun son). Pul qo‘yish va yechish faqat musbat summa bilan.
 2. Oddiy holatda balans manfiy bo‘lmaydi. Kredit hisobida balans limitgacha manfiy bo‘lishi mumkin, undan pastga — yo‘q. Bu qoida hech qanday holatda buzilmasligi kerak.
@@ -2082,7 +2082,7 @@ Loyihani o‘qiyotganda har bir sinf va funksiya uchun o‘zingizga ikki savol b
 7. Bank hisobini nusxalab bo‘lmaydi: bir hisobning ikki nusxasi ikki xil balans bilan yashashi mumkin emas.
 8. Dastur istalgan paytda nechta hisob ochiq ekanini ayta olsin, oxirida bu son nol bo‘lsin.
 
-## 7.2. Loyiha va qarorlar
+### 7.2. Loyiha va qarorlar
 
 Ierarxiya:
 
@@ -2110,7 +2110,7 @@ Har bir qaror va u qaysi bobga tayanishi:
 
 Eng qiziq qaror — kredit qoidasi. Birinchi xayolga kelgan yo‘l: `KreditHisobi` da `yechish` ni qayta aniqlab, balans tekshiruvini o‘zgacha yozish. Lekin `Hisob::yechish` ichidagi tekshiruv baribir «balans manfiy bo‘lmasin» deydi, uni hosiladan o‘zgartirib bo‘lmaydi. Uni chetlab o‘tish uchun `balans_` ni `protected` qilish kerak bo‘lardi — va 2-bobdagi muammo qaytadi. Shuning uchun qoidani ma’lumotga aylantirdik: `Hisob` «balans `minBalans_` dan kam bo‘lmasin» deb tekshiradi, oddiy hisoblar unga 0, kredit hisobi esa `-limit` beradi. Tekshiruv bitta joyda qoldi, hosila sinf esa uni faqat sozladi.
 
-## 7.3. Dastur
+### 7.3. Dastur
 
 **1-misol. Bank hisoblari**
 
@@ -2346,7 +2346,7 @@ Mijoz: Madina Karimova, sof mablag‘: -2345500 so‘m
 Mijoz blokdan chiqdi. Ochiq hisoblar: 0
 ```
 
-## 7.4. Natijani o‘qiymiz
+### 7.4. Natijani o‘qiymiz
 
 1-oydagi har bir qator bitta talabni tekshiradi. Manfiy summa rad etildi (1-talab). Balansdan katta yechish rad etildi va balans o‘zgarmadi (2-talab). To‘rtinchi urinish (100 000) oylik limitga urildi (3-talab): e’tibor bering, rad etilgan 4 000 000 lik urinish limitni «yemadi», chunki `buOyYechildi_` faqat `Hisob::yechish` muvaffaqiyatli bo‘lganda oshadi. Kredit hisobidan 4 000 000 olindi va balans manfiyga o‘tdi, yana 2 000 000 esa limitdan oshgani uchun rad etildi: `Hisob` ning bitta tekshiruvi ikki xil qoidani to‘g‘ri bajardi.
 
@@ -2354,7 +2354,7 @@ Oy yakunida jamg‘armaga 2 300 000 × 18 / 1200 = 34 500 so‘m qo‘shildi, kr
 
 `m.chiqar()` har bir hisobning qayta aniqlangan `chiqar()` ini chaqirdi: umumiy qism `Hisob::chiqar` dan, qo‘shimcha ma’lumot hosiladan. Dastur oxirida `Mijoz` blokdan chiqdi, uning ichidagi ikki hisob yo‘q qilindi va hisoblagich nolga tushdi (8-talab). Har bir hisobning destruktori avval o‘z qismini, keyin `~Hisob` ni ishga tushirdi (4-bob).
 
-## 7.5. Loyihadagi teshik
+### 7.5. Loyihadagi teshik
 
 Endi 2-oyga qarang. Jamg‘armadan ikki marta pul yechildi, uchinchisi limit tufayli rad etildi. Shundan keyin `otkazish(j, k, 1000000)` chaqirildi va jamg‘armadan yana 1 000 000 yechildi. Natijada «bu oy yechildi 2/2» deb turibdi, lekin aslida bu oy uch marta pul chiqdi. 3-talab buzildi.
 
@@ -2368,7 +2368,7 @@ Shu darsning vositalari bilan buni qanday tuzatish mumkin? Bir nechta yo‘l bor
 
 Bizga kerak bo‘lgan narsa: `Hisob&` orqali chaqirilganda ham obyektning haqiqiy turidagi `yechish` ishlashi. Aynan shu imkoniyatni C++ da virtual funksiyalar beradi va bu 6-darsning mavzusi. Shu teshik 6-darsda bitta kalit so‘z bilan yopiladi va siz nima uchun bu so‘z kerakligini allaqachon bilasiz.
 
-## 7.6. Mustaqil kompleks topshiriqlar
+### 7.6. Mustaqil kompleks topshiriqlar
 
 1. (Oson) `h.chiqar()` ni chaqiradigan `void hisobotQatori(const Hisob& h)` erkin funksiyasini yozing va uni `j` va `k` bilan chaqiring. Natijada nima yetishmaydi? 5-bobning qaysi bo‘limi buni tushuntiradi?
 2. (Oson) `main` ga `JamgarmaHisobi nusxa = m.jamgarma();` qatorini qo‘shing. Kompilyator xabarini o‘qing va 7-talab qaysi qaror bilan bajarilganini tushuntiring.
@@ -2377,7 +2377,7 @@ Bizga kerak bo‘lgan narsa: `Hisob&` orqali chaqirilganda ham obyektning haqiqi
 5. (Injenerlik) Kredit foizi qarzni limitdan oshirib yuborishi mumkin bo‘lgan holatni toping (raqamlarni o‘zingiz tanlang) va dasturda tekshiring: `oyYakuni` da nima bo‘ladi? Bank nuqtai nazaridan qaysi xatti-harakat to‘g‘ri: foizni yozmaslik, qisman yozish yoki limitdan oshirib yozish? Tanlagan variantingizni balans invariantini buzmasdan qanday amalga oshirasiz? Qarorni yozma asoslang.
 6. (Injenerlik) Hozir `Hisob` ning konstruktori `public`, ya’ni «oddiy hisob» ham ochish mumkin. Bankda oddiy hisob bo‘lmasa, uni qanday taqiqlaysiz (shu darsdagi vositalar bilan)? Bu qaror `JamgarmaHisobi` va `KreditHisobi` ga ta’sir qiladimi? 7-darsda «abstrakt sinf» nomi bilan shu g‘oya qaytib keladi.
 
-## 7.7. Yakuniy nazorat savollari
+### 7.7. Yakuniy nazorat savollari
 
 1. `Hisob`, `JamgarmaHisobi`, `KreditHisobi` va `Mijoz` orasidagi munosabatlarni «is-a» va «has-a» bilan tavsiflang. `Mijoz` nima uchun hisobdan meros olmaydi?
 2. Balans invarianti qaysi funksiyada tekshiriladi? Hosila sinf uni buzishga urinsa nima bo‘ladi? `balans_` `protected` bo‘lganda nima o‘zgarardi?
@@ -2386,6 +2386,6 @@ Bizga kerak bo‘lgan narsa: `Hisob&` orqali chaqirilganda ham obyektning haqiqi
 5. Dastur oxirida obyektlar qaysi tartibda yo‘q qilinadi (`Mijoz`, uning maydonlari, har bir hisobning bazaviy qismi)?
 6. 7.5 dagi teshik qayerdan paydo bo‘ldi? Uni shu dars vositalari bilan tuzatishning har bir yo‘li qaysi tamoyilni buzadi?
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Bank hisoblari loyihasida umumiy qism (raqam, egasi, balans, jurnal) bitta `Hisob` sinfida, har bir hisob turi esa faqat o‘ziga xos qoidani qo‘shadi. Balans invarianti `private` maydon va yagona `protected` funksiya bilan himoyalangan, shuning uchun hosila sinflar va hatto foiz hisoblash ham uni buza olmaydi. Turli qoidalar tekshiruvni o‘zgartirish orqali emas, konstruktor orqali berilgan ma’lumot bilan ifodalandi. Hosila sinflar bazaviy konstruktorni chaqiradi, bazaviy funksiyalarni chaqirib kengaytiradi va `chiqar()` ni qayta aniqlaydi. Mijoz hisoblarni kompozitsiya orqali saqlaydi. Loyiha bitta muhim cheklovni ham ko‘rsatdi: bazaviy havola orqali chaqirilganda qayta aniqlangan funksiya ishlamaydi va hosila sinfning qoidasi chetlab o‘tiladi. Bu muammo 6-darsda virtual funksiyalar bilan hal qilinadi.

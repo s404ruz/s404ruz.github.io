@@ -8,6 +8,7 @@ import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { demoteHeadings, unlinkFakeAutolinks } from './markdown-fixes.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const LESSONS_DIR = path.join(root, 'src', 'content', 'lessons');
@@ -56,7 +57,7 @@ async function retry(what, fn, attempts = 5) {
 const LANG_MAP = { 'c++': 'cpp', 'plain text': 'text', 'shell': 'bash', 'c#': 'csharp' };
 
 function fixMarkdown(md) {
-  return md
+  return unlinkFakeAutolinks(demoteHeadings(md))
     .replace(/^```(.+)$/gm, (_, lang) => '```' + (LANG_MAP[lang.trim().toLowerCase()] ?? lang.trim().toLowerCase()))
     .replace(/\n{3,}/g, '\n\n')
     .trim() + '\n';
@@ -110,6 +111,35 @@ let skipped = 0;
 // "npm run sync:testlar" — darslarni qayta yuklamasdan faqat test savollarini yangilaydi.
 const onlyTests = process.argv.includes('--testlar');
 
+// Saytga chiqadigan sahifalar: Notion id (chiziqchasiz) -> { url, label }. "Sahifaga havola" bloklari uchun kerak.
+const published = new Map();
+const plan = []; // { course, chosen }
+const inlined = new Set(); // ichiga qo'shilgan sahifalar (takror va cheksiz aylanishdan saqlaydi)
+const nid = (id) => id.replace(/-/g, '');
+
+// Notion'dagi "Link to page" bloki: sahifa saytda bo'lsa, unga havola qo'yiladi.
+// Bo'lmasa (masalan, topshiriq ichidagi alohida masalalar sahifasi), uning matni shu joyga bo'lim sifatida qo'shiladi.
+n2m.setCustomTransformer('link_to_page', async (block) => {
+  const target = block.link_to_page;
+  if (target.type !== 'page_id') return '';
+  const id = target.page_id;
+  const pub = published.get(nid(id));
+  if (pub) return `[${pub.label}](${pub.url})`;
+  if (inlined.has(nid(id))) return '';
+  inlined.add(nid(id));
+  try {
+    const page = await retry('ichki sahifa', () => notion.pages.retrieve({ page_id: id }));
+    const titleProp = Object.values(page.properties).find((p) => p.type === 'title');
+    const title = clean((titleProp?.title ?? []).map((t) => t.plain_text).join(''));
+    const md = n2m.toMarkdownString(await retry(title || id, () => n2m.pageToMarkdown(id))).parent ?? '';
+    console.log(`    ichiga qo'shildi: ${title}`);
+    return `## ${title}\n\n${md.trim()}`;
+  } catch (err) {
+    console.warn(`  Diqqat: havola qilingan sahifani o'qib bo'lmadi (${id}): ${err.code ?? err.message}. U saytda chiqmaydi.`);
+    return '';
+  }
+});
+
 for (const course of onlyTests ? [] : site.courses) {
   console.log(`\n${course.title}`);
   const children = await listChildPages(course.notionId);
@@ -137,6 +167,17 @@ for (const course of onlyTests ? [] : site.courses) {
     chosen.set(slug, { page, info, slug });
   }
 
+  for (const { page, info, slug } of chosen.values()) {
+    const label = info.kind === 'topshiriq' ? info.title : `${info.number}-${info.kind}. ${info.title}`;
+    published.set(nid(page.id), { url: `/${course.slug}/${slug}/`, label });
+  }
+  plan.push({ course, chosen });
+}
+
+// Avval barcha kurslardagi sahifalar ro'yxati to'planadi, so'ng matnlar yuklanadi:
+// shunda bir darsdan boshqa kursdagi darsga havola ham to'g'ri chiqadi.
+for (const { course, chosen } of plan) {
+  console.log(`\n${course.title}: yuklanmoqda`);
   for (const { page, info, slug } of chosen.values()) {
     const md = n2m.toMarkdownString(await retry(slug, () => n2m.pageToMarkdown(page.id))).parent ?? '';
     const front = yaml({

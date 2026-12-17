@@ -9,7 +9,7 @@ notionId: "33abf1d8-d31f-8168-ba3a-db11a7712cd8"
 updated: "2026-11-26T05:39:00.000Z"
 ---
 
-## Mundarija
+### Mundarija
 
 1. Dasturdagi xatolar va ularni bildirish usullari — xato turlari, qaytarish kodi va maxsus qiymat usullari, ularning kamchiliklari, istisno g‘oyasi.
 2. `try`, `throw` va `catch` — asosiy sintaksis, boshqaruv oqimi, bir nechta `catch`, `catch(...)`, turlarning mos kelishi, ushlanmagan istisno va `terminate`.
@@ -22,15 +22,15 @@ updated: "2026-11-26T05:39:00.000Z"
 
 ---
 
-# 1-bob. Dasturdagi xatolar va ularni bildirish usullari
+## 1-bob. Dasturdagi xatolar va ularni bildirish usullari
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda dasturda uchraydigan xatolar turlari va istisnolardan oldin qo‘llanib kelgan xato bildirish usullari ko‘rib chiqiladi. Qaytarish kodi va “maxsus qiymat” usullari real misollarda sinab ko‘riladi, ularning kamchiliklari aniqlanadi va istisnolar mexanizmi qaysi muammoni hal qilish uchun yaratilgani tushuntiriladi.
 
 Bob yakunida talaba kompilyatsiya, bajarilish vaqtidagi va mantiqiy xatolarni farqlay olishi, funksiyadan xatoni qaytarish kodi orqali bildira olishi, bu usulning uchta asosiy kamchiligini ayta olishi hamda istisnolar g‘oyasini o‘z so‘zlari bilan tushuntira olishi kerak.
 
-## 1.1. Dasturdagi xatolar turlari
+### 1.1. Dasturdagi xatolar turlari
 
 Dasturchi duch keladigan xatolarni uch guruhga ajratish mumkin:
 
@@ -44,7 +44,7 @@ Kompilyatsiya xatolarini kompilyator topadi, mantiqiy xatolarni esa sinov va diq
 
 Xatoni aniqlagan joy bilan uni qayta ishlay oladigan joy ko‘pincha har xil bo‘ladi. Masalan, bo‘lish funksiyasi maxrajning nolga tengligini aniqlaydi, lekin foydalanuvchiga nima deyish yoki qayta so‘rash kerakmi — buni `main` biladi. Demak, xato haqidagi xabarni aniqlangan joydan qayta ishlanadigan joyga **yetkazish** kerak. Bu bobda shuni qanday qilish mumkinligini ko‘ramiz.
 
-## 1.2. Qaytarish kodi orqali xatoni bildirish
+### 1.2. Qaytarish kodi orqali xatoni bildirish
 
 Eng qadimgi usul: funksiya o‘z ishini bajarganmi yoki yo‘qmi, shuni bildiruvchi son (**holat kodi**) qaytaradi. Haqiqiy natija esa havola parametri orqali beriladi (6-mavzu). C tilining standart kutubxonasi va ko‘plab operatsion tizim funksiyalari hozir ham shunday ishlaydi.
 
@@ -85,7 +85,7 @@ Xato: nolga bo'lib bo'lmaydi
 
 **Apparat darajasida:** x86-64 protsessorlarida funksiyaning qaytarish qiymati `rax` registrida uzatiladi. Kodni tekshirish — bitta taqqoslash va bitta shartli o‘tish buyrug‘i. Shuning uchun qaytarish kodi juda arzon usul. Uning muammosi tezlikda emas, balki ishonchlilikda.
 
-## 1.3. “Maxsus qiymat” usuli va uning tuzoqlari
+### 1.3. “Maxsus qiymat” usuli va uning tuzoqlari
 
 Ba’zan alohida holat kodi o‘rniga natijaning o‘zida “xato” ma’nosini beruvchi qiymat ishlatiladi. 12-mavzudagi `qidir` funksiyasi topilmasa −1 qaytargan edi. Bu usul qulay, lekin ikkita xavfli tuzog‘i bor.
 
@@ -137,7 +137,7 @@ c[k] + 1 = 1
 
 Ikkinchi tuzoq — **tekshiruvni unutish**. `indeks` −1 qaytardi, lekin chaqiruvchi buni tekshirmadi va `c[-1]` ga murojaat qildi. Dastur to‘xtamadi va hech qanday xabar bermadi, faqat `1` degan ma’nosiz son chiqardi: bu blokdan oldingi xotiradagi tasodifiy qiymat. Xato jimgina dasturning keyingi qismlariga tarqaldi.
 
-## 1.4. Qaytarish kodlarining kamchiliklari
+### 1.4. Qaytarish kodlarining kamchiliklari
 
 Ikkala misoldan va real tajribadan kelib chiqadigan asosiy kamchiliklar:
 
@@ -154,7 +154,7 @@ int main()        { if (birinchi(...) != 0) cout << "Xato"; }
 
 1. **Natija uchun joy band bo‘ladi.** Qaytarish qiymati holat kodiga ketgani uchun haqiqiy natija havola parametri orqali beriladi yoki maxsus qiymat bilan aralashib ketadi.
 
-## 1.5. Istisno g‘oyasi
+### 1.5. Istisno g‘oyasi
 
 C++ da bu muammolarning yechimi — **istisnolar** (exceptions). **Istisno** — dasturning normal ishini davom ettirib bo‘lmaydigan holat haqida xabar beruvchi obyekt. Mexanizm uchta kalit so‘zga tayanadi:
 
@@ -178,11 +178,11 @@ Istisno otilganda funksiya oddiy tarzda qaytmaydi: boshqaruv to‘g‘ridan-to�
 - Xatoni aniqlagan funksiyaning o‘zida `cout` bilan xabar chiqarib, chaqiruvchiga hech narsa bildirmaslik. Chaqiruvchi ish muvaffaqiyatli bo‘lgan deb davom etadi.
 - Bajarilish vaqtidagi xatoni mantiqiy xato bilan adashtirish. Istisno mantiqiy xatoni tuzatmaydi, faqat bajarilish vaqtidagi favqulodda holatni bildiradi.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Bajarilish vaqtidagi xatolar dastur kodiga emas, tashqi sharoitga bog‘liq va ularni oldindan yo‘qotib bo‘lmaydi, faqat aniqlash va qayta ishlash mumkin. Xato odatda bir joyda aniqlanadi, boshqa joyda qayta ishlanadi, shuning uchun u haqidagi xabarni yetkazish kerak. Qaytarish kodi va maxsus qiymat usullari arzon va sodda, lekin xatoni e’tiborsiz qoldirish oson, maxsus qiymat haqiqiy natija bilan aralashib ketishi mumkin, chuqur chaqiruvlar zanjirida esa har bir funksiya kodni qo‘lda uzatishi kerak. Istisnolar bu muammolarni hal qiladi: xato `throw` bilan otiladi, `try` bilan kuzatiladi va `catch` bilan ushlanadi.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. Kompilyatsiya, bajarilish vaqtidagi va mantiqiy xatolarning farqi nima? Har biriga misol keltiring.
 2. Nega bajarilish vaqtidagi xatolarni oldindan butunlay yo‘qotib bo‘lmaydi?
@@ -191,7 +191,7 @@ Bajarilish vaqtidagi xatolar dastur kodiga emas, tashqi sharoitga bog‘liq va u
 5. Qaytarish kodlarining chuqur chaqiruvlar zanjiridagi kamchiligini tushuntiring.
 6. Istisnolar mexanizmining uchta kalit so‘zi va ularning vazifasini ayting.
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** Kvadrat tenglama ildizlarini hisoblaydigan `int ildizlar(double a, double b, double c, double& x1, double& x2)` funksiyasini yozing. U ildizlar sonini (0, 1 yoki 2) qaytarsin, `a == 0` holatida esa −1 qaytarsin. `main` da barcha holatlarni tekshiring.
 
@@ -205,15 +205,15 @@ Bajarilish vaqtidagi xatolar dastur kodiga emas, tashqi sharoitga bog‘liq va u
 
 **6-topshiriq.** Quyidagi holatlarning qaysi biri kompilyatsiya, bajarilish vaqtidagi yoki mantiqiy xato ekanini aniqlang: (a) `int x = "5";`; (b) foydalanuvchi yosh o‘rniga “yigirma” deb kiritdi; (c) o‘rtacha qiymat `s / n` o‘rniga `s / (n - 1)` deb hisoblandi; (d) 10 GB massiv uchun xotira yetmadi.
 
-# 2-bob. `try`, `throw` va `catch`
+## 2-bob. `try`, `throw` va `catch`
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda istisnolar mexanizmining asosiy sintaksisi o‘rganiladi: istisnoni otish, kuzatish va ushlash. Istisno otilganda boshqaruv qanday yo‘l bilan harakatlanishi qadamma-qadam kuzatiladi, bir nechta `catch` bloki va universal `catch(...)` ko‘riladi, istisno ushlanmay qolganda nima sodir bo‘lishi real natija bilan ko‘rsatiladi.
 
 Bob yakunida talaba `try`–`catch` konstruksiyasini to‘g‘ri yoza olishi, istisno otilgandan keyin qaysi qatorlar bajarilishi va qaysilari bajarilmasligini oldindan ayta olishi, `catch` blokining turi otilgan qiymat turiga qanday mos kelishini tushuntira olishi hamda ushlanmagan istisno dasturni qanday to‘xtatishini bilishi kerak.
 
-## 2.1. Asosiy sintaksis
+### 2.1. Asosiy sintaksis
 
 ```cpp
 try {
@@ -242,7 +242,7 @@ Qoidalar:
 - `catch` bloklari `try` dan keyin darhol, ketma-ket yoziladi;
 - `throw` `try` ichida to‘g‘ridan-to‘g‘ri yozilishi shart emas: u `try` ichidan chaqirilgan istalgan funksiyada bo‘lishi mumkin.
 
-## 2.2. Istisno otilganda boshqaruv oqimi
+### 2.2. Istisno otilganda boshqaruv oqimi
 
 **1-misol. Qaysi qatorlar bajariladi?**
 
@@ -302,7 +302,7 @@ Natija:
 
 **Eslatma:** satr literali `"Nolga bo'lib bo'lmaydi"` ning turi `const char*` (9-mavzu), shuning uchun uni `catch (const char* xabar)` ushladi. Agar `catch (string xabar)` yozilsa, istisno ushlanmaydi: bu haqda 2.4-bo‘limda.
 
-## 2.3. Bir nechta `catch` va `catch(...)`
+### 2.3. Bir nechta `catch` va `catch(...)`
 
 Bitta `try` dan keyin turli turlar uchun bir nechta `catch` yozish mumkin. Istisno otilganda `catch` bloklari **yuqoridan pastga** tekshiriladi va turi mos kelgan **birinchi** blok bajariladi. Qolganlari o‘tkazib yuboriladi.
 
@@ -352,7 +352,7 @@ kod = 3: noma'lum turdagi istisno ushlandi
 
 **Eslatma:** `string` ni `const string&` bilan ushladik. Istisnolarni havola bo‘yicha ushlash qoidasi 4.6-bo‘limda asoslanadi.
 
-## 2.4. Turlarning mos kelishi
+### 2.4. Turlarning mos kelishi
 
 Oddiy funksiya chaqiruvida `int` argument `double` parametrga avtomatik o‘giriladi (2-mavzu). `catch` da esa bunday o‘girishlar **yo‘q**: otilgan qiymat turi `catch` parametri turiga aniq mos kelishi kerak.
 
@@ -390,7 +390,7 @@ Aborted
 - xususiy istisno turidan umumiysiga (masalan, `out_of_range` → `exception`, 4-bob);
 - massiv yoki satr literali → ko‘rsatkich (`"matn"` → `const char*`).
 
-## 2.5. Ushlanmagan istisno va `terminate`
+### 2.5. Ushlanmagan istisno va `terminate`
 
 Agar istisno uchun hech qayerda mos `catch` topilmasa, C++ standart kutubxonasi `std::terminate()` funksiyasini chaqiradi. U odatda `abort()` ni chaqiradi va dastur favqulodda to‘xtaydi. 3-misolda aynan shu yuz berdi. Natijadagi ikki qator ikki xil manbadan keldi:
 
@@ -411,11 +411,11 @@ Bu xatti-harakat 1.4-bo‘limdagi birinchi muammoni hal qiladi: istisnoni “unu
 - `int` otib, `catch (double)` yoki `catch (long)` bilan ushlashga urinish. `catch` da son turlari o‘zaro o‘girilmaydi.
 - `catch(...)` ni boshqa `catch` lardan oldin yozish. Kompilyator buni xato deb hisoblaydi: undan keyingi bloklarga hech qachon navbat kelmaydi.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Istisno `throw` bilan otiladi, `try` bloki ichidagi kod kuzatiladi, `catch` bloki esa istisnoni turiga qarab ushlaydi. `throw` bajarilishi bilan joriy funksiyaning va `try` blokining qolgan qismi bajarilmaydi, boshqaruv mos `catch` ga o‘tadi va undan keyin dastur odatdagidek davom etadi. Bir nechta `catch` yuqoridan pastga tekshiriladi va birinchi mos keluvchisi ishlaydi. `catch(...)` hammasini ushlaydi, lekin istisno qiymatini bermaydi. `catch` da son turlari o‘zaro o‘girilmaydi. Mos `catch` topilmasa, `std::terminate()` chaqiriladi va dastur favqulodda to‘xtaydi, shuning uchun istisnoni sezmay qolish mumkin emas.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. `try`, `throw` va `catch` qanday ketma-ketlikda ishlaydi?
 2. 1-misolda `10 / 0` holatida qaysi qatorlar bajarilmadi va nima uchun?
@@ -424,7 +424,7 @@ Istisno `throw` bilan otiladi, `try` bloki ichidagi kod kuzatiladi, `catch` blok
 5. Nega `throw 5` ni `catch (double)` ushlamaydi?
 6. Istisno ushlanmay qolsa nima sodir bo‘ladi? Bu qaytarish kodidagi “tekshiruvni unutish”dan nimasi bilan yaxshiroq?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** `double ildiz(double x)` funksiyasini yozing: `x < 0` bo‘lsa, `"Manfiy son"` satrini otsin. `main` da 16, −4 va 0 uchun chaqirib, istisnoni ushlang.
 
@@ -438,15 +438,15 @@ Istisno `throw` bilan otiladi, `try` bloki ichidagi kod kuzatiladi, `catch` blok
 
 **6-topshiriq.** Foydalanuvchidan oy raqamini so‘rab, oy nomini qaytaruvchi `string oy_nomi(int n)` funksiyasini yozing. `n` 1..12 oralig‘ida bo‘lmasa, `n` ning o‘zini (`int`) istisno sifatida otsin. `main` da xato xabariga noto‘g‘ri raqamni ham chiqaring.
 
-# 3-bob. Istisnoning tarqalishi va stekning bo‘shatilishi
+## 3-bob. Istisnoning tarqalishi va stekning bo‘shatilishi
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda istisno otilgan joydan ushlanadigan joygacha qanday yo‘l bosishi o‘rganiladi. Istisnoning funksiyalar zanjiri bo‘ylab tarqalishi, bu paytda xotira stekida nima sodir bo‘lishi real manzillar orqali kuzatiladi. Shuningdek, istisnoni qayta otish, ichma-ich `try` bloklari va istisno mexanizmining tezlikka ta’siri o‘lchab ko‘riladi.
 
 Bob yakunida talaba istisno qanday qilib bir nechta funksiyadan “ko‘tarilib” chiqishini tushuntira olishi, stekning bo‘shatilishi (stack unwinding) nima ekanini 11-mavzudagi xotira steki bilan bog‘lay olishi, `throw;` bilan istisnoni qayta ota olishi hamda istisno otish qachon arzon va qachon qimmat ekanini bilishi kerak.
 
-## 3.1. Funksiyalar zanjiri bo‘ylab tarqalish
+### 3.1. Funksiyalar zanjiri bo‘ylab tarqalish
 
 Agar istisno otilgan funksiyada uni ushlaydigan `try`–`catch` bo‘lmasa, funksiya darhol tugaydi va istisno uni chaqirgan funksiyaga o‘tadi. U yerda ham mos `catch` bo‘lmasa, yana bir pog‘ona yuqoriga ko‘tariladi. Bu jarayon mos `catch` topilguncha yoki `main` dan ham chiqib ketguncha davom etadi. Bu **istisnoning tarqalishi** (propagation) deyiladi.
 
@@ -498,7 +498,7 @@ Dastur davom etmoqda
 
 **Tahlil:** uchala funksiya boshlandi, lekin bittasi ham “tugadi” deb yozmadi. `uchinchi` istisno otdi va istisno `ikkinchi`, `birinchi` orqali to‘g‘ridan-to‘g‘ri `main` dagi `catch` ga yetib keldi. Oradagi ikkala funksiyada xato haqida birorta qator ham yozilmagan. 1.4-bo‘limdagi qaytarish kodi zanjiri bilan solishtiring: u yerda har bir pog‘ona kodni qo‘lda tekshirib, yuqoriga uzatishi kerak edi.
 
-## 3.2. Stekning bo‘shatilishi
+### 3.2. Stekning bo‘shatilishi
 
 11-mavzuning 3-bobida ko‘rganimizdek, har bir funksiya chaqiruvi stekda o‘z **kadrini** (frame) oladi: unda lokal o‘zgaruvchilar va qaytish manzili saqlanadi. Funksiya `return` bilan tugaganda uning kadri olib tashlanadi. Istisno tarqalganda ham xuddi shunday bo‘ladi, faqat bir nechta kadr ketma-ket, birdaniga olib tashlanadi. Bu jarayon **stekning bo‘shatilishi** (stack unwinding) deyiladi.
 
@@ -555,7 +555,7 @@ Kompilyator har bir funksiya uchun maxsus jadval yaratadi va uni dastur faylinin
 
 Bu jarayon faqat istisno otilganda ishlaydi. Xato bo‘lmasa, jadvallar umuman o‘qilmaydi.
 
-## 3.3. Istisnoni qayta otish
+### 3.3. Istisnoni qayta otish
 
 Ba’zan funksiya istisnoni ushlab, uning bir qismini o‘zi bajarishi (masalan, xatoni jurnalga yozishi), so‘ng uni chaqiruvchiga uzatishi kerak bo‘ladi. Buning uchun `catch` ichida parametrsiz `throw;` yoziladi: u **ayni o‘sha** istisnoni qayta otadi.
 
@@ -602,7 +602,7 @@ main(): buyurtma bekor qilindi (Soni musbat bo'lishi kerak)
 
 **Diqqat:** parametrsiz `throw;` faqat `catch` bloki ichida ma’noga ega. Undan tashqarida, ya’ni hozir qayta ishlanayotgan istisno bo‘lmaganda, u darhol `terminate` ni chaqiradi.
 
-## 3.4. Ichma-ich `try` bloklari
+### 3.4. Ichma-ich `try` bloklari
 
 `try`–`catch` konstruksiyasini boshqa `try` ichiga joylashtirish mumkin. Ichki blokda ushlanmagan yoki ichki `catch` dan otilgan istisno tashqi blokka o‘tadi.
 
@@ -641,7 +641,7 @@ Tashqi catch: ichki catch dan yangi xato
 
 **Tahlil:** ichki `try` dagi `int` istisnoni ichki `catch` ushladi. U o‘z navbatida boshqa turdagi (`const char*`) yangi istisno otdi. Yangi istisno ichki `try`–`catch` dan chiqib, tashqi `catch` ga tushdi. Tashqi `try` dagi “Bu qator bajarilmaydi” haqiqatan bajarilmadi. Amalda ichma-ich `try` odatda bitta funksiya ichida emas, 3.3-bo‘limdagidek har xil funksiyalarda bo‘ladi.
 
-## 3.5. Istisnoning narxi
+### 3.5. Istisnoning narxi
 
 GCC, Clang va zamonaviy MSVC istisnolarni **“nol narxli”** (zero-cost) modelda amalga oshiradi: xato bo‘lmagan holatda `try` bloki uchun birorta ham qo‘shimcha mashina buyrug‘i bajarilmaydi. Barcha ish 3.2-bo‘limdagi jadvallarda va ular faqat `throw` da o‘qiladi. Buni o‘lchab ko‘ramiz.
 
@@ -724,11 +724,11 @@ Xulosa: istisno **kamdan-kam** holatlar uchun juda arzon, **tez-tez** takrorlana
 - Istisnodan oddiy boshqaruv vositasi sifatida (masalan, sikldan chiqish uchun) foydalanish.
 - Istisno otilganda funksiyaning qolgan qismi “keyinroq” bajariladi deb o‘ylash. Tarqalish yo‘lidagi funksiyalarning qolgan qismi umuman bajarilmaydi.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Ushlanmagan istisno funksiyani darhol tugatadi va chaqiruvchiga o‘tadi. Bu mos `catch` topilguncha takrorlanadi, oradagi funksiyalarga esa xato uchun birorta ham qator yozish shart emas. Tarqalish davomida stek kadrlari birma-bir olib tashlanadi va lokal obyektlar to‘g‘ri yo‘q qilinadi: bu stekning bo‘shatilishi. Buni kutubxonadagi unwinder kompilyator yaratgan jadvallar asosida bajaradi. `throw;` joriy istisnoni o‘zgartirmasdan qayta otadi, ichma-ich `try` lar esa xatoni turli darajalarda qayta ishlash imkonini beradi. Istisnolar xato bo‘lmaganda amalda bepul, lekin har bir `throw` mikrosekundlar darajasida vaqt oladi.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. Istisnoning tarqalishi nima? 1-misolda nega birorta funksiya “tugadi” deb yozmadi?
 2. Stek kadri nima va stekning bo‘shatilishi paytida kadrlar bilan nima sodir bo‘ladi?
@@ -737,7 +737,7 @@ Ushlanmagan istisno funksiyani darhol tugatadi va chaqiruvchiga o‘tadi. Bu mos
 5. “Nol narxli” istisnolar modeli nimani anglatadi?
 6. Nega istisnolarni tez-tez takrorlanadigan holatlar uchun ishlatish tavsiya etilmaydi?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** 1-misoldagi `ikkinchi` funksiyaga `try`–`catch` qo‘shing va istisnoni o‘sha yerda ushlang. Natija qanday o‘zgardi? Qaysi “tugadi” xabarlari endi chiqdi?
 
@@ -751,21 +751,21 @@ Ushlanmagan istisno funksiyani darhol tugatadi va chaqiruvchiga o‘tadi. Bu mos
 
 **6-topshiriq.** 5-misolni `-O0` bilan kompilyatsiya qilib, natijalarni `-O2` bilan solishtiring. Qaysi qiymatlar ko‘proq o‘zgardi: xatosiz holatlarmi yoki xatoli holatlarmi?
 
-# 4-bob. Standart istisnolar
+## 4-bob. Standart istisnolar
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda C++ standart kutubxonasidagi tayyor istisno turlari o‘rganiladi. Oldingi boblarda `int` va satrlarni otgan edik. Amalda esa xatoning **turi** va uning **xabari**ni birga tashiydigan standart istisnolardan foydalaniladi. Istisnolar ierarxiyasi, `what()` metodi, `catch` bloklarining to‘g‘ri tartibi va istisnolarni nima uchun havola bo‘yicha ushlash kerakligi ko‘riladi.
 
 Bob yakunida talaba `<stdexcept>` dagi asosiy istisno turlarini va ularning qachon ishlatilishini ayta olishi, xato holatiga mos istisno turini tanlay olishi, `catch` bloklarini aniqdan umumiyga qarab joylashtira olishi hamda istisnoni qiymat bo‘yicha ushlash nimaga olib kelishini tushuntira olishi kerak.
 
-## 4.1. Nega standart istisnolar?
+### 4.1. Nega standart istisnolar?
 
 `throw 404` yoki `throw "Xato"` ishlaydi, lekin ikkita muammosi bor. Birinchidan, `int` yoki satr xatoning **turini** bildirmaydi: “noto‘g‘ri argument” va “fayl topilmadi” ikkalasi ham shunchaki satr. Ularni turli `catch` bloklarida ajratib bo‘lmaydi. Ikkinchidan, har bir dasturchi o‘z kelishuvini o‘ylab topadi va boshqa kod bilan birga ishlatish qiyinlashadi.
 
 Standart istisno turlari ikkala muammoni hal qiladi: tur xatoning toifasini, ichidagi xabar esa tafsilotini bildiradi. Bundan tashqari, standart kutubxonaning o‘zi ham aynan shu turlarni otadi (5-bob), shuning uchun bitta `catch` o‘zimiz va kutubxona otgan xatolarni birga ushlay oladi.
 
-## 4.2. Standart istisnolar ierarxiyasi
+### 4.2. Standart istisnolar ierarxiyasi
 
 Standart istisnolar daraxtsimon tuzilmani (**ierarxiyani**) tashkil qiladi. Uning ildizida `std::exception` turadi:
 
@@ -798,7 +798,7 @@ Daraxtdagi har bir tur o‘zidan yuqoridagi turning **xususiy holi**: `out_of_ra
 | Hisob natijasi turga sig‘madi                                      | `overflow_error`   |
 | Boshqa ish vaqtidagi xato (resurs yo‘q, amal bajarib bo‘lmadi)     | `runtime_error`    |
 
-## 4.3. `what()` va `logic_error` oilasi
+### 4.3. `what()` va `logic_error` oilasi
 
 Har bir standart istisno yaratilganda unga xabar beriladi: `invalid_argument("matn")`. `catch` blokida bu xabar `what()` metodi orqali olinadi. `what()` `const char*` qaytaradi.
 
@@ -853,7 +853,7 @@ Natija:
 
 **Tahlil:** har bir funksiya o‘z xatosiga mos turni tanladi va xabarga aniq ma’lumot qo‘shdi: qaysi yosh berilgani, qaysi indeks so‘ralgani. Xabar `to_string` va `+` bilan yig‘ildi (9-mavzu). Har bir `catch` o‘z turini ushladi va `what()` bilan xabarni chiqardi. Yaxshi xabar xatoni topishni ancha osonlashtiradi: “Xato” degandan ko‘ra “Indeks 10 chegaradan tashqarida” degan xabar ko‘proq foyda beradi.
 
-## 4.4. `runtime_error` va umumiy `catch`
+### 4.4. `runtime_error` va umumiy `catch`
 
 **2-misol. To‘lib ketishni oldindan aniqlash**
 
@@ -901,7 +901,7 @@ Xato: Tarmoq bilan aloqa uzildi
 
 **Apparat darajasida:** protsessor to‘lib ketishni o‘zi sezadi: x86-64 da `imul` buyrug‘idan keyin `OF` (overflow) bayrog‘i o‘rnatiladi. Ammo C++ bu bayroqni tekshirmaydi va hech qanday istisno otmaydi. Istisnolar faqat dasturda yoki kutubxonada aniq yozilgan `throw` orqali paydo bo‘ladi. Nolga butun bo‘lish ham C++ istisnosini otmaydi: Linux da u `SIGFPE` signali bilan dasturni to‘xtatadi, uni `catch` bilan ushlab bo‘lmaydi.
 
-## 4.5. `catch` bloklarining tartibi
+### 4.5. `catch` bloklarining tartibi
 
 `catch` bloklari yuqoridan pastga tekshirilgani uchun (2.3-bo‘lim) **aniqroq tur oldin, umumiyroq tur keyin** yozilishi kerak. Aks holda umumiy blok hammasini ushlab oladi.
 
@@ -950,7 +950,7 @@ catch (const exception& e)     { ... }   // eng umumiy
 catch (...)                    { ... }   // standart bo'lmagan hamma narsa
 ```
 
-## 4.6. Nega istisnoni havola bo‘yicha ushlash kerak?
+### 4.6. Nega istisnoni havola bo‘yicha ushlash kerak?
 
 **4-misol. Qiymat va havola bo‘yicha ushlash**
 
@@ -1003,11 +1003,11 @@ Sababi: `catch (exception e)` otilgan istisnoning **nusxasini** `exception` turi
 - Istisnoni qiymat bo‘yicha ushlash: `catch (exception e)`.
 - Butun son to‘lib ketishi yoki nolga butun bo‘lish avtomatik istisno otadi deb o‘ylash.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Standart istisnolar xatoning turini va xabarini birga tashiydi. Ular `exception` ildizli ierarxiyani tashkil qiladi: `logic_error` oilasi dastur mantiqidagi, `runtime_error` oilasi esa faqat ish vaqtida aniqlanadigan xatolar uchun. Xabar istisno yaratilganda beriladi va `what()` bilan olinadi. Umumiy tur uchun yozilgan `catch` barcha xususiy turlarni ham ushlaydi, shuning uchun `catch` bloklari aniqdan umumiyga qarab joylashtiriladi. Istisno doim `const` havola bilan ushlanadi, aks holda kesilish tufayli xabar yo‘qoladi. Protsessor sezgan to‘lib ketish yoki nolga bo‘lish C++ istisnosiga aylanmaydi: istisnolar faqat aniq yozilgan `throw` orqali paydo bo‘ladi.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. Nega `int` yoki satr o‘rniga standart istisno turlaridan foydalanish afzal?
 2. `logic_error` va `runtime_error` oilalarining farqi nima? Har biriga misol keltiring.
@@ -1016,7 +1016,7 @@ Standart istisnolar xatoning turini va xabarini birga tashiydi. Ular `exception`
 5. `catch` bloklarini qanday tartibda yozish kerak va nima uchun?
 6. Kesilish (slicing) nima? Uni qanday oldini olish mumkin?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** `double uchburchak_yuzi(double a, double b, double c)` funksiyasini yozing (Geron formulasi). Tomonlardan biri musbat bo‘lmasa `invalid_argument`, uchburchak tengsizligi bajarilmasa `domain_error` otilsin. Xabarlarda tomonlar qiymati ko‘rsatilsin.
 
@@ -1030,15 +1030,15 @@ Standart istisnolar xatoning turini va xabarini birga tashiydi. Ular `exception`
 
 **6-topshiriq.** 12-mavzudagi “Talabalar reytingi” loyihasining `talaba_qosh` funksiyasini o‘zgartiring: noto‘g‘ri ball kiritilganda xabar chiqarish o‘rniga `out_of_range` otsin, `main` esa uni ushlab, foydalanuvchiga xabar bersin.
 
-# 5-bob. Kutubxona funksiyalari otadigan istisnolar
+## 5-bob. Kutubxona funksiyalari otadigan istisnolar
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda oldingi mavzularda ishlatgan standart kutubxona funksiyalaridan qaysilari istisno otishi va qachon otishi ko‘rib chiqiladi: vektor va satrlarning `at()` metodi, `substr`, satrni songa aylantiruvchi `stoi` va `stod`, xotira ajratuvchi `new`. Bu bilimlar 9, 11 va 12-mavzularda ko‘rgan xatolarni endi to‘g‘ri qayta ishlash imkonini beradi.
 
 Bob yakunida talaba qaysi kutubxona funksiyasi qanday istisno otishini bilishi, `stoi` ning qaysi holatlarda istisno otishini va qaysi holatda indamay qisman natija berishini ajrata olishi, `new` muvaffaqiyatsiz bo‘lganda nima sodir bo‘lishini tushuntira olishi hamda bu istisnolarni o‘z dasturida ushlay olishi kerak.
 
-## 5.1. `at()` va `substr`: `out_of_range`
+### 5.1. `at()` va `substr`: `out_of_range`
 
 12-mavzuning 3.1-bo‘limida `vector::at` chegarani tekshirib, `out_of_range` otishini ko‘rgan edik. `string` ning ham xuddi shunday metodlari bor.
 
@@ -1082,7 +1082,7 @@ s.substr(2, 100) = "lom"
 
 **Eslatma:** `v[i]` va `s[i]` hech qachon istisno otmaydi. Ular chegarani tekshirmaydi (12-mavzu, 3.1-bo‘lim). Istisno kerak bo‘lsa, `at()` ishlatiladi.
 
-## 5.2. Satrni songa aylantirish: `stoi`, `stod`
+### 5.2. Satrni songa aylantirish: `stoi`, `stod`
 
 `<string>` sarlavhasida satrni songa aylantiruvchi funksiyalar bor:
 
@@ -1142,7 +1142,7 @@ Natija:
 
 **Muhim:** satrni songa aylantirganda doim ikki narsani tekshiring: istisnolarni ushlang va `pos == s.size()` ekaniga ishonch hosil qiling.
 
-## 5.3. `new` va `bad_alloc`
+### 5.3. `new` va `bad_alloc`
 
 11-mavzuda `new` dan keyin `nullptr` ni tekshirmagan edik. Sababi: oddiy `new` muvaffaqiyatsiz bo‘lganda `nullptr` qaytarmaydi, balki `std::bad_alloc` istisnosini otadi.
 
@@ -1198,7 +1198,7 @@ Linux da `new` so‘ragan xotira darhol fizik operativ xotiradan olinmaydi: jara
 
 **Eslatma:** `new` ning istisno otmaydigan shakli ham bor: `int* p = new (nothrow) int[n];` (`<new>` sarlavhasi). U muvaffaqiyatsiz bo‘lsa, `nullptr` qaytaradi va natijani 1-bobdagidek tekshirish kerak bo‘ladi.
 
-## 5.4. Umumlashtiruvchi jadval
+### 5.4. Umumlashtiruvchi jadval
 
 | Funksiya                                                | Istisno            | Qachon                                   |
 | ------------------------------------------------------- | ------------------ | ---------------------------------------- |
@@ -1219,11 +1219,11 @@ Linux da `new` so‘ragan xotira darhol fizik operativ xotiradan olinmaydi: jara
 - `new` dan keyin `if (p == nullptr)` deb tekshirish. Oddiy `new` hech qachon `nullptr` qaytarmaydi, bu tekshiruv befoyda.
 - `bad_alloc` ni `<stdexcept>` da deb hisoblash. U `<new>` sarlavhasida, lekin `catch (const exception& e)` uni ham ushlaydi.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Standart kutubxona funksiyalari xato holatlarini 4-bobdagi standart istisnolar orqali bildiradi. `at()` va `substr` chegaradan chiqishda `out_of_range` otadi, `[]` esa hech narsani tekshirmaydi. `stoi` va `stod` satr son bilan boshlanmasa `invalid_argument`, son sig‘masa `out_of_range` otadi, lekin satr oxiridagi ortiqcha belgilarni indamay qoldiradi, shuning uchun `pos` ni tekshirish shart. `new` va vektor xotira ajrata olmasa `bad_alloc` otadi, juda katta o‘lcham so‘ralganda vektor `length_error` otadi. Linux dagi overcommit tufayli `bad_alloc` faqat aniq imkonsiz so‘rovlarda kafolatlanadi.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. `v.at(i)` va `v[i]` noto‘g‘ri indeksda qanday farq qiladi?
 2. `s.substr(7, 2)` va `s.substr(2, 100)` 5 harfli satr uchun qanday natija beradi? Nega?
@@ -1232,7 +1232,7 @@ Standart kutubxona funksiyalari xato holatlarini 4-bobdagi standart istisnolar o
 5. Nega oddiy `new` dan keyin `nullptr` ni tekshirish befoyda?
 6. Overcommit nima va u `bad_alloc` ning ishonchliligiga qanday ta’sir qiladi?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** Foydalanuvchidan so‘z va ikki son (`pos`, `n`) so‘rab, `substr` natijasini chiqaruvchi dastur yozing. `out_of_range` ni ushlab, “Boshlang‘ich o‘rin so‘z uzunligidan katta” deb xabar bering.
 
@@ -1246,15 +1246,15 @@ Standart kutubxona funksiyalari xato holatlarini 4-bobdagi standart istisnolar o
 
 **6-topshiriq.** 9-mavzudagi biror satr bilan ishlovchi dasturingizda (masalan, so‘zlarni ajratish) `[]` ni `at()` ga almashtiring va `main` ga `catch (const out_of_range& e)` qo‘shing. Dasturni chekka holatlar (bo‘sh satr, bitta harf) bilan sinab ko‘ring.
 
-# 6-bob. Foydalanuvchi kiritishini tekshirish
+## 6-bob. Foydalanuvchi kiritishini tekshirish
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda bajarilish vaqtidagi xatolarning eng ko‘p uchraydigan manbai — foydalanuvchining noto‘g‘ri kiritishi bilan ishlash o‘rganiladi. `cin` noto‘g‘ri ma’lumotga duch kelganda qanday holatga tushishi, bu holatdan qanday chiqish mumkinligi va satrni o‘qib, uni `stoi` bilan tekshirish orqali ishonchli kiritish funksiyasini yozish ko‘riladi. Bob oxirida istisno va oddiy `if` tekshiruvining qachon qo‘llanishi muhokama qilinadi.
 
 Bob yakunida talaba `cin` ning xato holatini aniqlay olishi va `clear()` hamda `ignore()` bilan uni tiklay olishi, noto‘g‘ri kiritishda qayta so‘raydigan sikl yoza olishi, `getline` va `stoi` asosida xatolarni istisnolar orqali bildiradigan kiritish funksiyasini tuza olishi hamda istisno yoki `if` dan qaysi birini tanlashni asoslay olishi kerak.
 
-## 6.1. `cin` noto‘g‘ri ma’lumotga duch kelganda
+### 6.1. `cin` noto‘g‘ri ma’lumotga duch kelganda
 
 `cin >> x` butun son kutayotgan paytda foydalanuvchi harf kiritsa, nima bo‘ladi?
 
@@ -1296,7 +1296,7 @@ C++11 dan boshlab muvaffaqiyatsiz o‘qishda o‘zgaruvchiga 0 yoziladi. Shuning
 
 **Apparat darajasida:** klaviaturadan kiritilgan belgilar avval operatsion tizimning terminal buferiga, Enter bosilgandan keyin esa butun qator `cin` ning ichki buferiga tushadi. `cin >> yosh` shu bufer ichidan birinchi bo‘lmagan belgini o‘qiydi: `'a'` raqam emas, shuning uchun o‘qish to‘xtaydi va ko‘rsatkich joyida qoladi. Keyingi `>>` ham aynan shu `'a'` ga duch keladi. Buferni bo‘shatmasdan siklni qancha takrorlasangiz ham, natija o‘zgarmaydi.
 
-## 6.2. Xato holatini tiklash: `clear()` va `ignore()`
+### 6.2. Xato holatini tiklash: `clear()` va `ignore()`
 
 Oqimni qayta ishlatish uchun ikki ish qilish kerak:
 
@@ -1345,7 +1345,7 @@ Qabul qilindi: 19
 
 Bu usulning kamchiligi bor: “12abc” kiritilsa, `cin >> yosh` 12 ni o‘qiydi va uni qabul qiladi. Bunday holatlarni ham aniq rad etish uchun butun qatorni satr sifatida o‘qib, keyin tekshirish kerak.
 
-## 6.3. `getline` va `stoi` bilan ishonchli kiritish
+### 6.3. `getline` va `stoi` bilan ishonchli kiritish
 
 G‘oya: foydalanuvchi kiritgan butun qatorni `getline` bilan satrga o‘qiymiz (9-mavzu), so‘ng uni 5.2-bo‘limdagidek `stoi` va `pos` bilan tekshiramiz. Ishni ikki funksiyaga bo‘lamiz:
 
@@ -1424,7 +1424,7 @@ Qabul qilindi: 7
 
 `son_sora` barcha xatolarni bitta `catch (const exception& e)` bilan ushladi va qaytadan so‘radi. Kiritish butunlay tugasa, u o‘zi qayta ishlay olmaydigan vaziyatga duch keladi va `runtime_error` otib, qarorni `main` ga qoldiradi. Har bir funksiya faqat o‘zi hal qila oladigan xatoni ushladi, qolganini yuqoriga uzatdi.
 
-## 6.4. Istisno yoki `if`?
+### 6.4. Istisno yoki `if`?
 
 3-misolda ikkala usul ham ishlatildi. Qaysi birini qachon tanlash kerak?
 
@@ -1447,11 +1447,11 @@ Qabul qilindi: 7
 - `cin >> n` va `getline` ni aralashtirib ishlatish. `>>` qator oxiridagi `'\n'` ni buferda qoldiradi va keyingi `getline` bo‘sh qator o‘qiydi (9-mavzu).
 - `stoi` ning texnik xabarini (“stoi”) foydalanuvchiga ko‘rsatish.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 `cin >> x` noto‘g‘ri ma’lumotda istisno otmaydi: oqim xato holatiga o‘tadi, noto‘g‘ri belgilar buferda qoladi va keyingi barcha o‘qishlar rad etiladi. Oqimni tiklash uchun `clear()` va `ignore()` ni shu tartibda chaqirish kerak. Ishonchliroq usul — butun qatorni `getline` bilan o‘qib, `stoi` va `pos` bilan tekshirish. Bunda past darajadagi funksiya har bir xato uchun tushunarli xabarli istisno otadi, yuqori darajadagi funksiya esa uni ushlab, qayta so‘raydi. Xato aniqlangan joyda hal qilinsa, oddiy `if` yetarli. Xato yuqoriga uzatilishi yoki funksiya o‘z vazifasini bajara olmasa, istisno ishlatiladi.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. `cin >> x` butun son kutganda “abc” kiritilsa, oqim va bufer qanday holatda qoladi?
 2. Nega 1-misolda dastur ikkinchi va uchinchi so‘rovda kutmadi?
@@ -1460,7 +1460,7 @@ Qabul qilindi: 7
 5. 3-misolda `songa` funksiyasi nega `stoi` ning istisnolarini ushlab, yangisini otadi?
 6. Qaysi holatlarda istisno, qaysilarida oddiy `if` tanlanadi?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** 1-misolga `cin.clear()` va `cin.ignore(...)` qo‘shib, dastur har safar kiritishni kutadigan qiling. Keyin faqat `clear()` ni qoldirib sinab ko‘ring va farqni tushuntiring.
 
@@ -1474,15 +1474,15 @@ Qabul qilindi: 7
 
 **6-topshiriq.** `int menyu_tanlov(int bandlar_soni)` funksiyasini yozing: u 3-misoldagi `son_sora` yordamida foydalanuvchidan 0..`bandlar_soni` oralig‘idagi raqamni so‘rasin. Bu funksiyani 12-mavzudagi “Talabalar reytingi” loyihasining menyusiga qo‘llang.
 
-# 7-bob. Istisnolar va xotira
+## 7-bob. Istisnolar va xotira
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda istisnolar va 11-mavzuda o‘rganilgan qo‘lda xotira boshqaruvi o‘rtasidagi xavfli bog‘liqlik ko‘rib chiqiladi. `new` va `delete` oralig‘ida istisno otilganda xotira qanday sizib ketishi AddressSanitizer yordamida ko‘rsatiladi va vektor bu muammoni qanday hal qilishi isbotlanadi. Shuningdek, `noexcept` kalit so‘zi va istisnolarni ishlatishning umumiy qoidalari keltiriladi.
 
 Bob yakunida talaba nega istisno otilganda `delete[]` bajarilmay qolishini tushuntira olishi, sizishni AddressSanitizer bilan aniqlay olishi, xotirani vektorga topshirib, kodni istisnolarga chidamli qila olishi, `noexcept` ning ma’nosini bilishi hamda qaytarish kodlari va istisnolarni bir qancha belgilar bo‘yicha taqqoslay olishi kerak.
 
-## 7.1. Istisno va `delete[]`: yangi sizish manbai
+### 7.1. Istisno va `delete[]`: yangi sizish manbai
 
 11-mavzuning 6-bobida xotira sizishining sabablaridan biri — funksiyadan `delete[]` gacha erta chiqib ketish ekanini ko‘rgan edik. `throw` ham funksiyadan erta chiqishning bir ko‘rinishi, faqat u ko‘zga kamroq tashlanadi: `throw` boshqa funksiya ichida, hatto kutubxona ichida bo‘lishi mumkin.
 
@@ -1537,7 +1537,7 @@ SUMMARY: AddressSanitizer: 20 byte(s) leaked in 1 allocation(s).
 
 Istisno ushlandi va dastur davom etdi. Shuning uchun sizish ko‘zga tashlanmaydi: dastur to‘g‘ri ishlayotgandek ko‘rinadi. Bunday funksiya ko‘p marta chaqirilsa, xotira asta-sekin tugaydi.
 
-## 7.2. Yechim: xotirani vektorga topshirish
+### 7.2. Yechim: xotirani vektorga topshirish
 
 3.2-bo‘limda stek bo‘shatilganda lokal obyektlar to‘g‘ri yo‘q qilinishini aytgan edik. Vektor yo‘q qilinganda esa u o‘z blokini o‘zi bo‘shatadi (12-mavzu, 1.4-bo‘lim). Demak, xotirani ko‘rsatkich o‘rniga vektor ushlab tursa, istisno otilganda ham blok qaytariladi.
 
@@ -1584,7 +1584,7 @@ Xato: Guruhda 3 tadan ortiq talaba bo'lmasligi kerak
 
 **Apparat darajasida:** 3.2-bo‘limdagi unwinder har bir kadrni olib tashlashdan oldin kompilyator yaratgan maxsus “tozalash” kod bo‘lagini (landing pad) chaqiradi. Bu bo‘lakda o‘sha kadrdagi obyektlarni yo‘q qilish buyruqlari yozilgan: vektor uchun uning blokini bo‘shatish, `int*` uchun esa hech narsa. Kompilyator ko‘rsatkich nimani ko‘rsatishini va uni bo‘shatish kerakmi-yo‘qmi, bilmaydi. Vektor esa buni biladi.
 
-## 7.3. `noexcept`
+### 7.3. `noexcept`
 
 Funksiya e’lonining oxiriga `noexcept` yozilsa, bu “funksiya istisno otmaydi” degan va’da bo‘ladi. Kompilyator bu va’daga ishonib, kodni biroz yaxshiroq optimallashtirishi mumkin. Agar va’da buzilsa, ya’ni `noexcept` funksiyadan istisno chiqmoqchi bo‘lsa, `terminate` darhol chaqiriladi.
 
@@ -1634,7 +1634,7 @@ Aborted
 
 **Eslatma:** sinflarning destruktorlari sukut bo‘yicha `noexcept`. Shu sababli destruktordan istisno otish dasturni to‘xtatadi. Bu keyingi kurslarda batafsil o‘rganiladi.
 
-## 7.4. Istisnolarni ishlatish qoidalari
+### 7.4. Istisnolarni ishlatish qoidalari
 
 Butun mavzuni umumlashtirib, qaytarish kodlari va istisnolarni taqqoslaymiz:
 
@@ -1665,11 +1665,11 @@ Butun mavzuni umumlashtirib, qaytarish kodlari va istisnolarni taqqoslaymiz:
 - `noexcept` funksiya ichida istisno otadigan funksiyalarni (masalan, `at()`, `stoi`, `push_back`) chaqirish.
 - Istisno ushlanib, dastur davom etgani uchun sizish yo‘q deb hisoblash. Sizishni faqat vosita (AddressSanitizer) aniq ko‘rsatadi.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Istisno otilganda funksiyaning qolgan qismi bajarilmaydi, shuning uchun `new[]` dan keyingi `delete[]` ga navbat kelmasligi va xotira sizib ketishi mumkin. Stek bo‘shatilganda oddiy ko‘rsatkichlar yo‘qoladi, lekin ular ko‘rsatgan bloklar bo‘shatilmaydi. Vektor esa yo‘q qilinganda o‘z blokini o‘zi qaytaradi, shuning uchun xotirani vektorga topshirish kodni istisnolarga chidamli qiladi: bu RAII tamoyili. `noexcept` funksiya istisno otmaydi degan va’da, uning buzilishi `terminate` ga olib keladi. Istisnolar xatoni e’tiborsiz qoldirishga yo‘l qo‘ymaydi, uni avtomatik uzatadi va batafsil ma’lumot beradi, lekin to‘g‘ri ishlashi uchun xotirani avtomatik boshqariladigan obyektlarda saqlash zarur.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. Nega 1-misolda istisno otilgandan keyin xotira sizib ketdi?
 2. Stek bo‘shatilganda `int*` ko‘rsatkich va `vector<int>` bilan nima sodir bo‘ladi? Farq nimada?
@@ -1678,7 +1678,7 @@ Istisno otilganda funksiyaning qolgan qismi bajarilmaydi, shuning uchun `new[]` 
 5. Qaysi funksiyalarga `noexcept` yozish o‘rinli?
 6. Qaytarish kodlari va istisnolarni kamida to‘rtta belgi bo‘yicha taqqoslang.
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** 1-misoldagi sizishni ikki usulda yoping: (a) funksiya ichida `try`–`catch` qo‘shib, `catch` da `delete[]` va `throw;` yozing; (b) tekshiruvni `new[]` dan oldinga ko‘chiring. Har ikki variantni AddressSanitizer bilan tekshiring va 2-misol bilan solishtiring.
 
@@ -1692,15 +1692,15 @@ Istisno otilganda funksiyaning qolgan qismi bajarilmaydi, shuning uchun `new[]` 
 
 **6-topshiriq.** 7.4-bo‘limdagi qoidalardan foydalanib, 6-bobdagi 3-misolni tahlil qiling: har bir qoida bajarilganmi? Bajarilmaganlari bo‘lsa, kodni tuzating.
 
-# 8-bob. Kompleks amaliy loyiha: “Bank hisobi”
+## 8-bob. Kompleks amaliy loyiha: “Bank hisobi”
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda mavzuning asosiy g‘oyalari bitta konsol dasturida birlashtiriladi: xatolarni ular aniqlangan funksiyalarda standart istisnolar bilan bildirish, foydalanuvchi kiritishini satr sifatida o‘qib tekshirish, istisnolarni ularni haqiqatan qayta ishlay oladigan joyda — `main` dagi menyu siklida ushlash. Dastur bir nechta bank hisobini yuritadi: hisob ochish, pul qo‘yish, yechish va o‘tkazish.
 
 Bob yakunida talaba dasturdagi har bir xato holati uchun mos istisno turini tanlay olishi, xatoni aniqlaydigan va qayta ishlaydigan joylarni ajrata olishi, “avval tekshir, keyin o‘zgartir” qoidasi bilan ma’lumotlar yaxlitligini saqlay olishi hamda istisnolar bilan bog‘liq tipik xatolarni topib tuzata olishi kerak.
 
-## 8.1. Loyiha masalasi va talablar
+### 8.1. Loyiha masalasi va talablar
 
 Kichik bank uchun konsol dasturi yozish kerak. Menyu bandlari:
 
@@ -1719,7 +1719,7 @@ Texnik talablar:
 - summalar butun so‘mlarda `long long` turida saqlanadi (pul uchun `double` ishlatilmaydi, chunki u yaxlitlash xatolariga ega);
 - `new` / `delete` va global o‘zgaruvchilar ishlatilmaydi.
 
-## 8.2. Xatolarni loyihalash
+### 8.2. Xatolarni loyihalash
 
 Avval dasturda qanday xatolar bo‘lishi mumkinligini va har biri qaysi istisno turi bilan bildirilishini aniqlaymiz:
 
@@ -1736,7 +1736,7 @@ Avval dasturda qanday xatolar bo‘lishi mumkinligini va har biri qaysi istisno 
 
 Barcha xatolar **bitta joyda** — `main` dagi menyu siklida ushlanadi. Bank funksiyalari foydalanuvchiga hech narsa demaydi va `cout` ga xato yozmaydi: ular faqat xatoni aniqlaydi va istisno otadi. Bu ularni boshqa dasturlarda (masalan, grafik interfeysli yoki 14-mavzudan keyin fayl bilan ishlaydigan) o‘zgartirmasdan ishlatish imkonini beradi.
 
-## 8.3. Ma’lumotlar va funksiyalar
+### 8.3. Ma’lumotlar va funksiyalar
 
 Ma’lumotlar 12-mavzuning 8-bobidagi kabi ikkita parallel vektorda saqlanadi: `egalar` (`vector<string>`) va `balans` (`vector<long long>`).
 
@@ -1746,7 +1746,7 @@ Funksiyalar uch guruhga bo‘lingan:
 - **Bank amallari:** `hisob_top`, `hisob_och`, `pul_qoy`, `pul_yech`, `otkazma`, `royxat`. Ma’lumotni o‘zgartiradiganlari vektorlarni `&` bilan, faqat o‘qiydiganlari `const&` bilan oladi.
 - **`main`** — menyu sikli va to‘rtta `catch`: `invalid_argument`, `out_of_range`, `runtime_error` va oxirida umumiy `exception`.
 
-## 8.4. Eng nozik joy: o‘tkazma
+### 8.4. Eng nozik joy: o‘tkazma
 
 O‘tkazma ikki o‘zgarishdan iborat: bir hisobdan yechish va boshqasiga qo‘shish. Agar birinchisi bajarilib, ikkinchisidan oldin istisno otilsa, pul bir hisobdan chiqib, hech qayerga tushmaydi. Shuning uchun `otkazma` funksiyasi qat’iy tartibga amal qiladi:
 
@@ -1757,7 +1757,7 @@ Natijada istisno otilgan har qanday nuqtada ma’lumotlar o‘zgarmagan holda qo
 
 `hisob_och` ham xuddi shu qoidaga amal qiladi: uchala tekshiruvdan keyingina ikkala vektorga `push_back` qilinadi. Eslatma: nazariy jihatdan birinchi `push_back` muvaffaqiyatli bo‘lib, ikkinchisi `bad_alloc` otishi mumkin. Bu ehtimoldan to‘liq himoyalanish uchun ham bitta tuzilma (`struct`) kerak bo‘ladi (8.8-bo‘lim).
 
-## 8.5. Loyihaning to‘liq kodi
+### 8.5. Loyihaning to‘liq kodi
 
 ```cpp
 #include <iostream>
@@ -1903,7 +1903,7 @@ int main() {
 }
 ```
 
-## 8.6. Dasturni sinash va natijalar
+### 8.6. Dasturni sinash va natijalar
 
 Dastur `-Wall -Wextra -fsanitize=address` bayroqlari bilan ogohlantirishlarsiz kompilyatsiya qilindi va sinov davomida AddressSanitizer xato topmadi. Sinov ssenariysida ikki hisob ochildi, so‘ng har bir xato turi ataylab chaqirildi.
 
@@ -1959,7 +1959,7 @@ Xayr!
 
 **Tahlil:** to‘g‘ri amallar bajarildi: Ali 500 000 + 150 000 − 300 000 = 350 000, Vali 100 000 + 300 000 = 400 000. Oltita xato holati oltita aniq xabar bilan rad etildi va **birortasi ham** balanslarni o‘zgartirmadi: Valining yetarli bo‘lmagan yechish so‘rovi va Boburga o‘tkazma urinishi ro‘yxatda iz qoldirmadi. Har bir xabar oldidagi so‘z (“Noto‘g‘ri ma’lumot”, “Xato”, “Amal bajarilmadi”) uni qaysi `catch` ushlaganini ko‘rsatadi. Kiritish fayl oxiriga yetganda ham dastur cheksiz siklga tushmaydi: `runtime_error` bloki `cin.eof()` ni tekshirib, siklni tugatadi.
 
-## 8.7. Xatolarni qasddan chaqirib ko‘rish va ularni topish
+### 8.7. Xatolarni qasddan chaqirib ko‘rish va ularni topish
 
 Har bir tajribada asl koddan bitta o‘zgartirish qilinadi.
 
@@ -2038,7 +2038,7 @@ Xayr!
 
 **Tahlil:** dastur haqiqatan to‘xtamadi va ma’lumotlar ham buzilmadi. Ammo foydalanuvchi ikkala amalda hech qanday javob olmadi: na “Balans: ...”, na xato xabari. U pul yechildi yoki o‘tkazma bajarildi deb o‘ylashi mumkin. Bo‘sh `catch` xatoni yo‘q qilmaydi, faqat uni **yashiradi**. Bu 1-bobdagi “tekshirilmagan qaytarish kodi” muammosining qaytishi: istisnolar beradigan asosiy afzallik yo‘qoldi. Har bir `catch` xato bilan biror mazmunli ish qilishi kerak: xabar berish, qayta urinish, jurnalga yozish yoki qayta otish.
 
-## 8.8. Loyihani takomillashtirish yo‘nalishlari
+### 8.8. Loyihani takomillashtirish yo‘nalishlari
 
 - **Bitta tuzilma.** Keyingi kurslarda `struct Hisob { string ega; long long balans; };` va `vector<Hisob>` ishlatiladi. Parallel vektorlar sinxronligi muammosi va 8.4-bo‘limdagi ikki `push_back` xavfi yo‘qoladi.
 - **O‘z istisno turlari.** `MablagYetarliEmas`, `HisobTopilmadi` kabi maxsus istisno turlari yaratish va ularga qo‘shimcha ma’lumot (balans, so‘ralgan summa) biriktirish. Buning uchun sinflar va meros kerak, ular keyingi kurslarda o‘rganiladi.
@@ -2046,7 +2046,7 @@ Xayr!
 - **Faylga saqlash.** 14-mavzudan keyin hisoblarni faylga yozish va dastur qayta ishga tushganda yuklash. Fayl bilan ishlashdagi xatolar ham istisnolar orqali qayta ishlanadi.
 - **Kunlik limit.** Bir kunda yechish mumkin bo‘lgan summaga cheklov qo‘yish.
 
-## 8.9. Mustaqil kompleks topshiriqlar
+### 8.9. Mustaqil kompleks topshiriqlar
 
 **1-topshiriq. Hisobni yopish**
 
@@ -2072,7 +2072,7 @@ Har bir hisob uchun bir sessiyada jami 1 000 000 so‘mdan ortiq yechishni taqiq
 
 `pul_yech` va `otkazma` funksiyalarini istisnosiz, holat kodi qaytaradigan qilib qayta yozing. Ikkala versiyani solishtiring: qancha qator qo‘shildi, `main` qanday o‘zgardi, qaysi versiyada xatoni unutish osonroq?
 
-## 8.10. Yakuniy nazorat savollari
+### 8.10. Yakuniy nazorat savollari
 
 1. Nega bank funksiyalari xato haqida `cout` ga yozmaydi, balki istisno otadi? Bu qanday afzallik beradi?
 2. 8.2-bo‘limdagi jadvalda nega “Mablag‘ yetarli emas” `runtime_error`, “Summa musbat emas” esa `invalid_argument`?
@@ -2081,7 +2081,7 @@ Har bir hisob uchun bir sessiyada jami 1 000 000 so‘mdan ortiq yechishni taqiq
 5. Bo‘sh `catch (...)` blokining xavfi nimada? Uni qanday tuzatish kerak?
 6. `main` dagi `catch` bloklari tartibini o‘zgartirib, `catch (const exception& e)` ni birinchi qo‘ysak nima bo‘ladi? Kompilyator buni qanday bildiradi?
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 “Bank hisobi” loyihasida istisnolar bilan ishlashning asosiy usullari birgalikda qo‘llandi. Har bir xato holati uchun mos standart istisno turi tanlandi va xatolar ular aniqlangan funksiyalarda otildi. Bank funksiyalari foydalanuvchi bilan muloqot qilmaydi, barcha istisnolar esa bitta joyda — `main` dagi menyu siklida ushlanadi va dastur har qanday noto‘g‘ri amaldan keyin ishlashda davom etadi. Kiritish satr sifatida o‘qilib, `stoll` va `pos` bilan tekshirildi, o‘tkazmada esa “avval tekshir, keyin o‘zgartir” qoidasi ma’lumotlar yaxlitligini kafolatladi.
 

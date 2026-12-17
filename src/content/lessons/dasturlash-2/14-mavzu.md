@@ -13,15 +13,15 @@ C++ dasturlash tilida **grafik foydalanuvchi interfeysi (GUI)** yaratish — bu 
 
 ---
 
-# 1-bob. GUI dasturlashga kirish
+## 1-bob. GUI dasturlashga kirish
 
-## 1.1. GUI nima? CLI vs GUI farqi
+### 1.1. GUI nima? CLI vs GUI farqi
 
 **GUI (Graphical User Interface)** — bu foydalanuvchi dastur bilan oynalar, tugmalar, menyular va boshqa vizual elementlar orqali muloqot qiladigan interfeys turi. **CLI (Command Line Interface)** dan farqli o'laroq, GUI da foydalanuvchi buyruqlarni yoddan yozishi shart emas — u sichqoncha bilan tugmalarni bosadi, menyulardan tanlaydi va ma'lumotlarni maxsus maydonlarga kiritadi.
 
 Har ikki interfeys turining o'z afzalliklari bor. CLI tez ishlaydi, avtomatlashtirish uchun qulay va kam resurs talab qiladi. GUI esa intuitiv, o'rganish oson va vizual ma'lumotlarni ko'rsatishda juda samarali. Zamonaviy dasturlashda ko'pchilik foydalanuvchilarga mo'ljallangan ilovalar GUI asosida quriladi.
 
-## 1.2. C++ da GUI yaratish vositalari
+### 1.2. C++ da GUI yaratish vositalari
 
 C++ tilida GUI yaratish uchun bir nechta freymvork va kutubxonalar mavjud:
 
@@ -34,7 +34,7 @@ C++ tilida GUI yaratish uchun bir nechta freymvork va kutubxonalar mavjud:
 | **Windows Forms (C++/CLI)** | Faqat Windows                 | .NET platformasi, faqat Microsoft         |
 | **Dear ImGui**              | Barcha platformalar           | O'yin va vositalar uchun (Immediate Mode) |
 
-## 1.3. Nima uchun Qt eng mashhur tanlov?
+### 1.3. Nima uchun Qt eng mashhur tanlov?
 
 Qt bir nechta muhim sabablarga ko'ra C++ GUI dasturlashda **standart de-fakto** hisoblanadi:
 
@@ -45,15 +45,15 @@ Qt bir nechta muhim sabablarga ko'ra C++ GUI dasturlashda **standart de-fakto** 
 - **Katta jamoa:** Dunyodagi minglab kompaniyalar (Mercedes, LG, Bosch, AMD) Qt dan foydalanadi.
 - **Ikki litsenziya:** Ochiq kodli (GPLv3/LGPLv3) va tijorat litsenziyasi mavjud.
 
-## 1.4. Windows Forms (C++/CLI) qisqacha tavsifi
+### 1.4. Windows Forms (C++/CLI) qisqacha tavsifi
 
 Windows Forms — Microsoft ning .NET platformasi uchun mo'ljallangan GUI freymvorki. C++/CLI (Common Language Infrastructure) orqali ishlatiladi. U faqat Windows da ishlaydi va zamonaviy loyihalarda kamroq qo'llaniladi. Biz uni 10-bobda qisqacha ko'rib chiqamiz.
 
 ---
 
-# 2-bob. Qt freymvorkiga kirish
+## 2-bob. Qt freymvorkiga kirish
 
-## 2.1. Qt nima?
+### 2.1. Qt nima?
 
 **Qt** ("kyut" deb o'qiladi) — bu 1991-yilda Norvegiyada Haavard Nord va Eirik Chambe-Eng tomonidan yaratilgan kross-platform dasturlash freymvorkidir. Hozirda Qt Group (Finlyandiya) tomonidan rivojlantirilmoqda.
 
@@ -62,7 +62,7 @@ Qt ning ikki asosiy versiyasi:
 - **Qt 5** — uzoq vaqt davomida standart bo'lgan barqaror versiya.
 - **Qt 6** — zamonaviy versiya (C++17 talab qiladi), yangilangan arxitektura va yaxshilangan ishlash tezligi.
 
-## 2.2. Qt ning asosiy xususiyatlari
+### 2.2. Qt ning asosiy xususiyatlari
 
 **Kross-platform:** Qt da yozilgan dastur turli operatsion tizimlarda qayta kompilyatsiya qilinib ishga tushiriladi. Bitta kod bazasi — ko'p platforma.
 
@@ -70,7 +70,7 @@ Qt ning ikki asosiy versiyasi:
 
 **Meta-Object System:** Qt o'zining meta-ob'yekt tizimiga ega. Bu tizim C++ tiliga runtime da tip ma'lumotlarini olish (reflection), signal-slot mexanizmi va dinamik xususiyatlar kabi imkoniyatlarni qo'shadi.
 
-## 2.3. Qt modullarining tuzilishi
+### 2.3. Qt modullarining tuzilishi
 
 Qt juda ko'p modullardan iborat. Eng muhimlari:
 
@@ -82,7 +82,7 @@ Qt juda ko'p modullardan iborat. Eng muhimlari:
 - **Qt Multimedia** — audio va video.
 - **Qt Quick/QML** — deklarativ UI yaratish tili (zamonaviy mobil ilovalar uchun).
 
-## 2.4. Qt o'rnatish
+### 2.4. Qt o'rnatish
 
 Qt ni o'rnatish uchun rasmiy saytdan ([qt.io](http://qt.io/)) **Qt Online Installer** ni yuklab olish kerak. U o'z ichiga oladi:
 
@@ -98,7 +98,7 @@ Qt Creator da yangi loyiha yaratish:
 3. Build tizimini tanlash (qmake yoki CMake).
 4. Kit (kompilyator) ni tanlash.
 
-## 2.5. Birinchi Qt loyiha — "Salom Dunyo"
+### 2.5. Birinchi Qt loyiha — "Salom Dunyo"
 
 ```cpp
 #include <QApplication>
@@ -119,9 +119,9 @@ Bu dastur ekranda "Salom, Dunyo!" yozuvi bor kichik oyna ochadi. `app.exec()` ho
 
 ---
 
-# 3-bob. Qt Core — asosiy tushunchalar
+## 3-bob. Qt Core — asosiy tushunchalar
 
-## 3.1. `QObject` — barcha Qt ob'yektlarning otasi
+### 3.1. `QObject` — barcha Qt ob'yektlarning otasi
 
 `QObject` — Qt ning eng asosiy sinfi. Deyarli barcha Qt sinflari undan meros oladi. U quyidagi imkoniyatlarni beradi:
 
@@ -130,7 +130,7 @@ Bu dastur ekranda "Salom, Dunyo!" yozuvi bor kichik oyna ochadi. `app.exec()` ho
 - Ob'yekt nomi va dinamik xususiyatlar.
 - Hodisalar (events) bilan ishlash.
 
-## 3.2. Signal va Slot mexanizmi — Qt ning yuragi
+### 3.2. Signal va Slot mexanizmi — Qt ning yuragi
 
 Signal-Slot mexanizmi Qt ning eng muhim xususiyatidir. U ob'yektlar o'rtasidagi aloqani boshqaradi:
 
@@ -140,7 +140,7 @@ Signal-Slot mexanizmi Qt ning eng muhim xususiyatidir. U ob'yektlar o'rtasidagi 
 
 Bu mexanizmni hayotiy misolga o'xshatish mumkin: signal — bu qo'ng'iroq tugmasi, slot — eshikni ochadigan harakat. Tugma bosilganda (signal) eshik ochildi (slot).
 
-## 3.3. `connect()` funksiyasining sintaksislari
+### 3.3. `connect()` funksiyasining sintaksislari
 
 **Zamonaviy sintaksis (C++11, tavsiya etiladi):**
 
@@ -171,7 +171,7 @@ connect(button, SIGNAL(clicked()), this, SLOT(buttonBosildi()));
 
 Zamonaviy sintaksis (funksiya ko'rsatkichi yoki lambda) afzalroq, chunki xatolar **kompilyatsiya vaqtida** aniqlanadi. Eski makros usulida esa xatolar faqat dastur ishlash vaqtida (runtime) aniqlanadi.
 
-## 3.4. `Q_OBJECT` makrosi va MOC
+### 3.4. `Q_OBJECT` makrosi va MOC
 
 Signal va slotlardan foydalanish uchun sinf deklaratsiyasida `Q_OBJECT` makrosini yozish **shart**:
 
@@ -192,7 +192,7 @@ private slots:
 
 **MOC (Meta-Object Compiler)** — Qt ning maxsus kompilyatori. U `Q_OBJECT` makrosini o'z ichiga olgan sinflarni qayta ishlab, signal-slot mexanizmi uchun zarur qo'shimcha kodni avtomatik generatsiya qiladi. Bu jarayon oddiy C++ kompilyatsiyasidan oldin bajariladi.
 
-## 3.5. Qt ning o'z ma'lumot turlari
+### 3.5. Qt ning o'z ma'lumot turlari
 
 Qt o'zining konteyner va ma'lumot turlariga ega. Ular STL turlari bilan bir qatorda ishlatilishi mumkin:
 
@@ -214,7 +214,7 @@ yoshlar["Vali"] = 22;
 QStringList mevalar = {"Olma", "Banan", "Anor"};
 ```
 
-## 3.6. Xotira boshqaruvi: Parent-Child ierarxiyasi
+### 3.6. Xotira boshqaruvi: Parent-Child ierarxiyasi
 
 Qt da xotira boshqaruvining eng muhim xususiyati — **Parent-Child ierarxiyasi**. Agar ob'yektga "ota" (parent) berilsa, ota ob'yekt yo'q qilinganda uning barcha "bolalari" ham **avtomatik yo'q qilinadi**:
 
@@ -228,7 +228,7 @@ delete oyna;  // tugma va yorliq ham avtomatik o'chiriladi!
 
 Bu mexanizm tufayli Qt dasturlarida xotira sizishi (memory leak) xavfi ancha kam bo'ladi. `QWidget` lar doim parent bilan yaratiladi va faqat eng yuqori darajadagi oynani o'chirish kifoya.
 
-## 3.7. Event Loop — hodisalar davri
+### 3.7. Event Loop — hodisalar davri
 
 `QApplication::exec()` **hodisalar davrini (event loop)** ishga tushiradi. Bu doimiy sikl bo'lib, u quyidagi ishlarni bajaradi:
 
@@ -241,13 +241,13 @@ Dastur `exec()` chaqirilganidan keyin shu siklda ishlaydi va foydalanuvchi oynan
 
 ---
 
-# 4-bob. Qt Widgets — asosiy UI elementlari
+## 4-bob. Qt Widgets — asosiy UI elementlari
 
-## 4.1. `QWidget` — barcha vizual elementlarning asosiy sinfi
+### 4.1. `QWidget` — barcha vizual elementlarning asosiy sinfi
 
 Barcha ko'rinadigan UI elementlari `QWidget` sinfidan meros oladi. U elementning pozitsiyasi, o'lchami, ko'rinishi va hodisalarini boshqaradi.
 
-## 4.2. Oyna yaratish
+### 4.2. Oyna yaratish
 
 ```cpp
 #include <QApplication>
@@ -271,7 +271,7 @@ Qt da uchta asosiy oyna turi mavjud:
 - **`QMainWindow`** — to'liq dastur oynasi (menyu, toolbar, statusbar bilan).
 - **`QDialog`** — dialog oynasi (ma'lumot so'rash, tasdiqlash uchun).
 
-## 4.3. Matn elementlari
+### 4.3. Matn elementlari
 
 ```cpp
 // QLabel — matn yorlig'i (faqat ko'rsatish uchun)
@@ -286,7 +286,7 @@ QTextEdit *matn = new QTextEdit(this);
 matn->setPlainText("Bu yerga yozing...");
 ```
 
-## 4.4. Tugmalar
+### 4.4. Tugmalar
 
 ```cpp
 // QPushButton — oddiy tugma
@@ -306,7 +306,7 @@ QRadioButton *erkak = new QRadioButton("Erkak", this);
 QRadioButton *ayol = new QRadioButton("Ayol", this);
 ```
 
-## 4.5. Ro'yxatlar
+### 4.5. Ro'yxatlar
 
 ```cpp
 // QComboBox — tushuvchi ro'yxat
@@ -327,7 +327,7 @@ jadval->setItem(0, 0, new QTableWidgetItem("Ali"));
 jadval->setItem(0, 1, new QTableWidgetItem("Valiyev"));
 ```
 
-## 4.6. Slayderlar va progressbar
+### 4.6. Slayderlar va progressbar
 
 ```cpp
 // QSlider — slayder
@@ -347,7 +347,7 @@ yosh->setRange(16, 60);
 yosh->setValue(20);
 ```
 
-## 4.7. Menyu va toolbar
+### 4.7. Menyu va toolbar
 
 ```cpp
 // QMainWindow ichida menyu yaratish
@@ -374,7 +374,7 @@ toolbar->addAction(yangiAction);
 toolbar->addAction(saqlashAction);
 ```
 
-## 4.8. Dialog oynalari
+### 4.8. Dialog oynalari
 
 ```cpp
 // QMessageBox — xabar oynasi
@@ -403,13 +403,13 @@ QString ism = QInputDialog::getText(
 
 ---
 
-# 5-bob. Layout (Joylashtirish) tizimlari
+## 5-bob. Layout (Joylashtirish) tizimlari
 
-## 5.1. Nima uchun layout kerak?
+### 5.1. Nima uchun layout kerak?
 
 UI elementlarini oynaga joylashtirishning ikki usuli bor: **absolyut pozitsiya** (piksellar bilan) va **layout tizimlari**. Absolyut pozitsiya oyna o'lchami o'zgarganda elementlar joyidan qo'zg'almaydi va bir-birining ustiga tushib qolishi mumkin. Layout tizimlari esa elementlarni **avtomatik joylashtiradi va oyna o'lchamiga moslaydi**.
 
-## 5.2. Asosiy layout turlari
+### 5.2. Asosiy layout turlari
 
 ```cpp
 // QVBoxLayout — vertikal (yuqoridan pastga)
@@ -440,7 +440,7 @@ forma->addRow("Yosh:", new QSpinBox);
 forma->addRow("Fakultet:", new QComboBox);
 ```
 
-## 5.3. Ichma-ich layoutlar
+### 5.3. Ichma-ich layoutlar
 
 Murakkab interfeyslar yaratish uchun layoutlarni bir-birining ichiga joylashtirish mumkin:
 
@@ -467,7 +467,7 @@ markaziy->setLayout(asosiy);
 setCentralWidget(markaziy);
 ```
 
-## 5.4. `QTabWidget` va `QSplitter`
+### 5.4. `QTabWidget` va `QSplitter`
 
 ```cpp
 // QTabWidget — tabli oyna
@@ -484,9 +484,9 @@ ajratgich->addWidget(new QTextEdit);
 
 ---
 
-# 6-bob. Signal-Slot mexanizmi (chuqur)
+## 6-bob. Signal-Slot mexanizmi (chuqur)
 
-## 6.1. O'z signal va slotlarini yaratish
+### 6.1. O'z signal va slotlarini yaratish
 
 ```cpp
 // meningsinfim.h
@@ -514,7 +514,7 @@ public slots:  // Slotlar — oddiy funksiyalar
 };
 ```
 
-## 6.2. Bog'lash misollari
+### 6.2. Bog'lash misollari
 
 ```cpp
 MeningSinfim *ob = new MeningSinfim(this);
@@ -532,7 +532,7 @@ connect(tugma, &QPushButton::clicked, [=]() {
 });
 ```
 
-## 6.3. `disconnect()` — bog'lanishni uzish
+### 6.3. `disconnect()` — bog'lanishni uzish
 
 ```cpp
 // Ma'lum bir bog'lanishni uzish
@@ -544,13 +544,13 @@ disconnect(tugma, &QPushButton::clicked, nullptr, nullptr);
 
 ---
 
-# 7-bob. Qt Designer — vizual interfeys yaratish
+## 7-bob. Qt Designer — vizual interfeys yaratish
 
-## 7.1. Qt Designer nima?
+### 7.1. Qt Designer nima?
 
 Qt Designer — bu **drag-and-drop** (sudrab tashlash) usulida grafik interfeys yaratish vositasidir. U Qt Creator IDE ichiga integratsiyalangan. Dasturchi UI elementlarini sichqoncha bilan joylashtiradi, xususiyatlarini o'zgartiradi va natija `.ui` fayliga saqlanadi.
 
-## 7.2. `.ui` fayllarini kodda ishlatish
+### 7.2. `.ui` fayllarini kodda ishlatish
 
 Designer da yaratilgan interfeys `.ui` faylida XML formatda saqlanadi. Bu fayl `uic` kompilyatori orqali C++ header fayliga (`ui_mainwindow.h`) aylantiriladi. Kodda uni quyidagicha ishlatish mumkin:
 
@@ -599,7 +599,7 @@ void MainWindow::saqlashBosildi() {
 }
 ```
 
-## 7.3. Designer vs qo'lda kod yozish
+### 7.3. Designer vs qo'lda kod yozish
 
 - **Designer** — tez prototiplash, murakkab formalar, vizual sozlash uchun qulay.
 - **Qo'lda kod** — dinamik interfeyslar, dasturiy yaratilishi kerak bo'lgan elementlar uchun.
@@ -608,13 +608,13 @@ Amaliyotda ko'pchilik dasturchilar **ikkalasini birga** ishlatadi: asosiy oyna t
 
 ---
 
-# 8-bob. Hodisalar bilan ishlash (Event Handling)
+## 8-bob. Hodisalar bilan ishlash (Event Handling)
 
-## 8.1. Hodisa (Event) tushunchasi
+### 8.1. Hodisa (Event) tushunchasi
 
 Qt da har bir foydalanuvchi harakati (sichqoncha bosish, klaviatura bosish, oyna o'lchamini o'zgartirish) **hodisa (event)** sifatida qayta ishlanadi. Hodisalar `QEvent` sinfining hosila sinflari orqali ifodalanadi.
 
-## 8.2. Asosiy hodisalar
+### 8.2. Asosiy hodisalar
 
 ```cpp
 class MeningOynam : public QMainWindow {
@@ -657,7 +657,7 @@ protected:
 };
 ```
 
-## 8.3. `QTimer` — vaqtga asoslangan hodisalar
+### 8.3. `QTimer` — vaqtga asoslangan hodisalar
 
 ```cpp
 // Bir martalik taymer (3 soniyadan keyin)
@@ -676,9 +676,9 @@ taymer->start(1000);  // 1000 ms = 1 soniya
 
 ---
 
-# 9-bob. Stil va ko'rinish (Styling)
+## 9-bob. Stil va ko'rinish (Styling)
 
-## 9.1. Qt Style Sheets (QSS)
+### 9.1. Qt Style Sheets (QSS)
 
 Qt Style Sheets — bu CSS ga o'xshash stil tizimi. U orqali widget larning ko'rinishini to'liq o'zgartirish mumkin:
 
@@ -720,7 +720,7 @@ app.setStyleSheet("""
 """);
 ```
 
-## 9.2. Qorong'i rejim (Dark Theme) misoli
+### 9.2. Qorong'i rejim (Dark Theme) misoli
 
 ```cpp
 void qoronggiRejimOrnatish(QApplication &app) {
@@ -758,9 +758,9 @@ void qoronggiRejimOrnatish(QApplication &app) {
 
 ---
 
-# 10-bob. Windows Forms (C++/CLI) — qisqacha ko'rib chiqish
+## 10-bob. Windows Forms (C++/CLI) — qisqacha ko'rib chiqish
 
-## 10.1. C++/CLI nima?
+### 10.1. C++/CLI nima?
 
 **C++/CLI** — bu Microsoft tomonidan yaratilgan C++ kengaytmasi bo'lib, u .NET Framework bilan ishlash imkonini beradi. "CLI" Common Language Infrastructure (Umumiy Til Infratuzilmasi) degan ma'noni anglatadi.
 
@@ -769,7 +769,7 @@ C++/CLI da ikkita dunyo birlashadi:
 - **Managed kod** — .NET ning boshqariladigan xotirasi (garbage collector).
 - **Unmanaged kod** — oddiy C++ kodi (qo'lda xotira boshqaruvi).
 
-## 10.2. Windows Forms asoslari
+### 10.2. Windows Forms asoslari
 
 Windows Forms — .NET platformasi uchun GUI freymvorki. Visual Studio da loyiha yaratish: `File → New Project → CLR Empty Project (.NET Framework)`.
 
@@ -812,7 +812,7 @@ namespace MeningDasturim {
 }
 ```
 
-## 10.3. Qt va Windows Forms taqqoslashi
+### 10.3. Qt va Windows Forms taqqoslashi
 
 | **Xususiyat**         | **Qt**                            | **Windows Forms (C++/CLI)**       |
 | --------------------- | --------------------------------- | --------------------------------- |
@@ -828,9 +828,9 @@ namespace MeningDasturim {
 
 ---
 
-# 11-bob. Amaliy loyiha — Talabalar boshqaruv tizimi (Qt)
+## 11-bob. Amaliy loyiha — Talabalar boshqaruv tizimi (Qt)
 
-## 11.1. Loyiha tuzilishi
+### 11.1. Loyiha tuzilishi
 
 Quyidagi dastur `QMainWindow` + `QTableWidget` + `QDialog` yordamida talabalar ro'yxatini boshqaradi:
 
@@ -1042,9 +1042,9 @@ void MainWindow::yuklash() {
 
 ---
 
-# 12-bob. Xulosa va tavsiyalar
+## 12-bob. Xulosa va tavsiyalar
 
-## 12.1. Qt va Windows Forms — yakuniy qiyosiy jadval
+### 12.1. Qt va Windows Forms — yakuniy qiyosiy jadval
 
 | **Mezon**          | **Qt**                               | **Windows Forms**              |
 | ------------------ | ------------------------------------ | ------------------------------ |
@@ -1055,14 +1055,14 @@ void MainWindow::yuklash() {
 | **Stil tizimi**    | ✅ QSS (CSS ga o'xshash)              | ⚠️ Cheklangan                  |
 | **Bozorda talab**  | ✅ Yuqori (embedded, desktop, mobile) | ⚠️ Past (faqat eski loyihalar) |
 
-## 12.2. Qt ni o'rganish yo'l xaritasi (Roadmap)
+### 12.2. Qt ni o'rganish yo'l xaritasi (Roadmap)
 
 1. **Boshlang'ich:** `QWidget`, asosiy elementlar, layout, signal-slot.
 2. **O'rta:** Qt Designer, hodisalar, QSS, `QFile`/`QJsonDocument`.
 3. **Ilg'or:** `QML`/Qt Quick, `Model/View`, `QThread`, `QNetwork`, `QSql`.
 4. **Professional:** Custom widget yaratish, plugin arxitekturasi, Qt Test.
 
-## 12.3. Eng ko'p yo'l qo'yiladigan xatolar
+### 12.3. Eng ko'p yo'l qo'yiladigan xatolar
 
 1. **`Q_OBJECT`** **makrosini unutish** — signal-slot mexanizmi ishlamaydi. Kompilyatsiya xatosi yoki runtime xatosi kelib chiqadi.
 2. **Parent bermaslik** — `new QWidget` bilan yaratilgan ob'yektga parent berilmasa, xotira sizishi (memory leak) sodir bo'ladi.
@@ -1070,7 +1070,7 @@ void MainWindow::yuklash() {
 4. **Layout ishlatmaslik** — absolyut pozitsiya bilan joylashtirilgan elementlar turli ekran o'lchamlarida buziladi.
 5. **Event Loop ni bloklash** — uzoq davom etadigan amalni asosiy oqimda (main thread) bajarish interfeysni "muzlatadi". Bunday amallar uchun `QThread` yoki `QtConcurrent` ishlating.
 
-## 12.4. Mustaqil mashqlar
+### 12.4. Mustaqil mashqlar
 
 **1-mashq (oson):** Oddiy kalkulyator yarating: ikkita `QLineEdit` (sonlar uchun), to'rtta `QPushButton` (+, -, *, /), va natija uchun `QLabel`. Layout bilan chiroyli joylashtiring.
 

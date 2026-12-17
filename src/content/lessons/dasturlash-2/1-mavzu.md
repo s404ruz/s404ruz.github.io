@@ -9,7 +9,7 @@ notionId: "2f4bf1d8-d31f-8075-ba25-e5f2e2e9cd65"
 updated: "2026-12-16T12:36:00.000Z"
 ---
 
-## Mundarija
+### Mundarija
 
 1. Ma’lumotlarni guruhlash zarurati — tarqoq o‘zgaruvchilar, parallel massivlar va ularning kamchiliklari, «tushuncha kodda yo‘q» muammosi, yangi tur yaratish g‘oyasi.
 2. `struct`: e’lon, obyekt va maydonlarga murojaat — tur va obyekt farqi, e’lon sintaksisi, initsializatsiya usullari, nuqta va `->` operatorlari, nusxalash.
@@ -22,15 +22,15 @@ updated: "2026-12-16T12:36:00.000Z"
 
 ---
 
-# 1-bob. Ma’lumotlarni guruhlash zarurati
+## 1-bob. Ma’lumotlarni guruhlash zarurati
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda bir obyektga tegishli bir nechta qiymatni alohida o‘zgaruvchilar va parallel massivlarda saqlash qanday muammolarga olib kelishi ko‘rib chiqiladi. Muammolarning umumiy sababi aniqlanadi va uning yechimi — dasturchi tomonidan yangi tarkibiy tur yaratish g‘oyasi bilan tanishiladi.
 
 Bob yakunida talaba parallel massivlarning kamchiliklarini misol bilan ko‘rsata olishi, «kompilyator jim turishi dastur to‘g‘riligini anglatmasligini» tushuntira olishi va nima uchun tilga yangi tur kerakligini asoslab bera olishi kerak.
 
-## 1.1. Muammoning qo‘yilishi
+### 1.1. Muammoning qo‘yilishi
 
 Dasturlash 1 fanida biz o‘zgaruvchilar bilan alohida-alohida ishlashni o‘rgandik. Har bir o‘zgaruvchi bitta qiymatni saqlaydi: bitta son, bitta belgi, bitta mantiqiy qiymat. Massivlar esa **bir xil turdagi** ko‘plab qiymatlarni bitta nom ostida saqlash imkonini berdi.
 
@@ -71,7 +71,7 @@ Aziz Karimov, 20 yosh, 2-kurs, o‘rtacha baho: 4.3
 
 Dastur to‘g‘ri ishlaydi. Ammo bu yechim faqat **bitta** talaba uchun mos. Masalani kengaytirib guruhni qamrab olsakchi? . Haqiqiy dasturlarda bu muqarrar sodir bo‘ladi.
 
-## 1.2. Masala kengayganda: raqamli nomlar va parallel massivlar
+### 1.2. Masala kengayganda: raqamli nomlar va parallel massivlar
 
 Uchta talabani saqlash kerak bo‘lsa, birinchi xayolga keladigan yechim — o‘zgaruvchi nomlariga tartib raqamini qo‘shish: `ism1`, `yosh1`, `ism2`, `yosh2` va hokazo. Uchta talaba uchun o‘n ikkita o‘zgaruvchi kerak bo‘ladi, yigirma besh kishilik guruh uchun — yuzta. Bunday yondashuv tezda amalda qo‘llab bo‘lmaydigan holga keladi va sikl bilan ishlashga ham imkon bermaydi.
 
@@ -109,9 +109,9 @@ Bunday tuzilma **parallel massivlar** deb ataladi: bir necha massiv yonma-yon is
 
 Ko‘rinishidan masala hal bo‘ldi: talabalar sonini oshirish uchun massiv o‘lchamini o‘zgartirish kifoya, ma’lumotlarni sikl bilan qayta ishlash mumkin. Ammo aslida biz jiddiy muammoni faqat yashirdik.
 
-## 1.3. Parallel massivlarning uchta kamchiligi
+### 1.3. Parallel massivlarning uchta kamchiligi
 
-### Birinchi kamchilik: bog‘liqlik faqat dasturchining tasavvurida
+#### Birinchi kamchilik: bog‘liqlik faqat dasturchining tasavvurida
 
 `ism[1]` va `yosh[1]` bitta odamga tegishli ekanini kim biladi? **Faqat dasturchi.** Kompilyator nuqtai nazaridan bu to‘rtta mutlaqo mustaqil massiv, ular bir xil o‘lchamga ega, xolos.
 
@@ -166,7 +166,7 @@ Eng muhim jihatga e’tibor bering:
 
 **Kompilyatorning jim turishi dasturning to‘g‘riligini anglatmaydi.** Kompilyator sintaksis va turlarni tekshiradi, ma’noni esa tekshira olmaydi — massivlar orasidagi bog‘liqlik haqida unga hech kim aytmagan. Bunday xato dasturning boshqa qismida, ancha keyin namoyon bo‘ladi va uni topish juda qiyin.
 
-### Ikkinchi kamchilik: funksiyalarga uzatish qiyinlashadi
+#### Ikkinchi kamchilik: funksiyalarga uzatish qiyinlashadi
 
 Talaba ma’lumotini chiqaruvchi funksiya parallel massivlar sharoitida quyidagicha ko‘rinadi:
 
@@ -180,7 +180,7 @@ chiqar(ism[0], yosh[0], kurs[0], ortacha[0]);
 
 **Ikkinchidan, o‘zgarishga chidamsizlik.** Talabaga «guruh» maydonini qo‘shish uchun yangi massiv e’lon qilinadi, `chiqar` ning parametrlari o‘zgartiriladi, u chaqirilgan **barcha** joylar tuzatiladi va talaba bilan ishlaydigan boshqa **barcha** funksiyalar ham xuddi shunday o‘zgartiriladi. Bitta maydon — o‘nlab o‘zgarish, har biri yangi xato ehtimoli.
 
-### Uchinchi kamchilik: funksiya bitta talabani qaytara olmaydi
+#### Uchinchi kamchilik: funksiya bitta talabani qaytara olmaydi
 
 Foydalanuvchidan yangi talaba ma’lumotini so‘rab, uni qaytaruvchi funksiya yozmoqchimiz:
 
@@ -196,7 +196,7 @@ Foydalanuvchidan yangi talaba ma’lumotini so‘rab, uni qaytaruvchi funksiya y
 
 **`return`** **faqat bitta qiymat qaytara oladi**, bizda esa to‘rtta qiymat bor. Ssilka orqali chiquvchi parametrlar yoki global o‘zgaruvchilar bilan bu cheklovni chetlab o‘tish mumkin, ammo bu kodni murakkablashtiradi va asosiy muammoni hal qilmaydi.
 
-## 1.4. Muammoning haqiqiy sababi va yechim g‘oyasi
+### 1.4. Muammoning haqiqiy sababi va yechim g‘oyasi
 
 Bizning tasavvurimizda **«talaba»** — yaxlit tushuncha: «bu talabani ro‘yxatga qo‘sh», «u talabani o‘chir». Dastur kodida esa talaba **mavjud emas** — kodda faqat to‘rtta o‘zaro bog‘lanmagan o‘zgaruvchi bor.
 
@@ -286,11 +286,11 @@ Endi bitta massiv bor, to‘rtta emas. Har bir element — yaxlit talaba. Sarala
 
 Bu misoldagi har bir yangi yozuv (`t.ism`, `{...}` bilan initsializatsiya, `const Talaba&`) keyingi boblarda batafsil tahlil qilinadi.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Bir obyektga tegishli qiymatlarni alohida o‘zgaruvchilar yoki parallel massivlarda saqlash uchta muammoga olib keladi: bog‘liqlikni kompilyator bilmaydi va saralash kabi amallarda u jimgina buziladi; funksiyalar ko‘p parametrli va o‘zgarishga chidamsiz bo‘ladi; funksiya bitta obyektni qaytara olmaydi. Barchasining sababi bitta — masaladagi yaxlit tushuncha kodda ifodalanmagan. C++ da bu `struct` yordamida yangi tarkibiy tur yaratish orqali hal qilinadi.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. Parallel massivlar deb nimaga aytiladi? Misol keltiring.
 2. 3-misolda nima uchun kompilyator ham, dastur ham hech qanday xato bildirmadi?
@@ -299,7 +299,7 @@ Bir obyektga tegishli qiymatlarni alohida o‘zgaruvchilar yoki parallel massivl
 5. «Tushuncha kodda ifodalanmagan» degan ibora nimani anglatadi?
 6. `int` turi kompilyatorga qanday ikki ma’lumotni beradi? `Talaba` turi-chi?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** Uchta kitob haqida (nomi, muallifi, yili, narxi) ma’lumotni parallel massivlarda saqlang va jadval ko‘rinishida chiqaring.
 
@@ -313,15 +313,15 @@ Bir obyektga tegishli qiymatlarni alohida o‘zgaruvchilar yoki parallel massivl
 
 **6-topshiriq.** Hayotdan uchta tushuncha tanlang (masalan, «avtobus reysi», «bank hisobi», «mahsulot»). Har biri uchun qanday maydonlar kerakligini va ularning turini yozing.
 
-# 2-bob. `struct`: e’lon, obyekt va maydonlarga murojaat
+## 2-bob. `struct`: e’lon, obyekt va maydonlarga murojaat
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda struktura e’lonining sintaksisi, tur va obyekt o‘rtasidagi farq, obyektni yaratish va initsializatsiya qilishning turli usullari hamda maydonlarga nuqta va `->` operatorlari orqali murojaat qilish o‘rganiladi.
 
 Bob yakunida talaba strukturani to‘g‘ri e’lon qila olishi, initsializatsiya usullarining natijasi qanday farq qilishini tushuntira olishi, unutilgan nuqtali vergul kabi tipik xatolarni kompilyator xabaridan tanib olishi va obyektlarni nusxalash qanday ishlashini bilishi kerak.
 
-## 2.1. Tur va obyekt: tubdan farqli ikki tushuncha
+### 2.1. Tur va obyekt: tubdan farqli ikki tushuncha
 
 `int` turi haqida o‘ylab ko‘ring. Savol: **`int`** **turining o‘zi xotirada joy egallaydimi?**
 
@@ -364,7 +364,7 @@ main.cpp:8:11: error: expected unqualified-id before ‘.’ token
 
 Kompilyator `Talaba` dan keyin obyekt nomini kutgan edi, nuqtani emas. To‘g‘ri yozuv: `Talaba t; t.ism = "Aziz";`
 
-## 2.2. E’lon sintaksisi
+### 2.2. E’lon sintaksisi
 
 Umumiy shakli:
 
@@ -389,7 +389,7 @@ Struktura ichidagi o‘zgaruvchilar **maydon** (ing. _field_) yoki **a’zo** (i
 
 **E’lon qayerga yoziladi.** Odatda `#include` qatorlaridan keyin, `main` dan va uni ishlatadigan funksiyalardan **oldin**. C++ da har qanday nom ishlatilishidan oldin e’lon qilingan bo‘lishi kerak: kompilyator faylni yuqoridan pastga o‘qiydi.
 
-### Nima uchun yopuvchi qavsdan keyin nuqtali vergul qo‘yiladi
+#### Nima uchun yopuvchi qavsdan keyin nuqtali vergul qo‘yiladi
 
 `if`, `for` va funksiya bloklaridan keyin nuqtali vergul qo‘yilmaydi, struktura e’lonidan keyin esa qo‘yiladi. Sababi til grammatikasida: C++ da turni e’lon qilish bilan bir vaqtda undan obyekt yaratish mumkin.
 
@@ -422,11 +422,11 @@ main.cpp:3:2: error: expected ‘;’ after struct definition
 
 Zamonaviy g++ xatoning joyini aniq ko‘rsatadi va qaysi belgini qo‘yish kerakligini taklif qiladi. Eski kompilyatorlar va C tilining kompilyatori esa ba’zan xatoni keyingi satrda ko‘rsatib, `two or more data types in declaration specifiers` kabi chalkash xabar beradi: ular `int main` ni obyektlar ro‘yxatining davomi deb o‘qiydi. **Amaliy qoida:** struktura e’lonidan keyin tushunarsiz xato chiqsa, avvalo nuqtali vergulni tekshiring.
 
-## 2.3. Obyekt yaratish va initsializatsiya
+### 2.3. Obyekt yaratish va initsializatsiya
 
 C++ da strukturadan obyekt yaratishning bir necha usuli bor va ularning **natijasi bir xil emas**.
 
-### Initsializatsiyasiz e’lon
+#### Initsializatsiyasiz e’lon
 
 `Talaba t;` yozuvi xotira ajratadi, ammo maydonlarni to‘ldirmaydi. Natija maydon turiga bog‘liq:
 
@@ -466,7 +466,7 @@ Baho: 2.11653e+214
 
 Ism bo‘sh chiqdi — bu kutilgan holat. Yosh va baho esa ma’nosiz qiymatlar oldi. Apparat darajasida sabab oddiy: lokal o‘zgaruvchilar **stek**da joylashadi, stek esa oldin chaqirilgan funksiyalar tomonidan ishlatilgan xotira. Kompilyator vaqt tejash uchun bu baytlarni tozalamaydi, shuning uchun `t.yosh` o‘rnida oldingi ishdan qolgan bitlar turadi. C++ standarti bo‘yicha bunday qiymatni o‘qish **aniqlanmagan xatti-harakat** (ing. _undefined behavior_, UB): dastur har qanday natija berishi mumkin.
 
-### Ro‘yxat bilan initsializatsiya
+#### Ro‘yxat bilan initsializatsiya
 
 Eng ishonchli usul — jingalak qavslar ichida qiymatlar ro‘yxatini berish:
 
@@ -505,7 +505,7 @@ Aziz: 2 yosh, 20-kurs
 
 Dastur kompilyatsiya qilindi va ishladi, natijada esa ikki yoshli yigirmanchi kurs talabasi hosil bo‘ldi.
 
-### Qisman va bo‘sh ro‘yxat
+#### Qisman va bo‘sh ro‘yxat
 
 Barcha maydonlarni ko‘rsatish shart emas. Ko‘rsatilmagan maydonlar **nol qiymat** oladi: sonlar `0`, satr — bo‘sh satr. Butunlay bo‘sh ro‘yxat `{}` esa barcha maydonlarni nolga tenglaydi.
 
@@ -549,7 +549,7 @@ Kompilyator dasturchiga «maydonni unutmadingizmi?» deb so‘rayapti. Agar qolg
 
 **Amaliy tavsiya:** obyekt yaratilayotganda qiymatlar hali ma’lum bo‘lmasa, `Talaba t;` emas, `Talaba t{};` yozing. Ikki qavs noaniq qiymatlar bilan bog‘liq butun bir xatolar sinfini yo‘q qiladi.
 
-### Maydonlarning sukut bo‘yicha qiymatlari
+#### Maydonlarning sukut bo‘yicha qiymatlari
 
 C++11 dan boshlab maydonga e’londa boshlang‘ich qiymat berish mumkin:
 
@@ -584,7 +584,7 @@ Natija:
 
 Bu yerda keng tarqalgan tushunmovchilikka e’tibor bering. `std::string ism = "Aziz";` deb yozgan boshlovchi ko‘pincha «Azizni yaratdim» deb o‘ylaydi. Aslida u qoida belgilagan: «qiymat berilmasa, **har bir** yaratiladigan obyektning ismi Aziz bo‘ladi». Sukut bo‘yicha qiymat — xato emas, balki foydali vosita: u `Ishtirokchi a;` kabi yozuvda ham noaniq qiymat qolmasligini kafolatlaydi. Faqat qiymat haqiqatan ham «odatiy» bo‘lsagina (hisoblagich — 0, til — C++) ishlatilishi kerak.
 
-## 2.4. Maydonlarga murojaat va nusxalash
+### 2.4. Maydonlarga murojaat va nusxalash
 
 Obyekt maydonlariga **nuqta operatori** orqali murojaat qilinadi: `obyekt.maydon`. `t.yosh` — oddiy `int` o‘zgaruvchi bilan bir xil huquqqa ega: uni oshirish, hisoblashda ishlatish, solishtirish va `std::cin` bilan kiritish mumkin.
 
@@ -656,7 +656,7 @@ main.cpp:11:11: error: no match for ‘operator==’ (operand types are ‘Talab
 
 Kompilyator ikki talabani qanday solishtirishni bilmaydi: barcha maydonlar bo‘yichami, faqat ism bo‘yichami? Bu qaror dasturchiga tegishli. Hozircha solishtirishni oddiy funksiya bilan yozamiz (4-bob); standart operatorlarga o‘z turimiz uchun ma’no berish keyingi mavzularda (operatorlarni qayta yuklash) o‘rganiladi.
 
-## 2.5. Ko‘rsatkich orqali murojaat: `->` operatori
+### 2.5. Ko‘rsatkich orqali murojaat: `->` operatori
 
 Dasturlash 1 fanidan ko‘rsatkich (pointer) — boshqa obyektning xotiradagi manzilini saqlovchi o‘zgaruvchi ekani ma’lum. Struktura obyektiga ham ko‘rsatkich olish mumkin. Bunda maydonga murojaat uchun ikki yozuv bor: `(*p).yosh` va uning qisqa, odatiy shakli `p->yosh`.
 
@@ -691,11 +691,11 @@ Aziz Karimov, 21
 
 Qavslar `(*p).yosh` da majburiy: nuqta operatori `*` dan ustun turadi, shuning uchun `*p.yosh` yozuvi «`p.yosh` ni ko‘rsatkich deb ochish» ma’nosini beradi va xato bo‘ladi. `->` operatori aynan shu noqulaylikni yo‘qotish uchun kiritilgan.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 `struct` e’loni yangi turni ta’riflaydi, xotira esa faqat obyekt yaratilganda ajratiladi. E’lon nuqtali vergul bilan tugaydi, chunki `}` dan keyin obyektlar ro‘yxati kelishi mumkin. Initsializatsiyasiz yaratilgan obyektning sonli maydonlari noaniq bo‘ladi; ro‘yxat bilan initsializatsiyada qiymatlar maydonlar tartibida beriladi, ko‘rsatilmagan maydonlar nolga tenglanadi, `{}` esa barchasini nollaydi. Maydonlarga obyekt orqali `.`, ko‘rsatkich orqali `->` bilan murojaat qilinadi. Obyektni `=` bilan nusxalash mumkin, `==` bilan solishtirish esa mumkin emas.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. Struktura e’loni xotirada joy egallaydimi? Javobingizni `int` bilan qiyoslab tushuntiring.
 2. Nima uchun `struct` e’lonidan keyin nuqtali vergul majburiy?
@@ -704,7 +704,7 @@ Qavslar `(*p).yosh` da majburiy: nuqta operatori `*` dan ustun turadi, shuning u
 5. Maydonning sukut bo‘yicha qiymati qachon foydali va qachon chalg‘ituvchi?
 6. `p->yosh` va `(*p).yosh` yozuvlari o‘rtasida qanday bog‘liqlik bor? Nima uchun `*p.yosh` noto‘g‘ri?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** `Kitob` strukturasini (nomi, muallifi, yili, sahifalar soni) e’lon qiling. Ro‘yxat bilan initsializatsiya qilingan ikkita obyekt yarating va ularni chiqaring.
 
@@ -718,15 +718,15 @@ Qavslar `(*p).yosh` da majburiy: nuqta operatori `*` dan ustun turadi, shuning u
 
 **6-topshiriq.** `Kitob*` ko‘rsatkich orqali kitob yilini 1 ga oshiring. Avval `(*p).` shaklida, so‘ng `->` bilan yozing. Ataylab `*p.yil` deb yozib, kompilyator xabarini o‘qing va izohlang.
 
-# 3-bob. `struct` xotirada: `sizeof` va bo‘sh baytlar
+## 3-bob. `struct` xotirada: `sizeof` va bo‘sh baytlar
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Struktura obyekti xotirada qancha joy egallaydi? Maydonlar hajmini qo‘shib chiqsak bo‘ldimi? Ko‘pincha yo‘q, va bu bobda sababini ko‘ramiz. Hajmni `sizeof` operatori bilan o‘lchaymiz, kompilyator maydonlar orasiga nima uchun bo‘sh baytlar qo‘yishini tushunamiz va maydonlar tartibini o‘zgartirib xotirani tejashni o‘rganamiz.
 
 Bob yakunida oddiy struktura hajmini oldindan taxmin qila olishingiz, natijani `sizeof` bilan tekshira olishingiz va maydonlarni qaysi tartibda yozish foydaliroq ekanini tushuntira olishingiz kerak.
 
-## 3.1. Struktura qancha joy egallaydi?
+### 3.1. Struktura qancha joy egallaydi?
 
 Uchta `int` maydonli `Nuqta` strukturasi bor. `int` 4 bayt bo‘lsa, struktura 12 bayt bo‘lishi kerak. Tekshiramiz.
 
@@ -764,7 +764,7 @@ bayt:   0  1  2  3   4  5  6  7   8  9 10 11
 
 Bu yerda maydonlar orasida bo‘shliq yo‘q. Lekin har doim ham shunday bo‘lavermaydi.
 
-## 3.2. 13 bayt kutdik, 24 chiqdi
+### 3.2. 13 bayt kutdik, 24 chiqdi
 
 Maydonlari har xil turdagi strukturani olaylik:
 
@@ -799,7 +799,7 @@ sizeof(TestNatijasi) = 24
 
 1 + 8 + 4 = 13 bayt bo‘lishi kerak edi, struktura esa 24 bayt egalladi. Qolgan 11 bayt qayerdan keldi?
 
-## 3.3. Bo‘sh baytlar nima uchun kerak
+### 3.3. Bo‘sh baytlar nima uchun kerak
 
 Protsessor xotiradan ma’lumotni bittalab bayt bilan emas, bir necha baytli bo‘laklar bilan o‘qiydi. 8 baytli `double` uchun eng qulay joy — manzili 8 ga bo‘linadigan joy: shunda son bitta bo‘lak ichida to‘liq turadi va bir urinishda o‘qiladi. Agar u ikki bo‘lak chegarasini kesib o‘tsa, protsessor ikki marta o‘qib, qismlarni ulashiga to‘g‘ri keladi, ba’zi protsessorlar esa buni umuman qila olmaydi.
 
@@ -818,7 +818,7 @@ bayt:   0     1 ... 7     8 ... 15       16 ... 19      20 ... 23
 
 Talabalar ko‘pincha «kompilyator xotirani isrof qilyapti» deb o‘ylaydi. Aslida u tezlik uchun ozgina joyni qurbon qilyapti. Aniq qoidalar kompyuterga va kompilyatorga bog‘liq, shuning uchun raqamlarni yodlamang, `sizeof` bilan tekshiring.
 
-## 3.4. Maydonlar tartibini almashtirsak
+### 3.4. Maydonlar tartibini almashtirsak
 
 Bo‘sh baytlar soni maydonlar tartibiga bog‘liq. Amaliy qoida: **katta maydonlarni oldinga, kichiklarini oxiriga yozing.**
 
@@ -862,7 +862,7 @@ Million yozuv: 24000000 va 16000000 bayt
 
 **Eslatma.** Optimallashni kodning o‘qilishi hisobiga qilmang. Yuzlab obyektli dasturda 8 bayt ahamiyatsiz; millionlab yozuvlar, tarmoq paketlari yoki kichik qurilmalar xotirasida esa bu muhim.
 
-## 3.5. `std::string` maydonli struktura hajmi
+### 3.5. `std::string` maydonli struktura hajmi
 
 1-bobdagi `Talaba` strukturasida `std::string` maydoni bor. Uning hajmi qancha?
 
@@ -902,11 +902,11 @@ Ism 41 belgidan iborat bo‘lsa ham, `sizeof(t)` 48 bo‘lib qoldi. Sababi: `siz
 
 Bu turli kompilyatorlarda farq qiladi (masalan, MSVC da `sizeof(std::string)` 32 yoki 40), shuning uchun bu raqamlarni yodlash emas, tushunish kerak.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Struktura maydonlari xotirada e’lon tartibida joylashadi. Protsessor sonlarni o‘ziga qulay joydan tezroq o‘qigani uchun kompilyator har bir maydonni shunday joyga qo‘yadi (tekislash) va maydonlar orasiga hamda struktura oxiriga bo‘sh baytlar qo‘shadi (to‘ldirish). Natijada `sizeof` maydonlar hajmlari yig‘indisidan katta bo‘lishi mumkin. Katta maydonlarni oldinga, kichiklarini oxiriga yozish bo‘sh baytlarni kamaytiradi. `std::string` maydoni matnni emas, uni boshqaruvchi qat’iy hajmli qismni saqlaydi.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. Nima uchun `sizeof(TestNatijasi)` 13 emas, 24 ga teng?
 2. Tekislash va to‘ldirish nima? Ular bir-biri bilan qanday bog‘liq?
@@ -915,7 +915,7 @@ Struktura maydonlari xotirada e’lon tartibida joylashadi. Protsessor sonlarni 
 5. Maydonlar tartibini qanday tanlash bo‘sh baytlarni kamaytiradi?
 6. Nima uchun ism uzunligidan qat’i nazar `sizeof(Talaba)` o‘zgarmaydi?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** `struct A { char c; int i; char d; };` va `struct B { char c; char d; int i; };` uchun hajmlarni avval qog‘ozda hisoblang, so‘ng `sizeof` bilan tekshiring.
 
@@ -929,15 +929,15 @@ Struktura maydonlari xotirada e’lon tartibida joylashadi. Protsessor sonlarni 
 
 **6-topshiriq.** Tarmoq sensoridan keladigan yozuv uchun struktura loyihalang: sensor raqami (`short`), harorat (`float`), vaqt belgisi (`long long`), holat (`char`). Million yozuv uchun yomon va yaxshi tartibdagi xotira sarfini hisoblang.
 
-# 4-bob. Strukturalar massivi va funksiyalar
+## 4-bob. Strukturalar massivi va funksiyalar
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda strukturalar massivini yaratish, to‘ldirish va qayta ishlash (qidirish, saralash, statistikani hisoblash), strukturani funksiyaga qiymat, ssilka va konstant ssilka orqali uzatish hamda funksiyadan qaytarish o‘rganiladi. Har bir uzatish usulining xotira va tezlik nuqtai nazaridan narxi tahlil qilinadi.
 
 Bob yakunida talaba strukturalar massivi ustida ishlaydigan funksiyalar to‘plamini yoza olishi, har bir funksiya uchun to‘g‘ri uzatish usulini asoslab tanlay olishi va «protsedurali yondashuv» tushunchasini izohlay olishi kerak.
 
-## 4.1. Strukturalar massivi
+### 4.1. Strukturalar massivi
 
 Strukturalar massivi oddiy massivdek e’lon qilinadi: `Talaba guruh[25];`. Har bir element — to‘laqonli `Talaba` obyekti, unga `guruh[i]` orqali, maydoniga esa `guruh[i].ism` orqali murojaat qilinadi.
 
@@ -988,7 +988,7 @@ Massiv hajmi: 160 bayt = 4 x 40
 
 E’tibor bering: o‘zgaruvchi nomi `royxat` deb apostrofsiz yozildi. `ro‘yxat` yoki `ro'yxat` kabi nomlar kompilyatsiya xatosiga olib keladi — identifikatorda faqat lotin harflari, raqamlar va `_` bo‘lishi mumkin. O‘zbekcha so‘zlarni identifikatorda tutuq belgisiz yozamiz.
 
-## 4.2. Strukturani funksiyaga uzatish usullari
+### 4.2. Strukturani funksiyaga uzatish usullari
 
 Dasturlash 1 dan ma’lumki, parametrni uch usulda uzatish mumkin. Strukturalar uchun ularning farqi ayniqsa sezilarli, chunki struktura katta bo‘lishi mumkin.
 
@@ -1042,7 +1042,7 @@ Nodira: 18
 
 `qiymatBilan` o‘z nusxasini o‘zgartirdi va funksiya tugashi bilan bu nusxa yo‘qoldi. `ssilkaBilan` esa asl obyekt bilan ishladi.
 
-### Qaysi usul arzonroq?
+#### Qaysi usul arzonroq?
 
 Qiymat bo‘yicha uzatishda funksiya chaqirilganda butun struktura nusxalanadi. `Ishtirokchi` da `std::string` bor, demak nusxalashda satr matni ham yangi joyga ko‘chirilishi mumkin: kompyuter yangi xotira ajratadi va matnni harfma-harf ko‘chiradi. Ssilka orqali uzatishda esa funksiyaga faqat obyektning manzili beriladi. Manzil bitta kichik son, shuning uchun struktura qanchalik katta bo‘lmasin, uni uzatish bir xil arzon.
 
@@ -1075,7 +1075,7 @@ Kompilyator xabari:
 main.cpp:9:17: error: assignment of member ‘Ishtirokchi::masalalar’ in read-only object
 ```
 
-### Qaysi usulni tanlash kerak
+#### Qaysi usulni tanlash kerak
 
 Amaliy qoida «doim ssilka» emas, balki quyidagicha:
 
@@ -1084,7 +1084,7 @@ Amaliy qoida «doim ssilka» emas, balki quyidagicha:
 - funksiya faqat o‘qiydi va struktura **kichik** (bir necha `int`/`double`, taxminan 16 baytgacha, masalan `Nuqta`) — qiymat bo‘yicha uzatish ham normal va ko‘pincha teng darajada tez: bunday strukturani nusxalash manzil uzatishdan deyarli qimmat emas;
 - funksiya ichida baribir nusxa kerak (uni o‘zgartirib, natija sifatida ishlatish uchun) — qiymat bo‘yicha.
 
-## 4.3. Strukturani funksiyadan qaytarish
+### 4.3. Strukturani funksiyadan qaytarish
 
 Funksiya struktura qaytarishi mumkin va bu bir necha qiymatni qaytarishning eng toza usuli. Qaytarish odatda arzon: zamonaviy kompilyatorlar natijani to‘g‘ridan-to‘g‘ri chaqiruvchi tomondagi o‘zgaruvchi joyida quradi va ortiqcha nusxa olinmaydi (bu optimallash ing. _return value optimization_, RVO deb ataladi).
 
@@ -1122,7 +1122,7 @@ Ism, masalalar, jarima: Javohir 6 110
 Qabul qilindi: Javohir, 6 masala, 110 daqiqa
 ```
 
-## 4.4. Strukturalar massivini funksiyaga uzatish
+### 4.4. Strukturalar massivini funksiyaga uzatish
 
 Massiv funksiyaga oddiy massivlardagi kabi uzatiladi: parametr `Ishtirokchi a[]` (yoki `const Ishtirokchi a[]`) va alohida o‘lcham `int n`. Dasturlash 1 dan ma’lumki, massiv funksiyaga nusxalanmaydi — birinchi elementning manzili uzatiladi. Shuning uchun funksiya massiv elementlarini o‘zgartira oladi; faqat o‘qiydigan funksiyalarda `const` qo‘yamiz.
 
@@ -1233,17 +1233,17 @@ Bir necha muhim jihat:
 - Saralashda indekslar emas, **butun obyektlar** nusxalanib o‘rin almashadi. `std::string` maydoni bo‘lgani uchun har bir almashtirish uchta to‘liq nusxani anglatadi. Shu sababli tanlash usuli bilan saralash (har o‘tishda ko‘pi bilan bitta almashtirish) bu yerda pufakcha usulidan afzalroq.
 - `static_cast&lt;double&gt;(jami) / n` — butun sonlar bo‘linishida kasr qism yo‘qolmasligi uchun.
 
-## 4.5. Protsedurali yondashuv
+### 4.5. Protsedurali yondashuv
 
 Yuqoridagi dasturning tuzilishiga e’tibor bering: **ma’lumot** (`struct Ishtirokchi`) bir joyda, uning ustidagi **amallar** (`jadval`, `qidirish`, `saralash`…) esa alohida erkin funksiyalar sifatida yozilgan. Dasturni ma’lumotlar va ularni qayta ishlovchi protseduralar (funksiyalar) to‘plami sifatida tashkil etish **protsedurali yondashuv** deb ataladi.
 
 Bu yondashuv sodda va ko‘p masalalar uchun yetarli. Ammo unda til darajasida «`saralash` funksiyasi aynan `Ishtirokchi` ga tegishli» degan bog‘liqlik yo‘q, va har qanday kod `royxat[i].masalalar = -5;` deb yozishdan to‘xtatilmaydi. Bu masalaga 8-bob oxirida qaytamiz: aynan shu kamchiliklar keyingi mavzudagi obyektga yo‘naltirilgan yondashuvning paydo bo‘lishiga sabab bo‘lgan.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Strukturalar massivi xotirada `sizeof(T)` o‘lchamli obyektlarning uzluksiz ketma-ketligi bo‘lib, har bir element bilan maydonlari birga ishlanadi. Strukturani funksiyaga qiymat bo‘yicha uzatish uning nusxasini yaratadi, ssilka orqali uzatish esa faqat manzilni beradi. O‘zgartiruvchi funksiyalar `T&`, katta strukturani o‘quvchi funksiyalar `const T&` oladi; kichik strukturalarni qiymat bo‘yicha uzatish ham to‘g‘ri. Funksiya strukturani qaytarishi mumkin va RVO tufayli bu odatda arzon. Massiv funksiyaga manzil sifatida uzatiladi, shuning uchun o‘quvchi funksiyalar `const` bilan himoyalanadi.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. Strukturalar massivi xotirada qanday joylashadi? `sizeof(royxat)` qanday hisoblanadi?
 2. Qiymat, ssilka va konstant ssilka orqali uzatish o‘rtasidagi farq nimada?
@@ -1252,7 +1252,7 @@ Strukturalar massivi xotirada `sizeof(T)` o‘lchamli obyektlarning uzluksiz ket
 5. Massivni funksiyaga uzatganda nima uchun u nusxalanmaydi va bu `const` ga qanday aloqador?
 6. Protsedurali yondashuv nima va uning ushbu bobda ko‘rilgan ikki kamchiligini ayting.
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** `Mahsulot` strukturasi (nomi, narxi, soni) uchun 5 elementli massiv yarating va ombordagi umumiy qiymatni (narx × son yig‘indisi) hisoblovchi funksiya yozing.
 
@@ -1266,15 +1266,15 @@ Strukturalar massivi xotirada `sizeof(T)` o‘lchamli obyektlarning uzluksiz ket
 
 **6-topshiriq.** 2-misoldagi `qiymatBilan` va `ssilkaBilan` funksiyalariga obyekt manzilini (`&t`) chiqaruvchi qator qo‘shing va `main` dagi `&a` bilan solishtiring. Natijani nusxa va ssilka tushunchalari orqali izohlang.
 
-# 5-bob. Ichma-ich strukturalar
+## 5-bob. Ichma-ich strukturalar
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda bir strukturani boshqa strukturaning maydoni sifatida ishlatish, struktura ichida massiv saqlash, bunday obyektlarni initsializatsiya qilish va ularga murojaat qilish o‘rganiladi. Ichma-ich obyektning xotiradagi ko‘rinishi va e’lonlar tartibiga oid qoidalar ko‘rib chiqiladi.
 
 Bob yakunida talaba murakkab tushunchani mantiqiy qismlarga ajratib, ularni alohida strukturalar sifatida loyihalay olishi, ichma-ich initsializatsiya yozuvini to‘g‘ri qo‘llay olishi va kichik strukturalar ustida qayta ishlatiladigan funksiyalar yoza olishi kerak.
 
-## 5.1. Struktura ichida struktura
+### 5.1. Struktura ichida struktura
 
 Olimpiada ishtirokchisining manzilini saqlash kerak bo‘lsin: viloyat, tuman (shahar). Buni bitta `std::string` ga yozish mumkin, ammo unda «Farg‘ona viloyatidan kelganlarni sanash» kabi so‘rovlar matnni tahlil qilishni talab qiladi. To‘g‘ri yechim — manzilni o‘z maydonlariga ega alohida tushuncha sifatida ajratish. `struct` maydonining turi istalgan to‘liq e’lon qilingan tur, jumladan boshqa struktura bo‘lishi mumkin.
 
@@ -1316,7 +1316,7 @@ Sardor — Farg‘ona, Marg‘ilon, 4 masala
 
 `t.manzil.viloyat` yozuvi chapdan o‘ngga o‘qiladi: `t` obyektining `manzil` maydoni, uning `viloyat` maydoni. Har bir nuqta bir pog‘ona ichkariga olib kiradi.
 
-## 5.2. E’lonlar tartibi
+### 5.2. E’lonlar tartibi
 
 Ichki struktura tashqi strukturadan **oldin** to‘liq e’lon qilingan bo‘lishi shart. Kompilyator `Ishtirokchi` ni o‘qiyotganda uning hajmini hisoblashi kerak, buning uchun esa `Manzil` ning barcha maydonlarini bilishi lozim. Tartib buzilsa:
 
@@ -1347,7 +1347,7 @@ main.cpp:5:5: error: ‘Manzil’ does not name a type
 
 Xuddi shu sababdan struktura o‘zini o‘zi maydon sifatida saqlay olmaydi: `struct A { A ichki; };` cheksiz hajmli tur bo‘lardi. (O‘ziga ko‘rsatkich saqlash esa mumkin, chunki ko‘rsatkich hajmi ma’lum — bu bog‘langan ro‘yxatlar kabi tuzilmalarning asosi bo‘lib, keyingi mavzularda uchraydi.)
 
-## 5.3. Ichma-ich initsializatsiya va struktura ichida massiv
+### 5.3. Ichma-ich initsializatsiya va struktura ichida massiv
 
 Ichma-ich obyektni bitta ifoda bilan initsializatsiya qilishda ichki struktura uchun o‘z jingalak qavslari ochiladi. Struktura maydoni massiv ham bo‘lishi mumkin — unda massiv elementlari ham ichki qavslarda beriladi.
 
@@ -1419,7 +1419,7 @@ Kichik strukturalarni ajratishning yana bir foydasi: `sanaChiqar` funksiyasi faq
 
 Massiv maydonli strukturaning e’tiborga molik xususiyati: oddiy massivni `=` bilan nusxalab bo‘lmaydi, ammo massiv **struktura ichida** bo‘lsa, struktura nusxalanganda massiv ham to‘liq nusxalanadi.
 
-## 5.4. Ichma-ich obyekt xotirada
+### 5.4. Ichma-ich obyekt xotirada
 
 Ichki struktura tashqi strukturaning ichiga **to‘liq joylashadi** — u alohida joyda saqlanib, unga havola qilinmaydi. 3-bobdagi bo‘sh baytlar qoidasi bu yerda ham ishlaydi: ichki struktura butun bir blok sifatida o‘ziga qulay joyga qo‘yiladi.
 
@@ -1456,7 +1456,7 @@ sizeof(Natija) = 24
 
 `Sana` — 12 bayt. `Natija` ichiga u butunligicha joylashadi: avval `daraja` (1 bayt), keyin 3 bayt bo‘sh joy (`Sana` ichida `int` lar bor, ularga 4 ga bo‘linadigan joy qulay), keyin `sana` (12 bayt), so‘ng `ball` (8 bayt). Jami: 1 + 3 + 12 + 8 = 24 bayt.
 
-## 5.5. Qachon ichma-ich struktura kerak
+### 5.5. Qachon ichma-ich struktura kerak
 
 Ichki strukturaga ajratish quyidagi hollarda o‘zini oqlaydi:
 
@@ -1466,11 +1466,11 @@ Ichki strukturaga ajratish quyidagi hollarda o‘zini oqlaydi:
 
 Haddan tashqari maydalash ham zararli: `struct Ism { std::string qiymat; };` kabi bitta maydonli, hech qanday qo‘shimcha ma’no bermaydigan struktura faqat yozuvni uzaytiradi.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Struktura maydoni boshqa struktura yoki massiv bo‘lishi mumkin; maydonlarga zanjirli nuqta (`t.manzil.viloyat`) va indeks (`t.ballar[2]`) orqali murojaat qilinadi. Ichki struktura tashqisidan oldin e’lon qilinishi shart, chunki kompilyator tashqi strukturaning hajmini bilishi kerak. Initsializatsiyada har bir ichki struktura va massiv uchun o‘z qavslari ochiladi. Ichki obyekt tashqi obyekt ichida to‘liq joylashadi va tekislash qoidalariga bo‘ysunadi. Mustaqil tushunchalarni kichik strukturalarga ajratish ular ustidagi funksiyalarni qayta ishlatish imkonini beradi.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. `t.manzil.viloyat` yozuvi qanday o‘qiladi?
 2. Nima uchun ichki struktura tashqi strukturadan oldin e’lon qilinishi kerak?
@@ -1479,7 +1479,7 @@ Struktura maydoni boshqa struktura yoki massiv bo‘lishi mumkin; maydonlarga za
 5. 4-misolda `sana` maydoni nima uchun 1-siljishdan emas, 4-siljishdan boshlandi?
 6. Ikki struktura obyektini `=` bilan nusxalaganda ulardagi massiv maydon bilan nima sodir bo‘ladi?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** `Nuqta` (`x`, `y`) va `Tortburchak` (chap-yuqori va o‘ng-quyi burchak nuqtalari) strukturalarini yarating. To‘rtburchak yuzini hisoblovchi funksiya yozing.
 
@@ -1493,15 +1493,15 @@ Struktura maydoni boshqa struktura yoki massiv bo‘lishi mumkin; maydonlarga za
 
 **6-topshiriq.** Massiv maydonli strukturani nusxalang, nusxadagi massiv elementini o‘zgartiring va asl obyekt o‘zgarmaganini ko‘rsating. Xuddi shuni struktura tashqarisidagi oddiy massiv bilan `=` orqali qilishga urinib ko‘ring va kompilyator xabarini izohlang.
 
-# 6-bob. `enum` va `enum class`: cheklangan qiymatlar to‘plami
+## 6-bob. `enum` va `enum class`: cheklangan qiymatlar to‘plami
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda faqat oldindan belgilangan qiymatlardan birini qabul qiladigan ma’lumotlarni ifodalash muammosi — «sehrli sonlar» — va uning yechimi bo‘lgan sanoq turlari o‘rganiladi. Oddiy `enum` va zamonaviy `enum class` o‘rtasidagi farq, qiymatlarni aniq berish, asosiy tur, `switch` bilan ishlash va sanoq turini struktura maydoni sifatida qo‘llash ko‘rib chiqiladi.
 
 Bob yakunida talaba sehrli sonlar o‘rniga sanoq turidan foydalana olishi, `enum class` ni nima uchun afzal ko‘rish kerakligini asoslay olishi, uning qiymatini songa va matnga aylantira olishi kerak.
 
-## 6.1. Sehrli sonlar muammosi
+### 6.1. Sehrli sonlar muammosi
 
 Olimpiada platformasida har bir ishtirokchining holatini saqlash kerak:
 
@@ -1515,7 +1515,7 @@ Tajribasiz dasturchi buni butun son bilan ifodalaydi: `int holat = 2;` va izohga
 - **Tushunarsizlik.** Bir oydan keyin kodda `if (holat == 3)` ni ko‘rgan dasturchi 3 nimani anglatishini izoh yoki hujjatdan qidirishga majbur. Kod ichida ma’nosi tushuntirilmagan bunday sonlar **sehrli sonlar** (ing. _magic numbers_) deb ataladi.
 - **Himoyasizlik.** `holat = 99;` deb yozishdan hech narsa to‘xtatmaydi, garchi bunday holat mavjud bo‘lmasa ham. Bundan tashqari `holat = jarima;` kabi butunlay boshqa ma’noli son ham bemalol o‘zlashtiriladi.
 
-## 6.2. Oddiy `enum`
+### 6.2. Oddiy `enum`
 
 `enum` (ing. _enumeration_ — sanab o‘tish) — qiymatlari nomlangan butun son konstantalari to‘plamidan iborat tur. Nomlangan qiymatlar **sanoqchilar** (ing. _enumerators_) deb ataladi. Sukut bo‘yicha birinchisi 0, har biri oldingisidan bittaga katta qiymat oladi.
 
@@ -1555,7 +1555,7 @@ Kod endi o‘zini o‘zi tushuntiradi: `h == QATNASHMOQDA`. Mashina darajasida e
 
 Oddiy `enum` son o‘zlashtirishdan qisman himoya qiladi: `Holat h = 99;` kompilyatsiya xatosi (`invalid conversion from ‘int’ to ‘Holat’`). Ammo uning eski C tilidan qolgan ikki jiddiy kamchiligi bor.
 
-### Birinchi kamchilik: nomlar tashqi sohaga «oqib chiqadi»
+#### Birinchi kamchilik: nomlar tashqi sohaga «oqib chiqadi»
 
 Oddiy `enum` sanoqchilari tur ichida emas, uni o‘rab turgan sohada (bu yerda — butun fayl miqyosida) e’lon qilinadi. Natijada ikki turli sanoq turida bir xil nom ishlatib bo‘lmaydi:
 
@@ -1576,7 +1576,7 @@ Kompilyator xabari:
 main.cpp:2:17: error: ‘KUTILMOQDA’ conflicts with a previous declaration
 ```
 
-### Ikkinchi kamchilik: yashirin songa aylanish
+#### Ikkinchi kamchilik: yashirin songa aylanish
 
 Oddiy `enum` qiymati kerak bo‘lganda **avtomatik** `int` ga aylanadi. Shuning uchun ma’nosiz ifodalar ham xatosiz kompilyatsiya qilinadi:
 
@@ -1612,7 +1612,7 @@ main.cpp:9:17: warning: comparison between ‘enum Holat’ and ‘enum Rang’ 
 
 Holatlarni qo‘shish (`QATNASHMOQDA + TUGATDI = 3`) esa hech qanday ogohlantirishsiz o‘tdi. Ogohlantirish — xato emas: u e’tibordan chetda qolishi mumkin, dastur esa baribir yig‘iladi.
 
-## 6.3. `enum class` — qat’iy tiplangan sanoq
+### 6.3. `enum class` — qat’iy tiplangan sanoq
 
 C++11 standartida ikkala kamchilikni yo‘qotuvchi `enum class` kiritilgan. Bu yerda `class` so‘zi «sanoq turi» ma’nosida ishlatiladi; u keyingi mavzularda o‘rganiladigan sinflar bilan aralashtirilmasligi kerak.
 
@@ -1676,7 +1676,7 @@ Bir nozik jihat: `enum class` qiymatini `std::cout << m` bilan to‘g‘ridan-to
 
 **Amaliy qoida:** yangi kodda doim `enum class` dan foydalaning. Oddiy `enum` ni eski kodda va C kutubxonalarida uchratasiz.
 
-## 6.4. Qiymatlarni aniq berish va asosiy tur
+### 6.4. Qiymatlarni aniq berish va asosiy tur
 
 Sanoqchilarga qiymatni aniq berish mumkin. Bu qiymatlar tashqi tizim bilan mos kelishi kerak bo‘lganda (protokol kodlari, fayl formati, HTTP holat kodlari) foydali:
 
@@ -1722,7 +1722,7 @@ sizeof(HttpKod) = 4, sizeof(Holat) = 1
 
 Aniq qiymat berilmagan sanoqchi oldingisidan bittaga katta bo‘ladi. `static_cast&lt;int&gt;` `unsigned char` asosiy turli qiymatni chiqarishda ayniqsa muhim: aks holda `std::cout` uni **belgi** sifatida chiqarishga urinardi.
 
-## 6.5. `switch` bilan ishlash va matnga aylantirish
+### 6.5. `switch` bilan ishlash va matnga aylantirish
 
 Sanoq turi `switch` operatori bilan tabiiy uyg‘unlashadi: har bir sanoqchi — alohida `case`. Bunda g++ ning `-Wall` bayrog‘i foydali yordam beradi: agar `switch` da biror sanoqchi qoldirib ketilgan bo‘lsa, kompilyator ogohlantiradi (`enumeration value ‘…’ not handled in switch`). Yangi holat qo‘shilganda unga ishlov berilmagan barcha joylarni kompilyator o‘zi ko‘rsatadi.
 
@@ -1776,7 +1776,7 @@ Natija:
 
 `switch` dan keyingi `return "noma’lum";` qatori ortiqcha ko‘rinadi, ammo u kerak: `static_cast&lt;Holat&gt;(7)` kabi aniq aylantirish orqali sanoq turida ro‘yxatda yo‘q qiymat ham paydo bo‘lishi mumkin, funksiya esa har qanday holatda qiymat qaytarishi shart.
 
-## 6.6. Sanoq turi struktura maydoni sifatida
+### 6.6. Sanoq turi struktura maydoni sifatida
 
 Sanoq turlari strukturalar bilan birga ishlatilganda kuchini to‘liq ko‘rsatadi: obyektning holati endi son emas, ma’noli tur.
 
@@ -1829,11 +1829,11 @@ sizeof(Ishtirokchi) = 40
 
 Hajm: 32 (satr) + 4 (`masalalar`) + 1 (`holat`) + 3 (to‘ldirish) = 40 bayt. E’tibor bering: asosiy tur `int` bo‘lganda ham hajm 40 bo‘lardi (32 + 4 + 4) — to‘ldirish bu yerda 1 baytlik tejamni «yutib yuboradi». Kichik asosiy tur foydasi strukturada bir nechta kichik maydon yonma-yon turganda yoki struktura juda kichik bo‘lganda seziladi; buni 3-bobdagi qoidalar bilan har safar tekshirish kerak.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Faqat oldindan belgilangan qiymatlardan birini qabul qiladigan ma’lumotni butun son bilan ifodalash sehrli sonlarga va himoyasiz kodga olib keladi. Sanoq turi qiymatlarga nom beradi, mashina darajasida esa oddiy butun son bo‘lib qoladi. Oddiy `enum` sanoqchilari tashqi sohaga chiqadi va avtomatik `int` ga aylanadi; `enum class` ikkala kamchilikni yo‘qotadi va yangi kodda afzal ko‘riladi. Sanoqchilarga aniq qiymat va sanoq turiga asosiy tur berish mumkin. `switch` va `-Wall` birgalikda barcha holatlarga ishlov berilganini nazorat qiladi.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. «Sehrli son» nima va u qanday ikki muammoni keltirib chiqaradi?
 2. Sanoq turidagi o‘zgaruvchi xotirada qanday saqlanadi? Sanoqchilar uchun xotira ajratiladimi?
@@ -1842,7 +1842,7 @@ Faqat oldindan belgilangan qiymatlardan birini qabul qiladigan ma’lumotni butu
 5. Asosiy tur nima va uni qachon ko‘rsatish foydali?
 6. Sanoq turi bilan `switch` ishlatilganda `-Wall` qanday yordam beradi?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** Hafta kunlari uchun `enum class Kun` yarating. Kunning dam olish kuni ekanini aniqlovchi `bool damOlish(Kun k)` funksiyasini yozing.
 
@@ -1856,15 +1856,15 @@ Faqat oldindan belgilangan qiymatlardan birini qabul qiladigan ma’lumotni butu
 
 **6-topshiriq.** Foydalanuvchi kiritgan son (0–3) ni `Holat` ga aylantiruvchi funksiya yozing. Noto‘g‘ri sonni qanday aniqlaysiz va nima uchun buni `static_cast` dan **oldin** tekshirish kerak?
 
-# 7-bob. `union`: umumiy xotirali tur
+## 7-bob. `union`: umumiy xotirali tur
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda barcha a’zolari bitta xotira sohasini bo‘lishadigan `union` (birlashma) turi o‘rganiladi. `struct` va `union` ning xotiradagi farqi, «faol a’zo» tushunchasi, faol bo‘lmagan a’zoni o‘qish nima uchun xavfli ekanligi va xotirada aslida nima saqlanishi ko‘rib chiqiladi. Yakunda `union` dan xavfsiz foydalanishning asosiy usuli — `struct`, `enum class` va `union` ni birlashtiruvchi belgili union quriladi.
 
 Bob yakunida talaba `union` hajmini aniqlay olishi, qaysi a’zo faolligini doim bilish zarurligini tushuntira olishi va belgili union yordamida bir necha turdagi qiymatlardan birini xavfsiz saqlaydigan dastur yoza olishi kerak.
 
-## 7.1. Muammo: bir vaqtda faqat bitta qiymat kerak
+### 7.1. Muammo: bir vaqtda faqat bitta qiymat kerak
 
 Xotirasi cheklangan qurilma (masalan, kichik IoT datchigi) uchun dastur yozyapmiz. Datchikdan keladigan har bir o‘lchov uch xil ko‘rinishda bo‘lishi mumkin: butun son (impulslar soni), haqiqiy son (harorat) yoki bitta belgi (holat kodi). Hech qachon uchalasi birga kelmaydi.
 
@@ -1903,7 +1903,7 @@ union:  8 bayt
 
 `struct` da maydonlar ketma-ket (3-bobdagi bo‘sh baytlar bilan) joylashib, 24 bayt egalladi. `union` da esa uchala a’zo bitta joydan boshlanadi va bir xil baytlarni turlicha «ko‘radi». Union hajmi uning **eng katta a’zosi** hajmiga teng (bu yerda `double` — 8 bayt).
 
-## 7.2. Faol a’zo
+### 7.2. Faol a’zo
 
 Union bitta xotira sohasi bo‘lgani uchun unda bir vaqtda **faqat bitta a’zo** ma’noli qiymatga ega bo‘ladi. Oxirgi marta qiymat yozilgan a’zo **faol a’zo** deb ataladi. Boshqa a’zoga yozish oldingi qiymatning bitlarini ustidan yozib yuboradi.
 
@@ -1947,7 +1947,7 @@ Agar shu payt `o.butun` ni o‘qisak nima chiqardi? 3 ham, 404 ham emas. Butun s
 
 **Asosiy qoida:** union bilan ishlaganda qaysi a’zo faol ekanini dastur **doim bilishi** kerak. Union buni o‘zi eslab qolmaydi.
 
-## 7.3. union a’zolariga qo‘yiladigan cheklov
+### 7.3. union a’zolariga qo‘yiladigan cheklov
 
 Union a’zosi `std::string` kabi o‘z xotirasini boshqaradigan tur bo‘lsa, muammo paydo bo‘ladi. Satr obyekti yaratilishida maxsus tayyorlanishi va yo‘q qilinishida o‘zi egallagan xotirani bo‘shatishi kerak. Union esa qaysi a’zo faol ekanini bilmaydi, demak qaysi a’zoni tayyorlash va qaysini yo‘q qilishni ham bila olmaydi.
 
@@ -1977,7 +1977,7 @@ main.cpp:5:17: error: union member ‘Qiymat::matn’ with non-trivial ‘std::_
 
 Kompilyator bunday union obyektini oddiy usulda yaratishni taqiqladi. Bunday a’zolarni qo‘lda boshqarish usullari mavjud, ammo ular keyingi mavzularda o‘rganiladigan vositalarni (konstruktor va destruktor) talab qiladi. Hozircha qoida: **union a’zolari oddiy turlar bo‘lsin** — butun va haqiqiy sonlar, belgilar, `char` massivlari, sanoq turlari, faqat shunday turlardan iborat strukturalar.
 
-## 7.4. Belgili union: `struct` + `enum class` + `union`
+### 7.4. Belgili union: `struct` + `enum class` + `union`
 
 7.2-banddagi qoidani («qaysi a’zo faolligini doim bil») dasturchining xotirasiga emas, ma’lumotning o‘ziga yuklash mumkin. Buning uchun union yoniga faol a’zoni ko‘rsatuvchi **belgi** (ing. _tag_) qo‘yiladi va ikkalasi bitta strukturaga joylanadi. Belgi uchun eng mos tur — oldingi bobdagi `enum class`. Bunday tuzilma **belgili union** (ing. _tagged union_) deb ataladi.
 
@@ -2067,7 +2067,7 @@ Hajmi: belgi 1 bayt, 3 bayt to‘ldirish (union ichida `int` va `float` bor, tek
 
 Belgili unionning bir zaifligi ochiq qolganiga e’tibor bering: hech narsa `o.tur = OlchovTuri::HOLAT;` deb faqat belgini o‘zgartirib, qiymatni eskisicha qoldirishdan to‘xtatmaydi. Belgi va qiymatning mosligini til darajasida kafolatlash keyingi mavzularda (ichki holatni yashirish) mumkin bo‘ladi. Standart kutubxonada bu g‘oyani to‘liq xavfsiz amalga oshiruvchi `std::variant` turi ham bor; u shablonlarga asoslangani uchun keyingi mavzularda o‘rganiladi.
 
-## 7.5. union qayerda ishlatiladi
+### 7.5. union qayerda ishlatiladi
 
 - **Xotira cheklangan tizimlar**: mikrokontrollerlar, datchiklar — har bir bayt hisobda.
 - **Tarmoq protokollari va fayl formatlari**: paket sarlavhasidagi tur maydoniga qarab, qolgan baytlar turli tuzilmalar sifatida talqin qilinadi.
@@ -2076,11 +2076,11 @@ Belgili unionning bir zaifligi ochiq qolganiga e’tibor bering: hech narsa `o.t
 
 Oddiy amaliy dasturlarda esa `union` ga kamdan-kam ehtiyoj bo‘ladi: tejaladigan bir necha bayt odatda xavf va murakkablikka arzimaydi.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 `union` ning barcha a’zolari bitta manzildan boshlanadi va bitta xotira sohasini bo‘lishadi; uning hajmi eng katta a’zo hajmiga teng. Bir vaqtda faqat oxirgi yozilgan — faol a’zo ma’noga ega, boshqa a’zoni o‘qish aniqlanmagan xatti-harakat. Union a’zolari oddiy turlar bo‘lishi kerak. Xavfsiz foydalanishning asosiy usuli — faol a’zoni ko‘rsatuvchi `enum class` belgisi va union ni bitta strukturaga birlashtirgan belgili union; unga faqat belgi tekshirilgandan keyin murojaat qilinadi.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. `struct` va `union` xotirada qanday farqlanadi? Hajmlari qanday aniqlanadi?
 2. Faol a’zo nima? Boshqa a’zoga yozilganda nima sodir bo‘ladi?
@@ -2089,7 +2089,7 @@ Oddiy amaliy dasturlarda esa `union` ga kamdan-kam ehtiyoj bo‘ladi: tejaladiga
 5. Nima uchun `std::string` ni oddiy union a’zosi qilib bo‘lmaydi?
 6. Belgili union qanday tuzilgan va u qaysi muammoni hal qiladi? Uning qaysi zaifligi ochiq qoladi?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** `short`, `double` va `char[10]` a’zoli union yarating. Hajmini avval hisoblang, so‘ng `sizeof` bilan tekshiring.
 
@@ -2103,15 +2103,15 @@ Oddiy amaliy dasturlarda esa `union` ga kamdan-kam ehtiyoj bo‘ladi: tejaladiga
 
 **6-topshiriq.** 4-misoldagi jurnal uchun har bir turdagi o‘lchovlar sonini va barcha harorat o‘lchovlarining o‘rtachasini hisoblovchi funksiyalar yozing. Funksiyalar union a’zosiga faqat belgini tekshirgandan keyin murojaat qilishiga ishonch hosil qiling.
 
-# 8-bob. Kompleks loyiha: «Olimpiada ishtirokchilari reestri»
+## 8-bob. Kompleks loyiha: «Olimpiada ishtirokchilari reestri»
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda oldingi boblarda o‘rganilgan barcha vositalar — `struct`, ichma-ich strukturalar, strukturalar massivi, funksiyalarga uzatish usullari, `enum class` va belgili `union` — bitta yaxlit dasturda birlashtiriladi. Loyiha talablardan ma’lumotlar modeligacha, modeldan funksiyalargacha bosqichma-bosqich quriladi. Bob oxirida `struct` asosidagi protsedurali yondashuvning chegaralari tahlil qilinadi va keyingi mavzuga ko‘prik quriladi.
 
 Bob yakunida talaba masala matnidan ma’lumotlar modelini ajrata olishi, har bir tushuncha uchun mos tur (struktura, sanoq turi, belgili union) tanlay olishi, ular ustida ishlaydigan funksiyalar to‘plamini yoza olishi va `struct` qaysi muammolarni hal qila olmasligini asoslab bera olishi kerak.
 
-## 8.1. Loyiha talablari
+### 8.1. Loyiha talablari
 
 Viloyat dasturlash olimpiadasi uchun ishtirokchilar reestri yaratiladi. Dastur:
 
@@ -2123,7 +2123,7 @@ Viloyat dasturlash olimpiadasi uchun ishtirokchilar reestri yaratiladi. Dastur:
 6. Mukofotlarni taqsimlaydi: 1–3-o‘rinlarga diplom (darajasi bilan), qolgan ishtirokchilardan 150 va undan ko‘p ball olganlarga sertifikat (toifasi bilan: 250 dan ko‘p — «A», aks holda «B»), qolganlarga — mukofot yo‘q.
 7. Viloyat bo‘yicha statistikani chiqaradi.
 
-## 8.2. Ma’lumotlar modeli
+### 8.2. Ma’lumotlar modeli
 
 Talablardan tushunchalarni ajratamiz va har biriga tur tanlaymiz:
 
@@ -2137,7 +2137,7 @@ Talablardan tushunchalarni ajratamiz va har biriga tur tanlaymiz:
 | Ishtirokchi     | `struct Ishtirokchi`               | Yuqoridagilarning barchasini birlashtiradi; ballar — struktura ichidagi massiv                                       |
 | Reestr          | `Ishtirokchi royxat[N]`            | Strukturalar massivi (4-bob)                                                                                         |
 
-## 8.3. Dastur kodi
+### 8.3. Dastur kodi
 
 Dastur bitta faylda, mantiqiy qismlarga bo‘lingan holda yozilgan: avval turlar, so‘ng yordamchi funksiyalar, keyin reestr ustidagi amallar va oxirida `main`. Jadval ustunlarini tekislash uchun `&lt;iomanip&gt;` dagi `std::setw` ishlatilgan. U belgilarni emas, baytlarni sanaydi, shuning uchun `o‘`, `g‘` kabi ko‘p baytli UTF-8 belgilar bo‘lishi mumkin bo‘lgan ustunlar (holat, viloyat) qator oxiriga qo‘yilgan.
 
@@ -2449,7 +2449,7 @@ Buxoro: 1 nafar
 sizeof(Ishtirokchi) = 160, sizeof(Mukofot) = 8
 ```
 
-## 8.4. Yechim tahlili
+### 8.4. Yechim tahlili
 
 - **Bir joyda belgilangan qoidalar.** Reyting qoidasi faqat `yaxshiroq` funksiyasida yozilgan. Uni o‘zgartirish (masalan, jarima vaqtini emas, yechilgan masalalar sonini ikkinchi mezon qilish) faqat shu funksiyani tahrirlashni talab qiladi.
 - **To‘g‘ri uzatish usullari.** O‘quvchi funksiyalar `const Ishtirokchi&` va `const Ishtirokchi a[]` oladi; `chetlatish`, `saralash`, `mukofotlash` esa `const` siz — ular ma’lumotni o‘zgartiradi va bu imzosidan ko‘rinib turibdi.
@@ -2457,7 +2457,7 @@ sizeof(Ishtirokchi) = 160, sizeof(Mukofot) = 8
 - **Belgili union.** `Mukofot` faqat `mukofotYoq`, `diplom`, `sertifikat` funksiyalari orqali yaratiladi va faqat `mukofotMatn` da, belgi tekshirilgandan keyin o‘qiladi. Bu yerda union nomsiz turda e’lon qilingan: `union { ... } qiymat;` — alohida tur nomi kerak bo‘lmaganda shunday yozish mumkin.
 - **Xotira.** `Ishtirokchi` 160 bayt egalladi: undagi uchta `std::string` ning boshqaruvchi qismi 96 bayt, 11 bayt esa to‘ldirish (`id` dan keyin 4, `Sana` dan keyin 4, `holat` dan keyin 3). Ism va manzil matnlari 3-bobda ko‘rilganidek bu hajmga kirmaydi.
 
-## 8.5. `struct` imkoniyatlarining chegaralari va keyingi qadam
+### 8.5. `struct` imkoniyatlarining chegaralari va keyingi qadam
 
 Dastur ishlaydi va to‘g‘ri natija beradi. Ammo u **faqat barcha funksiyalar qoidalarga rioya qilgandagina** to‘g‘ri ishlaydi. Reestrga yangi dasturchi qo‘shildi va quyidagi kodni yozdi deylik — har bir qator kompilyatsiya qilinadi:
 
@@ -2538,7 +2538,7 @@ Keyingi savol tabiiy ravishda kelib chiqadi:
 
 Bu savolga javob — **obyektga yo‘naltirilgan dasturlash** va uning asosiy tushunchasi **sinf** — keyingi mavzuda o‘rganiladi.
 
-## 8.6. Mustaqil kompleks topshiriqlar
+### 8.6. Mustaqil kompleks topshiriqlar
 
 **1-topshiriq.** Reestrga foydalanuvchi bilan muloqot qiluvchi menyu qo‘shing: 1 — jadval, 2 — qidirish, 3 — chetlatish, 4 — reyting, 0 — chiqish. Menyu bandlarini `enum class` bilan ifodalang.
 
@@ -2552,7 +2552,7 @@ Bu savolga javob — **obyektga yo‘naltirilgan dasturlash** va uning asosiy tu
 
 **6-topshiriq.** `Mukofot` ga yangi tur — pul mukofoti (so‘mda, `long long`) qo‘shing. 1-o‘ringa diplom bilan birga pul mukofoti berilishi kerak bo‘lsa, belgili union bu talabni qondira oladimi? Modelni qanday o‘zgartirasiz?
 
-## 8.7. Yakuniy nazorat savollari
+### 8.7. Yakuniy nazorat savollari
 
 1. Parallel massivlar o‘rniga strukturalar massivini ishlatishning uchta asosiy afzalligini ayting.
 2. `sizeof` struktura maydonlari hajmlari yig‘indisidan nima uchun katta bo‘lishi mumkin va buni qanday kamaytirish mumkin?
@@ -2561,6 +2561,6 @@ Bu savolga javob — **obyektga yo‘naltirilgan dasturlash** va uning asosiy tu
 5. `enum class` oddiy `enum` dan qaysi xatolardan himoya qiladi?
 6. 2-misolda ko‘rsatilgan muammolarni `struct` va erkin funksiyalar bilan to‘liq hal qilib bo‘lmasligining sababi nimada?
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Loyiha masala tushunchalarini turlarga aylantirishdan boshlandi: mustaqil tushunchalar strukturaga, cheklangan qiymatlar to‘plami sanoq turiga, «bir nechtasidan bittasi» shaklidagi ma’lumot belgili unionga aylandi. Reestr strukturalar massivi sifatida saqlanib, uning ustidagi amallar to‘g‘ri tanlangan uzatish usullariga ega funksiyalar orqali bajarildi. Yakuniy tahlil protsedurali yondashuvning chegarasini ko‘rsatdi: `struct` ma’lumotlarni yaxlit qiladi, lekin ularning qoidalarini himoya qilmaydi va ularni amallar bilan bog‘lamaydi. Bu muammo keyingi mavzuda — sinflar va obyektga yo‘naltirilgan dasturlashda hal qilinadi.

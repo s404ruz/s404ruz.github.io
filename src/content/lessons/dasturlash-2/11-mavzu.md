@@ -13,9 +13,9 @@ C++ standart kutubxonasida **assotsiativ konteynerlar** — bu ma'lumotlarni **k
 
 ---
 
-# 1-bob. Assotsiativ konteynerlarga kirish
+## 1-bob. Assotsiativ konteynerlarga kirish
 
-## 1.1. Ketma-ket va assotsiativ konteynerlar farqi
+### 1.1. Ketma-ket va assotsiativ konteynerlar farqi
 
 Avvalgi qo'llanmada biz ketma-ket konteynerlar (`vector`, `list`, `deque`) bilan tanishdik. Ularda elementlar **dasturchi qo'shgan tartibda** saqlanadi. Agar siz avval 30, keyin 10, keyin 20 qo'shsangiz, ular xuddi shu tartibda turadi: `{30, 10, 20}`.
 
@@ -23,7 +23,7 @@ Assotsiativ konteynerlarda esa holatlar butunlay boshqacha. Elementlar **kalit q
 
 Buni hayotiy misolga o'xshatish mumkin: ketma-ket konteyner — bu siz kitoblarni javonga qo'ygan tartibda saqlaydigan javon. Assotsiativ konteyner esa — kutubxona katalogi: kitoblar muallif ismi yoki mavzu bo'yicha avtomatik tartiblanadi va kerakli kitobni topish juda tez.
 
-## 1.2. Assotsiativ konteynerlar tasnifi
+### 1.2. Assotsiativ konteynerlar tasnifi
 
 C++ da assotsiativ konteynerlar ikki guruhga bo'linadi:
 
@@ -39,7 +39,7 @@ C++ da assotsiativ konteynerlar ikki guruhga bo'linadi:
 - `std::unordered_set`, `std::unordered_map`
 - `std::unordered_multiset`, `std::unordered_multimap`
 
-## 1.3. Ichki tuzilishi: Red-Black Tree
+### 1.3. Ichki tuzilishi: Red-Black Tree
 
 Tartiblangan assotsiativ konteynerlar (`set`, `map`) ichki tuzilishi sifatida **Red-Black Tree** (Qizil-Qora daraxt) ma'lumotlar tuzilmasidan foydalanadi. Bu — o'z-o'zini muvozanatlashtiruvchi ikkilik qidiruv daraxtidir.
 
@@ -47,7 +47,7 @@ Bu daraxtning eng muhim xususiyati shundaki, u doim **muvozanatlangan** holatda 
 
 Boshlovchi dasturchi sifatida Red-Black Tree ning ichki ishlashini tushunish shart emas. Muhimi — uning **natijasini** bilish: barcha operatsiyalar O(log n) va elementlar har doim tartiblangan holda saqlanadi.
 
-## 1.4. Qachon qaysi konteyner ishlatiladi?
+### 1.4. Qachon qaysi konteyner ishlatiladi?
 
 Umumiy ko'rsatma:
 
@@ -58,9 +58,9 @@ Umumiy ko'rsatma:
 
 ---
 
-# 2-bob. `std::pair` — Juftlik tuzilmasi
+## 2-bob. `std::pair` — Juftlik tuzilmasi
 
-## 2.1. `pair` nima?
+### 2.1. `pair` nima?
 
 `std::pair` — bu ikki xil turdagi qiymatni bitta ob'yektda saqlash uchun mo'ljallangan oddiy shablon tuzilmadir. U `<utility>` header faylida joylashgan (lekin `<map>` yoki `<algorithm>` qo'shilsa ham avtomatik keladi).
 
@@ -74,7 +74,7 @@ pair<string, int> talaba;         // (string, int) juftligi
 pair<int, double> koordinata;     // (int, double) juftligi
 ```
 
-## 2.2. `pair` yaratish usullari
+### 2.2. `pair` yaratish usullari
 
 ```cpp
 // 1. To'g'ridan-to'g'ri
@@ -92,7 +92,7 @@ pair p4("Nodira", 21);  // Turlar avtomatik aniqlanadi
 
 Amaliyotda `make_pair()` yoki ro'yxat bilan initsializatsiya eng ko'p ishlatiladi.
 
-## 2.3. `first` va `second` a'zolariga murojaat
+### 2.3. `first` va `second` a'zolariga murojaat
 
 `pair` ning ikki a'zosi bor: `first` (birinchi qiymat) va `second` (ikkinchi qiymat):
 
@@ -107,7 +107,7 @@ talaba.second = 21;
 cout << talaba.first << " yoshi: " << talaba.second << endl;  // Ali yoshi: 21
 ```
 
-## 2.4. `pair` ni taqqoslash
+### 2.4. `pair` ni taqqoslash
 
 `pair` ob'yektlari **leksikografik tartibda** taqqoslanadi — avval `first` solishtriladi, agar teng bo'lsa, `second` solishtriladi:
 
@@ -125,11 +125,11 @@ cout << (a < c) << endl;   // 1 (true)
 
 Bu xususiyat `pair` larni `set` yoki `vector` ichida saralashda juda foydali.
 
-## 2.5. `pair` va `map` bog'liqligi
+### 2.5. `pair` va `map` bog'liqligi
 
 `map` konteynerining har bir elementi aslida `pair<const Key, Value>` sifatida saqlanadi. Shuning uchun `map` dan elementni olib, `first` (kalit) va `second` (qiymat) orqali murojaat qilinadi. Bu haqda 4-bobda batafsil to'xtalamiz.
 
-## 2.6. Strukturali bog'lash (Structured Bindings, C++17)
+### 2.6. Strukturali bog'lash (Structured Bindings, C++17)
 
 C++17 dan boshlab `pair` qiymatlarini alohida o'zgaruvchilarga qulay tarzda "yoyib" olish mumkin:
 
@@ -143,7 +143,7 @@ cout << ism << " — " << yosh << endl;  // Ali — 20
 
 Bu sintaksis ayniqsa `map` bo'ylab iteratsiya qilishda juda qulay bo'ladi.
 
-## 2.7. Amaliy misol
+### 2.7. Amaliy misol
 
 ```cpp
 #include <iostream>
@@ -187,9 +187,9 @@ Reyting:
 
 ---
 
-# 3-bob. `std::set` — Takrorlanmas elementlar to'plami
+## 3-bob. `std::set` — Takrorlanmas elementlar to'plami
 
-## 3.1. `set` nima?
+### 3.1. `set` nima?
 
 `std::set` — bu elementlarni **tartiblangan va takrorlanmas** holda saqlaydigan assotsiativ konteynerdir. Uning ikki asosiy xususiyati bor:
 
@@ -207,11 +207,11 @@ set<string> mevalar = {"olma", "banan", "olma", "anor"};
 // Natija: {"anor", "banan", "olma"} — tartiblangan, takrorlarsiz
 ```
 
-## 3.2. Ichki tuzilishi: Red-Black Tree
+### 3.2. Ichki tuzilishi: Red-Black Tree
 
 `set` ichki tuzilishi Red-Black Tree bo'lgani uchun, elementlar har doim tartiblangan holda saqlanadi. Yangi element qo'shilganda, daraxt o'zini qayta muvozanatlaydi. Bu barcha asosiy operatsiyalarning O(log n) bo'lishini kafolatlaydi.
 
-## 3.3. Elementlarni qo'shish
+### 3.3. Elementlarni qo'shish
 
 ```cpp
 set<int> s;
@@ -236,7 +236,7 @@ s.emplace(15);  // {10, 15, 20, 25, 30}
 
 `insert()` metodi `pair<iterator, bool>` qaytaradi: `bool` qiymati element muvaffaqiyatli qo'shilganmi yoki takroriy ekanligini bildiradi. Bu juda foydali xususiyat.
 
-## 3.4. Elementlarni o'chirish
+### 3.4. Elementlarni o'chirish
 
 ```cpp
 set<int> s = {10, 20, 30, 40, 50};
@@ -254,7 +254,7 @@ if (it != s.end()) {
 s.erase(s.begin(), s.find(50));  // {50}
 ```
 
-## 3.5. Elementni qidirish
+### 3.5. Elementni qidirish
 
 `set` da qidirish — uning eng kuchli tomoni. Barcha qidiruv operatsiyalari **O(log n)** vaqtda bajariladi:
 
@@ -276,7 +276,7 @@ if (s.count(25) == 0) {
 // if (s.contains(30)) { cout << "Bor!"; }
 ```
 
-## 3.6. Chegaraviy qidirish
+### 3.6. Chegaraviy qidirish
 
 `set` da ma'lum bir qiymatdan katta yoki kichik elementlarni topish uchun maxsus metodlar mavjud:
 
@@ -299,7 +299,7 @@ for (auto it = s.lower_bound(20); it != s.upper_bound(40); ++it) {
 
 Bu metodlar ayniqsa **diapazon bo'yicha qidirish** kerak bo'lganda juda foydali.
 
-## 3.7. Elementlarga murojaat
+### 3.7. Elementlarga murojaat
 
 `set` da elementlarga **faqat iterator** orqali murojaat qilish mumkin. `operator[]` yoki `at()` yo'q. Bundan tashqari, `set` elementlarini **o'zgartirish mumkin emas** — chunki elementning qiymati uning kaliti ham hisoblanadi. Qiymat o'zgartirilsa, tartib buziladi.
 
@@ -317,7 +317,7 @@ for (auto it = s.begin(); it != s.end(); ++it) {
 
 Elementni "o'zgartirish" uchun eski qiymatni o'chirib, yangisini qo'shish kerak.
 
-## 3.8. `std::multiset`
+### 3.8. `std::multiset`
 
 `multiset` — bu `set` ning takroriy elementlarga ruxsat beradigan versiyasi:
 
@@ -330,7 +330,7 @@ multiset<int> ms = {30, 10, 20, 10, 30, 10};
 cout << ms.count(10) << endl;  // 3 (10 uch marta bor)
 ```
 
-## 3.9. Ishlash tezligi (Big-O)
+### 3.9. Ishlash tezligi (Big-O)
 
 | **Operatsiya**                | **Murakkablik** | **Izoh**                           |
 | ----------------------------- | --------------- | ---------------------------------- |
@@ -340,7 +340,7 @@ cout << ms.count(10) << endl;  // 3 (10 uch marta bor)
 | `lower_bound` / `upper_bound` | **O(log n)**    | Chegaraviy qidirish                |
 | Iteratsiya                    | **O(n)**        | Barcha elementlarni ko'rib chiqish |
 
-## 3.10. Maxsus taqqoslash funksiyasi (Custom Comparator)
+### 3.10. Maxsus taqqoslash funksiyasi (Custom Comparator)
 
 Standart holatda `set` elementlarni **o'sish tartibida** saqlaydi. Buni o'zgartirish uchun maxsus taqqoslash funksiyasi berish mumkin:
 
@@ -360,7 +360,7 @@ set<string, IsmBoʻyicha> ismlar = {"Ali", "Sardorbek", "Vali", "No"};
 // Natija: {"No", "Ali", "Vali", "Sardorbek"}
 ```
 
-## 3.11. Amaliy kod misoli
+### 3.11. Amaliy kod misoli
 
 ```cpp
 #include <iostream>
@@ -414,9 +414,9 @@ Kimyo o'chirilgandan keyin: 3 ta kurs
 
 ---
 
-# 4-bob. `std::map` — Kalit-qiymat juftliklari lug'ati
+## 4-bob. `std::map` — Kalit-qiymat juftliklari lug'ati
 
-## 4.1. `map` nima?
+### 4.1. `map` nima?
 
 `std::map` — bu ma'lumotlarni **kalit-qiymat juftliklari** sifatida saqlaydigan assotsiativ konteynerdir. U real hayotdagi lug'atga o'xshaydi: har bir so'z (kalit) o'ziga tegishli ta'rif (qiymat) bilan bog'langan.
 
@@ -434,11 +434,11 @@ map<string, int> yoshlar;  // kalit: string, qiymat: int
 map<int, string> kodlar = {{404, "Topilmadi"}, {200, "OK"}, {500, "Server xatosi"}};
 ```
 
-## 4.2. Ichki tuzilishi
+### 4.2. Ichki tuzilishi
 
 `map` ham `set` kabi **Red-Black Tree** asosida qurilgan. Lekin `set` da faqat qiymat (u ham kalit) saqlanadi, `map` da esa har bir tugun **kalit-qiymat juftligini** (`pair<const Key, Value>`) saqlaydi. Daraxt **kalit** bo'yicha tartiblangan.
 
-## 4.3. Element qo'shish
+### 4.3. Element qo'shish
 
 `map` ga element qo'shishning bir nechta usuli bor:
 
@@ -461,7 +461,7 @@ yoshlar.emplace("Aziza", 20);
 yoshlar.insert_or_assign("Ali", 25);  // Ali ning yoshi 25 ga o'zgardi
 ```
 
-## 4.4. `operator[]` va `at()` farqi
+### 4.4. `operator[]` va `at()` farqi
 
 Bu ikki murojaat usuli o'rtasida juda muhim farq bor:
 
@@ -485,7 +485,7 @@ catch (const out_of_range &e) {
 
 > ⚠️ Muhim: `operator[]` kalit mavjud bo'lmasa **yangi element yaratadi** va unga default qiymat beradi (int uchun 0, string uchun ""). Bu ko'p boshlovchilarni chalkashtiradigan xususiyatdir. Agar faqat tekshirish kerak bo'lsa, `find()` yoki `count()` ishlating.
 
-## 4.5. Element o'chirish
+### 4.5. Element o'chirish
 
 ```cpp
 map<string, int> yoshlar = {{"Ali", 20}, {"Vali", 22}, {"Sami", 19}};
@@ -503,7 +503,7 @@ if (it != yoshlar.end()) {
 yoshlar.clear();
 ```
 
-## 4.6. Element qidirish
+### 4.6. Element qidirish
 
 ```cpp
 map<string, int> yoshlar = {{"Ali", 20}, {"Vali", 22}, {"Sami", 19}};
@@ -520,7 +520,7 @@ if (yoshlar.count("Ali") > 0) {
 }
 ```
 
-## 4.7. Chegaraviy qidirish
+### 4.7. Chegaraviy qidirish
 
 `set` kabi `map` da ham `lower_bound()` va `upper_bound()` metodlari mavjud:
 
@@ -538,7 +538,7 @@ auto ub = talabalar.upper_bound(110);
 cout << ub->first << ": " << ub->second << endl;  // 115: Nodira
 ```
 
-## 4.8. Iteratsiya: Structured Bindings bilan
+### 4.8. Iteratsiya: Structured Bindings bilan
 
 `map` bo'ylab iteratsiya qilishning eng qulay usuli C++17 dagi Structured Bindings:
 
@@ -571,7 +571,7 @@ Vali — 22 yosh
 
 E'tibor bering: `map` elementlarni **kalit bo'yicha tartiblangan** holda chiqardi (Ali, Sami, Vali — alifbo tartibida).
 
-## 4.9. `std::multimap`
+### 4.9. `std::multimap`
 
 `multimap` — bitta kalitga **bir nechta qiymat** bog'lash imkonini beradi:
 
@@ -593,7 +593,7 @@ for (auto it = diapazon.first; it != diapazon.second; ++it) {
 
 > 💡 Muhim: `multimap` da `operator[]` yo'q, chunki bitta kalitga bir nechta qiymat to'g'ri kelishi mumkin — qaysi birini qaytarish kerakligi noaniq.
 
-## 4.10. Ishlash tezligi (Big-O)
+### 4.10. Ishlash tezligi (Big-O)
 
 | **Operatsiya**            | **Murakkablik** | **Izoh**                        |
 | ------------------------- | --------------- | ------------------------------- |
@@ -603,7 +603,7 @@ for (auto it = diapazon.first; it != diapazon.second; ++it) {
 | `operator[]`              | **O(log n)**    | Mavjud bo'lmasa yangi yaratadi! |
 | Iteratsiya                | **O(n)**        | Barcha juftliklarni ko'rish     |
 
-## 4.11. Amaliy kod misoli
+### 4.11. Amaliy kod misoli
 
 ```cpp
 #include <iostream>
@@ -665,15 +665,15 @@ Sami o'chirildi. Qoldi: 3 ta kontakt
 
 ---
 
-# 5-bob. Tartiblanmagan konteynerlar
+## 5-bob. Tartiblanmagan konteynerlar
 
-## 5.1. Xesh-jadval asosidagi tuzilma
+### 5.1. Xesh-jadval asosidagi tuzilma
 
 `unordered_set` va `unordered_map` ichki tuzilishi **xesh-jadval (hash table)** dir. Har bir element qo'shilayotganda, uning kalitidan maxsus **xesh funksiyasi** orqali raqamli indeks hisoblanadi va element shu indeksga mos "chelak"ga (bucket) joylashtiriladi.
 
 Bu yondashuvning afzalligi — **o'rtacha holda O(1)** vaqt murakkabligi. Lekin eng yomon holatda (ko'p xesh to'qnashuvlar bo'lganda) O(n) ga tushishi mumkin.
 
-## 5.2. `unordered_set`
+### 5.2. `unordered_set`
 
 ```cpp
 #include <unordered_set>
@@ -688,7 +688,7 @@ bool bor = s.count(30); // O(1) o'rtacha
 for (int x : s) cout << x << " ";  // Tartib kafolatlanmaydi
 ```
 
-## 5.3. `unordered_map`
+### 5.3. `unordered_map`
 
 ```cpp
 #include <unordered_map>
@@ -700,7 +700,7 @@ yoshlar["Vali"] = 22;   // O(1) o'rtacha
 auto it = yoshlar.find("Ali");  // O(1) o'rtacha
 ```
 
-## 5.4. Ishlash tezligi
+### 5.4. Ishlash tezligi
 
 | **Operatsiya** | **`map`** **/** **`set`**     | **`unordered_map`** **/** **`unordered_set`** |
 | -------------- | ----------------------------- | --------------------------------------------- |
@@ -709,16 +709,16 @@ auto it = yoshlar.find("Ali");  // O(1) o'rtacha
 | O'chirish      | O(log n)                      | **O(1)** o'rtacha, O(n) eng yomon             |
 | Tartib         | ✅ Kalit bo'yicha tartiblangan | ❌ Tartiblanmagan                              |
 
-## 5.5. Qachon `unordered` konteyner tanlash kerak?
+### 5.5. Qachon `unordered` konteyner tanlash kerak?
 
 - **Tartib kerak emas va faqat tezlik muhim bo'lsa** → `unordered_map` / `unordered_set`
 - **Tartib kerak bo'lsa yoki** **`lower_bound`****/****`upper_bound`** **ishlatish kerak bo'lsa** → `map` / `set`
 
 ---
 
-# 6-bob. Qidiruv algoritmlari
+## 6-bob. Qidiruv algoritmlari
 
-## 6.1. `std::find()` — Ketma-ket qidirish
+### 6.1. `std::find()` — Ketma-ket qidirish
 
 `std::find()` — konteynerda elementni **boshidan oxirigacha ketma-ket** qidiradigan algoritm. U har qanday konteyner bilan ishlaydi, lekin **O(n)** vaqt murakkabligiga ega:
 
@@ -737,7 +737,7 @@ if (it != v.end()) {
 }
 ```
 
-## 6.2. `std::find_if()` — Shart bo'yicha qidirish
+### 6.2. `std::find_if()` — Shart bo'yicha qidirish
 
 `find_if()` — berilgan shartga mos keladigan **birinchi** elementni topadi:
 
@@ -760,7 +760,7 @@ auto it2 = find_if(v.begin(), v.end(), [](int x) {
 cout << "10 dan katta birinchi: " << *it2 << endl;  // 12
 ```
 
-## 6.3. `std::binary_search()` — Ikkilik qidirish
+### 6.3. `std::binary_search()` — Ikkilik qidirish
 
 `binary_search()` — **tartiblangan** konteynerlarda ishlaydi va element mavjud yoki yo'qligini **O(log n)** da aniqlaydi:
 
@@ -776,7 +776,7 @@ cout << (bor2 ? "Topildi" : "Topilmadi") << endl;  // Topilmadi
 
 > ⚠️ Muhim: `binary_search()` faqat `true` yoki `false` qaytaradi — elementning o'zini yoki pozitsiyasini bermaydi. Pozitsiya kerak bo'lsa, `lower_bound()` ishlating.
 
-## 6.4. `std::lower_bound()` va `std::upper_bound()`
+### 6.4. `std::lower_bound()` va `std::upper_bound()`
 
 Bu algoritmlar **tartiblangan** konteynerlarda ishlaydi va element pozitsiyasini O(log n) da topadi:
 
@@ -795,7 +795,7 @@ cout << "upper_bound(30): indeks " << (ub - v.begin()) << endl;  // indeks 4
 cout << "30 soni: " << (ub - lb) << " marta" << endl;  // 2 marta
 ```
 
-## 6.5. `std::count()` va `std::count_if()`
+### 6.5. `std::count()` va `std::count_if()`
 
 ```cpp
 vector<int> v = {1, 2, 3, 2, 5, 2, 7};
@@ -811,7 +811,7 @@ int juftlar = count_if(v.begin(), v.end(), [](int x) {
 cout << "Juft sonlar: " << juftlar << endl;  // 3
 ```
 
-## 6.6. Konteynerning `find()` metodi vs STL `std::find()`
+### 6.6. Konteynerning `find()` metodi vs STL `std::find()`
 
 `set` va `map` ning **o'z** **`find()`** **metodi** bor va u STL ning `std::find()` algoritmidan **ancha tezroq**:
 
@@ -830,7 +830,7 @@ auto it1 = s.find(30);
 auto it2 = find(s.begin(), s.end(), 30);
 ```
 
-## 6.7. Amaliy misol: talabalarni turli usullarda qidirish
+### 6.7. Amaliy misol: talabalarni turli usullarda qidirish
 
 ```cpp
 #include <iostream>
@@ -865,9 +865,9 @@ int main() {
 
 ---
 
-# 7-bob. Saralash algoritmlari
+## 7-bob. Saralash algoritmlari
 
-## 7.1. `std::sort()` — Asosiy saralash
+### 7.1. `std::sort()` — Asosiy saralash
 
 `std::sort()` — C++ standart kutubxonasidagi eng ko'p ishlatiladigan saralash algoritmidir. U **IntroSort** (Quicksort + Heapsort + Insertion sort aralashmasi) algoritmini ishlatadi va **O(n log n)** vaqt murakkabligiga ega.
 
@@ -888,7 +888,7 @@ sort(v.begin(), v.end(), greater<int>());
 
 > ⚠️ Muhim: `std::sort()` faqat **Random Access Iterator** ni qo'llab-quvvatlaydigan konteynerlar bilan ishlaydi: `vector`, `deque`, `array` va oddiy massivlar. `list` va `set`/`map` bilan ishlamaydi!
 
-## 7.2. Maxsus taqqoslash funksiyasi (Custom Comparator)
+### 7.2. Maxsus taqqoslash funksiyasi (Custom Comparator)
 
 Murakkab ob'yektlarni saralash uchun maxsus taqqoslash funksiyasi (lambda yoki funksiya) berish mumkin:
 
@@ -926,7 +926,7 @@ sort(talabalar.begin(), talabalar.end(),
      });
 ```
 
-## 7.3. `std::stable_sort()` — Barqaror saralash
+### 7.3. `std::stable_sort()` — Barqaror saralash
 
 `stable_sort()` — teng qiymatli elementlarning **asl tartibini saqlab qoladigan** saralash algoritmi:
 
@@ -949,7 +949,7 @@ stable_sort(talabalar.begin(), talabalar.end(),
 
 `std::sort()` da esa Vali va Sami o'rinlari almashib qolishi mumkin — bu kafolatlanmaydi.
 
-## 7.4. `std::partial_sort()` — Qisman saralash
+### 7.4. `std::partial_sort()` — Qisman saralash
 
 Agar sizga faqat **eng katta (yoki eng kichik) k ta element** kerak bo'lsa, butun massivni saralash shart emas:
 
@@ -966,7 +966,7 @@ for (int i = 0; i < 3; i++) cout << v[i] << " ";  // 10 20 30
 
 Bu `sort()` dan tezroq ishlaydi — O(n log k) vs O(n log n).
 
-## 7.5. `std::nth_element()` — N-chi elementni topish
+### 7.5. `std::nth_element()` — N-chi elementni topish
 
 Butun massivni saralamay, **n-chi eng kichik (yoki katta) elementni** topish uchun ishlatiladi. Masalan, medianni topish:
 
@@ -981,7 +981,7 @@ cout << "Median: " << v[2] << endl;  // 30
 
 Vaqt murakkabligi **O(n)** — bu `sort()` ning O(n log n) dan ancha tez.
 
-## 7.6. `std::is_sorted()` — Tartiblangan yoki yo'q?
+### 7.6. `std::is_sorted()` — Tartiblangan yoki yo'q?
 
 ```cpp
 vector<int> v1 = {10, 20, 30, 40, 50};
@@ -991,7 +991,7 @@ cout << is_sorted(v1.begin(), v1.end()) << endl;  // 1 (true)
 cout << is_sorted(v2.begin(), v2.end()) << endl;  // 0 (false)
 ```
 
-## 7.7. Qaysi konteynerlarni `std::sort()` bilan saralash mumkin?
+### 7.7. Qaysi konteynerlarni `std::sort()` bilan saralash mumkin?
 
 `std::sort()` faqat **Random Access Iterator** ni qo'llab-quvvatlaydigan konteynerlar bilan ishlaydi:
 
@@ -1002,7 +1002,7 @@ cout << is_sorted(v2.begin(), v2.end()) << endl;  // 0 (false)
 - `list` ❌ (o'zining `list::sort()` metodi bor)
 - `set` / `map` ❌ (allaqachon tartiblangan, saralash kerak emas va mumkin emas)
 
-## 7.8. Amaliy misol: talabalarni turli mezonlar bo'yicha saralash
+### 7.8. Amaliy misol: talabalarni turli mezonlar bo'yicha saralash
 
 ```cpp
 #include <iostream>
@@ -1088,7 +1088,7 @@ Top 3:
 
 ---
 
-# 8-bob. Amaliy loyiha — Telefon daftarchasi va talabalar reytingi
+## 8-bob. Amaliy loyiha — Telefon daftarchasi va talabalar reytingi
 
 ```cpp
 #include <iostream>
@@ -1265,9 +1265,9 @@ int main() {
 
 ---
 
-# 9-bob. Xulosa va tavsiyalar
+## 9-bob. Xulosa va tavsiyalar
 
-## 9.1. Assotsiativ konteynerlar qiyosiy jadvali
+### 9.1. Assotsiativ konteynerlar qiyosiy jadvali
 
 | **Xususiyat**        | **`set`**                   | **`map`**            | **`unordered_set`**   | **`unordered_map`** |
 | -------------------- | --------------------------- | -------------------- | --------------------- | ------------------- |
@@ -1278,7 +1278,7 @@ int main() {
 | **Takroriy kalit**   | u274c                       | u274c                | u274c                 | u274c               |
 | **Qachon ishlatish** | Noyob to'plam, tartib kerak | Lug'at, tartib kerak | Noyob to'plam, tezlik | Lug'at, tezlik      |
 
-## 9.2. Qidiruv va saralash algoritmlari qiyosiy jadvali
+### 9.2. Qidiruv va saralash algoritmlari qiyosiy jadvali
 
 | **Algoritm**           | **Murakkablik** | **Talab**              | **Qaytaradi** |
 | ---------------------- | --------------- | ---------------------- | ------------- |
@@ -1291,7 +1291,7 @@ int main() {
 | `std::partial_sort()`  | O(n log k)      | Random Access Iterator | void          |
 | `std::nth_element()`   | O(n)            | Random Access Iterator | void          |
 
-## 9.3. Eng ko'p yo'l qo'yiladigan xatolar
+### 9.3. Eng ko'p yo'l qo'yiladigan xatolar
 
 1. **`map`** **da** **`operator[]`** **bilan tekshirish** — `yoshlar["Sami"]` yozsangiz va Sami mavjud bo'lmasa, yangi element yaratiladi. Tekshirish uchun `find()` yoki `count()` ishlating.
 2. **`set`** **elementini o'zgartirishga urinish** — `set` elementlari `const` hisoblanadi. O'zgartirish uchun eski qiymatni `erase` qilib, yangisini `insert` qiling.
@@ -1299,7 +1299,7 @@ int main() {
 4. **Tartiblanmagan konteynerlarda** **`binary_search()`** **ishlatish** — `binary_search()` faqat tartiblangan konteynerda to'g'ri ishlaydi. Tartiblanmagan konteynerlarda noto'g'ri natija beradi.
 5. **`list`** **da** **`std::sort()`** **ishlatish** — `std::sort()` faqat Random Access Iterator bilan ishlaydi. `list` uchun o'zining `list::sort()` metodini ishlating.
 
-## 9.4. Mustaqil mashqlar
+### 9.4. Mustaqil mashqlar
 
 **1-mashq (oson):** `set<int>` yarating, 10 ta son qo'shing (ba'zilari takroriy bo'lsin). Noyob elementlar sonini, eng kichik va eng katta elementni chiqaring.
 

@@ -9,7 +9,7 @@ notionId: "402bf1d8-d31f-81b2-9c04-f4ef84a315a6"
 updated: "2026-11-23T07:21:00.000Z"
 ---
 
-## Mundarija
+### Mundarija
 
 1. Nima uchun ro'yxat yetmaydi? — parallel ro'yxatlar muammosi, kortejlar ro'yxati, qiymat bo'yicha qidirishning sekinligi, kalitni indeks sifatida ishlatish, kalit va qiymat g'oyasi.
 2. Lug'at xotirada qanday saqlanadi? — `hash()` va katak raqami, to'qnashuv, qidirish tezligi, xeshlanadigan kalitlar, xotira va tezlik almashinuvi.
@@ -24,13 +24,13 @@ updated: "2026-11-23T07:21:00.000Z"
 
 ---
 
-# 1-bob. Nima uchun ro'yxat yetmaydi?
+## 1-bob. Nima uchun ro'yxat yetmaydi?
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda ma'lumotni nomi yoki kodi bo'yicha topish kerak bo'lganda ro'yxat va kortej tug'diradigan qiyinchilik, indeks bo'yicha murojaat bilan qiymat bo'yicha qidirish tezligining farqi hamda kalit va qiymat tushunchalari o'rganiladi. Bob yakunida talaba nima uchun kalitni indeks sifatida ishlatib bo'lmasligini tushuntira olishi, kalit va qiymat tushunchalarini izohlay olishi hamda ularni saqlash uchun Python'da lug'at qo'llanilishini asoslay olishi kerak.
 
-## 1.1. Telefon kitobi
+### 1.1. Telefon kitobi
 
 Telefon kitobi yaratmoqchimiz: har bir kontaktning ismi va raqami bor, ism bo'yicha raqamni topish kerak. Ro'yxatlarni bilganimiz uchun eng birinchi yo'l: ismlarni bitta ro'yxatda, raqamlarni boshqasida saqlash. `i`-o'rindagi ism `i`-o'rindagi raqamga mos keladi.
 
@@ -70,7 +70,7 @@ Bu **Alining** raqami, bizga esa Valining raqami kerak edi. Nima bo'ldi? Faqat `
 
 Gap shundaki, ism va raqam o'rtasidagi bog'lanish **dasturda hech qayerda yozilmagan**. U faqat "bir xil indeksda turishi" kelishuviga tayanadi. Bu kelishuvni har bir qo'shish, o'chirish va tartiblashda qo'lda saqlash kerak, bitta xato esa jimgina noto'g'ri natija beradi.
 
-## 1.2. Kortejlar ro'yxati bilan urinish
+### 1.2. Kortejlar ro'yxati bilan urinish
 
 7.5-bo'limda ko'rganimizdek, bir-biriga tegishli qiymatlar bitta kortejga joylanadi. Har bir kontaktni `(ism, raqam)` kortejiga aylantiramiz:
 
@@ -118,7 +118,7 @@ Natija:
 
 3 ta kontakt bo'lganda 3 ta solishtirish. Telefon kitobida 1 000 000 ta kontakt bo'lsa-chi?
 
-## 1.3. Indeks tez, qidirish sekin
+### 1.3. Indeks tez, qidirish sekin
 
 Buning sababini ro'yxatning xotirada tuzilishidan ko'ramiz. 2-bo'limda (list/tuple qo'llanmasi) indeks bo'yicha murojaat bitta formulaga asoslanishini ko'rgan edik:
 
@@ -138,7 +138,7 @@ Lekin **qiymat** bo'yicha qidirishda indeks noma'lum. `"Vali"` qaysi katakda tur
 
 Kortej ham, ro'yxat ham xotirada bir xil tuzilgan, shuning uchun bu kamchilik ikkalasiga tegishli. `in` operatori, `index()` va `count()` ham kataklarni shu usulda ko'radi (4.4-bo'lim).
 
-## 1.4. Kalitni indeks sifatida ishlatish
+### 1.4. Kalitni indeks sifatida ishlatish
 
 Indeks bo'yicha murojaat tez ishlaydi. Unda ismni (yoki boshqa nomni) indeks sifatida ishlatsak-chi? Birinchi qadam: nomni songa aylantirish mumkin bo'lgan holatni ko'ramiz.
 
@@ -199,7 +199,7 @@ Muammo ikki qismdan iborat:
 1. Nomni indeksga **o'zi** aylantiradigan mexanizm kerak.
 2. Bu indeks juda katta bo'lmasligi, ya'ni xotira bekor sarflanmasligi kerak.
 
-## 1.5. Kalit va qiymat
+### 1.5. Kalit va qiymat
 
 Python shu ikki talabni qondiradigan tuzilmani beradi: **lug'at** (dictionary). Unda har bir qiymat o'zining **kaliti** bilan birga saqlanadi, kalit esa ism, kod, so'z yoki boshqa o'zgarmas qiymat bo'lishi mumkin. Telefon kitobi masalasini qayta yechamiz:
 
@@ -231,7 +231,7 @@ Bishkek
 
 Lug'at kalitni indeksga qanday aylantirishi va nima uchun bunda xotira bekor sarflanmasligi keyingi bobda tushuntiriladi. Hozircha muhimi shu: lug'atda qidirish ro'yxatdagi kabi kataklarni birma-bir ko'rib chiqishni talab qilmaydi.
 
-## 1.6. Taqqoslash: ro'yxat, kortej va lug'at
+### 1.6. Taqqoslash: ro'yxat, kortej va lug'at
 
 Ro'yxat, kortej va lug'atning elementga murojaat usulini taqqoslaymiz:
 
@@ -243,7 +243,7 @@ Ro'yxat, kortej va lug'atning elementga murojaat usulini taqqoslaymiz:
 | Nom bo'yicha topish     | Barcha kataklarni birma-bir ko'rish | Kalit bo'yicha to'g'ridan-to'g'ri murojaat |
 | Bog'langan ma'lumot     | Alohida ro'yxatlar yoki kortejlar   | Bitta juftlikda                            |
 
-## 1.7. Tipik xatolar
+### 1.7. Tipik xatolar
 
 | Xato                                                           | Sababi                                                                   | To'g'ri yo'li                                            |
 | -------------------------------------------------------------- | ------------------------------------------------------------------------ | -------------------------------------------------------- |
@@ -267,13 +267,13 @@ Natija:
 ValueError: 'Sardor' is not in list
 ```
 
-## Bob bo'yicha xulosa
+### Bob bo'yicha xulosa
 
 Bog'langan ma'lumotni (masalan, ism va telefon raqamini) ikkita parallel ro'yxatda saqlash moslikni faqat indeksga bog'laydi: bu moslik dasturda yozilmagan va bitta elementni o'chirish yoki qo'shish bilan osongina buziladi. Kortejlar ro'yxati bu muammoni hal qiladi, lekin qiymat bo'yicha qidirish baribir kataklarni birma-bir ko'rib chiqadi: n ta element bo'lsa, eng yomon holatda n ta solishtirish bajariladi.
 
 Indeks bo'yicha murojaat tez, chunki indeks bitta formula bilan xotira manziliga aylanadi, qiymat bo'yicha qidirish uchun esa bunday formula yo'q. Kalitni indeks sifatida ishlatish faqat kalit kichik butun son bo'lganda qulay: katta kodlarda xotira bekor sarflanadi, ism va harfli kodlar esa indeks bo'la olmaydi. Shuning uchun har bir qiymatni o'z kaliti bilan juftlikda saqlaydigan lug'at kerak bo'ladi.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. Bog'langan ma'lumotni (ism va raqam) ikkita parallel ro'yxatda saqlash qanday xatolarga olib kelishi mumkin?
 2. Nima uchun ro'yxatda qiymat bo'yicha qidirish indeks bo'yicha murojaatdan sekin? 1 000 000 elementli ro'yxatda eng yomon holatda nechta solishtirish kerak?
@@ -281,7 +281,7 @@ Indeks bo'yicha murojaat tez, chunki indeks bitta formula bilan xotira manziliga
 4. Kalit, qiymat va lug'at tushunchalarini o'z so'zlaringiz bilan ta'riflang.
 5. Nima uchun ro'yxatga ism bilan murojaat qilib bo'lmaydi (`ismlar["Vali"]`)?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** Uchta davlat va ularning poytaxtlarini ikkita parallel ro'yxatda saqlang. `index()` yordamida istalgan davlatning poytaxtini toping.
 
@@ -295,13 +295,13 @@ Indeks bo'yicha murojaat tez, chunki indeks bitta formula bilan xotira manziliga
 
 **6-topshiriq.** 1.5-bo'limdagi lug'atni o'zingiz yozib ishlating: `kontaktlar["Vali"]` raqamni qaytaradi. So'ng lug'atda yo'q ismni so'rab ko'ring (`kontaktlar["Sardor"]`) va chiqqan xato nomini yozib oling.
 
-# 2-bob. Lug'at xotirada qanday saqlanadi?
+## 2-bob. Lug'at xotirada qanday saqlanadi?
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda lug'atning xotirada saqlanishi: hash funksiya, hash jadvali, to'qnashuv va qidirish tezligining sababi, shuningdek kalit bo'la oladigan turlar o'rganiladi. Bob yakunida talaba lug'at kalitni xotiradagi katakka qanday aylantirishini tushuntira olishi, to'qnashuv nima ekanini izohlay olishi hamda nima uchun ro'yxat kalit bo'la olmasligini asoslay olishi kerak.
 
-## 2.1. Kalitni indeksga aylantirish
+### 2.1. Kalitni indeksga aylantirish
 
 1-bobda ikki muammoga duch keldik: nomni indeks sifatida ishlatib bo'lmaydi, katta sonni indeks qilsak, xotira bekor sarflanadi. Ikkalasini hal qilish uchun **kalitdan kichik indeks** hisoblab beradigan qoida kerak.
 
@@ -309,7 +309,7 @@ Buni kutubxona kartotekasi misolida tasavvur qilamiz. Kutubxonada 1 000 000 ta k
 
 Lug'at ham xuddi shunday ishlaydi: kalitdan butun son hisoblanadi, bu son jadval katagining raqamiga aylantiriladi.
 
-## 2.2. Hash funksiya: kalitdan son hisoblash
+### 2.2. Hash funksiya: kalitdan son hisoblash
 
 Python'da har bir o'zgarmas ob'ektdan butun son hisoblab beradigan `hash()` funksiyasi bor. Bu son **hash qiymati** deyiladi.
 
@@ -341,7 +341,7 @@ katak = hash(kalit) % jadval_uzunligi
 
 2.2-bo'limdagi (list/tuple qo'llanmasi) indeks formulasi "indeks bo'yicha manzilni topadi" degan edi. Bu formula esa teskari ish qiladi: kalit bo'yicha **indeksni** topadi.
 
-## 2.3. O'yinchoq hash jadvali
+### 2.3. O'yinchoq hash jadvali
 
 Bu g'oyani 1.4-bo'limdagi mahsulot kodlari misolida sinab ko'ramiz. U yerda 3 ta mahsulot uchun million katakli ro'yxat yaratishga to'g'ri kelgan edi. Endi uzunligi **8** bo'lgan jadval yaratamiz va har bir mahsulotni `hash(kod) % 8` katagiga joylaymiz. Katakda kod bilan narx birga, kortej ko'rinishida saqlanadi:
 
@@ -392,7 +392,7 @@ Natija:
 
 Yutuq: million katak o'rniga 8 ta katak yetdi, qidirish esa hamon bitta hisob bilan bajariladi. Uchta mahsulot uchun jadvalda 5 ta bo'sh katak qoldi, ya'ni 1.4-bo'limdagi isrofgarchilik yo'qoldi.
 
-## 2.4. To'qnashuv: ikki kalit bitta katakka tushsa
+### 2.4. To'qnashuv: ikki kalit bitta katakka tushsa
 
 Jadval kichik, kalitlar esa ko'p, shuning uchun ikki xil kalit bitta katakka tushishi tabiiy. Bunday holat **to'qnashuv** (collision) deyiladi. Masalan, yangi mahsulot kodi `100003` ning katagini hisoblaymiz:
 
@@ -458,7 +458,7 @@ Natija:
 
 Bu yerda qiymat topilguncha 4 ta katak ko'rildi (3, 4, 5, 6). Shuning uchun katakda qiymatning o'zi emas, **kalit ham** saqlanadi: aks holda katakda turgan narx aynan bizning mahsulotimiznikimi yoki to'qnashgan boshqasinikimi, bilib bo'lmasdi.
 
-## 2.5. Lug'atning tez ishlash sababi
+### 2.5. Lug'atning tez ishlash sababi
 
 Yuqoridagi model soddalashtirilgan: Python'da jadval tuzilishi va to'qnashuvlarni hal qilish usuli murakkabroq. Lekin asosiy g'oya o'zgarmaydi:
 
@@ -495,7 +495,7 @@ True
 
 Demak, lug'at **xotirani tezlikka almashtiradi**: ko'proq joy egallaydi, lekin qidirish deyarli ro'yxat uzunligiga bog'liq emas.
 
-## 2.6. Lug'at kaliti bo'la oladigan qiymatlar
+### 2.6. Lug'at kaliti bo'la oladigan qiymatlar
 
 Hash funksiyaning birinchi xususiyatiga qaytamiz: bir xil kalit har doim bir xil son berishi kerak. Endi kalit o'zgaruvchan bo'lsa nima bo'lishini tasavvur qiling. Faraz qilaylik, kalit `[1, 2]` ro'yxati va u hash qiymatiga ko'ra 5-katakka joylashdi. Keyin ro'yxatni `[1, 2, 3]` ga o'zgartirsak, uning hash qiymati ham o'zgaradi. Endi qidirsak, boshqa katakka murojaat qilinadi va o'sha qiymat "yo'qolib" qoladi.
 
@@ -553,7 +553,7 @@ TypeError: unhashable type: 'list'
 
 Bu cheklov faqat **kalitlarga** tegishli. Lug'atning qiymatlari istalgan tur bo'lishi mumkin, jumladan ro'yxat.
 
-## 2.7. Lug'atdagi tartib
+### 2.7. Lug'atdagi tartib
 
 Hash jadvalida kataklar kalit hash qiymatiga qarab taqsimlanadi, shuning uchun jadvalning o'zi tartibni saqlamaydi. Python 3.7 versiyasidan boshlab esa lug'at **juftliklarning qo'shilish tartibini** alohida eslab qoladi:
 
@@ -569,7 +569,7 @@ Natija:
 
 Bu tartib faqat chiqarish va sikl uchun saqlanadi. Lug'atda ro'yxatdagidek `d[0]` ko'rinishidagi **indeks yo'q**: `0` ham boshqa kalit kabi qaraladi.
 
-## 2.8. Tipik xatolar
+### 2.8. Tipik xatolar
 
 | Xato                                                                       | Sababi                                                                              | To'g'ri yo'li                                            |
 | -------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- | -------------------------------------------------------- |
@@ -626,13 +626,13 @@ False
 0.30000000000000004
 ```
 
-## Bob bo'yicha xulosa
+### Bob bo'yicha xulosa
 
 Lug'at kalitdan `hash()` bilan butun son hisoblaydi, uni jadval uzunligiga bo'lib katak raqamini topadi va qiymatni shu katakka joylaydi. Qidirishda ham xuddi shu hisob bajariladi, shuning uchun kataklarni birma-bir ko'rish shart emas: million elementli lug'atda ham o'rtacha holatda bir-ikki qadam yetadi.
 
 Ikki kalit bitta katakka tushsa (to'qnashuv), boshqa katakka o'tiladi, shuning uchun katakda qiymat bilan birga kalit ham saqlanadi. Kalit o'zgarmas (xeshlanadigan) bo'lishi shart: son, satr va kortej mumkin, ro'yxat mumkin emas. Lug'at ro'yxatdan ko'proq xotira egallaydi, ya'ni xotirani tezlikka almashtiradi. U juftliklarning qo'shilish tartibini eslab qoladi, lekin ro'yxatdagidek indeksga ega emas.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. `hash()` nima va u qanday ikki xususiyatga ega bo'lishi kerak?
 2. Kalitdan katak raqami qanday hisoblanadi? Formulani yozib, izohlang.
@@ -641,7 +641,7 @@ Ikki kalit bitta katakka tushsa (to'qnashuv), boshqa katakka o'tiladi, shuning u
 5. Nima uchun ro'yxat lug'at kaliti bo'la olmaydi, kortej esa bo'la oladi? Ichida ro'yxat bor kortej-chi?
 6. Lug'at nima uchun ro'yxatdan ko'proq xotira egallaydi? Python jadvalni nima uchun kattalashtiradi?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** `15`, `22` va `31` sonlarining hash qiymatini toping va ularni `8` kataklik jadvalga joylash uchun katak raqamlarini hisoblang. Qaysi ikkitasi to'qnashadi? Natija: `7`, `6`, `7`.
 
@@ -655,13 +655,13 @@ Ikki kalit bitta katakka tushsa (to'qnashuv), boshqa katakka o'tiladi, shuning u
 
 **6-topshiriq.** 2.4-bo'limdagi o'yinchoq jadvaldan qiymatni o'chirish uchun uning katagini `None` qilsak, qidirish qanday buzilishi mumkin? `100003` qidiruvi misolida tushuntiring.
 
-# 3-bob. Lug'atni yaratish va unga murojaat
+## 3-bob. Lug'atni yaratish va unga murojaat
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda lug'atni yaratish usullari, qiymatni kalit bo'yicha olish (`[]` va `get()`), kalit borligini `in` bilan tekshirish hamda kalit va qiymat turlari o'rganiladi. Bob yakunida talaba lug'atni turli usullar bilan yarata olishi, kalit yo'q bo'lganda dastur o'zini qanday tutishini tushuntira olishi va lug'at yozuvi kortej yozuvidan qaysi jihatlari bilan qulayroq ekanini asoslay olishi kerak.
 
-## 3.1. Bitta foydalanuvchi ma'lumotini saqlash
+### 3.1. Bitta foydalanuvchi ma'lumotini saqlash
 
 Dasturda foydalanuvchining ismi, yoshi, shahri va faolligi (hisobi yoqilganmi) saqlanishi kerak. 7.5-bo'limda (list/tuple qo'llanmasi) bunday yozuv uchun kortej tavsiya etilgan edi:
 
@@ -699,7 +699,7 @@ Toshkent
 
 Xotira nuqtai nazaridan `profil["shahar"]` 2-bobdagi jarayonni bajaradi: `"shahar"` kalitidan `hash()` hisoblanadi, jadval katagi topiladi, katakdagi kalit tekshiriladi va unga bog'langan qiymat qaytariladi. Qidirish uchun boshqa kalitlarni ko'rib chiqish shart emas.
 
-## 3.2. Lug'atni yaratish usullari
+### 3.2. Lug'atni yaratish usullari
 
 **1. Figurali qavs bilan.** Juftliklar `kalit: qiymat` ko'rinishida, vergul bilan ajratib yoziladi. Bo'sh lug'at `{}` bilan yaratiladi.
 
@@ -735,7 +735,7 @@ Uch usul ham bir xil lug'at yaratdi (`==` ularni teng deb topdi).
 | `dict()` kortejlar ro'yxatidan | `dict([("ism", "Ali"), ("yosh", 19)])` | Har bir kortej `(kalit, qiymat)` juftligi bo'lishi kerak                    |
 | Bo'sh lug'at                   | `{}` yoki `dict()`                     | Keyin to'ldirish uchun                                                      |
 
-## 3.3. Kalit bo'yicha qiymatni olish
+### 3.3. Kalit bo'yicha qiymatni olish
 
 Qiymatni kvadrat qavs ichida kalitni yozib olish mumkin. Lekin bu usul kalit yo'q bo'lsa, xato beradi:
 
@@ -788,7 +788,7 @@ False
 
 Muhim: `in` faqat **kalitlar** orasidan qidiradi, qiymatlar orasidan emas. Qiymat bo'yicha qidirish keyingi bobda ko'riladi.
 
-## 3.4. Kalitlar noyob bo'lishi kerak
+### 3.4. Kalitlar noyob bo'lishi kerak
 
 Bir lug'atda bir xil kalit ikki marta bo'lmaydi. Agar uni takror yozsak, oxirgi qiymat avvalgisini **almashtiradi**:
 
@@ -804,7 +804,7 @@ Natija:
 
 Bu 2-bobdagi qoidadan kelib chiqadi: bir xil kalit har doim bir xil katakka tushadi va u yerda faqat bitta qiymat turadi. Qiymatlar esa takrorlanishi mumkin: `{"a": 1, "b": 1}` to'g'ri.
 
-## 3.5. Kalit va qiymat turlari
+### 3.5. Kalit va qiymat turlari
 
 2-bobda kalit xeshlanadigan bo'lishi kerakligini ko'rdik. Amalda eng ko'p uchraydigan kalit turlari: satr, butun son va kortej.
 
@@ -866,7 +866,7 @@ Toshkent
 
 Uzun lug'atni bir necha qatorga yozish mumkin. Bu o'qishni osonlashtiradi, Python esa qatorlar orasidagi bo'shliqlarni e'tiborsiz qoldiradi.
 
-## 3.6. Taqqoslash: kortej va lug'at yozuvi
+### 3.6. Taqqoslash: kortej va lug'at yozuvi
 
 Bitta yozuvni kortejda va lug'atda saqlashni taqqoslaymiz:
 
@@ -881,7 +881,7 @@ Bitta yozuvni kortejda va lug'atda saqlashni taqqoslaymiz:
 
 Qisqa qoida: maydonlar **nomi bilan** ataladigan yozuv uchun lug'at, **o'rni** ma'no beradigan va o'zgarmasligi kerak bo'lgan kichik qiymatlar to'plami uchun (koordinata, sana) kortej qulay.
 
-## 3.7. Tipik xatolar
+### 3.7. Tipik xatolar
 
 | Xato                                                           | Sababi                                                  | To'g'ri yo'li                                           |
 | -------------------------------------------------------------- | ------------------------------------------------------- | ------------------------------------------------------- |
@@ -936,13 +936,13 @@ Natija:
 TypeError: object of type 'NoneType' has no len()
 ```
 
-## Bob bo'yicha xulosa
+### Bob bo'yicha xulosa
 
 Lug'at `{kalit: qiymat}` ko'rinishida yoki `dict()` bilan yaratiladi, bo'sh lug'at esa `{}` bilan. Qiymat kalit bo'yicha olinadi: `d[kalit]` kalit yo'q bo'lsa `KeyError` beradi, `d.get(kalit)` esa `None` yoki berilgan standart qiymatni qaytaradi. `kalit in d` kalit borligini tekshiradi (qiymatni emas), `len(d)` esa juftliklar sonini beradi.
 
 Kalitlar noyob: takror yozilsa, oxirgi qiymat qoladi. Kalit sifatida son, satr va kortej ishlatiladi. Qiymat istalgan tur bo'lishi mumkin, jumladan ro'yxat va boshqa lug'at, ichma-ich qiymatga esa ketma-ket kvadrat qavslar bilan murojaat qilinadi. Maydonlari nomlangan yozuv uchun lug'at, o'rni ma'no beradigan va o'zgarmasligi kerak bo'lgan qiymatlar uchun kortej qulay.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. Bitta yozuvni kortejda va lug'atda saqlash orasidagi farqni tushuntiring. Qaysi holatda qaysi biri qulay?
 2. `d[kalit]`, `d.get(kalit)` va `d.get(kalit, standart)` orasidagi farq nimada? Qaysi biri kalit yo'q bo'lsa xato beradi?
@@ -951,7 +951,7 @@ Kalitlar noyob: takror yozilsa, oxirgi qiymat qoladi. Kalit sifatida son, satr v
 5. Kalit va qiymat uchun qaysi turlardan foydalanish mumkin?
 6. Ichma-ich qiymatga qanday murojaat qilinadi? Nima uchun `get()` ni ketma-ket ishlatish xavfsizroq?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** Kitob ma'lumotini lug'atda saqlang: nomi, muallifi, nashr yili, sahifalar soni. Har bir maydonni alohida chiqaring.
 
@@ -983,13 +983,13 @@ print("x" in d)
 print(10 in d)
 ```
 
-# 4-bob. Lug'atni o'zgartirish va aylanib chiqish
+## 4-bob. Lug'atni o'zgartirish va aylanib chiqish
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda lug'atga yangi juftlik qo'shish, qiymatni yangilash, juftlikni o'chirish (`del`, `pop`, `popitem`, `clear`), ikki lug'atni `update()` bilan birlashtirish va lug'at bo'ylab sikl yuritish (`keys()`, `values()`, `items()`) o'rganiladi. Bob yakunida talaba lug'atni o'zgartirish va aylanib chiqish amallarini bajara olishi hamda aylanish paytida lug'atni o'zgartirish nima uchun xavfli ekanini tushuntira olishi kerak.
 
-## 4.1. Juftlik qo'shish va qiymatni yangilash
+### 4.1. Juftlik qo'shish va qiymatni yangilash
 
 Omborxonada tovarlar va ularning soni lug'atda saqlanadi. Yangi tovar keldi, boshqasining soni o'zgardi. Ro'yxatda yangi element qo'shish uchun `append()` kerak edi. Lug'atda esa buning uchun bitta **tenglik** yetarli: `d[kalit] = qiymat`.
 
@@ -1019,7 +1019,7 @@ Xotira nuqtai nazaridan bu 2-bobdagi jarayonning yozish varianti. Kalitdan `hash
 
 `+=` kalit mavjud bo'lishini talab qiladi, chunki avval qiymat o'qiladi. Yo'q kalit bilan `KeyError` chiqadi.
 
-## 4.2. Juftlikni o'chirish
+### 4.2. Juftlikni o'chirish
 
 Tovar sotilib bo'ldi yoki mahsulot ro'yxatdan chiqarildi. Lug'atda o'chirishning to'rtta usuli bor, ular nimani qaytarishi va qaysi juftlikni o'chirishi bilan farq qiladi:
 
@@ -1076,7 +1076,7 @@ Natija:
 KeyError: 'popitem(): dictionary is empty'
 ```
 
-## 4.3. Ikki lug'atni birlashtirish
+### 4.3. Ikki lug'atni birlashtirish
 
 Valyuta kurslari bir lug'atda saqlanadi. Yangi kurslar keldi: ba'zilari eskisini almashtiradi, ba'zilari yangi valyuta. Har birini alohida `d[kalit] = qiymat` bilan yozish o'rniga, `update()` metodi bilan hammasini bir yo'la qo'shish mumkin:
 
@@ -1101,7 +1101,7 @@ Natija:
 
 > Misollardagi valyuta kurslari taxminiy raqamlar bo'lib, faqat kod ishlashini ko'rsatish uchun olingan.
 
-## 4.4. Lug'at bo'ylab aylanib chiqish
+### 4.4. Lug'at bo'ylab aylanib chiqish
 
 Ro'yxat bo'ylab `for x in royxat` bilan yurilardi. Lug'atda esa nimani aylanib chiqish kerakligini aniq aytish lozim: kalitlarnimi, qiymatlarnimi yoki juftliklarnimi? Buning uchun uchta metod bor:
 
@@ -1178,7 +1178,7 @@ True
 
 E'tibor bering: `140 in kurs.values()` qiymat bo'yicha qidirish bo'lib, u **kataklarni birma-bir ko'radi** (1.3-bo'lim). Kalit bo'yicha `"RUB" in kurs` esa bitta hisob bilan bajariladi.
 
-### Ko'rinish ob'ekti
+#### Ko'rinish ob'ekti
 
 `keys()`, `values()` va `items()` ro'yxat qaytarmaydi. Ular lug'atning **ko'rinishini** (view) qaytaradi: bu lug'atning o'zidagi ma'lumotga "oyna" bo'lib, nusxa emas. Lug'at o'zgarsa, ko'rinish ham o'zgaradi:
 
@@ -1201,7 +1201,7 @@ dict_keys(['a', 'b'])
 
 Ko'rinishni oddiy ro'yxatga aylantirish kerak bo'lsa, `list()` ishlatiladi.
 
-### Aylanish paytida qiymatni o'zgartirish mumkin, lug'at o'lchamini esa yo'q
+#### Aylanish paytida qiymatni o'zgartirish mumkin, lug'at o'lchamini esa yo'q
 
 Sikl davomida mavjud kalitlarning **qiymatini** o'zgartirish xavfsiz:
 
@@ -1256,7 +1256,7 @@ Natija:
 
 `list(ombor)` kalitlarning alohida ro'yxatini yaratdi, shuning uchun lug'atdan o'chirish siklga ta'sir qilmadi.
 
-## 4.5. Amallar jadvali va taqqoslash
+### 4.5. Amallar jadvali va taqqoslash
 
 | Amal                                  | Vazifasi                   | Lug'atni o'zgartiradimi? | Nima qaytaradi?    |
 | ------------------------------------- | -------------------------- | ------------------------ | ------------------ |
@@ -1280,7 +1280,7 @@ Ro'yxat va lug'atdagi o'xshash amallarni taqqoslaymiz:
 | Birlashtirish          | `r.extend(boshqa)`                    | `d.update(boshqa)`                    |
 | Aylanib chiqish        | `for x in r`                          | `for k in d`, `for k, v in d.items()` |
 
-## 4.6. Tipik xatolar
+### 4.6. Tipik xatolar
 
 | Xato                                             | Sababi                                                         | To'g'ri yo'li                                       |
 | ------------------------------------------------ | -------------------------------------------------------------- | --------------------------------------------------- |
@@ -1337,13 +1337,13 @@ Natija:
 TypeError: 'dict_keys' object is not subscriptable
 ```
 
-## Bob bo'yicha xulosa
+### Bob bo'yicha xulosa
 
 `d[kalit] = qiymat` bitta yozuvda ikki ish bajaradi: kalit yo'q bo'lsa juftlikni qo'shadi, bor bo'lsa qiymatini almashtiradi. O'chirish uchun `del` (qaytarmaydi), `pop(kalit)` (qiymatni qaytaradi), `popitem()` (oxirgi juftlikni qaytaradi) va `clear()` (hammasini o'chiradi) ishlatiladi. Python o'chirilgan katakka "o'chirilgan" belgisini qo'yadi. `update(boshqa)` ikki lug'atni birlashtiradi: umumiy kalitlar qiymati almashtiriladi, yangilari qo'shiladi.
 
 `keys()`, `values()` va `items()` lug'atning jonli ko'rinishini beradi, juftliklar bo'ylab esa `for k, v in d.items()` bilan yuriladi. Qiymat bo'yicha qidirish (`v in d.values()`) kataklarni birma-bir ko'radi, kalit bo'yicha qidirish esa bitta hisob bilan bajariladi. Aylanish paytida qiymatni o'zgartirish mumkin, lekin kalit qo'shish yoki o'chirish `RuntimeError` beradi: buning uchun `list(d)` nusxasi ustida yuriladi.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. `d[kalit] = qiymat` yozuvi qanday ikki ishni bajaradi? Xotirada bu qanday ko'rinadi?
 2. `del`, `pop`, `popitem` va `clear` orasidagi farqlarni tushuntiring.
@@ -1352,7 +1352,7 @@ TypeError: 'dict_keys' object is not subscriptable
 5. Nima uchun lug'atni aylanib chiqish paytida kalit qo'shish yoki o'chirish xato beradi? To'g'ri yo'li qanday?
 6. Python nima uchun o'chirilgan katakni bo'shatmaydi, "o'chirilgan" belgisini qo'yadi?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** Omborxona lug'atini yarating: `{"un": 100, "shakar": 40}`. Yangi tovar qo'shing, bitta tovar sonini yangilang va ikkinchisiga `+=` bilan qo'shimcha miqdor qo'shing. Natijani chiqaring.
 
@@ -1377,13 +1377,13 @@ print(d)
 print(d.popitem())
 ```
 
-# 5-bob. Lug'at bilan tipik masalalar
+## 5-bob. Lug'at bilan tipik masalalar
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda lug'at yordamida qiymatlarni sanash (chastota lug'ati), elementlarni belgisi bo'yicha guruhlash, ichma-ich lug'atlar va lug'atlar ro'yxati bilan ishlash hamda lug'atni nusxalash o'rganiladi. Bob yakunida talaba tipik masalalarni lug'at yordamida yecha olishi va nima uchun `b = a` yozuvi lug'atdan nusxa olmasligini tushuntira olishi kerak.
 
-## 5.1. Matndagi so'zlar chastotasi
+### 5.1. Matndagi so'zlar chastotasi
 
 List/tuple qo'llanmasining 9.5-bo'limida ballar chastotasini ro'yxat bilan sanagan edik: ballning o'zi ro'yxat indeksi vazifasini bajargan. Bu usul faqat kichik butun sonlar uchun ishlaydi. So'zlarni sanash kerak bo'lsa, so'zni indeks qilib bo'lmaydi, qanday so'zlar uchrashi ham oldindan noma'lum.
 
@@ -1477,7 +1477,7 @@ bir 3
 
 **Xotira nuqtai nazaridan.** Ro'yxatli usulda jadval uzunligi eng katta kalitga qarab belgilanardi va ko'p katak bo'sh qolardi (1.4-bo'lim). Chastota lug'atida esa faqat **haqiqatan uchragan** kalitlar uchun joy ajratiladi. Qanday so'zlar uchrashini oldindan bilish shart emas.
 
-## 5.2. Elementlarni belgisi bo'yicha guruhlash
+### 5.2. Elementlarni belgisi bo'yicha guruhlash
 
 Bu safar sonini emas, **elementlarning o'zini** guruhlash kerak. Masalan, mevalar nomlarini uzunligi bo'yicha guruhlash: kalit — so'z uzunligi, qiymat — shu uzunlikdagi so'zlar **ro'yxati**.
 
@@ -1522,7 +1522,7 @@ Natija avvalgisi bilan bir xil:
 {4: ['olma', 'uzum', 'anor'], 3: ['nok'], 5: ['banan', 'gilos']}
 ```
 
-## 5.3. Ichma-ich lug'atlar
+### 5.3. Ichma-ich lug'atlar
 
 Shaharlar bo'yicha ob-havo ma'lumoti saqlanadi: har bir shaharning harorati va namligi bor. Har bir shahar uchun **o'z lug'ati** bo'lgan lug'at, ya'ni **ichma-ich lug'at** qulay:
 
@@ -1604,7 +1604,7 @@ Natija:
 ma'lumot yo'q
 ```
 
-## 5.4. Lug'atlar ro'yxati
+### 5.4. Lug'atlar ro'yxati
 
 Do'kon buyurtmalari: har birida raqami, mijoz ismi va summasi bor. Har bir buyurtma — maydonlari nomlangan yozuv, ya'ni lug'at. Ularning to'plami esa soni o'zgaradigan ro'yxat. Natijada **lug'atlar ro'yxati** paydo bo'ladi (list/tuple qo'llanmasining 7.5-bo'limidagi kortejlar ro'yxatiga o'xshash, lekin maydonlar nomli):
 
@@ -1659,7 +1659,7 @@ Natija:
 | Maydon qo'shish      | Mumkin emas                          | Mumkin                            |
 | Xotira               | Kamroq                               | Ko'proq                           |
 
-## 5.5. Lug'atni nusxalash
+### 5.5. Lug'atni nusxalash
 
 List/tuple qo'llanmasining 5-bo'limida ro'yxat misolida ko'rgan hodisa lug'atda ham aynan shunday. `b = a` yangi lug'at yaratmaydi, **ikkinchi nom** beradi:
 
@@ -1741,7 +1741,7 @@ Natija:
 | `a.copy()`         | Ha                         | Yo'q, umumiy qoladi                         |
 | `copy.deepcopy(a)` | Ha                         | Ha                                          |
 
-## 5.6. Qoliplar jadvali
+### 5.6. Qoliplar jadvali
 
 Bu bobdagi qoliplarni umumlashtiramiz:
 
@@ -1752,7 +1752,7 @@ Bu bobdagi qoliplarni umumlashtiramiz:
 | Ichma-ich lug'at | Obyekt nomi          | Uning maydonlari lug'ati | Shahar → ob-havo ma'lumoti  |
 | Yig'indi         | Guruh belgisi        | Qiymatlar yig'indisi     | Mijoz → jami summa          |
 
-## 5.7. Tipik xatolar
+### 5.7. Tipik xatolar
 
 | Xato                                                | Sababi                                                | To'g'ri yo'li                                  |
 | --------------------------------------------------- | ----------------------------------------------------- | ---------------------------------------------- |
@@ -1800,13 +1800,13 @@ Natija:
 {'a': [1], 'b': [1]}
 ```
 
-## Bob bo'yicha xulosa
+### Bob bo'yicha xulosa
 
 Sanash uchun chastota lug'ati ishlatiladi: `d[k] = d.get(k, 0) + 1`. Unda faqat haqiqatan uchragan kalitlar saqlanadi, shuning uchun qanday kalitlar uchrashini oldindan bilish shart emas. Guruhlash uchun qiymat sifatida ro'yxat ishlatiladi, `setdefault(kalit, [])` esa qatorni qisqartiradi.
 
 Ichma-ich lug'atga ketma-ket kvadrat qavslar bilan murojaat qilinadi, yo'q kalit xavfi bo'lsa `get(kalit, {})` ketma-ketligi ishlatiladi. Lug'atlar ro'yxati nomli maydonli yozuvlar to'plamini saqlaydi: yozuv indeks bilan, maydon kalit bilan olinadi. `b = a` faqat ikkinchi nom beradi, `copy()` yuzaki nusxa yaratadi, ichki o'zgaruvchan ob'ektlar uchun esa `copy.deepcopy()` kerak.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. Chastota lug'atini to'ldirish qolipini yozing va nima uchun `get(k, 0)` ishlatilishini tushuntiring.
 2. Guruhlashda qiymat nima uchun ro'yxat bo'ladi? `setdefault()` nima qiladi?
@@ -1814,7 +1814,7 @@ Ichma-ich lug'atga ketma-ket kvadrat qavslar bilan murojaat qilinadi, yo'q kalit
 4. `b = a`, `a.copy()` va `copy.deepcopy(a)` lug'atda qanday farq qiladi?
 5. Nima uchun ballar chastotasini ro'yxat indeksi bilan hisoblash usuli so'zlar chastotasi uchun yaramaydi?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** `"salom dunyo salom"` matnidagi so'zlar chastotasini hisoblang. Natija `{'salom': 2, 'dunyo': 1}` bo'lishi kerak.
 
@@ -1837,13 +1837,13 @@ print(d["p"]["q"][1])
 print(d.get("r", {}).get("q", "yo'q"))
 ```
 
-# 6-bob. To'plam (set)
+## 6-bob. To'plam (set)
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda to'plam (set) tuzilmasi, uning xotirada qanday tuzilgani, to'plamni yaratish usullari hamda undagi elementlarni qo'shish va o'chirish o'rganiladi. Bob yakunida talaba takrorlanuvchi elementlarni to'plam yordamida olib tashlay olishi, nima uchun `in` tekshiruvi tez ishlashini izohlay olishi va `{}` yozuvi nima uchun bo'sh to'plam emasligini tushuntira olishi kerak.
 
-## 6.1. Takrorlanuvchi qiymatlarni olib tashlash
+### 6.1. Takrorlanuvchi qiymatlarni olib tashlash
 
 Elektron pochta orqali ro'yxatga yozilganlar bazasi bor. Ba'zi odamlar ikki marta yozilgan, har bir manzil esa bir marta qolishi kerak. List/tuple qo'llanmasining 9.4-bo'limida buni ro'yxat va `not in` bilan yechgan edik: har bir element natijada borligini tekshirib, yo'q bo'lsa qo'shardik. Lekin `not in` har safar natija ro'yxatini boshidan ko'rib chiqadi (1.3-bo'lim), ro'yxat kattalashgan sari dastur sekinlashadi.
 
@@ -1883,7 +1883,7 @@ Natija:
 
 To'plam figurali qavs bilan yoziladi, lekin lug'atdan farqli, ichida `kalit: qiymat` juftliklari emas, faqat qiymatlar turadi.
 
-## 6.2. Qiymatsiz lug'at sifatida to'plam
+### 6.2. Qiymatsiz lug'at sifatida to'plam
 
 To'plam 2-bobdagi hash jadvali asosida qurilgan, faqat lug'atdan farqli, **qiymatlarsiz**: katakda faqat elementning o'zi saqlanadi. Elementni qo'shishda quyidagilar bajariladi:
 
@@ -1909,7 +1909,7 @@ Shu tuzilishdan to'plamning barcha xususiyatlari kelib chiqadi:
 | O'zgaruvchanlik           | O'zgaruvchan                 | O'zgaruvchan                            |
 | Xotira                    | Kamroq                       | Ko'proq                                 |
 
-## 6.3. To'plamni yaratish
+### 6.3. To'plamni yaratish
 
 To'plamni ikki usulda yaratish mumkin: figurali qavs ichida elementlarni yozib yoki `set()` funksiyasi bilan. `set()` ketma-ketlikdan to'plam yasaydi.
 
@@ -1949,7 +1949,7 @@ Natija:
 
 `set("salom")` satrning har bir **belgisini** alohida element qiladi. Ikkita bir xil kortej esa bitta element bo'lib qoldi.
 
-### Bo'sh to'plam `{}` emas
+#### Bo'sh to'plam `{}` emas
 
 Figurali qavs bilan bo'sh to'plam yaratib bo'lmaydi: `{}` yozuvi **bo'sh lug'atni** bildiradi (3.2-bo'lim). Bo'sh to'plam faqat `set()` bilan yaratiladi:
 
@@ -1977,7 +1977,7 @@ Natija:
 TypeError: unhashable type: 'list'
 ```
 
-## 6.4. Elementlarni qo'shish va o'chirish
+### 6.4. Elementlarni qo'shish va o'chirish
 
 Blog yozuvlarining teglarini to'plamda saqlaymiz: teglar takrorlanmasligi kerak, tartibi esa muhim emas.
 
@@ -2055,7 +2055,7 @@ ali@mail.uz - allaqachon ro'yxatda
 
 Bu yerda `in` va `add` birgalikda ishlatildi: ro'yxatga olishda manzil takrorlanishi tekshirilmoqda. Bu tekshiruv qanchalik ko'p manzil bo'lmasin, tez bajariladi.
 
-## 6.5. Taqqoslash: ro'yxat, lug'at va to'plam
+### 6.5. Taqqoslash: ro'yxat, lug'at va to'plam
 
 Uchta tuzilmani elementni topish usuli bo'yicha taqqoslaymiz:
 
@@ -2065,7 +2065,7 @@ Uchta tuzilmani elementni topish usuli bo'yicha taqqoslaymiz:
 | Lug'at  | Kalit                                            | Kalitni                | `hash()` bilan to'g'ridan-to'g'ri |
 | To'plam | Ko'rsatib bo'lmaydi (faqat borligi tekshiriladi) | Elementni              | `hash()` bilan to'g'ridan-to'g'ri |
 
-## 6.6. Tipik xatolar
+### 6.6. Tipik xatolar
 
 | Xato                                                                                | Sababi                                                                             | To'g'ri yo'li                                                                                                                   |
 | ----------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
@@ -2140,13 +2140,13 @@ Natija:
 KeyError: 'java'
 ```
 
-## Bob bo'yicha xulosa
+### Bob bo'yicha xulosa
 
 To'plam noyob elementlarni saqlaydi: takrorlanuvchilar o'z-o'zidan yo'qoladi, ro'yxatdan takrorlarni olib tashlash uchun esa `set(royxat)` ishlatiladi. To'plam qiymatsiz lug'atga o'xshaydi: elementdan `hash()` hisoblanadi va shu bo'yicha katak topiladi, shuning uchun `in`, `add` va `remove` tez bajariladi.
 
 To'plamda indeks yo'q, tartib kafolatlanmaydi, elementlar esa xeshlanadigan (o'zgarmas) bo'lishi shart. `{}` bo'sh lug'atni bildirgani uchun bo'sh to'plam `set()` bilan yaratiladi. Qo'shish uchun `add` va `update`, o'chirish uchun `remove` (yo'q bo'lsa xato), `discard` (xatosiz), `pop` (ixtiyoriy element) va `clear` ishlatiladi.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. To'plam xotirada qanday tuzilgan va lug'atdan nimasi bilan farq qiladi?
 2. Nima uchun to'plamda indeks yo'q va tartib kafolatlanmaydi?
@@ -2155,7 +2155,7 @@ To'plamda indeks yo'q, tartib kafolatlanmaydi, elementlar esa xeshlanadigan (o'z
 5. `add()` va `update()` qanday farq qiladi?
 6. To'plam elementlari qanday bo'lishi kerak va nima uchun?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** `[4, 2, 4, 7, 2, 9, 7]` ro'yxatidan takrorlarni olib tashlang. Noyob elementlar sonini va tartiblangan ro'yxatini chiqaring. Natija `4` va `[2, 4, 7, 9]` bo'lishi kerak.
 
@@ -2189,13 +2189,13 @@ s.discard("x")
 print(sorted(s))
 ```
 
-# 7-bob. To'plam amallari
+## 7-bob. To'plam amallari
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda to'plamlar ustida birlashma, kesishma, ayirma va simmetrik ayirma amallari, qism to'plamni tekshirish hamda bu amallarning mantiqiy `and`, `or`, `not` operatorlariga mosligi o'rganiladi. Bob yakunida talaba to'plam amallarini bajara olishi, har bir amal to'plamlarning qaysi qismini bildirishini ko'rsata olishi hamda nima uchun to'plam amallari ro'yxatdagi sikllardan tezroq ekanini asoslay olishi kerak.
 
-## 7.1. Ikki guruhni solishtirish
+### 7.1. Ikki guruhni solishtirish
 
 Ijtimoiy tarmoqda Ali va Valining do'stlari ro'yxati bor. Quyidagi savollarga javob kerak: umumiy do'stlari kimlar? Ikkalasining barcha do'stlari kim? Alining do'sti, lekin Valiga tanish bo'lmagan odamlar kimlar (Valiga tavsiya qilish uchun)?
 
@@ -2254,7 +2254,7 @@ Har bir amalning ma'nosi:
 
 Ayirma **tartibga bog'liq**: `ali - vali` va `vali - ali` turli natija beradi. Qolgan uchta amalda tartib ahamiyatsiz.
 
-## 7.2. Har bir amal to'plamning qaysi qismi?
+### 7.2. Har bir amal to'plamning qaysi qismi?
 
 Ikki to'plamni ikki qismga bo'linadigan tasvir sifatida ko'rish mumkin: faqat `A` ga tegishli qism, ikkalasiga tegishli qism va faqat `B` ga tegishli qism. Amallar shu qismlarni tanlab beradi. Aniq sonlar bilan ko'ramiz: `A = {1, 2, 3, 4}`, `B = {3, 4, 5, 6}`.
 
@@ -2314,7 +2314,7 @@ TypeError: unsupported operand type(s) for |: 'set' and 'list'
 
 Operatorlar ikkala tomonda ham to'plam talab qiladi, metodlar esa ikkinchi tomonda ro'yxat yoki boshqa ketma-ketlikni ham qabul qiladi.
 
-## 7.3. To'plam amallari va mantiqiy operatorlar
+### 7.3. To'plam amallari va mantiqiy operatorlar
 
 To'plam amallari siz bilgan mantiqiy operatorlarning (`and`, `or`, `not`) ko'rinishidir. Elementning to'plamga tegishli ekani ikki qiymatli (`True` yoki `False`) savol: `x in A`. To'plam amallari shu ikki savolni birlashtiradi:
 
@@ -2367,7 +2367,7 @@ Natija:
 
 Bu kesishma yoki birlashma emas. To'plamlar uchun `&` va `|` ishlatiladi.
 
-## 7.4. Qism to'plam
+### 7.4. Qism to'plam
 
 Ish e'lonida nomzoddan kerakli ko'nikmalar talab qilinadi. Nomzodda **barcha** talab qilingan ko'nikmalar bormi? Bu "talab qilinganlar to'plami nomzod to'plamining **qismi**mi?" degan savol. Buning uchun `issubset()` metodi yoki `<=` operatori ishlatiladi:
 
@@ -2417,7 +2417,7 @@ True
 True
 ```
 
-## 7.5. To'plam amallarining tezligi
+### 7.5. To'plam amallarining tezligi
 
 6.2-bo'limdan bilamizki, to'plamda element borligini tekshirish `hash()` bilan to'g'ridan-to'g'ri katakka murojaat qilishdir. Kesishmani hisoblashda Python odatda **kichikroq** to'plam elementlari bo'ylab yuradi va har birini kattaroq to'plamda shu tez tekshiruv bilan izlaydi. Ro'yxatlarda esa har bir `x in B` kataklarni birma-bir ko'radi.
 
@@ -2426,7 +2426,7 @@ True
 | 1 000     | 1 000   | Eng yomon holatda 1 000 000 solishtirish  | Taxminan 1 000 ta tez tekshiruv |
 | 1 000 000 | 10      | Eng yomon holatda 10 000 000 solishtirish | Taxminan 10 ta tez tekshiruv    |
 
-### Amallar yangi to'plam yaratadi
+#### Amallar yangi to'plam yaratadi
 
 `|`, `&`, `-`, `^` amallari asl to'plamlarni o'zgartirmaydi, **yangi to'plam** qaytaradi (list/tuple qo'llanmasining 4.8-bo'limidagi "yangi ob'ekt qaytaruvchi amal"). Asl to'plamni o'zgartirish kerak bo'lsa, `|=`, `&=`, `-=`, `^=` operatorlari yoki `update()` kabi metodlar ishlatiladi:
 
@@ -2448,7 +2448,7 @@ Natija:
 {1, 2, 3}
 ```
 
-## 7.6. Tipik xatolar
+### 7.6. Tipik xatolar
 
 | Xato                                                              | Sababi                                               | To'g'ri yo'li                                |
 | ----------------------------------------------------------------- | ---------------------------------------------------- | -------------------------------------------- |
@@ -2485,13 +2485,13 @@ TypeError: unhashable type: 'set'
 
 Bu xato 2.6-bo'limdagi qoidadan kelib chiqadi: `in` to'plam ichida element qidiradi, elementni qidirish uchun esa `hash()` hisoblanadi, to'plamning o'zi esa xeshlanmaydi.
 
-## Bob bo'yicha xulosa
+### Bob bo'yicha xulosa
 
 Ikki to'plam ustida to'rtta asosiy amal bor: birlashma `|`, kesishma `&`, ayirma `-` va simmetrik ayirma `^`. Ulardan faqat ayirma tartibga bog'liq. Bu amallar mantiqiy `or`, `and`, `and not` va "faqat bittasida" shartlariga mos keladi, lekin to'plamlar uchun `and` va `or` emas, aynan `&` va `|` ishlatiladi. Qism to'plam `<=` bilan, tenglik `==` bilan, umumiy element yo'qligi `isdisjoint()` bilan tekshiriladi.
 
 Operatorlar ikkala tomonda to'plam talab qiladi, metodlar (`union`, `intersection`, `difference`) esa istalgan ketma-ketlikni qabul qiladi. Amallar yangi to'plam qaytaradi, asl to'plamni o'zgartirish uchun `|=`, `&=`, `-=`, `^=` ishlatiladi. To'plam amallari hash jadvaliga tayanadi, shuning uchun ro'yxatlardagi ichma-ich sikllarga qaraganda tezroq ishlaydi.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. Birlashma, kesishma, ayirma va simmetrik ayirmaning ma'nosini tushuntiring. Qaysi amal tartibga bog'liq?
 2. Har bir to'plam amalining mantiqiy ifodasini (`and`, `or`, `not`) yozing.
@@ -2500,7 +2500,7 @@ Operatorlar ikkala tomonda to'plam talab qiladi, metodlar (`union`, `intersectio
 5. `<=`, `<` va `isdisjoint()` nimani tekshiradi?
 6. Nima uchun to'plam amallari ro'yxatlar ustidagi ichma-ich sikllardan tezroq ishlaydi?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** Ikki do'stlar to'plamini o'zingiz tuzing (har birida kamida 4 ta ism). Umumiy do'stlarni, ikkalasining barcha do'stlarini va har birining faqat o'ziga tegishli do'stlarini toping.
 
@@ -2525,13 +2525,13 @@ print(sorted(A ^ B))
 print(A <= B)
 ```
 
-# 8-bob. Lug'at va to'plam generatorlari
+## 8-bob. Lug'at va to'plam generatorlari
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda lug'at va to'plam generatorlari, kalit–qiymat juftligini almashtirish kabi tipik qoliplar hamda generator bilan oddiy siklni tanlash mezonlari o'rganiladi. Bob yakunida talaba sikl bilan lug'at yig'ish kodini lug'at generatoriga aylantira olishi, to'plam generatorini yoza olishi va qaysi holatda oddiy sikl ma'qulroq ekanini asoslay olishi kerak.
 
-## 8.1. Lug'atni yig'ishning qisqa yozuvi
+### 8.1. Lug'atni yig'ishning qisqa yozuvi
 
 O'yin inventarida buyumlar va ularning narxi bor. Bozorda narxlar ikki baravar oshdi, **yangi** narxlar lug'atini yaratish kerak. Sikl bilan:
 
@@ -2585,7 +2585,7 @@ Umumiy ko'rinishi:
 
 **Xotira nuqtai nazaridan.** Generator ham yangi hash jadvalini yaratib, uni juftlik-juftlik to'ldirib boradi. Asl lug'at o'zgarmaydi. Bir xil kalit qayta uchrasa, 4.1-bo'limdagi qoida ishlaydi: yangi qiymat eskisini **almashtiradi**.
 
-## 8.2. Shartli generatorlar va tipik qoliplar
+### 8.2. Shartli generatorlar va tipik qoliplar
 
 **Tanlash (filtr).** `if` oxirida yoziladi va faqat shartni qanoatlantirgan juftliklar natijaga kiradi:
 
@@ -2664,7 +2664,7 @@ qalqon
 
 Bunda ikki shart bajarilishi kerak: qiymatlar **noyob** bo'lishi (aks holda ba'zi juftliklar yo'qoladi) va **xeshlanadigan** bo'lishi (chunki endi ular kalit bo'ladi, 2.6-bo'lim).
 
-## 8.3. To'plam generatori
+### 8.3. To'plam generatori
 
 To'plam generatori ham figurali qavsda yoziladi, lekin ichida **bitta ifoda** turadi, `kalit: qiymat` juftligi emas:
 
@@ -2734,7 +2734,7 @@ Natija:
 
 Ro'yxatda takrorlar saqlanadi, lug'atda har bir so'z o'z uzunligi bilan juftlik bo'ladi, to'plamda esa faqat noyob uzunliklar qoladi.
 
-## 8.4. Qachon generator, qachon oddiy sikl?
+### 8.4. Qachon generator, qachon oddiy sikl?
 
 List/tuple qo'llanmasidagi qoida lug'at va to'plam uchun ham amal qiladi: generator **bir qatorga sig'sa va bir qarashda tushunarli bo'lsa**, ishlating.
 
@@ -2747,7 +2747,7 @@ List/tuple qo'llanmasidagi qoida lug'at va to'plam uchun ham amal qiladi: genera
 
 Masalan, 5.2-bo'limdagi guruhlash masalasida har bir kalit ostida **ro'yxat yig'ilib boradi**. Buni bitta lug'at generatori bilan qulay yozib bo'lmaydi, oddiy sikl ancha tushunarli.
 
-## 8.5. Tipik xatolar
+### 8.5. Tipik xatolar
 
 | Xato                                                                     | Sababi                                                                  | To'g'ri yo'li                                                                         |
 | ------------------------------------------------------------------------ | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
@@ -2788,13 +2788,13 @@ Natija:
 TypeError: unhashable type: 'list'
 ```
 
-## Bob bo'yicha xulosa
+### Bob bo'yicha xulosa
 
 Lug'at generatori `{kalit: qiymat for element in ketma-ketlik if shart}` ko'rinishida yoziladi va yangi lug'at yaratadi. To'plam generatori `{ifoda for element in ketma-ketlik if shart}` ko'rinishida yoziladi va takrorlarni o'z-o'zidan yo'qotadi. `if` tanlash uchun oxirida, `if-else` esa ikki xil qiymat tanlash uchun qiymat ifodasi ichida yoziladi.
 
 Teskari lug'at (`{v: k for k, v in d.items()}`) uchun qiymatlar noyob va xeshlanadigan bo'lishi kerak. Generator manbani o'zgartirmaydi, takroriy kalit qayta uchrasa, oxirgi qiymat qoladi. Qiymat murakkab hisob talab qilsa (masalan, guruhlash uchun ro'yxat yig'ish), oddiy sikl tushunarliroq bo'ladi.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. Sikl bilan lug'at yig'ish kodining qismlari lug'at generatorida qayerga ko'chadi?
 2. Lug'at generatori va to'plam generatori yozilishi bo'yicha qanday ajratiladi?
@@ -2802,7 +2802,7 @@ Teskari lug'at (`{v: k for k, v in d.items()}`) uchun qiymatlar noyob va xeshlan
 4. Teskari lug'at (`{v: k for k, v in d.items()}`) qachon ma'lumotni yo'qotadi yoki xato beradi?
 5. Qanday holatda generator o'rniga oddiy sikl yozish ma'qul?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** 1 dan 5 gacha sonlar va ularning kvadratlari lug'atini generator bilan yarating. Natija `{1: 1, 2: 4, 3: 9, 4: 16, 5: 25}` bo'lishi kerak.
 
@@ -2825,13 +2825,13 @@ print({v: k for k, v in d.items()})
 print({k: v * 2 for k, v in d.items() if v == 1})
 ```
 
-# 9-bob. To'rt tuzilmani taqqoslash: list, tuple, dict, set
+## 9-bob. To'rt tuzilmani taqqoslash: list, tuple, dict, set
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda ro'yxat, kortej, lug'at va to'plamning xotirada tuzilishi, ularning asosiy farqlari, aniq vaziyatda tuzilmani tanlash qoidasi hamda tuzilmalarni bir-biriga o'tkazish va birga ishlatish usullari o'rganiladi. Bob yakunida talaba to'rt tuzilmani taqqoslay olishi, berilgan masala uchun mos tuzilmani asoslab tanlay olishi va tuzilmalarni bir-biriga o'tkazishda nima yo'qolishini tushuntira olishi kerak.
 
-## 9.1. Ma'lumot uchun tuzilma tanlash savollari
+### 9.1. Ma'lumot uchun tuzilma tanlash savollari
 
 Endi bizda to'rtta tuzilma bor. Yangi ma'lumot kelganda uni qaysi biriga joylash kerak? Tanlashdan oldin to'rtta savolga javob izlaymiz:
 
@@ -2874,7 +2874,7 @@ TypeError: 'set' object is not subscriptable
 
 Bu farqlar tasodifiy emas: ular tuzilmalarning xotirada qanday joylashganidan kelib chiqadi.
 
-## 9.2. Ikki xotira oilasi
+### 9.2. Ikki xotira oilasi
 
 To'rt tuzilma xotirada ikki xil usulda tuzilgan:
 
@@ -2898,7 +2898,7 @@ Shu ikki oiladan to'rtta tuzilmaning xususiyatlari kelib chiqadi:
 | Ketma-ket kataklar | Indeks, tartib, takrorlanuvchi elementlar, kesim              | Tez qidirish (qiymat bo'yicha kataklar birma-bir ko'riladi)           |
 | Hash jadvali       | Qidirish va `in` tekshiruvi `hash()` bilan to'g'ridan-to'g'ri | Indeks, kesim, tartib raqami; elementlar xeshlanadigan bo'lishi shart |
 
-## 9.3. Katta taqqoslash jadvali
+### 9.3. Katta taqqoslash jadvali
 
 | Mezon                                                    | Ro'yxat (`list`)             | Kortej (`tuple`)                | Lug'at (`dict`)                           | To'plam (`set`)                      |
 | -------------------------------------------------------- | ---------------------------- | ------------------------------- | ----------------------------------------- | ------------------------------------ |
@@ -2933,7 +2933,7 @@ print({{1, 2}})
 TypeError: unhashable type: 'set'
 ```
 
-## 9.4. Aniq vaziyatda tuzilmani tanlash
+### 9.4. Aniq vaziyatda tuzilmani tanlash
 
 Tanlash uchun quyidagi tartibda savollar beriladi:
 
@@ -2958,7 +2958,7 @@ Aniq vaziyatlar:
 | Manzillar yo'nalishi (tartib bilan)                          | Ro'yxat                 | Tartib muhim, takrorlanishi mumkin                                 |
 | Birinchi uchragan tartibni saqlab, takrorlarni olib tashlash | Ro'yxat + to'plam       | Natija ro'yxatda, ko'rilganlar to'plamda (6-bobning 4-topshirig'i) |
 
-## 9.5. Tuzilmalarni bir-biriga o'tkazish
+### 9.5. Tuzilmalarni bir-biriga o'tkazish
 
 Bir tuzilmadan ikkinchisiga o'tish uchun tuzilma nomi funksiya sifatida chaqiriladi: `list(...)`, `tuple(...)`, `set(...)`, `dict(...)`. O'tish **yangi ob'ekt** yaratadi va ba'zan ma'lumotning bir qismini yo'qotadi.
 
@@ -3010,7 +3010,7 @@ Natija:
 | Lug'at → `list(d.items())`    | Hech narsa                                             |
 | Juftliklar ro'yxati → lug'at  | Takroriy kalitlar: oxirgi qiymat qoladi                |
 
-## 9.6. Tuzilmalarni birga ishlatish
+### 9.6. Tuzilmalarni birga ishlatish
 
 Haqiqiy masalalarda tuzilmalar ko'pincha bir-birining ichiga joylanadi. Eng ko'p uchraydigan qoliplar:
 
@@ -3043,7 +3043,7 @@ Natija:
 
 Bu yerda uchta tuzilma birga ishladi: lug'at (yozuv nomi → teglar), to'plam (teglar to'plami) va ro'yxat generatori (natijalarni yig'ish). Har bir tuzilma o'z vazifasini bajaryapti: kalit bo'yicha topish, noyoblik va to'plam amallari, tartibli natija.
 
-## 9.7. Tipik xatolar
+### 9.7. Tipik xatolar
 
 | Xato                                                                | Sababi                                                                        | To'g'ri yo'li                                                   |
 | ------------------------------------------------------------------- | ----------------------------------------------------------------------------- | --------------------------------------------------------------- |
@@ -3069,13 +3069,13 @@ Natija:
 <class 'dict'>
 ```
 
-## Bob bo'yicha xulosa
+### Bob bo'yicha xulosa
 
 Ro'yxat va kortej xotirada ketma-ket kataklar sifatida saqlanadi: ular indeks, tartib va takrorlanuvchi elementlar beradi, lekin qiymat bo'yicha qidirish sekin. Lug'at va to'plam hash jadvali: ular tez qidirishni beradi, lekin indeks va tartib raqami yo'q, kalit (element) esa xeshlanadigan bo'lishi kerak. Lug'at va to'plam xotirani tezlikka almashtiradi, shuning uchun ko'proq xotira egallaydi.
 
 Tanlash tartibi quyidagicha: nomi bo'yicha topish kerak bo'lsa, lug'at; "bormi yo'qmi", takrorsizlik yoki to'plam amallari kerak bo'lsa, to'plam; aks holda o'zgaradigan ma'lumot uchun ro'yxat, o'zgarmaydigan uchun kortej. Tuzilmalar `list()`, `tuple()`, `set()` va `dict()` bilan bir-biriga o'tkaziladi: bunda yangi ob'ekt yaratiladi, ba'zan esa ma'lumot (takrorlar, tartib, qiymatlar) yo'qoladi. Tuzilmalar bir-birining ichida ham ishlatiladi: lug'atlar ro'yxati, kalit — ro'yxat, kalit — to'plam, kalit — kortej.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. Ro'yxat, kortej, lug'at va to'plam xotirada qanday ikki oilaga bo'linadi? Bundan qanday xususiyatlar kelib chiqadi?
 2. Ma'lumot uchun tuzilma tanlash tartibini (savollar ketma-ketligini) tushuntiring.
@@ -3084,7 +3084,7 @@ Tanlash tartibi quyidagicha: nomi bo'yicha topish kerak bo'lsa, lug'at; "bormi y
 5. Quyidagi vaziyatlar uchun tuzilmani tanlang va sababini yozing: sana, telefon kitobi, noyob elektron pochtalar, yo'l bo'yidagi shaharlar tartib bilan, o'yin xaritasi.
 6. Lug'at ichida to'plam qachon qulay? Misol keltiring.
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** Quyidagi vaziyatlar uchun tuzilmani tanlang va sababini yozing: (a) xarid savati (tovar va soni); (b) oylarning nomlari; (c) mehmonxona mehmonlari ro'yxatiga yozilgan noyob telefon raqamlari; (d) yo'l bo'yidagi shaharlar tartib bilan; (e) valyuta nomi → kurs; (f) chek qatorlari (tovar, narx, soni).
 
@@ -3098,13 +3098,13 @@ Tanlash tartibi quyidagicha: nomi bo'yicha topish kerak bo'lsa, lug'at; "bormi y
 
 **6-topshiriq.** Kichik kutubxona dasturi uchun ma'lumotlarni loyihalang: kitoblar (nomi, muallifi, yili), a'zolar (ismi, olgan kitoblari), mavjud kitoblar nomlari to'plami. Har bir qism uchun tuzilmani tanlab, sababini asoslang va ma'lumotning namunaviy ko'rinishini yozing.
 
-# 10-bob. Amaliy masalalar yechimi
+## 10-bob. Amaliy masalalar yechimi
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda oldingi boblarda o'rganilgan lug'at va to'plam vositalari ro'yxat, kortej, sikllar va shartli operatorlar bilan birga qo'llanilgan oltita to'liq yechilgan masala ko'rib chiqiladi. Bob yakunida talaba masala shartiga qarab ma'lumotni mos tuzilmada ifodalay olishi, bir dasturda turli tuzilmalarni birlashtira olishi va dastur natijasini oldindan qo'lda hisoblab, so'ng tekshira olishi kerak.
 
-## 10.1. Masalani yechish tartibi
+### 10.1. Masalani yechish tartibi
 
 Har bir masalani quyidagi to'rt qadamda yechamiz:
 
@@ -3113,7 +3113,7 @@ Har bir masalani quyidagi to'rt qadamda yechamiz:
 3. **Kodni yozish.** Avval oddiy sikl bilan, keyin kerak bo'lsa generatorga o'tkazish.
 4. **Tekshirish.** Natijani qo'lda hisoblab, dastur chiqargan natija bilan solishtirish.
 
-## 10.2. 1-masala: restoran buyurtmasi
+### 10.2. 1-masala: restoran buyurtmasi
 
 **Shart.** Restoran menyusi: `osh` — 35000, `lag'mon` — 28000, `choy` — 5000, `somsa` — 9000 so'm. Mijoz quyidagi taomlarni buyurtma qildi: `["osh", "choy", "osh", "pitsa", "somsa", "choy"]`. Toping: har bir taomdan nechta buyurtma qilinganini, umumiy summani va menyuda yo'q taomlarni.
 
@@ -3153,7 +3153,7 @@ print(yoq)
 
 **Izoh.** `menyu[taom]` xato bermaydi, chunki undan oldin `taom in menyu` tekshirildi. Tekshiruvsiz `"pitsa"` `KeyError` bergan bo'lardi (3.3-bo'lim). Agar menyu kortejlar ro'yxatida saqlansa edi, har bir buyurtma uchun narxni topishda ro'yxatni boshidan ko'rib chiqishga to'g'ri kelardi (1-bob).
 
-## 10.3. 2-masala: ovoz berish
+### 10.3. 2-masala: ovoz berish
 
 **Shart.** 8 nafar ro'yxatga olingan saylovchi (`v1`–`v8`) bor. Ovoz berganlar: `v1 → Ali`, `v2 → Vali`, `v3 → Ali`, `v4 → Zara`, `v5 → Ali`, `v7 → Vali`. Toping: har bir nomzodning ovozlari sonini, g'olibni, ovoz bermaganlarni va ishtirok foizini. Shuningdek, bitta saylovchi ikkinchi marta ovoz berishga urinsa, buni aniqlang.
 
@@ -3215,7 +3215,7 @@ v3 allaqachon ovoz bergan
 
 **Izoh.** `ovozlar["v3"] = "Zara"` deb tekshiruvsiz yozilsa, ikkinchi ovoz birinchisini **jimgina almashtirardi** (4.1-bo'lim), chunki lug'at takroriy kalitga xato bermaydi. Shuning uchun yozishdan oldin `in` bilan tekshirish kerak. Bu yerda uch tuzilma birga ishladi: to'plam (kim ro'yxatda), lug'at (kim kimga ovoz bergan) va kortej (yangi ovoz juftligi).
 
-## 10.4. 3-masala: parolni tekshirish
+### 10.4. 3-masala: parolni tekshirish
 
 **Shart.** Parol quyidagi talablarga javob berishi kerak: kamida 8 belgi, mashhur parollar ro'yxatida bo'lmasligi, kamida bitta kichik harf, bitta katta harf va bitta raqam bo'lishi. `"Python2026"`, `"python"` va `"qwerty123"` parollarini tekshiring va nima yetishmasligini chiqaring. Mashhur parollar: `"12345678"`, `"password"`, `"qwerty123"`.
 
@@ -3262,7 +3262,7 @@ qwerty123 -> ['mashhur parol', 'katta harf kerak']
 
 **Izoh.** `belgilar & kichik` natijasi to'plam. **Bo'sh to'plam mantiqiy** **`False`**, bo'sh bo'lmagan to'plam esa `True` deb qaraladi, shuning uchun `not (belgilar & kichik)` "kichik harf yo'q" degani. Bu yerda to'plam amallari (`&`) mantiqiy operator (`not`) va shartli operatorlar bilan birga ishladi (7.3-bo'lim). `parol in taqiqlangan` tekshiruvi mashhur parollar millionta bo'lganda ham tez ishlaydi (6.2-bo'lim).
 
-## 10.5. 4-masala: kutubxona
+### 10.5. 4-masala: kutubxona
 
 **Shart.** Kutubxonada 4 ta kitob bor: `k1 — Python`, `k2 — Algoritmlar`, `k3 — Bazalar`, `k4 — Tarmoqlar`. Qarzga berilgan kitoblar: `k2 → Ali`, `k4 → Vali`, `k1 → Ali`. Toping: hozir javonda turgan kitoblarni, har bir a'zoda qanday kitoblar borligini va `k2` qaytarilgandan keyin qarzdagi kitoblar soni hamda javondagi kitoblar kodlarini.
 
@@ -3300,7 +3300,7 @@ Mavjud: ['Bazalar']
 
 **Izoh.** `set(kitoblar)` lug'atning **kalitlari** to'plamini beradi (9.5-bo'lim). `setdefault(azo, [])` har bir a'zo uchun bo'sh ro'yxatni faqat birinchi marta yaratadi. `del qarzda["k2"]` kalit mavjudligiga ishonch bor holatdagina xavfsiz. Aks holda `pop("k2", None)` ishlatiladi.
 
-## 10.6. 5-masala: matn tahlili
+### 10.6. 5-masala: matn tahlili
 
 **Shart.** Matn: `"bir kod bir qator kod ikki qator bir kod"`. Toping: har bir so'zning chastotasini, eng ko'p uchragan so'z(lar)ni, faqat bir marta uchragan so'zlarni, noyob so'zlar sonini va noyob so'zlarni uzunligi bo'yicha guruhlang.
 
@@ -3344,7 +3344,7 @@ print(uzunlik)
 
 **Izoh.** 5.1-bo'limdagi `if-else` bilan yozilgan usul o'rniga bu yerda qisqaroq `get()` qolipi ishlatildi. Ikkita so'z (`bir` va `kod`) teng eng ko'p uchraganini ro'yxat generatori ko'rsatdi: oddiy `if n > eng_soni` sikli faqat birinchisini topgan bo'lardi. Guruhlash lug'at generatori bilan emas, siklda yozildi, chunki qiymat ro'yxat bo'lib to'planib boradi (8.4-bo'lim).
 
-## 10.7. 6-masala: telefon kitobi dasturi
+### 10.7. 6-masala: telefon kitobi dasturi
 
 **Shart.** 1-bobda boshlagan telefon kitobiga qaytamiz. Foydalanuvchi menyu orqali kontakt qo'shadi, raqamni qidiradi, kontaktni o'chiradi yoki dasturdan chiqadi. Yo'q kontakt so'ralsa, dastur xato bermasdan xabar chiqarsin.
 
@@ -3403,7 +3403,7 @@ Amal: 0
 
 **Izoh.** `kontaktlar[ism] = ...` bir xil ismni kiritsa, raqamni **yangilaydi** (4.1-bo'lim). Bu qulay, lekin tasodifan ustidan yozish ehtimoli ham bor. Qo'shishdan oldin `if ism in kontaktlar` bilan tekshirish va foydalanuvchidan tasdiq so'rash mumkin. `pop(ism, None) is None` tekshiruvi qiymat o'chirilgan bo'lsa, uni qaytaradi (`None` emas), shuning uchun mavjud bo'lmagan kontakt aniq ajratiladi.
 
-## 10.8. Tipik xatolar
+### 10.8. Tipik xatolar
 
 | Xato                                                                  | Sababi                                                    | To'g'ri yo'li                                                |
 | --------------------------------------------------------------------- | --------------------------------------------------------- | ------------------------------------------------------------ |
@@ -3415,7 +3415,7 @@ Amal: 0
 | Lug'at bo'ylab `for k, v in d:`                                       | `items()` unutilgan                                       | `for k, v in d.items()`                                      |
 | Aylanish paytida lug'atdan o'chirish                                  | `RuntimeError` chiqadi                                    | `for k in list(d):`                                          |
 
-## Bob bo'yicha xulosa
+### Bob bo'yicha xulosa
 
 Ushbu bobda lug'at va to'plam oldingi boblarda o'rganilgan sikllar va shartlar bilan birga oltita amaliy masalada qo'llandi: restoran buyurtmasi, ovoz berish, parolni tekshirish, kutubxona, matn tahlili va telefon kitobi dasturi. Har bir masalada avval ma'lumotlar uchun mos tuzilma tanlandi: nomi bo'yicha topish kerak bo'lgan joyda lug'at, noyoblik va to'plam amallari kerak bo'lgan joyda to'plam, tartib va takrorlanish kerak bo'lgan joyda ro'yxat ishlatildi.
 
@@ -3423,7 +3423,7 @@ Qo'llanma bo'ylab uchta g'oya qayta-qayta uchradi. Birinchisi, hash jadvali: lug
 
 Qo'llanma yakunida talaba lug'at va to'plamni yaratish, o'zgartirish va aylanib chiqish, ularning amallari va generatorlarini qo'llash hamda ma'lumot uchun mos tuzilmani asoslab tanlash bo'yicha asosiy amaliy ko'nikmalarga ega bo'lishi kerak.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. Matn tahlili masalasida qaysi tuzilma qaysi vazifani bajardi (lug'at, ro'yxat, to'plam)?
 2. Ovoz berish masalasida lug'at nima uchun takroriy ovozning oldini oladi? Tekshiruv bo'lmasa nima bo'ladi?
@@ -3431,7 +3431,7 @@ Qo'llanma yakunida talaba lug'at va to'plamni yaratish, o'zgartirish va aylanib 
 4. Kutubxona masalasida to'plam ayirmasi va guruhlash qanday qo'llandi?
 5. Ikki tuzilmani birga ishlatgan o'zingizning misolingizni o'ylab toping va tuzilmalar tanlovini asoslang.
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** Mehmonxonada xonalar `{101, 102, 103, 104}` to'plami, band xonalar esa `{101: "Ali", 103: "Vali"}` lug'ati. Bo'sh xonalarni to'plam ayirmasi bilan toping (natija `[102, 104]`). So'ng mehmon nomi bo'yicha xonani topish uchun teskari lug'at yarating (natija `{'Ali': 101, 'Vali': 103}`).
 

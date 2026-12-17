@@ -13,9 +13,9 @@ C++ dasturlash tilida loyiha kattalashgan sayin, barcha kodni bitta faylga yozis
 
 ---
 
-# 1-bob. Nima uchun kodni bo'lish kerak?
+## 1-bob. Nima uchun kodni bo'lish kerak?
 
-## 1.1. Muammo: hamma narsa bitta faylda
+### 1.1. Muammo: hamma narsa bitta faylda
 
 Tasavvur qiling, sizda katta bir kutubxona bor. Agar hamma kitoblar bitta katta zalda aralash yotgan bo'lsa, kerakli kitobni topish azobga aylanadi. Dasturlashda ham xuddi shunday: agar barcha kodlarni — funksiyalar, o'zgaruvchilar, sinflar — faqat bitta `main.cpp` faylga yozsak, loyiha kattalashgan sayin uni boshqarish, xatosini topish va yangilash deyarli imkonsiz bo'lib qoladi.
 
@@ -26,7 +26,7 @@ Bitta faylda barcha kodni saqlashning kamchiliklari:
 - **Qayta foydalanish imkonsizligi:** Bir loyiha uchun yozilgan foydali funksiyalarni boshqa loyihada ishlatish qiyinlashadi.
 - **Kompilyatsiya sekinligi:** Bitta belgini o'zgartirsangiz ham, butun fayl qaytadan kompilyatsiya qilinadi.
 
-## 1.2. Modullarga ajratish nima?
+### 1.2. Modullarga ajratish nima?
 
 **Modullarga ajratish (Modularization)** — bu dasturni mantiqiy bo'laklarga (fayllarga) bo'lib chiqishdir. Har bir modul o'ziga tegishli vazifani bajaradi va boshqa modullar bilan aniq belgilangan interfeys orqali aloqa qiladi.
 
@@ -38,7 +38,7 @@ Bu yondashuvning afzalliklari:
 - **Qayta foydalanish:** Yozilgan modulni boshqa loyihalarda to'g'ridan-to'g'ri ishlatish mumkin.
 - **Tez kompilyatsiya:** Faqat o'zgartirilgan fayl qayta kompilyatsiya qilinadi.
 
-## 1.3. C++ da modullashtirish tizimi
+### 1.3. C++ da modullashtirish tizimi
 
 C++ tilida modullashtirish asosan ikki turdagi fayllar orqali amalga oshiriladi:
 
@@ -53,9 +53,9 @@ C++ tilida modullashtirish asosan ikki turdagi fayllar orqali amalga oshiriladi:
 
 ---
 
-# 2-bob. Sarlavha va manba fayllari
+## 2-bob. Sarlavha va manba fayllari
 
-## 2.1. Sarlavha fayli (.h) — “Nima bor?”
+### 2.1. Sarlavha fayli (.h) — “Nima bor?”
 
 Sarlavha fayli — bu modulning **tashqi ko'rinishi (interfeysi)** dir. U boshqa fayllarga “menda shunday funksiyalar va sinflar bor, ulardan foydalanishingiz mumkin” deb xabar beradi.
 
@@ -71,7 +71,7 @@ Sarlavha faylida **yozilmaydigan** narsalar:
 - Funksiya tanasi (realizatsiyasi).
 - O'zgaruvchi yaratish (`int x = 5;` kabi).
 
-## 2.2. Manba fayli (.cpp) — “Qanday ishlaydi?”
+### 2.2. Manba fayli (.cpp) — “Qanday ishlaydi?”
 
 Manba fayli — bu sarlavha faylida va'da berilgan funksiya va metodlarning **ichki mantiqini** o'z ichiga oladi. Bu faylda deklaratsiya qilingan narsalarning amalda qanday ishlashi yoziladi.
 
@@ -81,7 +81,7 @@ Manba faylida quyidagilar yoziladi:
 - Kerakli standart kutubxonalarni ulash.
 - Funksiya va metod tanalarini (realizatsiyasini) yozish.
 
-## 2.3. Birinchi amaliy misol: Matematik amallar moduli
+### 2.3. Birinchi amaliy misol: Matematik amallar moduli
 
 Keling, oddiy kalkulyator funksiyalarini alohida modullarga ajratamiz. Loyihamiz 3 ta fayldan iborat bo'ladi.
 
@@ -142,7 +142,7 @@ int main() {
 }
 ```
 
-## 2.4. `#include` direktivi — `< >` va `" "` farqi
+### 2.4. `#include` direktivi — `< >` va `" "` farqi
 
 C++ da ikki xil `#include` sintaksisi bor va ular o'rtasida muhim farq mavjud:
 
@@ -154,7 +154,7 @@ C++ da ikki xil `#include` sintaksisi bor va ular o'rtasida muhim farq mavjud:
 - **Burchakli qavslar** **`< >`** — kompilyatorning standart kutubxona papkalaridan qidiradi. Standart va uchinchi tomon kutubxonalari uchun ishlatiladi.
 - **Qo'shtirnoqlar** **`" "`** — avval joriy papkadan, keyin standart papkalardan qidiradi. O'zimiz yaratgan fayllar uchun ishlatiladi.
 
-## 2.5. Kompilyatsiya jarayoni: `.h` va `.cpp` qanday bog'lanadi?
+### 2.5. Kompilyatsiya jarayoni: `.h` va `.cpp` qanday bog'lanadi?
 
 C++ dasturi kompilyatsiya qilinayotganda quyidagi bosqichlar bajariladi:
 
@@ -164,9 +164,9 @@ C++ dasturi kompilyatsiya qilinayotganda quyidagi bosqichlar bajariladi:
 
 ---
 
-# 3-bob. Header Guard — sarlavha himoyasi
+## 3-bob. Header Guard — sarlavha himoyasi
 
-## 3.1. Muammo: takroriy ulash
+### 3.1. Muammo: takroriy ulash
 
 Dasturlashda bitta sarlavha fayli boshqa bir necha fayllar ichida chaqirilishi mumkin. Agar biz hech qanday himoya ishlatmasak, kompilyator bir xil kodni qayta-qayta o'qiydi va “bu funksiya/sinf allaqachon aniqlangan” deb xato beradi.
 
@@ -178,7 +178,7 @@ Masalan, agar `A.h` fayli `B.h` ni ulasa, `main.cpp` esa ikkisini ham ulasa, `B.
 #include "B.h"   // B.h yana bir marta kiritildi — XATO!
 ```
 
-## 3.2. Klassik usul: `#ifndef`, `#define`, `#endif`
+### 3.2. Klassik usul: `#ifndef`, `#define`, `#endif`
 
 Bu usul **Header Guard** deb ataladi va uzoq yillar davomida standart himoya usuli bo'lib kelgan:
 
@@ -195,7 +195,7 @@ int ayirish(int a, int b);
 
 Bu mexanizm quyidagicha ishlaydi: fayl birinchi marta ulanganda `MATH_UTILS_H` nomi aniqlanmagan bo'ladi, shuning uchun `#ifndef` sharti bajariladi va kod o'qiladi. Ikkinchi marta ulanganda `MATH_UTILS_H` allaqachon aniqlangan, shuning uchun `#ifndef` sharti bajarilmaydi va kod o'tkazib yuboriladi.
 
-## 3.3. Zamonaviy usul: `#pragma once`
+### 3.3. Zamonaviy usul: `#pragma once`
 
 `#pragma once` — bu Header Guard ning zamonaviy, sodda va eng ko'p qo'llaniladigan ko'rinishidir. U kompilyatorga “ushbu faylni butun loyiha davomida faqat bir marta o'qi” deb buyruq beradi:
 
@@ -215,7 +215,7 @@ int ayirish(int a, int b);
 
 > 💡 Tavsiya: Bugungi kunda `#pragma once` standart amaliyotga aylangan. Barcha yangi loyihalarda uni ishlatish tavsiya etiladi.
 
-## 3.4. Ikki usulni taqqoslash
+### 3.4. Ikki usulni taqqoslash
 
 | **Xususiyat**      | **`#ifndef / #define / #endif`** | **`#pragma once`**                                             |
 | ------------------ | -------------------------------- | -------------------------------------------------------------- |
@@ -226,9 +226,9 @@ int ayirish(int a, int b);
 
 ---
 
-# 4-bob. Sinflarni modullarga ajratish
+## 4-bob. Sinflarni modullarga ajratish
 
-## 4.1. Sinf deklaratsiyasi — sarlavha faylida (.h)
+### 4.1. Sinf deklaratsiyasi — sarlavha faylida (.h)
 
 Sarlavha fayli sinfning **tashqi ko'rinishi (interfeysi)** hisoblanadi. Unda sinfning qanday ma'lumotlari (maydonlari) va qanday qobiliyatlari (metodlari) borligi ko'rsatiladi, lekin metodlar qanday ishlashi yozilmaydi.
 
@@ -264,7 +264,7 @@ public:
 };
 ```
 
-## 4.2. Sinf realizatsiyasi — manba faylida (.cpp)
+### 4.2. Sinf realizatsiyasi — manba faylida (.cpp)
 
 Bu yerda `.h` faylida deklaratsiya qilingan metodlarning ichki mantiqi yoziladi. Har bir metod oldidan `SinfNomi::` operatorini qo'shish shart — bu kompilyatorga “bu metod aynan shu sinfga tegishli” deb aytish uchun kerak.
 
@@ -300,7 +300,7 @@ double Talaba::gpaniOl() const {
 
 **Nima uchun** **`SinfNomi::`** **kerak?** Chunki `.cpp` fayli ichida bir nechta sinflarning metodlari bo'lishi mumkin. Agar `::` operatorisiz yozilsa, kompilyator buni oddiy funksiya deb tushunadi, sinf metodi deb emas.
 
-## 4.3. Sinfdan foydalanish — `main.cpp`
+### 4.3. Sinfdan foydalanish — `main.cpp`
 
 ```cpp
 #include <iostream>
@@ -321,7 +321,7 @@ int main() {
 }
 ```
 
-## 4.4. Loyiha fayllari tuzilishi
+### 4.4. Loyiha fayllari tuzilishi
 
 Yaxshi tashkil etilgan loyiha quyidagicha ko'rinishga ega bo'ladi:
 
@@ -343,15 +343,15 @@ Katta loyihalarda sarlavha fayllarini `include/` papkasiga, manba fayllarini `sr
 
 ---
 
-# 5-bob. Nomlar fazosi (Namespace)
+## 5-bob. Nomlar fazosi (Namespace)
 
-## 5.1. Muammo: nomlar to'qnashuvi
+### 5.1. Muammo: nomlar to'qnashuvi
 
 Tasavvur qiling, bitta guruhda ikkita “Ali” ismli talaba bor. Agar o'qituvchi “Ali, doskaga chiq!” desa, ikkalasi ham hayron bo'ladi. Ularni ajratish uchun familiyadan foydalaniladi: “Valiyev Ali” yoki “G'aniyev Ali”.
 
 Dasturlashda ham loyiha kattalashganda turli kutubxonalar va modullarda bir xil nomli funksiyalar yoki sinflar uchrab qolishi mumkin. Masalan, ikkita alohida modulda `hisoblash()` funksiyasi bo'lishi mumkin. **Namespace (Nomlar fazosi)** — bu funksiyalar, sinflar va o'zgaruvchilarni nomlangan guruhlar bo'yicha ajratish mexanizmidir.
 
-## 5.2. Namespace yaratish sintaksisi
+### 5.2. Namespace yaratish sintaksisi
 
 ```cpp
 namespace NomlarFazosi {
@@ -371,7 +371,7 @@ NomlarFazosi::ozgaruvchi;
 
 C++ da `std::cout` ni ishlatganimizda, aslida biz `std` (standard) nomlar fazosidagi `cout` ob'yektiga murojaat qilamiz.
 
-## 5.3. Amaliy misol: bir xil nomli funksiyalar
+### 5.3. Amaliy misol: bir xil nomli funksiyalar
 
 Ikkita modulimiz bo'ladi: biri kvadratning yuzini, ikkinchisi doiraning yuzini hisoblaydi. Ikkalasi ham `hisoblash()` deb nomlanadi.
 
@@ -435,7 +435,7 @@ Doira yuzi: 78.5398
 
 `Kvadrat::hisoblash` va `Doira::hisoblash` — nomlar bir xil, lekin ular butunlay boshqa funksiyalar. Namespace ularni bir-biridan aniq ajratib turadi.
 
-## 5.4. `using` direktivasi
+### 5.4. `using` direktivasi
 
 Har safar `std::cout`, `std::endl` deb yozish noqulay bo'lishi mumkin. `using` direktivasi yordamida namespace ni “ochish” mumkin:
 
@@ -455,7 +455,7 @@ std::cout << "Salom" << std::endl;
 
 > ⚠️ Muhim: `using namespace std;` ni sarlavha fayllarida (.h) ishlatish TAQIQLANADI! Chunki bu header ni ulagan barcha fayllarda nom to'qnashuvlarini keltirib chiqarishi mumkin. Sarlavha fayllarida har doim to'liq nom (`std::string`, `std::cout`) yozing. Manba fayllarida (.cpp) esa ehtiyotkorlik bilan ishlatish mumkin.
 
-## 5.5. Ichma-ich namespace lar
+### 5.5. Ichma-ich namespace lar
 
 Namespace lar bir-birining ichiga joylashtirilishi mumkin. Bu katta loyihalarda modullarni ierarxik tarzda tashkil qilishda foydali:
 
@@ -493,7 +493,7 @@ namespace Loyiha::Foydalanuvchi {
 
 Namespace — bu loyihani tartibga soluvchi “papka” tizimiga o'xshaydi. Fayl tizimida qanday qilib bir xil nomli rasmni turli papkalarda saqlash mumkin bo'lsa, kodda ham shunday.
 
-## 5.6. Nomsiz namespace — fayl darajasidagi izolyatsiya
+### 5.6. Nomsiz namespace — fayl darajasidagi izolyatsiya
 
 Agar namespace ga nom berilmasa, undagi elementlar faqat **shu fayl ichida** ko'rinadi. Bu C dagi `static` kalit so'zining zamonaviy alternatividir:
 
@@ -518,7 +518,7 @@ Bu usul loyiha ichidagi yordamchi funksiyalarni boshqa modullardan yashirish uch
 
 ---
 
-# 6-bob. Amaliy loyiha — talabalar boshqaruv tizimi
+## 6-bob. Amaliy loyiha — talabalar boshqaruv tizimi
 
 Keling, barcha o'rgangan bilimlarimizni bitta loyihada qo'llaymiz. Loyihamiz uchta moduldan iborat bo'ladi: `Talaba`, `Kurs` va asosiy dastur. Barcha sinflar `Universitet` namespace ichida joylashadi.
 
@@ -708,9 +708,9 @@ Vali Karimov ning yangi GPA si: 3.7
 
 ---
 
-# 7-bob. Xulosa va tavsiyalar
+## 7-bob. Xulosa va tavsiyalar
 
-## 7.1. Asosiy tushunchalar xulosa jadvali
+### 7.1. Asosiy tushunchalar xulosa jadvali
 
 | **Tushuncha**           | **Tavsifi**                                                             |
 | ----------------------- | ----------------------------------------------------------------------- |
@@ -725,7 +725,7 @@ Vali Karimov ning yangi GPA si: 3.7
 | **`using`**             | Namespace ni ochish / qisqartirish                                      |
 | **Linker**              | Obyekt fayllarni birlashtirish, deklaratsiya va realizatsiyani bog'lash |
 
-## 7.2. Eng ko'p yo'l qo'yiladigan xatolar
+### 7.2. Eng ko'p yo'l qo'yiladigan xatolar
 
 1. **Sinf deklaratsiyasidan keyin nuqtali vergulni unutish** — `.h` faylida `class Talaba { ... }` dan keyin `};` qo'yishni ko'pincha unutishadi. Bu tushunarsiz kompilyatsiya xatolariga olib keladi.
 2. **`::`** **operatorini tashlab ketish** — `.cpp` faylida `void malumotniChiqar()` deb yozsangiz, bu oddiy funksiya bo'lib qoladi, sinf metodi emas. To'g'risi: `void Talaba::malumotniChiqar()`.
@@ -734,7 +734,7 @@ Vali Karimov ning yangi GPA si: 3.7
 5. **`.h`** **faylda** **`using namespace std;`** **yozish** — bu header ni ulagan barcha fayllarda nom to'qnashuvlarini keltirib chiqaradi. Sarlavha fayllarida doim `std::string`, `std::cout` deb to'liq yozing.
 6. **O'zining header faylini** **`.cpp`** **da ulamaslik** — `Talaba.cpp` da `#include "Talaba.h"` yozmaslik xatolarga olib keladi.
 
-## 7.3. Mustaqil mashqlar
+### 7.3. Mustaqil mashqlar
 
 **1-mashq (oson):** `string_utils.h` va `string_utils.cpp` moduli yarating. Unda `kattaHarfga()`, `kichikHarfga()`, `teskariQilish()` funksiyalari bo'lsin. `main.cpp` dan ularni chaqirib sinab ko'ring.
 

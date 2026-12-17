@@ -9,7 +9,7 @@ notionId: "3d1bf1d8-d31f-80ab-a821-ecbd0765f6bd"
 updated: "2026-11-25T15:56:00.000Z"
 ---
 
-## Mundarija
+### Mundarija
 
 1. Massiv va ko‘rsatkich: xotiradagi bog‘liqlik — massivning xotirada uzluksiz joylashuvi, massiv nomining birinchi element manziliga aylanishi, `a[i]` va `*(a + i)` tengligi, manzilni hisoblash formulasi, massivni funksiyaga uzatish.
 2. Ko‘rsatkich arifmetikasi — `p + 1` qadami, `++` va `--`, ko‘rsatkichlar ayirmasi va `ptrdiff_t`, taqqoslash, `[begin, end)` oralig‘i, `const int*` bilan ko‘rib chiqish, chegaradan chiqish xavfi.
@@ -22,15 +22,15 @@ updated: "2026-11-25T15:56:00.000Z"
 
 ---
 
-# 1-bob. Massiv va ko‘rsatkich: xotiradagi bog‘liqlik
+## 1-bob. Massiv va ko‘rsatkich: xotiradagi bog‘liqlik
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda massivning xotirada qanday joylashishi, massiv nomi bilan ko‘rsatkich o‘rtasidagi bog‘liqlik hamda kompilyator `a[i]` yozuvini qanday tushunishi o‘rganiladi. 10-mavzuda biz ko‘rsatkichni bitta o‘zgaruvchining manzilini saqlovchi o‘zgaruvchi sifatida ko‘rdik. Endi bu bilimni massivlarga qo‘llaymiz.
 
 Bob yakunida talaba massiv elementlari xotirada ketma-ket joylashishini manzillar orqali ko‘rsata olishi, massiv nomi birinchi element manziliga aylanishini tushuntira olishi, `a[i]` va `*(a + i)` yozuvlarining bir xil ekanini isbotlay olishi hamda massivni funksiyaga uzatganda nima uzatilishini aniq bilishi kerak.
 
-## 1.1. Massiv xotirada qanday joylashadi?
+### 1.1. Massiv xotirada qanday joylashadi?
 
 10-mavzuda xotirani uzun ko‘cha deb tasavvur qilgan edik: har bir bayt — bitta uy, uning raqami — manzil. Oddiy `int` o‘zgaruvchi shu ko‘chadagi ketma-ket 4 ta uyni egallaydi.
 
@@ -88,7 +88,7 @@ Protsessor operativ xotiradan ma’lumotni bittalab bayt qilib emas, **64 baytli
 
 Siz `a[0]` ni o‘qiganingizda protsessor uning atrofidagi 64 baytni birdaniga keshga olib keladi. 64 baytga 16 ta `int` sig‘adi. Demak, keyingi 15 ta elementni o‘qish uchun kutubxonaga borish shart emas, ular allaqachon “stol ustida”. Massiv elementlarini ketma-ket ko‘rib chiqish shuning uchun juda tez ishlaydi. Bu fakt 7-bobda ikki o‘lchovli massivlarni taqqoslaganda yana kerak bo‘ladi.
 
-## 1.2. Massiv nomi — birinchi element manzili
+### 1.2. Massiv nomi — birinchi element manzili
 
 Massiv nomini ifodada ishlatganimizda u deyarli har doim **birinchi elementga ko‘rsatkichga** aylanadi. Bu jarayon inglizcha _array-to-pointer decay_ (massivning ko‘rsatkichga “aylanishi”) deyiladi. Shuning uchun quyidagi yozuv to‘g‘ri:
 
@@ -147,7 +147,7 @@ a = b;      // kompilyatsiya xatosi: massiv nomini qayta yo‘naltirib bo‘lmay
 a++;        // kompilyatsiya xatosi
 ```
 
-## 1.3. `a[i]` va `*(a + i)`: kompilyator indeksni qanday tushunadi
+### 1.3. `a[i]` va `*(a + i)`: kompilyator indeksni qanday tushunadi
 
 C++ standartida `a[i]` yozuvi qisqartma sifatida ta’riflangan. Kompilyator uni quyidagicha o‘qiydi:
 
@@ -200,7 +200,7 @@ Natija:
 
 **Eslatma:** `a[i] ≡ *(a + i)` va qo‘shish o‘rin almashtirish xossasiga ega bo‘lgani uchun `i[a]` yozuvi ham kompilyatsiya qilinadi va `a[i]` bilan bir xil ishlaydi. Bu qiziq fakt, ammo hech qachon bunday yozmang: kodni o‘qish qiyinlashadi.
 
-## 1.4. Massivni funksiyaga uzatish
+### 1.4. Massivni funksiyaga uzatish
 
 Massivni funksiyaga uzatganda butun massiv nusxalanmaydi. Massiv nomi birinchi element manziliga aylanadi va funksiyaga **faqat shu manzil** (8 bayt) uzatiladi. Shuning uchun quyidagi uchta e’lon kompilyator uchun mutlaqo bir xil:
 
@@ -269,11 +269,11 @@ warning: 'sizeof' on array function parameter 'arr' will return size of 'int*'
 - Funksiya massivni nusxalaydi deb o‘ylash. Funksiya ichidagi o‘zgarishlar asl massivga ta’sir qiladi.
 - O‘lchamni uzatishni unutish. Funksiya massiv qayerda tugashini o‘zi bila olmaydi.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Massiv xotirada uzluksiz blok sifatida saqlanadi: har bir keyingi element oldingisidan `sizeof(T)` bayt keyin turadi. Bu uzluksizlik protsessor keshidan samarali foydalanish imkonini beradi. Massiv nomi ifodada birinchi element manziliga aylanadi, lekin massivning o‘zi ko‘rsatkich emas: `sizeof(a)` butun massiv hajmini beradi va massiv nomini qayta yo‘naltirib bo‘lmaydi. Kompilyator `a[i]` ni `*(a + i)` deb tushunadi va manzilni `a + i · sizeof(T)` formulasi bilan hisoblaydi. Massivni funksiyaga uzatganda faqat manzil uzatiladi, shuning uchun o‘lcham alohida beriladi va funksiya asl elementlarni o‘zgartira oladi.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. `double d[10];` massivi xotirada necha bayt joy egallaydi? `d[0]` manzili `0x1000` bo‘lsa, `d[7]` manzili qanday bo‘ladi?
 2. “Massiv nomi ko‘rsatkichga aylanadi” degani nimani anglatadi? Qaysi ikki holatda bu aylanish sodir bo‘lmaydi?
@@ -282,7 +282,7 @@ Massiv xotirada uzluksiz blok sifatida saqlanadi: har bir keyingi element olding
 5. Funksiya ichida `sizeof(arr)` nega massiv hajmini bermaydi? Bu muammo qanday hal qilinadi?
 6. Kesh liniyasi nima va u massivni ketma-ket ko‘rib chiqishni qanday tezlashtiradi?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** `double` turidagi 6 elementli massiv yarating va har bir elementning manzilini chiqaring. Qo‘shni manzillar orasidagi farq 8 ekanini natijada ko‘rsating.
 
@@ -296,15 +296,15 @@ Massiv xotirada uzluksiz blok sifatida saqlanadi: har bir keyingi element olding
 
 **6-topshiriq.** 4-misoldagi `chiqar` funksiyasiga `int arr[100]` parametrini yozib, unga 6 elementli massiv uzating. Dastur kompilyatsiya bo‘ladimi? Natijadan kelib chiqib, parametrdagi `[100]` nimani anglatishini (aniqrog‘i, nimani anglatmasligini) tushuntiring.
 
-# 2-bob. Ko‘rsatkich arifmetikasi
+## 2-bob. Ko‘rsatkich arifmetikasi
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda ko‘rsatkich ustida bajariladigan arifmetik amallar o‘rganiladi: songa qo‘shish va ayirish, `++` va `--`, ikki ko‘rsatkich ayirmasi hamda taqqoslash. Bu amallar massivni indekssiz, faqat ko‘rsatkich yordamida ko‘rib chiqish imkonini beradi.
 
 Bob yakunida talaba `p + 1` nega baytlarda emas, elementlarda hisoblanishini tushuntira olishi, massivni `[begin, end)` oralig‘i bilan ko‘rib chiqa olishi, ikki ko‘rsatkich ayirmasidan indeks topa olishi hamda chegaradan chiqish qanday oqibatlarga olib kelishini bilishi kerak.
 
-## 2.1. `p + 1` bir baytga emas, bitta elementga suradi
+### 2.1. `p + 1` bir baytga emas, bitta elementga suradi
 
 Ko‘rsatkichga butun son qo‘shilganda manzil `n · sizeof(T)` baytga suriladi, bu yerda `T` — ko‘rsatkich ko‘rsatayotgan tur. Ko‘rsatkich turi kompilyatorga ikki narsani aytadi: manzildan nechta bayt o‘qish kerakligi va bir qadam necha bayt ekani.
 
@@ -361,7 +361,7 @@ Ko‘rsatkich bilan quyidagi arifmetik amallarni bajarish mumkin:
 
 Ikkita ko‘rsatkichni **qo‘shib**, ko‘paytirib yoki bo‘lib bo‘lmaydi: `p + q` kompilyatsiya xatosi beradi. Ikki uy raqamini qo‘shishdan ma’noli manzil chiqmaydi, lekin ayirmasi ular orasida nechta uy borligini bildiradi.
 
-## 2.2. Massivni ko‘rsatkich bilan ko‘rib chiqish: `[begin, end)`
+### 2.2. Massivni ko‘rsatkich bilan ko‘rib chiqish: `[begin, end)`
 
 C++ da massiv oralig‘ini ikki ko‘rsatkich bilan berish keng tarqalgan:
 
@@ -418,7 +418,7 @@ for (int* q = end; q != a; ) {
 
 Bu variantda `q` hech qachon `a` dan oldinga chiqmaydi.
 
-## 2.3. Ko‘rsatkichlar ayirmasi va taqqoslash
+### 2.3. Ko‘rsatkichlar ayirmasi va taqqoslash
 
 Bir massiv ichidagi ikki ko‘rsatkichning ayirmasi ular orasidagi **elementlar soni**ni beradi (baytlar sonini emas). Natija turi — `ptrdiff_t`. Bu `<cstddef>` sarlavhasida e’lon qilingan, ishorali butun son turi. 64 bitli tizimda u 8 baytli, shuning uchun juda katta massivlarda ham to‘g‘ri ishlaydi.
 
@@ -460,7 +460,7 @@ Massivdagi elementlar soni: 8
 
 `p < end` kabi taqqoslash faqat bitta massiv ichidagi ko‘rsatkichlar uchun ma’noga ega. Ikki xil massivga tegishli ko‘rsatkichlarni `<` bilan taqqoslash yoki ayirish aniqlanmagan xatti-harakat hisoblanadi. `==` va `!=` esa istalgan ikki ko‘rsatkich uchun to‘g‘ri ishlaydi.
 
-## 2.4. `const int*` bilan xavfsiz ko‘rib chiqish
+### 2.4. `const int*` bilan xavfsiz ko‘rib chiqish
 
 10-mavzuda `const int*` — “o‘zgarmasga ko‘rsatkich” ekanini ko‘rdik: ko‘rsatkichning o‘zi surilishi mumkin, lekin u orqali qiymatni o‘zgartirib bo‘lmaydi. Massivni faqat o‘qiydigan funksiyalar uchun bu ideal tanlov.
 
@@ -501,7 +501,7 @@ Bo'sh oraliq:   0
 
 **Tahlil:** bitta funksiya massivning istalgan qismi bilan ishlay oldi: butun massiv, boshidagi uch element, o‘rtadagi qism va bo‘sh oraliq. Funksiya massiv nima ekanini ham, uning o‘lchamini ham bilmaydi, unga faqat “qayerdan boshlab, qayergacha” degan ma’lumot kerak. Izohdagi `*begin = 0;` qatori ochilsa, kompilyator “assignment of read-only location” xatosini beradi.
 
-## 2.5. Chegaradan chiqish va aniqlanmagan xatti-harakat
+### 2.5. Chegaradan chiqish va aniqlanmagan xatti-harakat
 
 C++ massiv chegarasini **tekshirmaydi**. `a[i]` faqat manzilni hisoblaydi va o‘sha joyga murojaat qiladi. `i` massiv ichidami yoki yo‘qmi, buni hech kim tekshirmaydi. Sabab — tezlik: har bir murojaatda qo‘shimcha tekshiruv dasturni sekinlashtirardi.
 
@@ -564,11 +564,11 @@ Hisobotda xato turi (stekdagi massivdan chiqish), amal (4 baytni o‘qish) va an
 - `*p++` ni noto‘g‘ri tushunish. Bu `*(p++)` degani: avval `*p` o‘qiladi, keyin ko‘rsatkich suriladi. Qiymatni oshirish kerak bo‘lsa, `(*p)++` yoziladi.
 - Turli massivlarga tegishli ko‘rsatkichlarni ayirish yoki `<` bilan taqqoslash.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Ko‘rsatkichga butun son qo‘shish uni `n · sizeof(T)` baytga suradi, shuning uchun ko‘rsatkich turi qadam o‘lchamini belgilaydi. Ko‘rsatkichni surish, ikkita ko‘rsatkichni ayirish va taqqoslash mumkin, lekin ularni qo‘shib bo‘lmaydi. Massiv oralig‘ini `[begin, end)` ko‘rinishida berish qulay: elementlar soni `end - begin`, bo‘sh oraliq `begin == end`. Faqat o‘qiydigan funksiyalarda `const int*` ishlatiladi. C++ massiv chegarasini tekshirmaydi: chegaradan chiqish aniqlanmagan xatti-harakat bo‘lib, u xato bermasdan jim o‘tib ketishi mumkin. Bunday xatolarni AddressSanitizer yordamida topish mumkin.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. `int* p` ning qiymati `0x2000` bo‘lsa, `p + 3` qanday manzilni beradi? `double*` uchun-chi?
 2. Nega ikki ko‘rsatkichni ayirish mumkin, lekin qo‘shib bo‘lmaydi? Ayirma natijasi qaysi turga ega?
@@ -577,7 +577,7 @@ Ko‘rsatkichga butun son qo‘shish uni `n · sizeof(T)` baytga suradi, shuning
 5. “Aniqlanmagan xatti-harakat” nima? Nega chegaradan chiqish har doim ham dasturni to‘xtatmaydi?
 6. Massivni faqat o‘qiydigan funksiya parametrini nega `const int*` deb e’lon qilish tavsiya etiladi?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** `int sanash(const int* begin, const int* end, int x)` funksiyasini yozing. U oraliqda `x` qiymati necha marta uchrashini qaytarsin. Funksiya ichida indeks ishlatmang.
 
@@ -591,15 +591,15 @@ Ko‘rsatkichga butun son qo‘shish uni `n · sizeof(T)` baytga suradi, shuning
 
 **6-topshiriq.** `bool tartiblanganmi(const int* begin, const int* end)` funksiyasini yozing. Massiv o‘sish tartibida bo‘lsa `true` qaytarsin. Bo‘sh oraliq va bitta elementli oraliq uchun natija nima bo‘lishi kerakligini o‘ylab ko‘ring va sinab ko‘ring.
 
-# 3-bob. Xotira sohalari: statik xotira, stek va uyum
+## 3-bob. Xotira sohalari: statik xotira, stek va uyum
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda ishlayotgan dastur xotirasi qanday sohalarga bo‘linishi, har bir soha qanday maqsadda ishlatilishi va unda o‘zgaruvchilar qancha vaqt yashashi o‘rganiladi. `new` va `delete` ni to‘g‘ri tushunish uchun avval xotira qayerdan kelishini bilish kerak.
 
 Bob yakunida talaba statik xotira, stek va uyum (heap) sohalarini farqlay olishi, lokal, global, `static` va dinamik o‘zgaruvchilarning yashash muddatini ayta olishi, stek ramkasi va stek to‘lishi tushunchalarini tushuntira olishi hamda statik va dinamik xotira ajratishning farqini bilishi kerak.
 
-## 3.1. Dastur xotirasi xaritasi
+### 3.1. Dastur xotirasi xaritasi
 
 Dastur ishga tushganda operatsion tizim unga alohida **manzillar maydoni** beradi. Bu maydon bir nechta sohaga bo‘lingan. Linux tizimidagi soddalashtirilgan ko‘rinish (yuqorida katta manzillar, pastda kichik manzillar):
 
@@ -672,7 +672,7 @@ Stekdagi lokal:        0x7ffe68310ebc
 
 **Eslatma:** zamonaviy tizimlar xavfsizlik uchun har ishga tushirishda sohalarni tasodifiy siljitadi (ASLR). Shuning uchun manzillarning o‘zi har safar o‘zgaradi, lekin sohalar tartibi saqlanadi.
 
-## 3.2. Virtual xotira: dastur ko‘radigan manzillar
+### 3.2. Virtual xotira: dastur ko‘radigan manzillar
 
 Yuqoridagi `0x7ffe68310ebc` kabi manzillar operativ xotiradagi haqiqiy joy emas. Ular **virtual manzillar**. 64 bitli Linux tizimida har bir dastur o‘zini taxminan 128 TB lik xotiraga ega deb “ko‘radi”, holbuki kompyuterda bor-yo‘g‘i 8 yoki 16 GB RAM bo‘lishi mumkin.
 
@@ -684,7 +684,7 @@ Virtual manzilni haqiqiy (fizik) manzilga protsessor ichidagi maxsus qurilma —
 
 Bu tizim ikki muhim natija beradi. Birinchidan, har bir dastur faqat o‘z xotirasini ko‘radi, boshqa dastur ma’lumotlarini buza olmaydi. Ikkinchidan, xotira **talab qilinganda** beriladi: dastur 1 GB so‘rasa ham, operatsion tizim fizik sahifalarni faqat ularga birinchi marta yozilganda ajratadi.
 
-## 3.3. Stek: funksiyalar xotirasi
+### 3.3. Stek: funksiyalar xotirasi
 
 **Stek** (inglizcha _stack_ — taxlam) — funksiyalar ishlashi uchun ajratilgan soha. Uni bir-birining ustiga qo‘yilgan likopchalar deb tasavvur qiling: oxirgi qo‘yilgan likopcha birinchi bo‘lib olinadi.
 
@@ -767,7 +767,7 @@ Segmentation fault
 
 GCC bu holatda xatoni tezroq ko‘rsatish uchun qaytariladigan manzil o‘rniga `nullptr` qaytaradi. Boshqa kompilyatorda dastur `42` ni ham, tasodifiy sonni ham chiqarishi mumkin. Har qanday holatda bu aniqlanmagan xatti-harakat.
 
-## 3.4. Statik soha: global va `static` o‘zgaruvchilar
+### 3.4. Statik soha: global va `static` o‘zgaruvchilar
 
 Global o‘zgaruvchilar va `static` kalit so‘zi bilan e’lon qilingan lokal o‘zgaruvchilar statik sohada saqlanadi. Ularning joyi dastur ishga tushishidan oldin, kompilyatsiya vaqtida belgilanadi va dastur tugaguncha o‘zgarmaydi.
 
@@ -805,7 +805,7 @@ oddiy = 1, doimiy = 3
 
 **Tahlil:** `oddiy` stekda yashaydi: har chaqiruvda yangi ramka bilan qaytadan yaratiladi va 0 dan boshlanadi. `doimiy` esa statik sohada yashaydi: u faqat bir marta, birinchi chaqiruvda 0 bilan boshlanadi va keyingi chaqiruvlarda oldingi qiymatini saqlab qoladi. Ko‘rinish sohasi bo‘yicha `doimiy` lokal (faqat `hisobla` ichida ko‘rinadi), yashash muddati bo‘yicha esa global.
 
-## 3.5. Uyum (heap): dasturchi boshqaradigan xotira
+### 3.5. Uyum (heap): dasturchi boshqaradigan xotira
 
 **Uyum** (inglizcha _heap_) — dastur ish vaqtida istalgan hajmda xotira so‘rab olishi mumkin bo‘lgan soha. Stekdan farqli ravishda:
 
@@ -815,7 +815,7 @@ oddiy = 1, doimiy = 3
 
 Bu erkinlikning narxi bor. Birinchidan, xotirani **bo‘shatish dasturchining vazifasi**. Bo‘shatishni unutish 6-bobda ko‘riladigan xotira sizishiga olib keladi. Ikkinchidan, uyumdan xotira ajratish stekka qaraganda sekinroq: maxsus dastur — **allokator** mos bo‘sh joy qidirishi kerak. 4-bobda bu jarayonni batafsil ko‘ramiz.
 
-## 3.6. Statik va dinamik xotira ajratishning farqi
+### 3.6. Statik va dinamik xotira ajratishning farqi
 
 **Statik xotira ajratish** deganda o‘lchami kompilyatsiya vaqtida ma’lum bo‘lgan xotira tushuniladi: global va `static` o‘zgaruvchilar hamda stekdagi oddiy massivlar (`int a[100];`). Kompilyator ularning hajmini oldindan biladi va joyini o‘zi tayyorlaydi.
 
@@ -840,11 +840,11 @@ Bu erkinlikning narxi bor. Birinchidan, xotirani **bo‘shatish dasturchining va
 - `int a[n];` ni standart C++ deb hisoblash.
 - Uyumdagi xotira funksiya tugagach o‘zi bo‘shaydi deb o‘ylash. Uyumdagi xotira faqat `delete` bilan bo‘shaydi.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Dastur xotirasi to‘rt asosiy sohaga bo‘linadi: kod, statik soha, stek va uyum. Statik sohadagi o‘zgaruvchilar butun dastur davomida yashaydi. Stek funksiya chaqiruvlari uchun ishlatiladi: har bir chaqiruv ramka oladi, funksiya tugaganda ramka yo‘qoladi, ajratish esa `rsp` registrini surish orqali bir zumda bajariladi. Stek hajmi kichik va cheklangan. Uyum dasturchi boshqaradigan katta soha: undan ish vaqtida istalgan hajmda xotira olish mumkin, lekin uni bo‘shatish ham dasturchining zimmasida. Dastur ko‘radigan barcha manzillar virtual bo‘lib, ularni MMU sahifalar orqali fizik xotiraga bog‘laydi. Ruxsat berilmagan sahifaga murojaat `Segmentation fault` ga olib keladi.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. Dastur xotirasining to‘rtta asosiy sohasini sanang va har birida nima saqlanishini ayting.
 2. Stek ramkasi nima? Unda nimalar saqlanadi va u qachon yo‘qoladi?
@@ -853,7 +853,7 @@ Dastur xotirasi to‘rt asosiy sohaga bo‘linadi: kod, statik soha, stek va uyu
 5. Virtual manzil nima? `Segmentation fault` xabari apparat darajasida qanday paydo bo‘ladi?
 6. Statik va dinamik xotira ajratishni kamida to‘rtta belgi bo‘yicha taqqoslang.
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** 1-misolga yana ikkita global o‘zgaruvchi, ikkita lokal o‘zgaruvchi va ikkita `new` bilan ajratilgan `int` qo‘shing. Barcha manzillarni chiqarib, ularni sohalar bo‘yicha guruhlang va xotira xaritasi bilan solishtiring.
 
@@ -867,15 +867,15 @@ Dastur xotirasi to‘rt asosiy sohaga bo‘linadi: kod, statik soha, stek va uyu
 
 **6-topshiriq.** Quyidagi o‘zgaruvchilarning har biri qaysi sohada saqlanishini va qachon yo‘qolishini jadval ko‘rinishida yozing: global `int g;`, `main` ichidagi `int x;`, funksiya parametri `int y`, funksiya ichidagi `static int s;`, `new int[5]` bilan ajratilgan blok va shu blok manzilini saqlovchi `int* p`.
 
-# 4-bob. `new` va `delete` operatorlari
+## 4-bob. `new` va `delete` operatorlari
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda uyumdan xotira ajratuvchi `new` va uni qaytaruvchi `delete` operatorlari o‘rganiladi. Bitta obyekt uchun ham, butun massiv uchun ham xotira ajratish, unga boshlang‘ich qiymat berish, xotira yetmagan holatni qayta ishlash ko‘riladi. Bundan tashqari, `new` chaqirilganda “parda ortida” nima sodir bo‘lishi soddalashtirilgan holda tushuntiriladi.
 
 Bob yakunida talaba `new` / `delete` va `new[]` / `delete[]` juftliklarini to‘g‘ri ishlata olishi, foydalanuvchi kiritgan o‘lchamdagi massivni ish vaqtida yarata olishi va bo‘shata olishi, `bad_alloc` va `nothrow` farqini bilishi hamda ajratilgan blok atrofida allokator qanday qo‘shimcha ma’lumot saqlashini tushuntira olishi kerak.
 
-## 4.1. Bitta obyekt uchun `new` va `delete`
+### 4.1. Bitta obyekt uchun `new` va `delete`
 
 `new` operatori uyumdan berilgan tur uchun yetarli joy ajratadi va shu joyning manzilini qaytaradi. Manzil ko‘rsatkichda saqlanadi:
 
@@ -937,7 +937,7 @@ p ning o'zi (stekda): 0x7ffcc550b2a0
 
 **Eslatma:** bitta `int` ni uyumda saqlashning amaliy foydasi kam: oddiy lokal o‘zgaruvchi tezroq va xavfsizroq. Bu misol faqat mexanizmni ko‘rsatish uchun. `new` ning haqiqiy kuchi massivlar va keyingi mavzularda o‘rganiladigan obyektlar bilan ishlaganda namoyon bo‘ladi.
 
-## 4.2. Ish vaqtida massiv yaratish: `new[]` va `delete[]`
+### 4.2. Ish vaqtida massiv yaratish: `new[]` va `delete[]`
 
 Massiv uchun xotira kvadrat qavsli shakl bilan ajratiladi. Eng muhim farq — o‘lcham **ish vaqtida** hisoblangan istalgan qiymat bo‘lishi mumkin:
 
@@ -1006,7 +1006,7 @@ Juftlikni aralashtirish (`new[]` dan keyin `delete` yoki aksincha) aniqlanmagan 
 
 **Eslatma:** `new int[0]` ham to‘g‘ri yozuv. U nol elementli massiv uchun yaroqli manzil qaytaradi. Bu manzildan element o‘qib bo‘lmaydi, ammo uni `delete[]` bilan bo‘shatish shart.
 
-## 4.3. Dinamik massivga boshlang‘ich qiymat berish
+### 4.3. Dinamik massivga boshlang‘ich qiymat berish
 
 `new int[n]` ajratgan xotirada avvalgi ma’lumotlardan qolgan tasodifiy baytlar bo‘lishi mumkin. Qiymat berish uchun quyidagi shakllar ishlatiladi:
 
@@ -1044,7 +1044,7 @@ c: 7 8 9 0 0
 
 **Tahlil:** `new int[n]()` — bo‘sh qavslar barcha elementlarni 0 bilan to‘ldiradi. `new int[n]{7, 8, 9}` — ro‘yxatdagi qiymatlar birinchi elementlarga yoziladi, qolganlari 0 bo‘ladi. Oddiy `new int[n]` da esa qiymatlar noaniq. Shuning uchun `a` ni chiqarmadik: noaniq qiymatni o‘qishning o‘zi xato. Agar ro‘yxatdagi qiymatlar soni `n` dan ko‘p bo‘lsa, ish vaqtida `bad_array_new_length` istisnosi yuzaga keladi.
 
-## 4.4. Xotira yetmaganda: `bad_alloc` va `nothrow`
+### 4.4. Xotira yetmaganda: `bad_alloc` va `nothrow`
 
 Uyum katta, lekin cheksiz emas. Allokator so‘ralgan hajmni bera olmasa, `new` **istisno** (exception) yuzaga keltiradi. Istisno turi — `std::bad_alloc`. Istisnolar 13-mavzuda batafsil o‘rganiladi, hozircha `try` / `catch` konstruksiyasining eng sodda shaklini ko‘ramiz. Ikkinchi yo‘l — `new (nothrow)`. Bu shakl istisno o‘rniga `nullptr` qaytaradi.
 
@@ -1088,7 +1088,7 @@ Natija:
 
 **Eslatma:** Linuxda `new` deyarli har doim muvaffaqiyatli tugaydi, hatto RAM dan biroz ko‘proq so‘ralganda ham. Buning sababi 3.2-bo‘limda aytilgan “talab qilinganda berish” tamoyili: fizik sahifalar faqat yozilganda ajratiladi. Shuning uchun haqiqiy xotira tanqisligi ba’zan `new` paytida emas, keyinroq, xotiraga yozish paytida ma’lum bo‘ladi. Bunda operatsion tizim dasturni majburan to‘xtatadi.
 
-## 4.5. Parda ortida: allokator qanday ishlaydi?
+### 4.5. Parda ortida: allokator qanday ishlaydi?
 
 `new int[n]` yozganimizda quyidagi zanjir ishga tushadi:
 
@@ -1149,11 +1149,11 @@ Bundan ikkita amaliy xulosa kelib chiqadi:
 - `delete` dan keyin ko‘rsatkichni ishlatishda davom etish. Har bir `delete` dan keyin ko‘rsatkichga `nullptr` berish yaxshi odat.
 - `n` ni tekshirmasdan ishlatish. Manfiy `n` bilan `new int[n]` istisno chiqaradi, shuning uchun foydalanuvchi kiritgan qiymat avval tekshiriladi.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 `new` uyumdan xotira ajratib, uning manzilini qaytaradi, `delete` esa bu xotirani allokatorga qaytaradi. Bitta obyekt uchun `new T` / `delete p`, massiv uchun `new T[n]` / `delete[] p` juftligi ishlatiladi va ular hech qachon aralashtirilmaydi. Dinamik massivning o‘lchami ish vaqtida aniqlanadi, ammo uni dasturchi o‘zi saqlab borishi kerak. Boshlang‘ich qiymat `()` yoki `{...}` bilan beriladi. Xotira yetmaganda `new` `bad_alloc` istisnosini chiqaradi, `new (nothrow)` esa `nullptr` qaytaradi. Parda ortida allokator bo‘sh blok qidiradi, kerak bo‘lsa operatsion tizimdan xotira so‘raydi va har bir blok oldiga xizmat ma’lumotini yozadi. Shuning uchun `delete[]` ga o‘lcham kerak emas.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. `new int(5)` va `new int[5]` o‘rtasida qanday farq bor? Har birini qanday bo‘shatish kerak?
 2. `delete p;` bajarilgandan keyin `p` ning o‘zi bilan nima sodir bo‘ladi? Nega undan keyin `p = nullptr;` yozish tavsiya etiladi?
@@ -1162,7 +1162,7 @@ Bundan ikkita amaliy xulosa kelib chiqadi:
 5. `delete[]` massiv o‘lchamini qayerdan biladi?
 6. Nega 4 baytlik `new int` amalda ko‘proq xotira egallaydi? Ko‘p sonli mayda bloklar ajratishning qanday kamchiligi bor?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** Foydalanuvchidan `n` ni so‘rang va `n` ta `double` dan iborat dinamik massiv yarating. Massivni `1.0, 1.5, 2.0, ...` qiymatlari bilan to‘ldirib chiqaring va bo‘shating. `n <= 0` bo‘lsa, xabar chiqarib dasturni tugating.
 
@@ -1188,15 +1188,15 @@ int main() {
 }
 ```
 
-# 5-bob. Dinamik massivlar bilan ishlash
+## 5-bob. Dinamik massivlar bilan ishlash
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda dinamik massiv bilan bajariladigan asosiy amallar funksiyalar ko‘rinishida tashkil qilinadi: to‘ldirish, chiqarish, hisoblash, funksiyadan yangi massiv qaytarish, massivni kattalashtirish va qisqartirish. Bobning markaziy tushunchasi — **egalik**: dinamik blokni kim bo‘shatishi kerakligi.
 
 Bob yakunida talaba dinamik massivni funksiyalarga to‘g‘ri uzata olishi, funksiyadan dinamik massiv qaytarganda egalik kimga o‘tishini aniq ayta olishi, “yangi blok ajratish, nusxalash, eskisini bo‘shatish” algoritmi bilan massiv o‘lchamini o‘zgartira olishi hamda sig‘imni ikki barobar oshirish nega samarali ekanini tushuntira olishi kerak.
 
-## 5.1. Dinamik massivni funksiyalarga uzatish
+### 5.1. Dinamik massivni funksiyalarga uzatish
 
 Dinamik massiv ham oddiy massiv kabi funksiyaga ko‘rsatkich va o‘lcham ko‘rinishida uzatiladi. Funksiya uchun massiv stekdami yoki uyumdami — farqi yo‘q, u faqat manzil bilan ishlaydi.
 
@@ -1247,7 +1247,7 @@ O'rtacha: 20
 
 **Tahlil:** uchta funksiya bitta blok ustida ishladi. `toldir` massivni o‘zgartiradi, shuning uchun uning parametri `int*`. `chiqar` va `ortacha` faqat o‘qiydi, shuning uchun `const int*`. Yig‘indi `long long` da hisoblandi: katta massivlarda `int` to‘lib qolishi mumkin. Funksiyalarning hech biri `delete[]` chaqirmadi: blokni `main` yaratdi, demak u bo‘shatadi.
 
-## 5.2. Funksiyadan dinamik massiv qaytarish va egalik
+### 5.2. Funksiyadan dinamik massiv qaytarish va egalik
 
 Stekdagi lokal massivni funksiyadan qaytarib bo‘lmaydi (3-bob). Uyumdagi blok esa funksiya tugaganidan keyin ham yashaydi, shuning uchun uning manzilini qaytarish to‘g‘ri. Ammo bunda savol tug‘iladi: bu blokni kim bo‘shatadi?
 
@@ -1299,7 +1299,7 @@ Juft sonlar (5 ta): 8 2 10 4 6
 
 **Muhim:** funksiya yangi blok qaytarsa, buni uning nomi yoki izohida ko‘rsating. Chaqiruvchi natijani e’tiborsiz qoldirsa (masalan, `juftlarni_ajrat(a, 10, m);` deb, natijani saqlamasdan chaqirsa), blok darhol egasiz qoladi va xotira sizadi.
 
-## 5.3. Massivni kattalashtirish: yangi blok, nusxalash, bo‘shatish
+### 5.3. Massivni kattalashtirish: yangi blok, nusxalash, bo‘shatish
 
 Uyumdan ajratilgan blokni “joyida” kattalashtirib bo‘lmaydi: uning ortidagi xotira boshqa blok tomonidan band bo‘lishi mumkin (4.5-bo‘limdagi manzillarni eslang). Shuning uchun massiv o‘lchamini o‘zgartirish to‘rt qadamda bajariladi:
 
@@ -1377,7 +1377,7 @@ Kiritilgan 6 ta son: 5 3 8 1 9 4
 
 Har safar faqat bitta joy qo‘shsak, `n` ta element qo‘shish uchun `1 + 2 + 3 + ... + n ≈ n²/2` ta nusxalash kerak bo‘ladi. 100 000 element uchun bu 5 milliard amal. Sig‘imni ikki barobar oshirganda esa nusxalashlar soni `1 + 2 + 4 + ... + n < 2n` bo‘ladi, ya’ni 100 000 element uchun 200 000 dan kam. O‘rtacha olganda har bir element qo‘shish o‘zgarmas vaqt oladi. Bu yondashuv 12-mavzuda o‘rganiladigan `vector` ning ichki ishlash tamoyili: uning `size()` va `capacity()` metodlari aynan shu ikki hajmni beradi.
 
-## 5.4. Massivni qisqartirish: elementni o‘chirish
+### 5.4. Massivni qisqartirish: elementni o‘chirish
 
 Element o‘chirishning ikki usuli bor. Birinchi usulda keyingi elementlar bir pog‘ona chapga suriladi va `soni` bittaga kamaytiriladi, sig‘im esa o‘zgarmaydi. Bu tez usul. Ikkinchi usulda kichikroq yangi blok ajratiladi. Bu usul xotirani tejaydi, lekin har safar nusxalash talab qiladi. Quyidagi misolda ikkinchi usul ko‘rsatilgan, chunki u kattalashtirish algoritmini takrorlaydi.
 
@@ -1435,11 +1435,11 @@ Natija:
 - Funksiya qaytargan dinamik massivni saqlamaslik yoki bo‘shatmaslik.
 - Ikkita joyda bir blokning egasi bor deb hisoblash. Ikkalasi ham `delete[]` chaqirsa, blok ikki marta bo‘shatiladi.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Dinamik massiv funksiyaga oddiy massiv kabi ko‘rsatkich va o‘lcham bilan uzatiladi. O‘qiydigan funksiyalar `const int*` oladi. Funksiya yangi blok yaratib qaytarsa, egalik chaqiruvchiga o‘tadi va u blokni bo‘shatishi shart. Har bir blokning aniq bitta egasi bo‘lishi kerak. Massiv o‘lchamini o‘zgartirish uchun yangi blok ajratiladi, elementlar nusxalanadi, eski blok bo‘shatiladi va ko‘rsatkich yangilanadi. Ko‘rsatkichning o‘zini o‘zgartiradigan funksiya `int*&` parametrini oladi. Elementlar soni va sig‘im alohida saqlanadi, sig‘imni ikki barobar oshirish esa element qo‘shishni o‘rtacha o‘zgarmas vaqtli amalga aylantiradi. Bu `vector` ning ichki ishlash asosidir.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. Nega dinamik massiv bilan ishlaydigan funksiyaga o‘lcham alohida uzatiladi?
 2. Dinamik blokning “egasi” deganda nima tushuniladi? Funksiya yangi massiv qaytarganda egalik kimga o‘tadi?
@@ -1448,7 +1448,7 @@ Dinamik massiv funksiyaga oddiy massiv kabi ko‘rsatkich va o‘lcham bilan uza
 5. `void f(int* a)` va `void f(int*& a)` parametrlari o‘rtasidagi farqni tushuntiring. Qaysi holatda ikkinchisi zarur?
 6. Elementlar soni va sig‘im nima? Nega sig‘imni bittaga emas, ikki barobar oshirish samaraliroq?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** `int* teskari_nusxa(const int* a, int n)` funksiyasini yozing. U yangi dinamik massiv yaratsin va unga `a` elementlarini teskari tartibda yozib qaytarsin. `main` da natijani chiqaring va bo‘shating.
 
@@ -1462,15 +1462,15 @@ Dinamik massiv funksiyaga oddiy massiv kabi ko‘rsatkich va o‘lcham bilan uza
 
 **6-topshiriq.** Kattalashtirish strategiyalarini taqqoslang: sig‘im har safar 1 ga oshirilganda va 2 barobar oshirilganda 100 000 ta element qo‘shish uchun jami nechta element nusxalanganini hisoblaydigan dastur yozing. Natijalarni chiqaring.
 
-# 6-bob. Xotira sizib chiqishi va uning oqibatlari
+## 6-bob. Xotira sizib chiqishi va uning oqibatlari
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda dinamik xotira bilan bog‘liq eng ko‘p uchraydigan xatolar o‘rganiladi: xotira sizishi, osilib qolgan ko‘rsatkich, ikki marta bo‘shatish va `delete` / `delete[]` ni adashtirish. Har bir xato real dasturda ishga tushirilib, uning oqibati va AddressSanitizer hisoboti ko‘rsatiladi.
 
 Bob yakunida talaba xotira sizishi nima ekanini va u dasturga qanday ta’sir qilishini tushuntira olishi, dinamik xotira xatolarining to‘rt turini farqlay olishi, AddressSanitizer hisobotini o‘qib xato joyini topa olishi hamda dinamik xotira bilan xavfsiz ishlash qoidalariga amal qila olishi kerak.
 
-## 6.1. Xotira sizishi nima?
+### 6.1. Xotira sizishi nima?
 
 **Xotira sizishi** (memory leak) — uyumdan ajratilgan blokning manzili yo‘qotilib, u hech qachon bo‘shatilmasligi. Blok band bo‘lib turaveradi, lekin dastur unga murojaat ham qila olmaydi, uni qaytara ham olmaydi.
 
@@ -1533,7 +1533,7 @@ SUMMARY: AddressSanitizer: 12000 byte(s) leaked in 3 allocation(s).
 
 **Eslatma:** AddressSanitizer GCC va Clang kompilyatorlarida Linux va macOS da ishlaydi. Visual Studio 2019 va undan yangi versiyalarida ham bor (`/fsanitize=address`). U dasturni 2–3 barobar sekinlashtiradi, shuning uchun faqat sinov va xato qidirish paytida yoqiladi.
 
-## 6.2. Sizishning oqibatlari
+### 6.2. Sizishning oqibatlari
 
 Dastur tugaganda operatsion tizim uning barcha xotirasini, jumladan sizgan bloklarni ham qaytarib oladi. Shuning uchun bir marta ishlab tugaydigan kichik dasturda sizish sezilmaydi. Muammo uzoq ishlaydigan dasturlarda yuz beradi: serverlar, o‘yinlar, brauzerlar, operatsion tizim xizmatlari. Ular kunlab, oylab to‘xtamay ishlaydi va har bir sizish xotirada to‘planib boradi.
 
@@ -1592,7 +1592,7 @@ Boshida:       3368 KB
 
 **Muhim:** sizish kompilyatsiya xatosi ham, ish vaqti xatosi ham bermaydi. Dastur to‘g‘ri natija chiqaraveradi. Shuning uchun sizishlar ko‘pincha dastur uzoq vaqt ishlagandan keyin, ba’zan haftalar o‘tib aniqlanadi.
 
-## 6.3. Osilib qolgan ko‘rsatkich
+### 6.3. Osilib qolgan ko‘rsatkich
 
 **Osilib qolgan ko‘rsatkich** (dangling pointer) — allaqachon bo‘shatilgan blokni ko‘rsatib turgan ko‘rsatkich. 10-mavzuda bu tushuncha stek uchun ko‘rilgan edi (lokal o‘zgaruvchi manzili). Uyumda bu xato yanada xavfli, chunki bo‘shatilgan blok tezda boshqa `new` ga berilishi mumkin. Shunda eski ko‘rsatkich orqali yozish butunlay boshqa ma’lumotni buzadi.
 
@@ -1635,7 +1635,7 @@ previously allocated by thread T0 here:
 
 **Apparat darajasida:** nega AddressSanitizersiz bu dastur odatda xato bermaydi? `delete[]` blokni operatsion tizimga emas, allokatorga qaytaradi. Virtual xotira sahifasi dasturga tegishli bo‘lib qolaveradi va MMU murojaatni to‘xtatmaydi. Allokator esa bo‘shatilgan blokning birinchi baytlariga o‘zining xizmat ma’lumotini (keyingi bo‘sh blok manzilini) yozadi. Shuning uchun `q[0]` ko‘pincha 1 ni emas, tushunarsiz sonni chiqaradi. AddressSanitizer esa har bir baytning holatini alohida “soya xotira”da kuzatib boradi va bo‘shatilgan baytga har qanday murojaatni darhol ushlaydi.
 
-## 6.4. Ikki marta bo‘shatish va `delete` / `delete[]` ni adashtirish
+### 6.4. Ikki marta bo‘shatish va `delete` / `delete[]` ni adashtirish
 
 **Ikki marta bo‘shatish** (double free) — bir blok uchun `delete` ni ikki marta chaqirish. Allokator bitta blokni bo‘sh bloklar ro‘yxatiga ikki marta qo‘shadi. Natijada keyingi ikkita `new` bir xil manzilni qaytarishi mumkin: ikki xil ma’lumot bitta joyga yozila boshlaydi.
 
@@ -1710,7 +1710,7 @@ Dinamik xotira xatolarining umumiy jadvali:
 | Juftlikni adashtirish     | `new[]` / `delete` aralashtirilgan    | ko‘pincha jim, ba’zan buzilish                | `alloc-dealloc-mismatch` |
 | Blokdan chiqish           | blok chegarasidan tashqariga yoziladi | allokator keyinroq to‘xtaydi                  | `heap-buffer-overflow`   |
 
-## 6.5. Xavfsiz ishlash qoidalari
+### 6.5. Xavfsiz ishlash qoidalari
 
 Bu xatolarning barchasidan bir nechta oddiy qoida bilan saqlanish mumkin.
 
@@ -1762,11 +1762,11 @@ p bo'sh, foydalanilmaydi
 - Ko‘rsatkichni qayta ishlatishdan oldin eski blokni bo‘shatmaslik: `p = new int[20];`.
 - AddressSanitizer xabarini o‘qimasdan yopib yuborish. Xabardagi birinchi `#` qatorlar xato joyini aniq ko‘rsatadi.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Xotira sizishi — manzili yo‘qotilgan va hech qachon bo‘shatilmaydigan blok. U xato bermaydi, lekin uzoq ishlaydigan dasturlarda xotirani asta-sekin tugatib, butun tizimni sekinlashtiradi va oxir-oqibat dasturning majburan to‘xtatilishiga olib keladi. Osilib qolgan ko‘rsatkich, ikki marta bo‘shatish va `delete` / `delete[]` ni adashtirish aniqlanmagan xatti-harakat bo‘lib, ular ko‘pincha xato joyidan uzoqda, kutilmagan paytda namoyon bo‘ladi. AddressSanitizer bu xatolarni aniq qator raqami bilan ko‘rsatadi. Xavfsiz ishlash uchun har bir `new` ga bitta mos `delete`, har bir blokka bitta ega, `delete` dan keyin `nullptr` qoidalariga amal qilinadi.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. Xotira sizishi nima? U yuz beradigan uchta odatiy holatni ayting.
 2. Nega xotira sizishi kichik o‘quv dasturlarida sezilmaydi, serverlarda esa jiddiy muammo?
@@ -1775,7 +1775,7 @@ Xotira sizishi — manzili yo‘qotilgan va hech qachon bo‘shatilmaydigan blok
 5. AddressSanitizer hisobotidagi `heap-use-after-free`, `freed by thread T0 here` va `previously allocated by thread T0 here` qismlari nimani bildiradi?
 6. `delete` dan keyin ko‘rsatkichga `nullptr` berish qaysi xatolardan himoya qiladi va qaysilaridan himoya qilmaydi?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** 1-misoldagi dasturni tuzating va AddressSanitizer bilan qayta ishga tushirib, sizish yo‘qolganini ko‘rsating.
 
@@ -1802,15 +1802,15 @@ int main() {
 
 **6-topshiriq.** 3-misolni AddressSanitizersiz bir necha marta ishga tushiring. `q[0]` qanday qiymat chiqaryapti? Dasturda `delete[] p;` dan keyin `int* r = new int[3]{100, 200, 300};` qatorini qo‘shing va `q[0]` ni qayta chiqaring. Natijani 4.5-bo‘limdagi allokator ishi bilan bog‘lab tushuntiring.
 
-# 7-bob. Dinamik ikki o‘lchovli massiv
+## 7-bob. Dinamik ikki o‘lchovli massiv
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda o‘lchamlari ish vaqtida aniqlanadigan ikki o‘lchovli massiv (matritsa) yaratishning ikki usuli o‘rganiladi: qatorlarga ko‘rsatkichlar massivi va bitta uzluksiz blok. Har ikki usulning xotiradagi ko‘rinishi, afzalliklari va kamchiliklari, shuningdek, ular protsessor keshi bilan qanday ishlashi ko‘riladi.
 
 Bob yakunida talaba `int**` orqali dinamik matritsa yarata olishi va uni to‘g‘ri tartibda bo‘shata olishi, matritsani bitta blokda saqlab `i * ustun + j` formulasi bilan murojaat qila olishi, qatorlari turli uzunlikdagi (notekis) massiv tuza olishi hamda matritsani qator bo‘yicha aylanib chiqish nega tezroq ekanini tushuntira olishi kerak.
 
-## 7.1. Statik ikki o‘lchovli massiv xotirada qanday turadi?
+### 7.1. Statik ikki o‘lchovli massiv xotirada qanday turadi?
 
 `int m[3][4];` e’lon qilinganda kompilyator 12 ta `int` uchun **bitta uzluksiz blok** ajratadi. Qatorlar xotirada ketma-ket joylashadi: avval 0-qatorning 4 ta elementi, keyin 1-qatorning 4 ta elementi va hokazo. Bu tartib **qatorlar bo‘yicha joylashuv** (row-major order) deyiladi.
 
@@ -1825,7 +1825,7 @@ $\text{manzil}(m[i][j]) = \text{manzil}(m) + (i \cdot \text{ustun} + j) \cdot \t
 
 Bu formulani hisoblash uchun kompilyator ustunlar sonini **kompilyatsiya vaqtida** bilishi kerak. Shuning uchun `int m[q][u];` ni o‘zgaruvchi o‘lchamlar bilan yozib bo‘lmaydi va `new int[q][u]` ham ishlamaydi (`u` o‘zgarmas bo‘lmasa). Ish vaqtida aniqlanadigan matritsa uchun quyidagi ikki usuldan biri tanlanadi.
 
-## 7.2. 1-usul: qatorlarga ko‘rsatkichlar massivi (`int**`)
+### 7.2. 1-usul: qatorlarga ko‘rsatkichlar massivi (`int**`)
 
 G‘oya: matritsa — qatorlar massivi, har bir qator — alohida dinamik `int` massivi. Demak, bizga qator manzillarini saqlaydigan massiv kerak. Uning har bir elementi `int*`, shuning uchun massivning o‘zi `new int*[qator]` bilan yaratiladi va uning manzili `int**` (ko‘rsatkichga ko‘rsatkich) turida saqlanadi.
 
@@ -1889,7 +1889,7 @@ Natija (namunaviy):
 
 **Bo‘shatish tartibi.** Bo‘shatish yaratishga teskari tartibda bajariladi: avval har bir qator, keyin ko‘rsatkichlar massivi. Agar avval `delete[] m;` qilinsa, qatorlar manzillari yo‘qoladi va `qator` ta blok sizib chiqadi. Jami `new` lar soni `qator + 1` ta, demak `delete[]` lar soni ham `qator + 1` ta bo‘lishi kerak.
 
-## 7.3. 2-usul: bitta uzluksiz blok va `i * ustun + j`
+### 7.3. 2-usul: bitta uzluksiz blok va `i * ustun + j`
 
 G‘oya: kompilyator statik massiv uchun nima qilsa, biz ham shuni qo‘lda qilamiz. `qator · ustun` ta elementli bitta oddiy dinamik massiv ajratamiz va `(i, j)` juftligini `i * ustun + j` indeksiga aylantiramiz.
 
@@ -1934,7 +1934,7 @@ Xotirada ketma-ket: 0 1 2 3 10 11 12 13 20 21 22 23
 
 **Tahlil:** matritsa ko‘rinishi 1-misoldagi bilan bir xil. Oxirgi qator esa elementlar xotirada qanday turganini ko‘rsatadi: qatorlar bir-biriga yopishgan holda, oralarida hech qanday bo‘sh joy yo‘q. Masalan, `(2, 1)` elementi `2 · 4 + 1 = 9`-o‘rinda turibdi va uning qiymati 21. Bo‘shatish uchun bitta `delete[]` yetarli.
 
-## 7.4. Ikki usulni taqqoslash va kesh
+### 7.4. Ikki usulni taqqoslash va kesh
 
 | Xususiyat                  | `int**` (qatorlar massivi)                 | Bitta blok (`i * ustun + j`)          |
 | -------------------------- | ------------------------------------------ | ------------------------------------- |
@@ -2002,7 +2002,7 @@ Bu misolda biz bitta blok usulini ishlatdik. `int**` usulida qatorlar tarqoq joy
 
 **Muhim:** C++ da ikki o‘lchovli massivni qayta ishlaganda tashqi sikl qatorlar bo‘yicha (`i`), ichki sikl ustunlar bo‘yicha (`j`) bo‘lishi kerak. Bu qoida ham statik, ham dinamik matritsalarga tegishli.
 
-## 7.5. Matritsa bilan funksiyalar: yaratish, bo‘shatish, transponirlash
+### 7.5. Matritsa bilan funksiyalar: yaratish, bo‘shatish, transponirlash
 
 `int**` usulini qulay ishlatish uchun yaratish va bo‘shatishni alohida funksiyalarga ajratamiz. Shunda bo‘shatish tartibi bir joyda yoziladi va unutilmaydi.
 
@@ -2073,7 +2073,7 @@ Transponirlangan matritsa:
 
 **Tahlil:** `yarat` funksiyasi `int**` qaytaradi va egalik `main` ga o‘tadi. Transponirlangan matritsa o‘lchami teskari: `u × q`, shuning uchun `yarat(u, q)` chaqirildi va `t[j][i] = a[i][j]` yozildi. Eng nozik joy — bo‘shatish: `ochir` ga qatorlar soni to‘g‘ri berilishi kerak. `a` da 2 ta qator, `t` da 3 ta qator bor. Agar `ochir(t, q)` deb yozilsa, `t` ning bitta qatori sizib chiqadi.
 
-## 7.6. Notekis massiv: qatorlari turli uzunlikda
+### 7.6. Notekis massiv: qatorlari turli uzunlikda
 
 `int**` usulining o‘ziga xos imkoniyati — har bir qator uchun alohida uzunlik tanlash. Bunday massiv **notekis massiv** (jagged array) deyiladi. U uchburchak shakldagi ma’lumotlar uchun qulay va to‘g‘ri to‘rtburchakli matritsaga qaraganda xotirani tejaydi.
 
@@ -2129,11 +2129,11 @@ Natija:
 - Bo‘shatish funksiyasiga noto‘g‘ri qatorlar sonini berish (ayniqsa transponirlangan matritsada).
 - Tashqi siklni ustunlar bo‘yicha yozish. Dastur to‘g‘ri ishlaydi, lekin bir necha barobar sekinlashadi.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Statik ikki o‘lchovli massiv xotirada qatorlar bo‘yicha uzluksiz joylashadi va kompilyator `m[i][j]` manzilini `i · ustun + j` formulasi bilan hisoblaydi. O‘lchamlari ish vaqtida aniqlanadigan matritsa ikki usulda yaratiladi. Birinchi usulda `int**` qator manzillari massivini ko‘rsatadi va har bir qator alohida blok bo‘ladi: yozuv qulay, qatorlar turli uzunlikda bo‘lishi mumkin, ammo `qator + 1` ta `new` va to‘g‘ri tartibdagi bo‘shatish talab qilinadi. Ikkinchi usulda butun matritsa bitta blokda saqlanadi va indeks qo‘lda hisoblanadi: bu tezroq va xavfsizroq. Ikki o‘lchovli massivni qatorlar bo‘yicha aylanib chiqish protsessor keshidan to‘liq foydalanadi va ustunlar bo‘yicha aylanishga qaraganda ko‘p barobar tez ishlaydi.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. `int m[3][4];` massivi xotirada qanday tartibda joylashadi? `m[2][1]` elementi blok boshidan nechanchi o‘rinda turadi?
 2. Nega `new int[q][u]` yozuvi `u` o‘zgaruvchi bo‘lganda kompilyatsiya qilinmaydi?
@@ -2142,7 +2142,7 @@ Statik ikki o‘lchovli massiv xotirada qatorlar bo‘yicha uzluksiz joylashadi 
 5. Nega matritsani qatorlar bo‘yicha aylanib chiqish ustunlar bo‘yichadan tezroq? Javobni kesh liniyasi tushunchasi bilan tushuntiring.
 6. Notekis massiv nima? U qaysi masalalarda foydali?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** Foydalanuvchi kiritgan `q × u` o‘lchamli matritsa uchun har bir qator yig‘indisini va har bir ustun yig‘indisini chiqaruvchi dastur yozing. `int**` usulidan foydalaning.
 
@@ -2156,15 +2156,15 @@ Statik ikki o‘lchovli massiv xotirada qatorlar bo‘yicha uzluksiz joylashadi 
 
 **6-topshiriq.** Notekis massiv yordamida guruh jurnalini tuzing: foydalanuvchi talabalar sonini, keyin har bir talaba uchun baholar sonini va baholarni kiritadi. Har bir talabaning o‘rtacha bahosini chiqaring va barcha xotirani bo‘shating.
 
-# 8-bob. Kompleks amaliy loyiha: “Baholar jurnali”
+## 8-bob. Kompleks amaliy loyiha: “Baholar jurnali”
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda mavzuning barcha asosiy g‘oyalari bitta konsol dasturida birlashtiriladi: dinamik massiv, ish vaqtida o‘lchamni o‘zgartirish, dinamik ikki o‘lchovli massiv, egalik va xotirani to‘liq bo‘shatish. Dastur guruh talabalarining baholarini saqlaydi: talabalar soni oldindan noma’lum va ish davomida o‘zgaradi.
 
 Bob yakunida talaba dinamik ma’lumotlar tuzilmasini oldindan loyihalay olishi, kattalashtirish va o‘chirish paytida qaysi bloklar ko‘chirilishi, qaysilari bo‘shatilishi kerakligini aniq ayta olishi, dasturni AddressSanitizer bilan tekshira olishi hamda qasddan kiritilgan xotira xatolarini hisobot bo‘yicha topa olishi kerak.
 
-## 8.1. Loyiha masalasi va talablar
+### 8.1. Loyiha masalasi va talablar
 
 O‘qituvchi uchun “Baholar jurnali” konsol dasturini yozish kerak. Dastur boshida fanlar soni kiritiladi, keyin menyu orqali quyidagi amallar bajariladi:
 
@@ -2181,7 +2181,7 @@ Texnik talablar:
 - baholar dinamik ikki o‘lchovli massivda saqlanadi: har bir talabaga bitta qator;
 - dastur tugaganda AddressSanitizer bitta ham sizish yoki xato ko‘rsatmasligi kerak.
 
-## 8.2. Ma’lumotlarni xotirada tashkil qilish
+### 8.2. Ma’lumotlarni xotirada tashkil qilish
 
 Jurnal beshta global o‘zgaruvchi bilan tasvirlanadi:
 
@@ -2212,7 +2212,7 @@ Bu tuzilmada ikki xil egalik bor. `ismlar` va `baholar` massivlarining egasi —
 
 **Eslatma:** global o‘zgaruvchilar kodni soddalashtirish uchun tanlandi: funksiyalarga beshta parametr uzatish shart bo‘lmaydi. Katta dasturlarda bu yondashuv tavsiya etilmaydi. 8.8-bo‘limda uni yaxshilash yo‘li ko‘rsatilgan.
 
-## 8.3. Funksiyalarni loyihalash
+### 8.3. Funksiyalarni loyihalash
 
 | Funksiya              | Vazifasi                                      | Qaysi bloklar bilan ishlaydi                                  |
 | --------------------- | --------------------------------------------- | ------------------------------------------------------------- |
@@ -2226,7 +2226,7 @@ Bu tuzilmada ikki xil egalik bor. `ismlar` va `baholar` massivlarining egasi —
 
 Xotirani o‘zgartiradigan funksiyalar faqat uchta: `kattalashtir`, `talaba_qosh` va `talaba_ochir` (va oxirida `hammasini_bosh`). Qolganlari faqat o‘qiydi. Xato izlaganda birinchi navbatda shu to‘rt funksiyaga qaraladi.
 
-## 8.4. Eng nozik joylar: kattalashtirish va o‘chirish
+### 8.4. Eng nozik joylar: kattalashtirish va o‘chirish
 
 **Kattalashtirishda faqat manzillar ko‘chiriladi.** 5-bobdagi kattalashtirish algoritmini eslang: yangi blok, nusxalash, eski blokni bo‘shatish. Bu yerda `baholar` massivining elementlari — butun sonlar emas, qatorlar **manzillari**. Kattalashtirishda biz baholarning o‘zini emas, faqat qator manzillarini yangi massivga ko‘chiramiz:
 
@@ -2248,7 +2248,7 @@ Bu usul tez ishlaydi: 1000 ta talaba va 20 ta fanda kattalashtirish 20 000 ta ba
 
 Agar 1-qadam 2-qadamdan keyin bajarilsa, `baholar[k]` da endi keyingi talabaning qatori turadi: noto‘g‘ri qator bo‘shatiladi, o‘chirilgan talabaning qatori esa sizib chiqadi.
 
-## 8.5. Loyihaning to‘liq kodi
+### 8.5. Loyihaning to‘liq kodi
 
 ```cpp
 #include <iostream>
@@ -2383,7 +2383,7 @@ int main() {
 }
 ```
 
-## 8.6. Dasturni sinash va natijalar
+### 8.6. Dasturni sinash va natijalar
 
 Dasturni AddressSanitizer bilan kompilyatsiya qilamiz:
 
@@ -2439,7 +2439,7 @@ Xotira bo'shatildi. Xayr!
 
 Hisob-kitobni tekshiramiz: F1 ustuni bo‘yicha o‘rtacha `(5 + 5 + 3) / 3 = 4.33`, Ali uchun `(5 + 4 + 5) / 3 = 4.67`. Natijalar to‘g‘ri.
 
-## 8.7. Xatolarni qasddan chaqirib ko‘rish va ularni topish
+### 8.7. Xatolarni qasddan chaqirib ko‘rish va ularni topish
 
 Dinamik xotira xatolari qanday ko‘rinishini o‘rganishning eng yaxshi yo‘li — ularni ataylab kiritib, AddressSanitizer hisobotini o‘qish. Har bir tajribada asl koddan bitta o‘zgartirish qilinadi va 8.6-bo‘limdagi ssenariy qayta bajariladi.
 
@@ -2512,7 +2512,7 @@ READ of size 8 at 0x502000000020 thread T0
 
 **Tahlil:** `heap-buffer-overflow` — uyumdagi blok chegarasidan chiqish. 8 baytlik o‘qish — bu `int*` manzilni o‘qish: dastur `baholar[2]` ni olishga urindi, holbuki `baholar` massivida atigi 2 ta joy bor. Tekshiruvsiz dastur tasodifiy manzilni `delete[]` ga uzatgan bo‘lardi. Foydalanuvchi kiritgan har qanday indeks massivga murojaatdan oldin tekshirilishi shart.
 
-## 8.8. Loyihani takomillashtirish yo‘nalishlari
+### 8.8. Loyihani takomillashtirish yo‘nalishlari
 
 - **Global o‘zgaruvchilardan voz kechish.** Jurnal ma’lumotlarini `main` ichida saqlab, funksiyalarga ko‘rsatkich va havola orqali uzatish. Masalan: `void talaba_qosh(string*& ismlar, int**& baholar, int& soni, int& sigim, int fanlar)`. Parametrlar ko‘p bo‘ladi, lekin har bir funksiya nimani o‘zgartirishi aniq ko‘rinadi.
 - **Bitta blokli baholar.** `int**` o‘rniga bitta `int*` blok va `i * fanlar + j` indeksidan foydalanish. Bunda kattalashtirishda barcha baholarni ko‘chirishga to‘g‘ri keladi. Bu ikki usulni taqqoslash uchun yaxshi mashq.
@@ -2521,7 +2521,7 @@ READ of size 8 at 0x502000000020 thread T0
 - **Faylga saqlash.** 14-mavzudan keyin jurnalni faylga yozib, keyingi ishga tushirishda qayta yuklash.
 - **Standart kutubxona.** 12-mavzudan keyin `string*` va `int**` o‘rniga `vector<string>` va `vector<vector<int>>` dan foydalanish. Shunda `kattalashtir` va `hammasini_bosh` funksiyalari umuman kerak bo‘lmaydi.
 
-## 8.9. Mustaqil kompleks topshiriqlar
+### 8.9. Mustaqil kompleks topshiriqlar
 
 **1-topshiriq. Bahoni tahrirlash**
 
@@ -2547,7 +2547,7 @@ Menyuga “7-Xotira hisoboti” bandini qo‘shing. U jurnal hozir nechta dinami
 
 Loyihani 8.8-bo‘limdagi ikkinchi yo‘nalish bo‘yicha qayta yozing: baholar bitta `int*` blokda saqlansin. `kattalashtir` va `talaba_ochir` funksiyalarini shunga moslang. 1000 ta talabani avtomatik (tasodifiy baholar bilan) qo‘shib, ikkala versiya uchun kattalashtirishda ko‘chirilgan baytlar sonini hisoblang va solishtiring.
 
-## 8.10. Yakuniy nazorat savollari
+### 8.10. Yakuniy nazorat savollari
 
 1. Loyihada jami nechta dinamik blok bor (`soni` orqali ifodalang)? Ularning har biri qayerda ajratiladi va qayerda bo‘shatiladi?
 2. Nega `kattalashtir` funksiyasida baholar qatorlari bo‘shatilmaydi? Agar bo‘shatilsa, xato qachon va qanday ko‘rinishda aniqlanadi?
@@ -2556,7 +2556,7 @@ Loyihani 8.8-bo‘limdagi ikkinchi yo‘nalish bo‘yicha qayta yozing: baholar 
 5. `baholar` ni `int**` o‘rniga bitta `int*` blokda saqlash kattalashtirish va o‘chirish amallariga qanday ta’sir qiladi?
 6. Loyihadagi qaysi funksiyalar `const` ko‘rsatkich bilan ishlashi mumkin? Nega `ortacha` parametri `const int*`?
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 “Baholar jurnali” loyihasida mavzuning barcha asosiy g‘oyalari birgalikda ishladi. Talabalar ro‘yxati sig‘imi ikki barobar oshadigan dinamik massivda saqlandi, shuning uchun dastur oldindan talabalar sonini bilishi shart bo‘lmadi. Baholar `int**` ko‘rinishidagi dinamik ikki o‘lchovli massivda saqlandi: kattalashtirish va o‘chirishda faqat qator manzillari ko‘chirildi, baholarning o‘zi joyida qoldi. Har bir blokning egasi aniq belgilandi va dastur oxirida `soni + 2` ta blokning barchasi bo‘shatildi.
 

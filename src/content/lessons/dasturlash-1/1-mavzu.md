@@ -16,7 +16,7 @@ updated: "2026-12-16T12:35:00.000Z"
 
 ---
 
-### Amaliy mashg'ulot (80 daqiqa) — asosiy qismi ataylab xato qildirish
+#### Amaliy mashg'ulot (80 daqiqa) — asosiy qismi ataylab xato qildirish
 
 | Vaqt  | Faoliyat                                                                   |
 | ----- | -------------------------------------------------------------------------- |
@@ -44,7 +44,7 @@ Dasturiy ta'minot yaratish jarayoni faqat dastur kodini yozishdan iborat emas. D
 
 IDE yangi funksional imkoniyat yaratmaydi; u allaqachon mavjud bo'lgan mustaqil vositalarni (matn muharriri, kompilyator, bog'lovchi, nosozliklarni bartaraf etish vositasi) o'zaro bog'laydi va ular orasidagi ma'lumot almashinuvini avtomatlashtiradi.
 
-### Kompilyator va bog'lovchi bilan integratsiya
+#### Kompilyator va bog'lovchi bilan integratsiya
 
 IDE kompilyatorni o'zida saqlamaydi, balki unga _murojaat qiladi_. C++ misolida dastur matnining bajariluvchi faylga aylanish zanjiri quyidagicha:
 
@@ -78,14 +78,14 @@ STORE [Manzil_C], R1 // Natijani c ning manziliga saqlash
 11000011 00000001  (STORE buyrug'i)
 ```
 
-### Qo'shimcha komponentlar
+#### Qo'shimcha komponentlar
 
 - **versiyalarni nazorat qilish tizimi bilan integratsiya** (Git);
 - **avtomatik testlarni** ishga tushirish vositalari;
 - **refaktoring** vositalari - kod tuzilishini uning xulq-atvorini o'zgartirmasdan qayta qurish (masalan, o'zgaruvchi nomini butun loyiha bo'ylab bir vaqtda almashtirish);
 - **statik tahlilchilar** - dasturni bajarmasdan turib potensial xatolarni aniqlash.
 
-### IDE larning tasnifi
+#### IDE larning tasnifi
 
 **Qo'llab-quvvatlanadigan tillar soni bo'yicha:**
 
@@ -97,7 +97,7 @@ STORE [Manzil_C], R1 // Natijani c ning manziliga saqlash
 - _lokal_ — foydalanuvchi kompyuteriga o'rnatiladi;
 - _bulutli_ — brauzer orqali ishlaydi, hisoblash serverda bajariladi (Replit, GitHub Codespaces, onlayn kompilyatorlar).
 
-### C++ tili uchun keng tarqalgan muhitlar
+#### C++ tili uchun keng tarqalgan muhitlar
 
 | Muhit         | Platforma             | Xususiyati                                                    |
 | ------------- | --------------------- | ------------------------------------------------------------- |
@@ -107,11 +107,11 @@ STORE [Manzil_C], R1 // Natijani c ning manziliga saqlash
 | Qt Creator    | Kroos-platforma       | Grafik interfeysli ilovalar uchun                             |
 | VS Code       | Kroos-platforma       | Kengaytmalar orqali sozlanadi                                 |
 
-## **CLion ni o’rnatish**
+### **CLion ni o’rnatish**
 
 CLion — JetBrains kompaniyasining tijorat mahsuloti, ammo 2025-yildan boshlab **notijorat maqsadlarda bepul** foydalanish mumkin. O'qish, mustaqil ta'lim va havaskorlik loyihalari shu toifaga kiradi, ya'ni talaba uchun qo'shimcha xarajat talab qilinmaydi.
 
-### Windows tizimida o'rnatish
+#### Windows tizimida o'rnatish
 
 `jetbrains.com/clion/download` sahifasidan Windows uchun `.exe` faylini yuklab oling.
 O'rnatuvchini ishga tushiring va bosqichlarni ketma-ket bajaring. Sozlash oynasida quyidagi bandlarni belgilash tavsiya etiladi:
@@ -124,9 +124,9 @@ Windows uchun CLion tarkibida **MinGW** to'plami (kompilyator, bog'lovchi, debug
 
 Agar boshqa to'plamdan foydalanish zarur bo'lsa (Visual Studio ning MSVC kompilyatori, Cygwin yoki WSL), uni `Settings → Build, Execution, Deployment → Toolchains` bo'limida qo'lda ulash mumkin. Boshlang'ich bosqichda bunga ehtiyoj yo'q.
 
-### Linux tizimida o'rnatish (Ubuntu/Debian misolida)
+#### Linux tizimida o'rnatish (Ubuntu/Debian misolida)
 
-### Avval kompilyatorni o'rnating
+#### Avval kompilyatorni o'rnating
 
 Linuxda CLion kompilyator bilan birga kelmaydi. Terminalda:
 
@@ -157,7 +157,7 @@ Ish stoli menyusida yorliq hosil qilish uchun dastur ichida: **Tools → Create 
 
 ---
 
-## Run va Debug
+### Run va Debug
 
 Ko‘plab yangi boshlovchilar CLion, VSCode yoki boshqa IDE’da Run va Debug tugmalari orasidagi farqni chalkashtirib yuborishadi.
 
@@ -177,7 +177,7 @@ Dastur ham kompilyatsiya qilinadi, lekin maxsus debug ma’lumotlari qo‘shilad
 
 ---
 
-# C++ sintaksisi
+## C++ sintaksisi
 
 Har qanday tabiiy tilda bo'lgani kabi, dasturlash tilida ham ikki qatlamli qoidalar tizimi amal qiladi:
 
@@ -190,7 +190,7 @@ Kompilyator faqat sintaksisni nazorat qiladi. Semantika uchun mas'uliyat butunla
 
 > 🕵️ **kompilyatorning jim turishi dasturning to'g'riligini anglatmaydi**.
 
-### Eng sodda dasturning tuzilishi:
+#### Eng sodda dasturning tuzilishi:
 
 ```cpp
 #include <iostream>
@@ -218,7 +218,7 @@ Ikki xil yozuv shakli mavjud:
 | `#include <iostream>`        | Standart kutubxona kataloglaridan |
 | `#include "mening_faylim.h"` | Avval joriy loyiha katalogidan    |
 
-### Bosh funksiya: `int main() { ... }`
+#### Bosh funksiya: `int main() { ... }`
 
 `main` — dasturning **kirish nuqtasi**. Operatsion tizim dasturni ishga tushirganda aynan shu funksiyani qidiradi va bajarishni undan boshlaydi. Har bir bajariluvchi C++ dasturida `main` funksiyasi aynan bitta bo'lishi shart. Uning `main` nomi qat'iy belgilangan va barcha C++ dasturlari uchun bir xil bo'ladi.
 Yozuvni qismlarga ajratamiz:
@@ -228,7 +228,7 @@ Yozuvni qismlarga ajratamiz:
 - `()` — parametrlar ro'yxati (bu holda bo'sh);
 - `{ ... }` — funksiya **tanasi**, ya'ni bajariladigan amallar to'plami.
 
-### using namespace std;
+#### using namespace std;
 
 C++ tilida standart kutubxonadagi barcha elementlar (masalan, `cout`, `cin`, `string`, `vector` va boshqalar) `std` (standard so'zining qisqartmasi) nomlar fazosi (namespace) ichida joylashgan. Nomlar fazosi - bu o'zgaruvchilar, funksiyalar va klasslar nomlarini guruhlash uchun ishlatiladigan mexanizm. Bu nomlarning boshqa kutubxonalar yoki siz yozgan koddagi nomlar bilan to'qnashib ketishining oldini oladi.
 Agar siz `std` nomlar fazosidagi biror elementdan foydalanmoqchi bo'lsangiz, uning oldiga `std::` prefiksini qo'yishingiz kerak bo'ladi. Masalan:
@@ -253,16 +253,16 @@ return 0;
 }
 ```
 
-### Ishlatishning afzalliklari:
+#### Ishlatishning afzalliklari:
 
 - **Kodning qisqaligi:** `std::` prefiksini har safar yozish shart bo'lmagani uchun kod hajmi kamayadi.
 - **O'rganish jarayonida qulaylik:** C++ ni yangi o'rganayotganlar uchun kodni soddaroq va tushunarliroq qiladi. Kichik va oddiy dasturlar uchun bu juda qulay.
 
-### Ishlatishning kamchiliklari:
+#### Ishlatishning kamchiliklari:
 
 - **Nomlar to'qnashuvi (Name Collision):** Bu eng katta va eng jiddiy muammo. `std` nomlar fazosi yuzlab nomlarni o'z ichiga oladi. Agar siz o'z kodingizda yoki boshqa bir kutubxonada `std` dagi nom bilan bir xil nomga ega o'zgaruvchi, funksiya yoki klass yaratsangiz, kompilyator qaysi birini ishlatishni bilmay, xatolik beradi.
 
-### Ishlatmasak nima bo’ladi:
+#### Ishlatmasak nima bo’ladi:
 
 Agar `using namespace std;` ni ishlatmasangiz, standart kutubxonadagi har bir elementni chaqirishdan oldin `std::` prefiksini qo'yib yozishingizga to'g'ri keladi. Bu biroz ko'proq yozishni talab qilsa-da, yuqorida aytilgan nomlar to'qnashuvi va tushunarsizlik kabi jiddiy muammolarning oldini oladi.
 
@@ -271,7 +271,7 @@ Agar `using namespace std;` ni ishlatmasangiz, standart kutubxonadagi har bir el
 
 ---
 
-### **Instruksiyalar(buyruqlar)**
+#### **Instruksiyalar(buyruqlar)**
 
 C++ dasturi **ko‘rsatmalar** (instructions) to’plamidan tashkil topadi. Har bir ko‘rsatma (statement) ma’lum bir amalni bajaradi. C++ tilida ko‘rsatma oxirida nuqta-vergul (`;`) belgisi qo‘yiladi. Ushbu belgi kompilyatorga ko‘rsatma tugaganini bildiradi.
 
@@ -291,7 +291,7 @@ Uning tarkibi:
 - `std::endl` — kursorni yangi satrga o'tkazadi va buferni tozalaydi;
 - `;` — operatorning tugaganini bildiradi.
 
-### `return`  buyrug’i
+#### `return`  buyrug’i
 
 Funksiya oxirida `return` instruksiyasi keladi:
 
@@ -305,7 +305,7 @@ Bu instruksiya funksiya bajarilishini yakunlaydi va boshqaruvni funksiya chaqiri
 
 Shuni ham ta'kidlash joizki, `main` funksiyasida `return 0;` instruksiyasini yozmaslik ham mumkin. Bu holda kompilyator uni avtomatik tarzda o'zi qo'shib qo'yadi.
 
-### Izohlar (Kommentariylar)
+#### Izohlar (Kommentariylar)
 
 Dastur kodi **izohlar**ni o'z ichiga olishi mumkin. Izohlar dasturning ma'nosini, uning u yoki bu qismi nima qilishini tushunishga yordam beradi. Kompilyatsiya vaqtida izohlar e'tiborga olinmaydi va dasturning ishlashiga yoki hajmiga hech qanday ta'sir ko'rsatmaydi.
 
@@ -336,7 +336,7 @@ Yaxshi izoh yozish – bu dasturchining madaniyati va mahoratining bir qismidir.
 
 > 🕵️ Sintaksis — bu mashq talab qiladigan narsa. Dastlab xatolarga yo'l qo'yishingiz tabiiy hol. Eng muhimi — kompilyatorning xabarlarini diqqat bilan o'qishni o'rganish. U sizning eng yaqin yordamchingiz bo'lib, "Siz 5-qatorda nuqtali vergulni unutdingiz" kabi xatolaringizni ko'rsatib turadi.
 
-### Dasturning umumiy tarkibiy sxemasi
+#### Dasturning umumiy tarkibiy sxemasi
 
 Hajmi kattaroq dasturlar odatda quyidagi tartibda tuziladi:
 
@@ -367,7 +367,7 @@ int kvadrat(int son) {
 
 Ushbu tartib majburiy emas, ammo umumqabul qilingan. Uning asosida bitta muhim qoida yotadi: **C++ da har qanday nom ishlatilishidan oldin e'lon qilingan bo'lishi kerak.** Kompilyator manba faylni yuqoridan pastga qarab bir marta o'qiydi; hali uchratmagan nomni u tanimaydi.
 
-## Sintaksisning asosiy qoidalari
+### Sintaksisning asosiy qoidalari
 
 Qoida 1. Har bir operator nuqtali vergul bilan tugaydi
 
@@ -403,11 +403,11 @@ Har bir ochilgan `{`, `(`, `[` mos yopiluvchi juftga ega bo'lishi shart. Yopuvch
 
 ---
 
-## Kiritish va chiqarish. 
+### Kiritish va chiqarish. 
 
 Dastur foydali bo'lishi uchun tashqi dunyo bilan aloqada bo'lishi kerak: foydalanuvchidan ma'lumot qabul qilishi va natijani unga yetkazishi lozim. C++ da bu vazifa **oqim** (ing. _stream_) tushunchasi orqali hal etiladi.
 
-### Chiqarish:
+#### Chiqarish:
 
 ```cpp
 int yosh = 20;
@@ -425,7 +425,7 @@ std::cout << yosh;      // ekranda: 20
 
 Yangi satrga o'tishning ikki usuli mavjud: `std::endl` va `"\n"`. Ikkinchisi tezroq ishlaydi, chunki buferni tozalamaydi.
 
-### Kiritish:
+#### Kiritish:
 
 `>>` — **kiritish operatori** (ing. _extraction operator_). U oqimdan ma'lumot ajratib olib, o'ng tomonidagi o'zgaruvchiga joylashtiradi. Yo'nalish yana belgi shaklida aks etgan: ma'lumot `cin` dan o'zgaruvchi **tomon** ketmoqda.
 
@@ -445,7 +445,7 @@ std::cout << "Ikkita son kiriting: ";
 std::cin >> a >> b;
 ```
 
-### Satrga o'tish va boshqaruv ketma-ketliklari
+#### Satrga o'tish va boshqaruv ketma-ketliklari
 
 Yangi satrga o'tishning ikki usuli mavjud:
 
@@ -467,7 +467,7 @@ Chiqariladigan ma'lumot avval **buferga** — vaqtinchalik xotira sohasiga to'pl
 | `\"`         | Qo'shtirnoq                     |
 | `\'`         | Apostrof                        |
 
-## Kod yozish uslubi
+### Kod yozish uslubi
 
 Uslub qoidalari kompilyator tomonidan tekshirilmaydi, ammo kodning o'qilishini ta'minlaydi.
 
@@ -477,7 +477,7 @@ Uslub qoidalari kompilyator tomonidan tekshirilmaydi, ammo kodning o'qilishini t
 4. **Bo'sh satrlar** mantiqiy bloklarni ajratish uchun ishlatiladi.
 5. **Nomlash uslubi izchil bo'lsin:** `talaba_soni` yoki `talabaSoni` — ikkalasi ham to'g'ri, lekin butun loyiha bo'ylab bittasi tanlanadi.
 
-## Xatolarning tasnifi
+### Xatolarning tasnifi
 
 Boshlang'ich bosqichda xato turlarini farqlash ko'nikmasi alohida ahamiyatga ega.
 
@@ -491,7 +491,7 @@ Boshlang'ich bosqichda xato turlarini farqlash ko'nikmasi alohida ahamiyatga ega
 
 Oxirgi ikki turini kompilyator topa olmaydi. Ular sinov (testlash) va nosozliklarni bartaraf etish (debugging) orqali aniqlanadi.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. Sintaksis va semantika o'rtasidagi farq nimada? Har biriga misol keltiring.
 2. `#include <iostream>` direktivasi qanday vazifani bajaradi? U nima uchun nuqtali vergul bilan tugamaydi?
@@ -506,7 +506,7 @@ Oxirgi ikki turini kompilyator topa olmaydi. Ular sinov (testlash) va nosozlikla
 
 ---
 
-# Amaliy topshiriqlar
+## Amaliy topshiriqlar
 
 **1-topshiriq.** Quyidagi dasturda beshta xato mavjud. Ularni toping, tuzating va har biri qaysi turga (sintaktik, semantik, bog'lash) mansubligini yozing.
 
@@ -529,20 +529,20 @@ int Main() {
 
 **4-topshiriq.** O'z dasturingizga bir satrli va ko'p satrli izohlar qo'shing. Izohni kompilyator o'qimasligini qanday amaliy usul bilan isbotlash mumkin?
 
-# Git bilan ishlash (qo’shimcha)
+## Git bilan ishlash (qo’shimcha)
 
 ---
 
 **Git** - bu versiyalarni boshqarish tizimi bo'lib, dasturiy ta'minot loyihalarining o'zgarishlarini kuzatish va ularni boshqarish uchun ishlatiladi.
 
-### **Asosiy tushunchalar:**
+#### **Asosiy tushunchalar:**
 
 - **Repository (Repo)**: Loyihaning barcha fayl va versiya tarixini saqlaydigan ombor
 - **Commit**: Loyihadagi o'zgarishlarni saqlash
 - **Branch**: Mustaqil ishlash uchun ajratilgan loyiha nusxasi
 - **Merge**: Ikki branchni birlashtirish
 
-### **Git ni o’rnatish ketma ketligi:**
+#### **Git ni o’rnatish ketma ketligi:**
 
 - **Windows uchun:** [git-scm.com/download/win](https://git-scm.com/download/win) saytiga kirib, Git Bash dasturini yuklab oling. Oʻrnatish jarayonida standart sozlamalarni qoldirsangiz boʻladi.
 - **macOS uchun:** Terminalni oching va `git --version` buyrugʻini kiriting. Agar Git oʻrnatilmagan boʻlsa, tizim oʻrnatishni taklif qiladi. Shuningdek, [Homebrew](https://brew.sh/) orqali ham `brew install git` buyrugʻi bilan oʻrnatish mumkin.
@@ -552,7 +552,7 @@ int Main() {
 
 Oʻrnatishdan soʻng, terminalni qayta ishga tushirib `git --version` buyrugʻi bilan Git'ning muvaffaqiyatli oʻrnatilganini tekshiring.
 
-### **SSH kalitini yaratish**
+#### **SSH kalitini yaratish**
 
 SSH kaliti sizning kompyuteringiz va GitHub oʻrtasida xavfsiz aloqani oʻrnatish uchun ishlatiladi. Parol terish oʻrniga, bu kalitlar avtomatik autentifikatsiyani ta'minlaydi.
 
@@ -571,7 +571,7 @@ Endi sizning kompyuteringizda **ikki kalit** paydo boʻldi:
 - **`id_ed25519`** - bu sizning **shaxsiy (private)** kalitingiz. Uni hech kimga bermang.
 - **`id_ed25519.pub`** - bu sizning **ochiq (public)** kalitingiz. Bu kalitni GitHub'ga qoʻshasiz.
 
-### **Ochiq kalitni GitHub'ga qoʻshish**
+#### **Ochiq kalitni GitHub'ga qoʻshish**
 
 - Terminalda ochiq kalitning ichidagi ma'lumotni nusxalash uchun quyidagi buyruqni bering:
     - **macOS/Linux uchun:** `cat ~/.ssh/id_ed25519.pub`

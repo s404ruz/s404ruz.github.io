@@ -9,7 +9,7 @@ notionId: "40fbf1d8-d31f-814d-a75e-c0899acad7a4"
 updated: "2026-11-20T05:16:00.000Z"
 ---
 
-## Mundarija
+### Mundarija
 
 1. Modul va paketlar haqida umumiy tushuncha — modul va paket farqi, modullashtirish tamoyillari (yagona mas’uliyat, cohesion, low coupling), afzalliklari va loyiha katalog tuzilishi.
 2. Python modullari bilan ishlash — `import`, `from ... import`, `as`, standart kutubxona (`math`, `random`, `datetime`, `os`), `__name__` va `__main__`, modullar orasida ma’lumot almashish.
@@ -20,13 +20,13 @@ updated: "2026-11-20T05:16:00.000Z"
 
 ---
 
-# 1-bob. Modul va paketlar haqida umumiy tushuncha
+## 1-bob. Modul va paketlar haqida umumiy tushuncha
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda Python dasturlash tilida modul va paket tushunchalari, ularning vazifalari hamda dasturiy ta’minotni modullashtirish tamoyillari o‘rganiladi. Bob yakunida talaba modul va paketning farqini tushuntira olishi, modulli yondashuvning afzalliklarini asoslay olishi va Python loyihasining sodda katalog tuzilishini izohlashi kerak.
 
-## 1.1. Modul tushunchasi va uning vazifasi
+### 1.1. Modul tushunchasi va uning vazifasi
 
 Dastur hajmi va murakkabligi ortib borgani sari barcha buyruqlarni bitta faylda yozish noqulaylashadi. Bunday yondashuv kodni o‘qish, xatolarni topish, takroriy qismlarni qayta ishlatish va jamoa bo‘lib ishlashni qiyinlashtiradi. Ushbu muammoni hal qilish usullaridan biri — dastur kodini mantiqiy qismlarga ajratishdir.
 
@@ -107,7 +107,7 @@ Aylana yuzi: 78.53981633974483
 
 Demak, modul dastur kodining muayyan vazifaga tegishli qismini alohida saqlash, uni boshqa dastur qismlarida ishlatish va kodni tartibli tashkil etish uchun xizmat qiladi.
 
-## 1.2. Paket tushunchasi va modullardan farqi
+### 1.2. Paket tushunchasi va modullardan farqi
 
 Dastur kengaygan sari modullar soni ko‘payadi. Ularni bitta katalogda saqlash ham tartibni ta’minlash uchun yetarli bo‘lmasligi mumkin. Shu sababli o‘zaro bog‘liq modullarni umumiy kataloglar asosida guruhlash qo‘llaniladi.
 
@@ -167,7 +167,7 @@ Jami qiymat: 45000 so‘m
 
 Bu misolda `mahsulotlar` — paket, `katalog` esa uning tarkibidagi modul hisoblanadi.
 
-## 1.3. Dasturiy ta’minotda modullashtirish tamoyili
+### 1.3. Dasturiy ta’minotda modullashtirish tamoyili
 
 **Modullashtirish** — dasturiy ta’minotni vazifalari va mas’uliyatlari bo‘yicha mustaqil yoki nisbatan mustaqil qismlarga ajratish jarayonidir. Har bir modul ma’lum bir vazifani bajaradi va boshqa qismlar bilan aniq belgilangan interfeys orqali hamkorlik qiladi.
 
@@ -190,7 +190,7 @@ Modullashtirishda quyidagi tamoyillarga rioya qilish maqsadga muvofiq:
 
 Modullashtirish dastur kodini shunchaki ko‘p fayllarga bo‘lish degani emas. Ajratish mantiqiy va vazifaga asoslangan bo‘lishi kerak. Aks holda juda ko‘p mayda, bir-biriga ortiqcha bog‘langan modullar loyihani yanada murakkablashtirishi mumkin.
 
-## 1.4. Modulli dasturlashning afzalliklari
+### 1.4. Modulli dasturlashning afzalliklari
 
 Modulli dasturlash yirik va kichik loyihalarda bir qator amaliy afzalliklarni beradi.
 
@@ -208,7 +208,7 @@ Modulli dasturlash yirik va kichik loyihalarda bir qator amaliy afzalliklarni be
 
 Shu bilan birga, modulli tuzilma o‘z-o‘zidan sifatli dastur kafolati emas. Modullar orasidagi bog‘liqliklar noto‘g‘ri tashkil etilsa, import sikllari paydo bo‘lsa yoki umumiy holat (global state) nazoratsiz ishlatilsa, loyihani tushunish va sinash qiyinlashadi. Shuning uchun modullar chegarasini vazifalar va ma’lumotlar oqimiga qarab belgilash lozim.
 
-## 1.5. Python modullari va paketlarining tuzilishi
+### 1.5. Python modullari va paketlarining tuzilishi
 
 Python dasturida modullar va paketlar fayl tizimidagi kataloglar orqali tashkil etiladi. Python import mexanizmi modul yoki paketni qidirishda belgilangan qidiruv yo‘llaridan foydalanadi. Amaliyotda loyiha ildiz katalogi, o‘rnatilgan paketlar va Python standart kutubxonasi muhim manbalar hisoblanadi.
 
@@ -248,11 +248,11 @@ Python 3.3 va undan keyingi versiyalarda namespace package mexanizmi mavjudligi 
 
 **Muhim eslatma.** Import yo‘llari loyiha qanday ishga tushirilgani va Python’ning modul qidiruv yo‘llariga bog‘liq. Shu sababli murakkab loyihalarda faylni tasodifiy katalogdan ishga tushirish o‘rniga, loyihani paket sifatida to‘g‘ri tashkil etish va kerak bo‘lsa `python -m paket.modul` usulidan foydalanish tavsiya etiladi. Bu masala keyingi boblarda batafsil ko‘rib chiqiladi.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Modul — Python kodini alohida faylda mantiqiy tashkil etish vositasi, paket esa o‘zaro bog‘liq modullarni kataloglar orqali guruhlash mexanizmidir. Modullashtirish dasturiy ta’minotni tushunarli, qayta foydalanish mumkin bo‘lgan, sinash va kengaytirish qulay qismlarga ajratishga yordam beradi. Bunda modullar vazifalari aniq belgilanishi, o‘zaro bog‘liqliklar esa imkon qadar kamaytirilishi lozim.
 
-## O‘z-o‘zini tekshirish savollari
+### O‘z-o‘zini tekshirish savollari
 
 1. Python’da modul deb nimaga aytiladi?
 2. Paketning moduldan asosiy farqi nimada?
@@ -261,7 +261,7 @@ Modul — Python kodini alohida faylda mantiqiy tashkil etish vositasi, paket es
 5. Modullar orasidagi past o‘zaro qaramlik nima uchun muhim?
 6. `__init__.py` fayli qanday vazifalarni bajarishi mumkin?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** `salomlashuv.py` nomli modul yarating. Unda foydalanuvchi ismini parametr sifatida qabul qilib, salomlashuv matnini qaytaradigan `salom_ber(ism)` funksiyasini yozing. Funksiyani boshqa fayldan import qilib chaqiring.
 
@@ -275,15 +275,15 @@ Modul — Python kodini alohida faylda mantiqiy tashkil etish vositasi, paket es
 
 ---
 
-# 2-bob. Python modullari bilan ishlash
+## 2-bob. Python modullari bilan ishlash
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda Python modullarini yaratish, ularni dasturga ulash va modul tarkibidagi obyektlardan foydalanish usullari o‘rganiladi. Shuningdek, standart kutubxona modullari, `__name__` va `__main__` o‘zgaruvchilarining vazifasi hamda modullar o‘rtasida ma’lumot almashish tamoyillari ko‘rib chiqiladi.
 
 Bob yakunida talaba mustaqil modul yarata olishi, uni boshqa faylda import qilishi, import shakllarining farqini tushuntirishi va bir nechta moduldan tashkil topgan sodda Python dasturini tuza olishi kerak.
 
-## 2.1. Modul yaratish va undan foydalanish
+### 2.1. Modul yaratish va undan foydalanish
 
 Python’da modul yaratish uchun odatda `.py` kengaytmali fayl hosil qilinadi. Fayl ichida funksiyalar, sinflar, o‘zgaruvchilar va boshqa Python buyruqlari joylashtirilishi mumkin. Moduldan foydalanish uchun uni boshqa Python faylida import qilish kerak.
 
@@ -337,7 +337,7 @@ Bu misolda `salomlashuv` modulining nomi orqali uning ichidagi funksiyalarga mur
 
 Python modulni import qilganda, u birinchi marta yuklanayotgan bo‘lsa, modulning yuqori darajadagi buyruqlari bajariladi. Shu sababli modul ichida foydalanuvchi bilan muloqot qilish yoki keraksiz amallarni darhol bajarishdan qochish kerak. Odatda modulda qayta foydalaniladigan ta’riflar — funksiyalar, sinflar va konstantalar saqlanadi.
 
-## 2.2. `import` operatori
+### 2.2. `import` operatori
 
 `import` operatori modulni dasturga ulash uchun ishlatiladi. Modul import qilingach, uning nomi orqali modul tarkibidagi funksiyalar, sinflar va o‘zgaruvchilarga murojaat qilish mumkin.
 
@@ -394,7 +394,7 @@ print("Tasodifiy son:", tasodifiy_son)
 
 Natijada sinus qiymati taxminan `0.8660254037844386` bo‘ladi. Tasodifiy son esa 1 dan 10 gacha bo‘lgan butun sonlardan biri bo‘ladi. `random.randint(a, b)` funksiyasida ikkala chegara ham natijaga kiradi.
 
-## 2.3. `from ... import` konstruksiyasi
+### 2.3. `from ... import` konstruksiyasi
 
 Ba’zan modulning barcha nomi bilan murojaat qilish o‘rniga, undan faqat kerakli funksiya yoki qiymatni import qilish qulay bo‘ladi. Buning uchun `from ... import` konstruksiyasi ishlatiladi.
 
@@ -445,7 +445,7 @@ print(sqrt(64))
 
 Kod ishlashi mumkin, lekin moduldan aynan qaysi nomlar import qilingani kodning o‘zidan darhol bilinmaydi. Shu sababli aniq obyektlarni import qilish yoki modul nomi orqali murojaat qilish ma’qul.
 
-## 2.4. `as` yordamida modulga taxallus berish
+### 2.4. `as` yordamida modulga taxallus berish
 
 Modul nomi uzun bo‘lsa yoki kodda qisqa nomdan foydalanish qulay bo‘lsa, `as` kalit so‘zi orqali taxallus (alias) beriladi.
 
@@ -484,13 +484,13 @@ Natijada joriy sana va vaqt chiqariladi. Aniq ko‘rinish operatsion tizim va is
 
 Taxallus nomi qisqa va mazmunli bo‘lishi kerak. Juda noaniq taxalluslar kodni o‘qishni qiyinlashtiradi.
 
-## 2.5. Standart kutubxona modullari
+### 2.5. Standart kutubxona modullari
 
 Python o‘rnatilishi bilan birga ko‘plab tayyor modullar va paketlar taqdim etiladi. Ular **standart kutubxona** deb ataladi. Standart kutubxona fayllar, sana-vaqt, matematik hisoblashlar, tasodifiy qiymatlar, operatsion tizim bilan ishlash va boshqa ko‘plab vazifalarni bajarishga yordam beradi.
 
 Quyida keng qo‘llaniladigan ayrim modullar ko‘rib chiqiladi.
 
-### 2.5.1. `math` moduli
+#### 2.5.1. `math` moduli
 
 `math` moduli matematik funksiyalar va konstantalarni taqdim etadi.
 
@@ -530,7 +530,7 @@ Daraja: 16.0
 
 Eslatma: `math.factorial()` manfiy bo‘lmagan butun sonlar uchun qo‘llanadi. Noto‘g‘ri turdagi yoki ruxsat etilmagan qiymat berilsa, istisno yuzaga kelishi mumkin. Istisnolarni qayta ishlash keyingi boblarda batafsil o‘rganiladi.
 
-### 2.5.2. `random` moduli
+#### 2.5.2. `random` moduli
 
 `random` moduli psevdotasodifiy qiymatlar hosil qilish uchun ishlatiladi. U test ma’lumotlari yaratish, o‘yinlar va simulyatsiyalar kabi vazifalarda foydali.
 
@@ -559,7 +559,7 @@ Natija har bir ishga tushirishda o‘zgarishi mumkin. Shuning uchun natijani old
 
 Ilmiy tajriba yoki testlarda natijani takrorlash kerak bo‘lsa, `random.seed()` orqali boshlang‘ich qiymat belgilanishi mumkin. Biroq `random` moduli kriptografik xavfsizlik talab qilinadigan parol yoki maxfiy tokenlarni yaratish uchun mo‘ljallanmagan; bunday vazifalarda `secrets` modulidan foydalaniladi.
 
-### 2.5.3. `datetime` moduli
+#### 2.5.3. `datetime` moduli
 
 `datetime` moduli sana va vaqt qiymatlari bilan ishlash imkonini beradi. U sana, vaqt, sana-vaqt va vaqt oralig‘ini ifodalovchi obyektlarni taqdim etadi.
 
@@ -593,7 +593,7 @@ print(formatlangan)
 
 Masalan, natija `05.11.2026 14:30` ko‘rinishida bo‘lishi mumkin. Bu faqat format namunasi; haqiqiy qiymat ishga tushirish vaqtiga bog‘liq.
 
-### 2.5.4. `os` moduli
+#### 2.5.4. `os` moduli
 
 `os` moduli operatsion tizim bilan bog‘liq ayrim amallarni bajarish, katalog va fayl yo‘llari bilan ishlash, muhit o‘zgaruvchilarini o‘qish kabi imkoniyatlarni beradi.
 
@@ -624,7 +624,7 @@ Natijada joriy ish katalogining manzili va uning ichidagi fayl hamda kataloglar 
 
 Fayl yoki katalogni o‘chiruvchi buyruqlarni ishlatishda ehtiyot bo‘lish kerak. Masalan, `os.remove()` ko‘rsatilgan faylni o‘chiradi. Bunday amallarni sinovdan o‘tkazishda muhim ma’lumotlar joylashgan kataloglardan foydalanmaslik lozim.
 
-## 2.6. `__name__` va `__main__` tushunchalari
+### 2.6. `__name__` va `__main__` tushunchalari
 
 Python har bir modul uchun maxsus `__name__` atributini belgilaydi. Modul bevosita dastur sifatida ishga tushirilganda, uning `__name__` qiymati `"__main__"` bo‘ladi. Modul boshqa moduldan import qilinganda esa `__name__` qiymati odatda modulning nomiga teng bo‘ladi.
 
@@ -692,7 +692,7 @@ Agar boshqa faylda `import hisoblash` deb yozilsa, funksiyalar modulga yuklanadi
 
 Bu usul modul ichidagi qayta foydalaniladigan funksiyalarni sinov yoki ishga tushirish kodidan ajratishga yordam beradi.
 
-## 2.7. Modullar orasida ma’lumot almashish
+### 2.7. Modullar orasida ma’lumot almashish
 
 Modulli dasturda bir modul boshqa moduldagi funksiyalarni chaqirishi, qiymatlarni argument sifatida uzatishi va qaytarilgan natijalardan foydalanishi mumkin. Bunday hamkorlik modul interfeyslari orqali amalga oshadi.
 
@@ -771,13 +771,13 @@ Ushbu misolda `main.py` ikki moduldan foydalanadi. `talaba` moduli talaba haqida
 
 Modullar orasidagi ma’lumot almashishda imkon qadar funksiyalar argumentlari va qaytariladigan qiymatlardan foydalanish maqsadga muvofiq. Bir modulning ichki o‘zgaruvchilarini boshqa modullardan bevosita o‘zgartirish o‘rniga, aniq funksional interfeys yaratish kodning ishonchliligi va test qilinishini yaxshilaydi.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Python’da modul yaratish uchun `.py` fayl tashkil etiladi va boshqa fayllardan `import` yoki `from ... import` konstruksiyalari yordamida foydalaniladi. `as` kalit so‘zi modul yoki import qilinayotgan obyektga taxallus berish imkonini beradi. Python standart kutubxonasidagi `math`, `random`, `datetime` va `os` modullari ko‘plab kundalik dasturlash vazifalarini bajarishga yordam beradi.
 
 `__name__` atributi modulning qanday ishga tushirilganini aniqlashda qo‘llanadi. `if __name__ == "__main__":` konstruksiyasi esa modul bevosita ishga tushirilgandagina bajarilishi kerak bo‘lgan kodni ajratish imkonini beradi. Modullar o‘rtasida ma’lumot almashish funksiyalar argumentlari, qaytariladigan qiymatlar va aniq interfeyslar orqali tashkil etilishi lozim.
 
-## O‘z-o‘zini tekshirish savollari
+### O‘z-o‘zini tekshirish savollari
 
 1. `import` va `from ... import` konstruksiyalari o‘rtasidagi farq nimada?
 2. `from modul import *` usulidan foydalanish nima uchun tavsiya etilmaydi?
@@ -786,7 +786,7 @@ Python’da modul yaratish uchun `.py` fayl tashkil etiladi va boshqa fayllardan
 5. `if __name__ == "__main__":` konstruksiyasi nima uchun kerak?
 6. Modullar orasida ma’lumot almashishning qanday usullarini bilasiz?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** `geometriya.py` modulini yarating. Unda to‘g‘ri to‘rtburchak yuzasi va perimetrini hisoblaydigan funksiyalarni yozing. Boshqa faylda modulni import qilib, natijalarni chiqaring.
 
@@ -804,15 +804,15 @@ Python’da modul yaratish uchun `.py` fayl tashkil etiladi va boshqa fayllardan
 
 ---
 
-# 3-bob. Paketlar va tashqi kutubxonalar bilan ishlash
+## 3-bob. Paketlar va tashqi kutubxonalar bilan ishlash
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda Python paketlarining tuzilishi, paket yaratish, `__init__.py` faylining vazifasi, ichki va tashqi paketlardan foydalanish, `pip` paket menejeri, virtual muhit va loyiha bog‘liqliklarini boshqarish usullari o‘rganiladi.
 
 Bob yakunida talaba oddiy paket yarata olishi, tashqi kutubxonani o‘rnatib dasturga ulashi, loyiha uchun alohida virtual muhit tashkil etishi hamda `requirements.txt` fayli yordamida bog‘liqliklarni qayd etishi kerak.
 
-## 3.1. Paket yaratish va uning katalog tuzilishi
+### 3.1. Paket yaratish va uning katalog tuzilishi
 
 Pythonda paket — modullarni mantiqiy guruhlarga birlashtirishga xizmat qiladigan katalog tuzilmasidir. Paket katta loyihalarda kodni mavzu yoki vazifalar bo‘yicha tartibga solish, nomlar to‘qnashuvini kamaytirish va modullarni qayta ishlatishni yengillashtirish imkonini beradi.
 
@@ -881,7 +881,7 @@ python main.py
 
 Katta loyihalarda paket modulini modul sifatida ishga tushirish uchun `python -m paket.modul` shakli ham qo‘llanadi. Ishga tushirish usuli import yo‘llariga ta’sir qilishi mumkin, shuning uchun loyiha tuzilishi va ishga tushirish nuqtasi izchil tanlanishi lozim.
 
-## 3.2. `__init__.py` faylining vazifasi
+### 3.2. `__init__.py` faylining vazifasi
 
 `__init__.py` fayli odatdagi Python paketining katalogida joylashadi. U paket import qilinganda bajariladigan boshlang‘ich kodni saqlashi, paket darajasida ayrim nomlarni taqdim etishi yoki paketga oid sozlashlarni bajarishi mumkin.
 
@@ -941,7 +941,7 @@ Bu yerda `.` belgisi joriy paketni anglatadi. `__init__.py` ichida ichki modulla
 
 **Muhim izoh:** Python 3.3 versiyasidan boshlab namespace package deb ataladigan paketlarni `__init__.py` faylisiz ham tashkil etish mumkin. Biroq o‘quv loyihalari va odatiy paketlar uchun `__init__.py` faylidan foydalanish tushunarli va keng tarqalgan yondashuv hisoblanadi. `__init__.py` ichida og‘ir amallarni yoki kutilmagan yon ta’sirlarni bajarishdan saqlanish kerak, chunki paket import qilinganda ushbu fayl kodi bajariladi.
 
-## 3.3. Ichki va tashqi paketlar
+### 3.3. Ichki va tashqi paketlar
 
 Python loyihalarida paketlarni kelib chiqishi va foydalanish usuliga ko‘ra shartli ravishda ichki hamda tashqi paketlarga ajratish mumkin.
 
@@ -961,7 +961,7 @@ Misollar:
 
 Tashqi kutubxonadan foydalanishdan oldin uning hujjatlari, qo‘llab-quvvatlanadigan Python versiyalari, litsenziyasi va loyiha talablariga mosligini tekshirish maqsadga muvofiq.
 
-## 3.4. `pip` paket menejeri
+### 3.4. `pip` paket menejeri
 
 `pip` — Python paketlarini o‘rnatish, yangilash va o‘chirish uchun keng qo‘llaniladigan paket menejeri. U Python Package Index (PyPI) kabi paket indekslaridan kutubxonalarni yuklab olib, joriy Python muhitiga o‘rnatishi mumkin.
 
@@ -1007,7 +1007,7 @@ Ushbu misol internetga ulanishni talab qiladi. `timeout=10` so‘rovning cheksiz
 
 Paketni o‘rnatishdan oldin kerakli loyiha virtual muhiti faollashtirilganini tekshirish muhim. Aks holda paket boshqa Python muhitiga o‘rnatilib, loyiha ichida import qilinmasligi mumkin.
 
-## 3.5. Tashqi kutubxonalarni o‘rnatish va ulash
+### 3.5. Tashqi kutubxonalarni o‘rnatish va ulash
 
 Tashqi kutubxonadan foydalanish odatda quyidagi ketma-ketlikda bajariladi:
 
@@ -1043,7 +1043,7 @@ Agar so‘rov muvaffaqiyatli bajarilsa, server qaytargan HTTP holat kodi chiqari
 
 Tashqi kutubxonalar bilan ishlaganda ularning funksiyalarini rasmiy hujjatlar asosida o‘rganish, versiyalar o‘rtasidagi farqlarni hisobga olish va loyihada faqat zarur kutubxonalardan foydalanish tavsiya etiladi.
 
-## 3.6. Virtual muhit: `venv`
+### 3.6. Virtual muhit: `venv`
 
 Turli Python loyihalari turli kutubxonalar yoki bir kutubxonaning turli versiyalariga muhtoj bo‘lishi mumkin. Barcha paketlarni bitta umumiy Python muhitiga o‘rnatish versiyalar to‘qnashuvi va loyiha ishlashidagi muammolarga olib kelishi ehtimoli bor.
 
@@ -1110,7 +1110,7 @@ deactivate
 
 Virtual muhitni faollashtirish majburiy yagona usul emas. Ayrim holatlarda uning ichidagi Python interpretatorini to‘liq yo‘l bilan chaqirish ham mumkin. Muhimi, paketlarni o‘rnatish va dasturni ishga tushirishda bir xil muhitdan foydalanishdir.
 
-## 3.7. `requirements.txt` fayli orqali bog‘liqliklarni boshqarish
+### 3.7. `requirements.txt` fayli orqali bog‘liqliklarni boshqarish
 
 Python loyihasi ishlashi uchun zarur bo‘lgan tashqi paketlar uning **bog‘liqliklari** (dependencies) hisoblanadi. Loyiha boshqa kompyuterda yoki jamoa a’zosining muhitida ishga tushirilganda kerakli paketlar va ularning versiyalari ma’lum bo‘lishi kerak.
 
@@ -1155,7 +1155,7 @@ Paket versiyasini belgilashning ayrim ko‘rinishlari:
 
 Versiyani aniq mahkamlash (pinning) loyihani qayta tiklashni osonlashtirishi mumkin. Biroq barcha loyihalarda barcha paketlarni bir xil usulda mahkamlash shart emas: tanlov loyiha turi, yetkazib berish jarayoni va bog‘liqliklarni boshqarish siyosatiga bog‘liq.
 
-## 3.8. Paket versiyalari va moslik muammolari
+### 3.8. Paket versiyalari va moslik muammolari
 
 Tashqi paketlar muntazam yangilanadi. Yangi versiyalar xatolarni tuzatishi, yangi imkoniyatlar qo‘shishi yoki avvalgi interfeyslarni o‘zgartirishi mumkin. Shu sababli bir versiyada ishlagan dastur boshqa versiyada xuddi shunday ishlashiga doimo kafolat yo‘q.
 
@@ -1201,13 +1201,13 @@ python -m pip list
 
 Shundan keyin loyiha testlari bajariladi. Bu jarayon loyiha muhitini boshqa kompyuterda qayta yaratishga yordam beradi, lekin operatsion tizim, Python versiyasi yoki tizim darajasidagi kutubxonalar farq qilsa, qo‘shimcha sozlash talab etilishi mumkin.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Python paketlari modullarni kataloglar asosida guruhlash va katta dasturiy loyihalarni tartibli tashkil etish imkonini beradi. Odatdagi paketlarda `__init__.py` fayli ishlatiladi; u paket import qilinganda bajariladigan kodni va paket darajasidagi interfeysni belgilashi mumkin. Namespace paketlar esa ayrim holatlarda ushbu faylsiz ham tashkil etiladi.
 
 Tashqi kutubxonalar `pip` yordamida o‘rnatiladi va dasturga import orqali ulanadi. Har bir loyiha uchun `venv` yordamida alohida virtual muhit yaratish paketlar versiyalarining o‘zaro ta’sirini cheklashga yordam beradi. `requirements.txt` fayli esa loyiha bog‘liqliklarini qayd etish va boshqa muhitda qayta o‘rnatish uchun qo‘llanadi. Paket versiyalarini boshqarish, moslik talablarini tekshirish va testlarni bajarish dasturiy loyihaning barqarorligini ta’minlashda muhim ahamiyatga ega.
 
-## O‘z-o‘zini tekshirish savollari
+### O‘z-o‘zini tekshirish savollari
 
 1. `__init__.py` faylining vazifasi nimadan iborat?
 2. Namespace package nima va u `__init__.py` faylisiz tashkil etilishi mumkinmi?
@@ -1216,7 +1216,7 @@ Tashqi kutubxonalar `pip` yordamida o‘rnatiladi va dasturga import orqali ulan
 5. `requirements.txt` faylining vazifasi nimadan iborat?
 6. Paket versiyalari o‘rtasidagi moslik muammolari qanday sabablarga ko‘ra yuzaga keladi?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** `kutubxona` nomli paket yarating. Uning ichida kitoblar haqidagi ma’lumotlarni saqlovchi `kitoblar.py` va kitoblarni qidiruvchi `qidiruv.py` modullarini tashkil qiling. Asosiy faylda paketdan foydalaning.
 
@@ -1236,15 +1236,15 @@ Tashqi kutubxonalar `pip` yordamida o‘rnatiladi va dasturga import orqali ulan
 
 ---
 
-# 4-bob. Istisnolar va xatoliklar nazariyasi
+## 4-bob. Istisnolar va xatoliklar nazariyasi
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda dastur bajarilishi jarayonida yuzaga keladigan xatoliklar va istisnolar tushunchalari, ularning turlari hamda kelib chiqish sabablari o‘rganiladi. Python tilidagi keng tarqalgan istisnolar, istisnolar iyerarxiyasi va xatolik xabarlarini tahlil qilish usullari ko‘rib chiqiladi.
 
 Bob yakunida talaba sintaktik xatolik, bajarilish vaqtidagi istisno va mantiqiy xatolikni farqlay olishi, keng tarqalgan istisnolarni aniqlashi, traceback ma’lumotlarini o‘qishi va xatolik sababini izohlashi kerak.
 
-## 4.1. Xatolik va istisno tushunchalari
+### 4.1. Xatolik va istisno tushunchalari
 
 Dastur ishlab chiqish jarayonida kodni yozish, tekshirish yoki bajarish vaqtida turli muammolar yuzaga kelishi mumkin. Umumiy ma’noda bunday muammolar xatoliklar deb ataladi. Python’da esa dastur bajarilishi davomida odatiy bajarilish oqimini buzadigan holatlarning muhim qismi **istisnolar** (exceptions) orqali ifodalanadi.
 
@@ -1258,9 +1258,9 @@ Xatoliklarni tushunishda quyidagi farqlarni bilish muhim:
 
 Dastur sifatini oshirish uchun ushbu holatlarni bir-biridan farqlash, sabablarini aniqlash va tegishli tuzatish usulini tanlash zarur.
 
-## 4.2. Sintaktik va bajarilish vaqtidagi xatolar
+### 4.2. Sintaktik va bajarilish vaqtidagi xatolar
 
-### 4.2.1. Sintaktik xatolar
+#### 4.2.1. Sintaktik xatolar
 
 Sintaktik xatolar Python tilining yozilish qoidalari buzilganda yuzaga keladi. Python kodni bajarishdan oldin uning sintaksisini tahlil qiladi. Sintaksis noto‘g‘ri bo‘lsa, dastur tegishli xabar bilan to‘xtaydi.
 
@@ -1292,7 +1292,7 @@ print("Salom")
 
 Sintaktik xatoliklar odatda `SyntaxError` istisnosi bilan xabar qilinadi. Kiritilgan kodning ayrim noto‘g‘ri tuzilishlari `IndentationError` yoki uning quyi sinfi bo‘lgan `TabError` orqali ham ko‘rsatilishi mumkin.
 
-### 4.2.2. Bajarilish vaqtidagi istisnolar
+#### 4.2.2. Bajarilish vaqtidagi istisnolar
 
 Bajarilish vaqtidagi istisnolar kod sintaktik jihatdan to‘g‘ri bo‘lsa-da, bajarish jarayonida amalni bajarish imkonsiz yoki ruxsat etilmagan holat yuzaga kelganda paydo bo‘ladi.
 
@@ -1341,7 +1341,7 @@ Natija:
 35
 ```
 
-## 4.3. Istisnolarning kelib chiqish sabablari
+### 4.3. Istisnolarning kelib chiqish sabablari
 
 Istisnolar turli omillar sababli yuzaga keladi. Ularni oldindan tushunish va dasturda ehtimoliy muammolarni hisobga olish ishonchli kod yozishga yordam beradi.
 
@@ -1388,7 +1388,7 @@ son = int(qiymat)
 
 `"salom"` matnini butun songa aylantirib bo‘lmaydi. Natijada `ValueError` istisnosi yuzaga keladi.
 
-## 4.4. Python tilidagi asosiy istisno turlari
+### 4.4. Python tilidagi asosiy istisno turlari
 
 Python standart kutubxonasida turli vaziyatlar uchun ko‘plab tayyor istisno sinflari mavjud. Quyidagi jadvalda amaliy dasturlashda tez-tez uchraydigan turlar keltirilgan.
 
@@ -1437,7 +1437,7 @@ print("Natija: " + 10)
 
 Har bir holatda Python istisno turi va xatolik sodir bo‘lgan joy haqida ma’lumot beradi. Ushbu kod qismlarini bir faylda ketma-ket ishga tushirish birinchi istisnoda bajarilishni to‘xtatadi; shu sababli ularni alohida tekshirish maqsadga muvofiq.
 
-## 4.5. Istisnolar iyerarxiyasi
+### 4.5. Istisnolar iyerarxiyasi
 
 Python’da istisnolar sinflar iyerarxiyasi asosida tashkil etilgan. Ko‘pchilik dastur bajarilishi bilan bog‘liq istisnolar `Exception` sinfidan kelib chiqadi. `Exception` esa `BaseException` sinfining quyi sinfidir.
 
@@ -1471,7 +1471,7 @@ Iyerarxiyani bilish istisnolarni umumiy yoki aniq sinf bo‘yicha ajratishga yor
 
 **Muhim farq:** odatda dasturiy xatolarni qayta ishlashda `except Exception:` ishlatiladi. `BaseException` ni to‘g‘ridan-to‘g‘ri tutish ko‘p hollarda tavsiya etilmaydi, chunki u `KeyboardInterrupt`, `SystemExit` va `GeneratorExit` kabi dasturni to‘xtatish yoki boshqaruvni yakunlash bilan bog‘liq istisnolarni ham qamrab oladi. Ularni tasodifan yutib yuborish dastur boshqaruviga xalaqit berishi mumkin.
 
-## 4.6. Istisnolarni aniqlash va tahlil qilish
+### 4.6. Istisnolarni aniqlash va tahlil qilish
 
 Istisno yuzaga kelganda Python odatda traceback deb ataladigan xabarlar ketma-ketligini chiqaradi. Traceback dastur bajarilishi qaysi chaqiruvlar zanjiri orqali xatolik sodir bo‘lgan qatorga kelganini ko‘rsatadi.
 
@@ -1508,7 +1508,7 @@ Traceback tahlil qilinganda quyidagilarga e’tibor beriladi:
 
 Xatolikni tahlil qilishda faqat tracebackning oxirgi qatorini o‘qish bilan cheklanmaslik kerak. Chaqiruvlar zanjiri muammoning qayerdan boshlanganini aniqlashga yordam beradi.
 
-### Xatolikni tahlil qilishning amaliy ketma-ketligi
+#### Xatolikni tahlil qilishning amaliy ketma-ketligi
 
 1. Dastur chiqargan xabarni to‘liq o‘qing.
 2. Istisno turini aniqlang.
@@ -1519,13 +1519,13 @@ Xatolikni tahlil qilishda faqat tracebackning oxirgi qatorini o‘qish bilan che
 
 Xatolikni tahlil qilishda `print()` orqali oraliq qiymatlarni tekshirish, debugger vositalaridan foydalanish va kichik test holatlarini yaratish foydali. Dasturga tashqi kutubxona yoki fayl tizimi ta’sir qilayotgan bo‘lsa, ularning holati va sozlamalarini ham tekshirish zarur.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Dasturiy ta’minotda xatoliklar sintaktik, bajarilish vaqtidagi hamda mantiqiy ko‘rinishlarda uchrashi mumkin. Sintaktik xatolar kodning yozilish qoidalari buzilganda aniqlanadi. Bajarilish vaqtidagi istisnolar esa dastur ishlayotgan paytda muayyan amalni bajarish imkonsiz bo‘lganda yuzaga keladi. Mantiqiy xatoliklarda dastur bajarilishi mumkin, biroq natija algoritm talabiga mos kelmaydi.
 
 Python’da istisnolar sinflar iyerarxiyasi asosida tashkil etilgan. `BaseException` yuqori sinf bo‘lib, odatiy dasturiy istisnolarning aksariyati `Exception` sinfidan kelib chiqadi. `SyntaxError`, `TypeError`, `ValueError`, `IndexError`, `KeyError`, `ZeroDivisionError` va fayl tizimiga oid istisnolar keng uchraydigan turlardir. Traceback xabarlarini to‘g‘ri o‘qish va tahlil qilish xatolik sababini aniqlashning muhim bosqichidir.
 
-## O‘z-o‘zini tekshirish savollari
+### O‘z-o‘zini tekshirish savollari
 
 1. Xatolik va istisno tushunchalari o‘rtasidagi farq nimada?
 2. Mantiqiy xatolik nima va u nima sababdan istisnodan farq qiladi?
@@ -1534,7 +1534,7 @@ Python’da istisnolar sinflar iyerarxiyasi asosida tashkil etilgan. `BaseExcept
 5. Traceback qanday ma’lumotlarni beradi?
 6. Istisno sababini aniqlash va tahlil qilishning asosiy bosqichlarini tushuntiring.
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** Sintaktik xatoga ega beshta Python kodi yozing. Har biridagi xatoni aniqlang, kodni to‘g‘rilang va to‘g‘ri natijani oling.
 
@@ -1554,15 +1554,15 @@ Python’da istisnolar sinflar iyerarxiyasi asosida tashkil etilgan. `BaseExcept
 
 ---
 
-# 5-bob. Istisnolarni qayta ishlash mexanizmlari
+## 5-bob. Istisnolarni qayta ishlash mexanizmlari
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda Python dasturlarida istisnolarni boshqarishning asosiy vositalari o‘rganiladi. Xususan, `try-except` konstruksiyasi yordamida xatolarni tutish, bir nechta istisno turini alohida qayta ishlash, `else` va `finally` bloklaridan foydalanish, istisno obyektidan ma’lumot olish hamda `raise` orqali istisno yuzaga keltirish ko‘rib chiqiladi.
 
 Bob yakunida talaba istisnolarni vaziyatga mos ravishda qayta ishlay olishi, xatolik yuz berganda dasturning boshqariladigan tarzda davom etishini yoki yakunlanishini ta’minlashi va noto‘g‘ri istisno boshqaruvi oqibatlarini tushuntira olishi kerak.
 
-## 5.1. `try-except` konstruksiyasi
+### 5.1. `try-except` konstruksiyasi
 
 Python’da istisnolarni qayta ishlash uchun `try` va `except` bloklaridan foydalaniladi. `try` blokida istisno yuzaga kelishi mumkin bo‘lgan kod yoziladi. Agar ushbu kod bajarilishida ko‘rsatilgan turdagi istisno yuz bersa, boshqaruv mos `except` blokiga o‘tadi.
 
@@ -1611,7 +1611,7 @@ Agar foydalanuvchi `25` kiritsa, qiymat butun songa aylantiriladi. Agar `yigirma
 
 Istisno yuz berishi mumkin bo‘lgan kodni imkon qadar kichik `try` blokiga joylashtirish maqsadga muvofiq. Juda katta `try` bloki qaysi amal xatoga sabab bo‘lganini aniqlashni qiyinlashtirishi mumkin.
 
-## 5.2. Bir nechta istisnolarni qayta ishlash
+### 5.2. Bir nechta istisnolarni qayta ishlash
 
 Bitta dastur qismida turli istisnolar yuzaga kelishi mumkin. Masalan, foydalanuvchi kiritgan qiymatni songa aylantirishda `ValueError`, hisoblashda esa `ZeroDivisionError` yuzaga kelishi ehtimoli bor. Bunday vaziyatda har bir istisno uchun alohida `except` blokini yozish mumkin.
 
@@ -1665,7 +1665,7 @@ except Exception:
 
 `except Exception` umumiyroq istisnolarni tutadi. Shu sababli u aniq istisno bloklaridan keyin yoziladi. Aks holda umumiy blok mos istisnoni oldin tutib, keyingi aniq bloklarning bajarilishiga yo‘l qo‘ymasligi mumkin.
 
-## 5.3. `else` blokidan foydalanish
+### 5.3. `else` blokidan foydalanish
 
 `try-except` konstruksiyasida `else` bloki ham ishlatilishi mumkin. `else` bloki faqat `try` ichidagi kod istisnosiz bajarilganida ishga tushadi. Agar `try` ichida istisno yuz bersa, `else` bajarilmaydi.
 
@@ -1700,7 +1700,7 @@ Ushbu dasturda `else` bloki faqat ikkala qiymat ham songa aylantirilgan va bo‘
 
 `else` blokidan foydalanish muvaffaqiyatli bajariladigan amallarni xatoni qayta ishlash kodidan ajratib turadi. Bu kodning mantiqiy tuzilishini aniqroq qiladi. Istisno yuzaga kelishi mumkin bo‘lgan amallarni `else` ichiga emas, `try` ichiga joylashtirish kerak.
 
-## 5.4. `finally` blokining vazifasi
+### 5.4. `finally` blokining vazifasi
 
 `finally` bloki istisno yuz bergan-yuz bermaganidan qat’i nazar, `try` konstruksiyasidan chiqish jarayonida bajariladigan kodni joylashtirish uchun ishlatiladi. U ko‘pincha fayl, ulanish yoki boshqa resurslar bilan ishlash yakunida tozalash amallarini bajarishda qo‘llanadi.
 
@@ -1764,7 +1764,7 @@ except FileNotFoundError:
 
 Demak, `finally` umumiy yakuniy amallar uchun foydali, `with` esa qo‘llab-quvvatlanadigan resurslarni boshqarishda maxsus va afzal mexanizm bo‘lishi mumkin.
 
-## 5.5. Istisno obyektidan ma’lumot olish
+### 5.5. Istisno obyektidan ma’lumot olish
 
 `except` blokida `as` kalit so‘zi yordamida yuzaga kelgan istisno obyektini o‘zgaruvchiga biriktirish mumkin. Bu obyekt xatolik haqida qo‘shimcha ma’lumot beradi.
 
@@ -1816,7 +1816,7 @@ else:
 
 Bu misolda istisno funksiya ichida tutib olinadi va xatolik holati `None` qiymati orqali chaqiruvchi kodga bildiriladi. Bunday yondashuvni tanlashda `None` haqiqiy natija sifatida ishlatilmasligiga va chaqiruvchi kod bu holatni tekshirishiga e’tibor berish kerak.
 
-## 5.6. `raise` operatori yordamida istisno yuzaga keltirish
+### 5.6. `raise` operatori yordamida istisno yuzaga keltirish
 
 Python’da `raise` operatori orqali istisnoni ataylab yuzaga keltirish mumkin. Bu dasturda noto‘g‘ri yoki ruxsat etilmagan holat aniqlanganda, bajarilishni to‘xtatish yoki xatolikni yuqori darajadagi kodga yetkazish uchun ishlatiladi.
 
@@ -1868,7 +1868,7 @@ except ValueError:
 
 Bu yerda `raise` dan keyin istisno turi ko‘rsatilmagan. Natijada ayni `except` blokiga sabab bo‘lgan istisno o‘zgarishsiz qayta yuzaga chiqariladi. Istisnoni boshqa qatlamda qayta ishlash talab etilganda bu usul qo‘llanadi.
 
-## 5.7. Istisnolarni qayta ishlashda keng tarqalgan xatolar
+### 5.7. Istisnolarni qayta ishlashda keng tarqalgan xatolar
 
 Istisnolarni qayta ishlash dastur ishonchliligini oshiradi, biroq noto‘g‘ri qo‘llansa, muammolarni yashirishi yoki yangi xatolarni keltirib chiqarishi mumkin.
 
@@ -1916,7 +1916,7 @@ Istisno xabarini shunchaki foydalanuvchiga chiqarish yetarli bo‘lmasligi mumki
 
 Istisnoni tutib, keyin yangi istisno bilan almashtirishda asl sabab yo‘qolib qolmasligi kerak. Zarur hollarda asl istisnoni saqlash va istisnolarni zanjirlash mexanizmlaridan foydalanish keyingi boblarda batafsil ko‘rib chiqiladi.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Python’da istisnolarni qayta ishlashning asosiy vositasi `try-except` konstruksiyasidir. `try` blokida istisno yuz berishi mumkin bo‘lgan kod, `except` blokida esa muayyan istisnoga javob beruvchi amallar yoziladi. Bir nechta istisno turini alohida bloklarda yoki bitta kortej orqali qayta ishlash mumkin. Aniq istisnolar umumiy istisnolardan oldin ko‘rsatilishi lozim.
 
@@ -1924,7 +1924,7 @@ Python’da istisnolarni qayta ishlashning asosiy vositasi `try-except` konstruk
 
 Istisnolarni qayta ishlashda aniq turdagi istisnolarni tutish, xatolarni sababsiz yashirmaslik, `try` blokini ixcham saqlash va resurslarni to‘g‘ri boshqarish muhim hisoblanadi.
 
-## O‘z-o‘zini tekshirish savollari
+### O‘z-o‘zini tekshirish savollari
 
 1. `try` va `except` bloklarining vazifalari nimadan iborat?
 2. Nima uchun aniq istisnolar umumiy `Exception` blokidan oldin yozilishi kerak?
@@ -1933,7 +1933,7 @@ Istisnolarni qayta ishlashda aniq turdagi istisnolarni tutish, xatolarni sababsi
 5. `raise` operatori nima uchun ishlatiladi va istisno qanday qayta yuzaga chiqariladi?
 6. Nima uchun barcha istisnolarni sababsiz tutish yoki ularni `pass` bilan yashirish tavsiya etilmaydi?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** Foydalanuvchidan ikkita son qabul qiluvchi va ularning bo‘linmasini hisoblovchi dastur tuzing. Noto‘g‘ri matn kiritilishi hamda nolga bo‘lish holatlarini alohida qayta ishlang.
 
@@ -1953,15 +1953,15 @@ Istisnolarni qayta ishlashda aniq turdagi istisnolarni tutish, xatolarni sababsi
 
 ---
 
-# 6-bob. Yakuniy amaliy mashg‘ulot va bilimlarni mustahkamlash
+## 6-bob. Yakuniy amaliy mashg‘ulot va bilimlarni mustahkamlash
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobning maqsadi — modul va paketlar bilan ishlash hamda istisnolarni qayta ishlash bo‘yicha olingan bilimlarni yagona amaliy dasturda qo‘llash. Mashg‘ulotlar Python funksiyalari, modullar, standart va tashqi kutubxonalar, `try-except`, `else` va `finally` konstruksiyalariga asoslanadi. Sinflar yaratish yoki sinflardan voris olish talab qilinmaydi.
 
 Bob yakunida talaba dastur kodini bir nechta modulga ajrata olishi, tayyor kutubxonani ulashi, foydalanuvchi kiritgan ma’lumotni tekshirishi va kutiladigan istisnolarni boshqarishi kerak.
 
-## 6.1. Bir nechta moduldan tashkil topgan dastur yaratish
+### 6.1. Bir nechta moduldan tashkil topgan dastur yaratish
 
 Modulli dasturda turli vazifalar alohida fayllarga ajratiladi. Quyidagi oddiy kalkulyator misolida hisoblash funksiyalari bitta modulda, foydalanuvchi bilan muloqot esa asosiy faylda saqlanadi.
 
@@ -2001,7 +2001,7 @@ except ZeroDivisionError:
 
 Muhokama: `amallar.py` hisoblash uchun javob beradi; `main.py` esa ma’lumot kiritish, natijani chiqarish va istisnolarni boshqaradi. Bu vazifalarni ajratish kodni tushunish va sinashni osonlashtiradi.
 
-## 6.2. Tashqi kutubxonani loyihaga ulash
+### 6.2. Tashqi kutubxonani loyihaga ulash
 
 Tashqi paketdan foydalanish uchun uni tegishli Python muhitiga o‘rnatish kerak. Misol sifatida HTTP so‘rovlar bilan ishlashga mo‘ljallangan `requests` kutubxonasi olinadi.
 
@@ -2029,7 +2029,7 @@ finally:
 
 Bu dasturda `timeout` javobni kutish vaqtini chegaralaydi. `raise_for_status()` HTTP xatolik holatlarida istisno yuzaga keltirishi mumkin. `RequestException` esa `requests` kutubxonasiga oid keng tarqalgan so‘rov xatolarini qamrab oladi. Internet aloqasi mavjud bo‘lmasa, xatolik xabari chiqishi mumkin.
 
-## 6.3. Foydalanuvchi ma’lumotlarini tekshirish
+### 6.3. Foydalanuvchi ma’lumotlarini tekshirish
 
 Kiritilgan ma’lumotni tekshirish ikki bosqichda amalga oshiriladi: avval qiymat kerakli turga aylantiriladi, so‘ng uning mantiqiy chegaralari nazorat qilinadi.
 
@@ -2052,7 +2052,7 @@ print("Qabul qilingan ball:", ball)
 
 `while` sikli noto‘g‘ri qiymat kiritilganda foydalanuvchiga qayta urinish imkonini beradi. `else` bloki faqat `try` bloki istisnosiz yakunlanganda bajariladi. Ushbu misolda sinflar va vorislik ishlatilmagan.
 
-## 6.4. `try-except`, `else` va `finally` bilan ishlash
+### 6.4. `try-except`, `else` va `finally` bilan ishlash
 
 Quyidagi misol fayldan ma’lumot o‘qish jarayonidagi uch xil holatni ko‘rsatadi: fayl topilmasligi, muvaffaqiyatli o‘qish va yakuniy xabar.
 
@@ -2073,7 +2073,7 @@ finally:
 
 `with` konstruksiyasi fayl ochilgan bo‘lsa, blok yakunlanganda uni yopishni ta’minlaydi. `finally` esa yakuniy xabarni chiqaradi. Shuni yodda tutish kerakki, `finally` bloki ishlashi barcha istisnolar qayta ishlanganini anglatmaydi.
 
-## 6.5. Kompleks amaliy loyiha: talabalar ballarini hisoblash
+### 6.5. Kompleks amaliy loyiha: talabalar ballarini hisoblash
 
 **Loyiha vazifasi:** foydalanuvchidan talaba ismi va ballini olish, ballni tekshirish, bahoni aniqlash hamda natijani ekranga chiqarish. Loyiha ikkita moduldan tashkil topadi.
 
@@ -2145,7 +2145,7 @@ Sinash uchun quyidagi holatlarni tekshiring:
 
 **Mustaqil kengaytirish:** dasturni ketma-ket bir nechta talaba ma’lumotini qabul qiladigan qilib o‘zgartiring. Natijalarni ro‘yxatda saqlang va o‘rtacha ballni hisoblang. Zarur bo‘lsa, natijalarni matnli faylga yozish imkoniyatini qo‘shing.
 
-## 6.6. Nazorat savollari va mustaqil topshiriqlar
+### 6.6. Nazorat savollari va mustaqil topshiriqlar
 
 **Nazorat savollari**
 
@@ -2167,7 +2167,7 @@ Sinash uchun quyidagi holatlarni tekshiring:
 7. Kompleks loyihaga talabalar sonini ko‘paytirish va o‘rtacha ballni hisoblash funksiyasini qo‘shing.
 8. Kompleks loyihadagi har bir modulning vazifasini izohlab, kamida beshta sinov holatini yozing.
 
-## 6.7. Bilimlarni baholash mezonlari
+### 6.7. Bilimlarni baholash mezonlari
 
 Quyidagi mezonlar amaliy mashg‘ulotni 100 ballik tizimda baholash uchun namunaviy tavsiya sifatida beriladi.
 
@@ -2180,7 +2180,7 @@ Quyidagi mezonlar amaliy mashg‘ulotni 100 ballik tizimda baholash uchun namuna
 | Dastur natijalarini sinash va izohlash        | 20      |
 | **Jami**                                      | **100** |
 
-## Qo‘llanma bo‘yicha yakuniy xulosa
+### Qo‘llanma bo‘yicha yakuniy xulosa
 
 Ushbu qo‘llanmada Python modullari va paketlari, standart va tashqi kutubxonalarni ulash, xatoliklarni aniqlash hamda `try-except`, `else`, `finally` va `raise` vositalari bilan istisnolarni boshqarish o‘rganildi. Yakuniy mashg‘ulotda bu bilimlar kichik modulli loyihaga birlashtirildi.
 

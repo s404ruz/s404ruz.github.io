@@ -8,7 +8,7 @@ notionId: "416bf1d8-d31f-813f-8575-cf78ab1256a9"
 updated: "2026-11-23T05:05:00.000Z"
 ---
 
-## Mundarija
+### Mundarija
 
 1. Fayllar va fayl tizimi bilan ishlash asoslari — fayl va katalog tushunchalari, mutlaq va nisbiy yo‘l, Python’da fayllar bilan ishlash vositalari, fayl turlari, kodlash va UTF-8.
 2. Fayllarni ochish, yopish va ishlash rejimlari — `open()`, `r`, `w`, `a`, `x` rejimlari, matnli va ikkilik rejimlar, `close()` va `with` kontekst menejeri.
@@ -20,15 +20,15 @@ updated: "2026-11-23T05:05:00.000Z"
 
 ---
 
-# 1-bob. Fayllar va fayl tizimi bilan ishlash asoslari
+## 1-bob. Fayllar va fayl tizimi bilan ishlash asoslari
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda fayl va katalog tushunchalari, fayl tizimining vazifasi, fayl yo‘llarining turlari hamda Python dasturida fayl manzilini ifodalash usullari o‘rganiladi. Shuningdek, matnli ma’lumotlarni saqlashda belgilar kodlashi, xususan UTF-8 kodlashining ahamiyati ko‘rib chiqiladi.
 
 Bob yakunida talaba fayl va katalogni farqlay olishi, mutlaq va nisbiy yo‘llarni tushuntirishi, Python’da `pathlib` moduli yordamida fayl yo‘llarini yaratishi va tekshirishi kerak.
 
-## 1.1. Fayl va katalog tushunchalari
+### 1.1. Fayl va katalog tushunchalari
 
 **Fayl** — kompyuter xotirasida nom bilan saqlanadigan ma’lumotlar majmuasidir. Faylda matn, sonlar, rasm, audio, video yoki dastur kodi kabi turli ma’lumotlar bo‘lishi mumkin. Fayl odatda nom va kengaytmaga ega bo‘ladi. Masalan, `hisobot.txt`, `talabalar.csv` yoki `dastur.py`.
 
@@ -59,7 +59,7 @@ Fayl tizimi fayl va kataloglarni nomlash, joylashtirish, topish, o‘qish va o�
 
 **Muhim:** fayl kengaytmasi fayl tarkibi haqida ma’lumot beradi, lekin uning mazmunini doimo kafolatlamaydi. Masalan, `.csv` kengaytmali fayl odatda vergul yoki boshqa ajratgichlar bilan bo‘lingan jadval ma’lumotlarini saqlaydi. Biroq kengaytmani o‘zgartirish fayl ichidagi ma’lumot formatini avtomatik o‘zgartirmaydi.
 
-## 1.2. Fayl yo‘llari: mutlaq va nisbiy yo‘l
+### 1.2. Fayl yo‘llari: mutlaq va nisbiy yo‘l
 
 Dastur kerakli fayl bilan ishlashi uchun uning joylashuvini bilishi kerak. Fayl yoki katalogning joylashuvini ko‘rsatuvchi manzil **yo‘l** (path) deb ataladi.
 
@@ -98,7 +98,7 @@ data/talabalar.txt
 
 Mutlaq yo‘l faylning joylashuvini aniq ko‘rsatadi, ammo u boshqa kompyuterda yoki boshqa foydalanuvchi hisobida mavjud bo‘lmasligi mumkin. Nisbiy yo‘l loyiha ichida ko‘chma va qulay tuzilma yaratishga yordam beradi. Lekin nisbiy yo‘lning qaysi manzilga bog‘lanishi joriy ishchi katalogga bog‘liq.
 
-## 1.3. Python’da fayl yo‘llari bilan ishlash
+### 1.3. Python’da fayl yo‘llari bilan ishlash
 
 Pythonda fayl yo‘llarini ifodalash uchun `pathlib` modulidan foydalanish tavsiya etiladi. Ushbu modul yo‘llarni oddiy satrlar sifatida emas, balki maxsus `Path` obyektlari orqali boshqarish imkonini beradi.
 
@@ -168,7 +168,7 @@ Mutlaq yo‘l: /home/student/python_loyiha/data/talabalar.txt
 
 **Eslatma:** Windows yo‘llarini oddiy satrda yozishda teskari qiya chiziq `\\` ayrim maxsus belgilar bilan birikib ketishi mumkin. Shu sababli `pathlib` dan foydalanish yoki xom satr yozuvi (`r"C:\Users\Student\file.txt"`) qulay hisoblanadi.
 
-## 1.4. Fayl va katalog mavjudligini tekshirish
+### 1.4. Fayl va katalog mavjudligini tekshirish
 
 Fayl bilan amaliy ish boshlashdan oldin uning mavjudligini va obyekt turi to‘g‘riligini tekshirish foydali. `Path` obyektida buning uchun bir nechta metod mavjud:
 
@@ -202,7 +202,7 @@ Natija katalog va faylning haqiqiy holatiga bog‘liq.
 
 `exists()` faqat yo‘l mavjudligini bildiradi. Yo‘lning fayl ekanini yoki katalog ekanini farqlash uchun `is_file()` va `is_dir()` metodlaridan foydalaniladi.
 
-## 1.5. Belgilar kodlashi va UTF-8
+### 1.5. Belgilar kodlashi va UTF-8
 
 Matnli fayllar belgilar ketma-ketligini saqlaydi. Kompyuter esa ma’lumotlarni baytlar ko‘rinishida qayta ishlaydi. Matndagi belgilarni baytlar bilan moslashtirish qoidasi **belgilar kodlashi (encoding)** deb ataladi.
 
@@ -218,13 +218,13 @@ Bu yozuv keyingi boblarda batafsil o‘rganiladigan fayl ochish amalining qisqa 
 
 Agar fayl bir kodlash usulida saqlangan bo‘lsa-yu, boshqa kodlash bilan o‘qilsa, ayrim belgilar noto‘g‘ri ko‘rinishi yoki dekodlash xatoligi yuz berishi mumkin. Shuning uchun matnli fayllar bilan ishlashda kodlashni izchil tanlash kerak.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Fayl ma’lumotlarni nomlangan obyekt sifatida saqlaydi, katalog esa fayllar va boshqa kataloglarni tartiblaydi. Dastur faylga murojaat qilishi uchun uning yo‘lini bilishi lozim. Mutlaq yo‘l to‘liq manzilni, nisbiy yo‘l esa joriy ishchi katalogga nisbatan manzilni ifodalaydi.
 
 Python’da yo‘llar bilan ishlash uchun `pathlib` modulidagi `Path` obyektlaridan foydalanish qulay. `cwd()`, `resolve()`, `exists()`, `is_file()` va `is_dir()` metodlari yo‘lni aniqlash hamda tekshirish imkonini beradi. Matnli ma’lumotlar bilan ishlaganda UTF-8 kabi kodlash usulini aniq ko‘rsatish belgilarni to‘g‘ri saqlash va o‘qish uchun muhim.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. Fayl va katalog tushunchalari o‘rtasidagi farq nimada?
 2. Mutlaq va nisbiy yo‘l qanday farqlanadi?
@@ -233,7 +233,7 @@ Python’da yo‘llar bilan ishlash uchun `pathlib` modulidagi `Path` obyektlari
 5. `exists()`, `is_file()` va `is_dir()` metodlari qanday farqlanadi?
 6. Matnli fayllar bilan ishlashda UTF-8 kodlashini ko‘rsatish nima uchun muhim?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** `pathlib` modulidan foydalanib, joriy ishchi katalogni ekranga chiqaring.
 
@@ -247,15 +247,15 @@ Python’da yo‘llar bilan ishlash uchun `pathlib` modulidagi `Path` obyektlari
 
 **6-topshiriq.** UTF-8 kodlashida saqlanishi kerak bo‘lgan o‘zbekcha matn namunasini tayyorlang. Unda `o‘`, `g‘`, `sh`, `ch` kabi birikmalar qatnashsin. Keyingi boblarda bu matnni faylga yozish va qayta o‘qish amallari bajariladi.
 
-# 2-bob. Fayllarni ochish, yopish va ishlash rejimlari
+## 2-bob. Fayllarni ochish, yopish va ishlash rejimlari
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda Python dasturlash tilida faylni ochish va u bilan ishlashni boshlash, turli ochish rejimlarining vazifasi, matnli va ikkilik rejimlarning farqi hamda fayl resursini to‘g‘ri yopish usullari o‘rganiladi. Shuningdek, `with` kontekst menejeri yordamida fayllarni xavfsiz boshqarish ko‘rib chiqiladi.
 
 Bob yakunida talaba `open()` funksiyasidan foydalana olishi, `r`, `w`, `a`, `x` rejimlarini farqlashi, matnli va ikkilik fayl oqimlarini ajrata olishi hamda faylni `with` yordamida xavfsiz ochib-yopishi kerak.
 
-## 2.1. `open()` funksiyasining vazifasi va sintaksisi
+### 2.1. `open()` funksiyasining vazifasi va sintaksisi
 
 Python’da fayl bilan ishlash odatda `open()` funksiyasidan boshlanadi. Bu funksiya ko‘rsatilgan faylni belgilangan rejimda ochadi va fayl obyektini qaytaradi. Qaytarilgan obyekt orqali dastur fayldan ma’lumot o‘qishi yoki unga ma’lumot yozishi mumkin.
 
@@ -304,7 +304,7 @@ Ushbu misol muvaffaqiyatli bajarilishi uchun `matn.txt` fayli dastur izlayotgan 
 
 Faylni ochish jarayonida yo‘l noto‘g‘ri bo‘lsa, ruxsat yetarli bo‘lmasa yoki fayl bilan bog‘liq boshqa muammo yuz bersa, istisno yuzaga kelishi mumkin. Shu sababli amaliy dasturlarda fayl ochish xatoliklarini ham hisobga olish zarur.
 
-## 2.2. Faylni ochish rejimlari: `r`, `w`, `a`, `x`
+### 2.2. Faylni ochish rejimlari: `r`, `w`, `a`, `x`
 
 `open()` funksiyasining `mode` parametri fayl ustida qanday amal bajarilishini belgilaydi. Eng muhim rejimlar quyidagilar:
 
@@ -404,7 +404,7 @@ Bu misolda istisno `try-except` yordamida qayta ishlanadi. Istisnolarni qayta is
 
 Rejimlarni tanlashda vazifani to‘g‘ri aniqlash muhim: o‘qish uchun `r`, eski tarkibni yangidan yozish uchun `w`, oxiriga qo‘shish uchun `a`, faqat yangi fayl yaratish uchun esa `x` ishlatiladi.
 
-## 2.3. Matnli va ikkilik rejimlar
+### 2.3. Matnli va ikkilik rejimlar
 
 Python fayllarni matnli yoki ikkilik rejimda ochishi mumkin.
 
@@ -453,7 +453,7 @@ Bu yerda `bytes([65, 66, 67, 10])` baytlar ketma-ketligini hosil qiladi. `wb` re
 
 **Muhim farq:** matnli rejimda dastur belgilar bilan ishlaydi, ikkilik rejimda esa baytlar bilan. Shu sababli ikkilik rejimda `encoding="utf-8"` parametrini ko‘rsatish kerak emas va mumkin ham emas.
 
-## 2.4. Faylni `close()` orqali yopish
+### 2.4. Faylni `close()` orqali yopish
 
 Fayl ochilganda operatsion tizim resurslari ajratiladi. Fayl bilan ishlash tugagach, uni yopish kerak. Fayl obyektining `close()` metodi ochilgan faylni yopadi va unga bog‘langan resurslarni bo‘shatishga yordam beradi.
 
@@ -479,7 +479,7 @@ Fayl yopildi.
 
 Faylni qo‘lda yopishning kamchiligi shundaki, dastur bajarilishida xatolik yuz bersa, `close()` qatorigacha yetib borilmasligi mumkin. Bunday holatda fayl ochiq qolishi ehtimoli mavjud. Shu sababli zamonaviy Python dasturlarida fayllarni `with` orqali boshqarish afzal hisoblanadi.
 
-## 2.5. `with` kontekst menejeri yordamida xavfsiz ishlash
+### 2.5. `with` kontekst menejeri yordamida xavfsiz ishlash
 
 Python’da `with` operatori resurs bilan ishlash jarayonini boshqarish uchun ishlatiladi. Fayl `with` yordamida ochilganda, boshqaruv blokdan chiqqan paytda — odatiy yakunlanishda ham, istisno yuz berganda ham — fayl avtomatik yopiladi.
 
@@ -563,13 +563,13 @@ Bu misolda ataylab `ValueError` yuzaga keltirilgan. Shunga qaramay, `with` bloki
 
 **Amaliy tavsiya:** oddiy fayl operatsiyalarida `with open(...)` shaklidan foydalanishni odat qiling. `close()` metodini bilish muhim, lekin kundalik amaliyotda kontekst menejeri ko‘pincha ishonchliroq va ixchamroq yechim hisoblanadi.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Python’da faylni ochish uchun `open()` funksiyasi ishlatiladi. Uning `mode` parametri fayl bilan bajariladigan amalni belgilaydi: `r` o‘qish, `w` yangi tarkib yozish, `a` fayl oxiriga qo‘shish, `x` esa mavjud bo‘lmagan yangi fayl yaratish uchun xizmat qiladi.
 
 Matnli rejimda ma’lumotlar belgilar ko‘rinishida, ikkilik rejimda esa baytlar ko‘rinishida qayta ishlanadi. Matnli fayllar uchun `encoding="utf-8"` ko‘rsatish maqsadga muvofiq. Fayl bilan ishlash tugagach, resursni yopish zarur. Buni `close()` orqali qo‘lda bajarish mumkin, ammo `with` kontekst menejeri faylni blokdan chiqishda avtomatik yopgani uchun odatda afzal hisoblanadi.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. `open()` funksiyasi qanday vazifani bajaradi va `mode` parametri nimani belgilaydi?
 2. `r`, `w`, `a` va `x` rejimlari qanday farqlanadi?
@@ -578,7 +578,7 @@ Matnli rejimda ma’lumotlar belgilar ko‘rinishida, ikkilik rejimda esa baytla
 5. `close()` metodining vazifasi nima va uni qo‘lda chaqirishning kamchiligi nimada?
 6. `with` operatori fayllar bilan ishlashda qanday qulaylik beradi? Blok ichida istisno yuz bersa, fayl yopiladimi?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** `r` rejimida ochiladigan `mavjud.txt` faylini yarating va uni ochib-yopadigan dastur yozing. Fayl mavjud bo‘lmagan holatni ham izohlang.
 
@@ -592,15 +592,15 @@ Matnli rejimda ma’lumotlar belgilar ko‘rinishida, ikkilik rejimda esa baytla
 
 **6-topshiriq.** Bir faylni avval `close()` yordamida, keyin esa `with` orqali ochib-yopadigan ikkita dastur yozing. Ularning farqlarini izohlang.
 
-# 3-bob. Matnli fayllardan ma’lumot o‘qish
+## 3-bob. Matnli fayllardan ma’lumot o‘qish
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda Python yordamida matnli fayllardan ma’lumot olish usullari o‘rganiladi. `read()`, `readline()` va `readlines()` metodlarining vazifasi, faylni satrma-satr o‘qish, fayl ko‘rsatkichining holati hamda `tell()` va `seek()` metodlari yordamida o‘qish jarayonini boshqarish ko‘rib chiqiladi. Katta hajmdagi fayllarni xotiradan oqilona foydalangan holda o‘qish tamoyillariga ham e’tibor qaratiladi.
 
 Bob yakunida talaba matnli fayl mazmunini to‘liq yoki qisman o‘qiy olishi, satrlar bo‘yicha qayta ishlashi, fayl ko‘rsatkichining holatini aniqlashi va uni kerakli joyga qaytarishi kerak.
 
-## 3.1. `read()`, `readline()` va `readlines()` metodlari
+### 3.1. `read()`, `readline()` va `readlines()` metodlari
 
 Python’da ochilgan matnli fayldan ma’lumot o‘qish uchun bir nechta metod mavjud. Ularning asosiylari:
 
@@ -705,7 +705,7 @@ Uch metodning farqi quyidagicha umumlashtiriladi:
 | `readline()`  | `str`               | Bitta satrni o‘qish                              |
 | `readlines()` | `list[str]`         | Satrlarni ro‘yxatga yig‘ish                      |
 
-## 3.2. Faylni satrma-satr o‘qish
+### 3.2. Faylni satrma-satr o‘qish
 
 Matnli fayllarni qayta ishlashda ko‘pincha faylning barcha mazmunini birdan xotiraga yuklash shart bo‘lmaydi. Python’da fayl obyektining o‘zi bo‘yicha `for` siklidan foydalanib, satrlarni ketma-ket o‘qish mumkin.
 
@@ -773,7 +773,7 @@ with open("kitob.txt", "r", encoding="utf-8") as fayl:
 
 `strip()` satr boshidagi va oxiridagi bo‘sh joy hamda satr yakuni belgilarini olib tashlaydi. `if tozalangan` sharti bo‘sh satrlarni chiqarishni cheklaydi.
 
-## 3.3. Fayl ko‘rsatkichi va oqim holati
+### 3.3. Fayl ko‘rsatkichi va oqim holati
 
 Fayl ochilganda Python fayl ichidagi o‘qish yoki yozish joyini kuzatib boradi. Bu joy **fayl ko‘rsatkichi** (file position) deb ataladi.
 
@@ -801,7 +801,7 @@ Ikkinchi `read()` birinchi o‘qish tugagan joydan davom etdi. Fayl ko‘rsatkic
 
 Agar faylning qolgan qismi o‘qib bo‘lingan bo‘lsa, keyingi `read()` chaqirig‘i bo‘sh satr qaytarishi mumkin. Faylni qayta boshidan o‘qish uchun ko‘rsatkichni boshiga qaytarish zarur.
 
-## 3.4. `tell()` va `seek()` metodlari
+### 3.4. `tell()` va `seek()` metodlari
 
 Fayl oqimidagi joylashuvni aniqlash va o‘zgartirish uchun quyidagi metodlar qo‘llanadi:
 
@@ -866,7 +866,7 @@ Natijada `keyingi_qism` va `takroriy_qism` bir xil matn qismini ko‘rsatadi. Bu
 
 **Muhim cheklov:** matnli fayllarda `seek()` ni ixtiyoriy hisoblangan bayt ofsetlari bilan ishlatish mumkin deb qarash noto‘g‘ri. Matnli oqimda odatda `seek(0)` yoki shu oqimdagi `tell()` orqali olingan oldingi joylashuv qiymatiga qaytish qo‘llanadi. Ikkilik rejimda esa joylashuv baytlar bilan ifodalanadi va aniq bayt ofsetlariga murojaat qilish mumkin.
 
-## 3.5. Katta hajmdagi fayllarni samarali o‘qish
+### 3.5. Katta hajmdagi fayllarni samarali o‘qish
 
 Katta fayllar bilan ishlaganda ularning barcha mazmunini birdan xotiraga yuklash ko‘p xotira talab qilishi mumkin.
 
@@ -920,7 +920,7 @@ Bu misolda fayl har safar ko‘pi bilan 100 ta belgidan iborat qism bilan o‘qi
 
 **Amaliy xulosa:** kichik fayllarda `read()` yoki `readlines()` qulay bo‘lishi mumkin. Katta fayllarda esa `for satr in fayl` shakli ko‘pincha xotiradan samaraliroq foydalanadi.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Pythonda matnli fayllardan ma’lumot olish uchun `read()`, `readline()` va `readlines()` metodlaridan foydalaniladi. `read()` butun faylni yoki belgilangan miqdordagi belgini, `readline()` bitta satrni, `readlines()` esa barcha satrlarni ro‘yxat ko‘rinishida qaytaradi.
 
@@ -928,7 +928,7 @@ Fayl obyektini `for` siklida ishlatish satrlarni ketma-ket o‘qish imkonini ber
 
 Matnli oqimdagi joylashuv qiymatini oddiy bayt ofseti bilan tenglashtirmaslik kerak. Matnli fayllarda `tell()` orqali olingan qiymatdan foydalanib joylashuvni tiklash maqsadga muvofiq.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. `read()`, `readline()` va `readlines()` metodlari qanday farqlanadi?
 2. Fayl oxiriga yetganda `readline()` nima qaytaradi?
@@ -937,7 +937,7 @@ Matnli oqimdagi joylashuv qiymatini oddiy bayt ofseti bilan tenglashtirmaslik ke
 5. Nima sababdan matnli faylda `tell()` qaytargan qiymatni doimo baytlar soni deb bo‘lmaydi?
 6. Katta faylni satrma-satr o‘qishning afzalligi nimada?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** `matn.txt` nomli fayl yarating. Unga kamida 5 ta satr yozing. `read()` yordamida faylning barcha mazmunini o‘qib ekranga chiqaring.
 
@@ -951,15 +951,15 @@ Matnli oqimdagi joylashuv qiymatini oddiy bayt ofseti bilan tenglashtirmaslik ke
 
 **6-topshiriq.** Katta matnli faylni satrma-satr o‘qib, satrlar soni va jami belgilar sonini hisoblaydigan dastur yarating.
 
-# 4-bob. Matnli fayllarga ma’lumot yozish va oqimlarni boshqarish
+## 4-bob. Matnli fayllarga ma’lumot yozish va oqimlarni boshqarish
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda Python dasturlash tilida matnli fayllarga ma’lumot yozish, bir nechta satrni ketma-ket saqlash, mavjud fayl oxiriga yangi ma’lumot qo‘shish va yozish jarayonidagi buferlash mexanizmi o‘rganiladi. Shuningdek, fayl bilan ishlash jarayonida yuzaga kelishi mumkin bo‘lgan xatoliklarni aniqlash va ularni `try-except` yordamida qayta ishlash ko‘rib chiqiladi.
 
 Bob yakunida talaba `write()` va `writelines()` metodlaridan foydalana olishi, ma’lumotni faylga kerakli tartibda yozishi, buferni boshqarish tamoyillarini tushunishi hamda fayl operatsiyalaridagi asosiy istisnolarni qayta ishlashi kerak.
 
-## 4.1. `write()` metodi yordamida faylga ma’lumot yozish
+### 4.1. `write()` metodi yordamida faylga ma’lumot yozish
 
 Matnli faylga ma’lumot yozish uchun fayl yozish rejimida ochiladi. Buning uchun odatda `w` yoki `a` rejimidan foydalaniladi. Fayl obyektining `write()` metodi matnli satrni faylga yozadi.
 
@@ -1023,7 +1023,7 @@ Guruh: Dasturlash-101
 
 Bu usulda har bir `write()` chaqirig‘i alohida satrni yozadi. `\\n` belgisi keyingi matn yangi qatordan boshlanishini ta’minlaydi.
 
-## 4.2. `writelines()` metodi va satrlar ketma-ketligini yozish
+### 4.2. `writelines()` metodi va satrlar ketma-ketligini yozish
 
 Bir nechta satrni ketma-ket yozish uchun `writelines()` metodidan foydalanish mumkin. U satrlar ketma-ketligini qabul qiladi va ularni faylga yozadi.
 
@@ -1088,7 +1088,7 @@ Uzum
 
 Bu misolda `write()` bitta satrni yozish uchun, `writelines()` esa qolgan satrlar ketma-ketligini yozish uchun ishlatildi. Har ikkala metodda ham yangi satr belgisi alohida ko‘rsatildi.
 
-## 4.3. Faylga yangi ma’lumot qo‘shish va mavjud ma’lumotni saqlash
+### 4.3. Faylga yangi ma’lumot qo‘shish va mavjud ma’lumotni saqlash
 
 Faylga yozish rejimini tanlashda mavjud ma’lumotni saqlash yoki almashtirish talabi hisobga olinadi.
 
@@ -1126,7 +1126,7 @@ print("Baholar ro‘yxati yangilandi.")
 
 Ushbu misolda har bir element yangi satr belgisi bilan tugaydi. Shu sababli yozuvlar faylda alohida qatorlarda joylashadi.
 
-## 4.4. Buferlash va `flush()` tushunchasi
+### 4.4. Buferlash va `flush()` tushunchasi
 
 Faylga yozish jarayonida ma’lumotlar har doim ham har bir `write()` chaqirig‘idan keyin darhol fizik saqlash qurilmasiga yozilmaydi. Ishlash samaradorligini oshirish maqsadida ma’lumotlar vaqtincha xotiradagi **bufer**da to‘planishi mumkin.
 
@@ -1161,7 +1161,7 @@ Bu misolda birinchi yozuvdan keyin `flush()` chaqirildi. Keyingi matn yozilgach,
 
 Odatdagi dasturlarda har bir `write()` dan keyin `flush()` chaqirish shart emas. `with` blokidan chiqish yoki faylni yopish odatda buferdagi ma’lumotlarni uzatish uchun yetarli. `flush()` oraliq natijalarni boshqa jarayon ko‘rishi kerak bo‘lgan yoki yozuvni tezroq quyi oqimga uzatish zarur bo‘lgan holatlarda ishlatilishi mumkin.
 
-## 4.5. Fayllar bilan ishlashdagi istisnolarni qayta ishlash
+### 4.5. Fayllar bilan ishlashdagi istisnolarni qayta ishlash
 
 Fayl bilan ishlash jarayonida turli muammolar yuzaga kelishi mumkin. Masalan:
 
@@ -1252,7 +1252,7 @@ Bu misolda o‘zbekcha maxsus belgilarni `ascii` kodlashida ifodalab bo‘lmagan
 
 Istisnolarni qayta ishlashda imkon qadar aniq istisno turlarini ko‘rsatish kerak. Juda umumiy `except:` blokidan foydalanish xatolik sababini yashirib qo‘yishi va dasturdagi boshqa muammolarni aniqlashni qiyinlashtirishi mumkin.
 
-## 4.6. Ma’lumotlarni formatlash va faylda tartibli saqlash
+### 4.6. Ma’lumotlarni formatlash va faylda tartibli saqlash
 
 Faylga faqat oddiy matn emas, balki dasturdagi o‘zgaruvchilar qiymatlarini ham yozish mumkin. Buning uchun f-satrlar (f-string) yoki `str()` kabi vositalardan foydalaniladi.
 
@@ -1314,7 +1314,7 @@ Bu misolda `{ism:<12}` ifodasi ismni 12 ta belgilik maydonda chap tomondan tekis
 
 Bunday ko‘rinish inson o‘qishi uchun qulay, biroq ma’lumotlarni keyinchalik avtomatik qayta ishlash talab etilsa, CSV kabi maxsus jadval formatidan foydalanish maqsadga muvofiq. CSV formati 6-bobda batafsil o‘rganiladi.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Matnli faylga ma’lumot yozish uchun `write()` va `writelines()` metodlaridan foydalaniladi. `write()` bitta satrni yozadi va satr oxiriga yangi qator belgisini avtomatik qo‘shmaydi. `writelines()` esa satrlar ketma-ketligini yozadi, lekin satrlar orasiga `\\n` belgisini o‘zi joylashtirmaydi.
 
@@ -1322,7 +1322,7 @@ Mavjud faylni yangidan yozish uchun `w`, oldingi ma’lumotni saqlagan holda oxi
 
 Fayl bilan ishlashda `FileNotFoundError`, `PermissionError`, `OSError` va `UnicodeEncodeError` kabi istisnolar yuzaga kelishi mumkin. Ularni `try-except` yordamida aniq qayta ishlash dastur ishonchliligini oshiradi. f-satrlar yordamida o‘zgaruvchilar qiymatini faylga tartibli ko‘rinishda yozish mumkin.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. `write()` satr oxiriga yangi qator belgisini avtomatik qo‘shadimi?
 2. Nima sababdan `writelines()` ga uzatiladigan satrlarda `\\n` ni oldindan ko‘rsatish kerak?
@@ -1331,7 +1331,7 @@ Fayl bilan ishlashda `FileNotFoundError`, `PermissionError`, `OSError` va `Unico
 5. `FileNotFoundError` va `PermissionError` qanday holatlarda yuzaga keladi?
 6. Nima sababdan aniq istisno turlarini umumiy istisnolardan oldin qayta ishlash kerak?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** `write()` metodidan foydalanib, `men_haqimda.txt` fayliga ism, familiya, ta’lim muassasasi va yo‘nalish haqidagi ma’lumotlarni alohida satrlarda yozing.
 
@@ -1345,15 +1345,15 @@ Fayl bilan ishlashda `FileNotFoundError`, `PermissionError`, `OSError` va `Unico
 
 **6-topshiriq.** Talabalar ismi va baholaridan iborat ro‘yxat tuzing. f-satrlar yordamida ularni ustunlar bo‘yicha tekislangan jadval ko‘rinishida `hisobot.txt` fayliga yozing.
 
-# 5-bob. Python yordamida fayl tizimini boshqarish
+## 5-bob. Python yordamida fayl tizimini boshqarish
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda Python dasturida fayl va kataloglarni boshqarish, katalog yaratish, uning tarkibini ko‘rish, kerakli fayllarni qidirish, fayllarni nusxalash, ko‘chirish, nomini o‘zgartirish va o‘chirish usullari o‘rganiladi. Asosiy e’tibor `pathlib`, `os` va `shutil` modullarining amaliy imkoniyatlariga qaratiladi.
 
 Bob yakunida talaba fayl tizimidagi obyektlar bilan ishlay olishi, katalog tuzilmasini dastur orqali yaratishi, fayllarni qidirishi va boshqarishi, shuningdek, o‘chirish kabi xavfli amallarni bajarishda ehtiyot choralariga rioya qilishi kerak.
 
-## 5.1. `pathlib` moduli va `Path` obyektlari
+### 5.1. `pathlib` moduli va `Path` obyektlari
 
 Python’da fayl va katalog yo‘llari bilan ishlash uchun `pathlib` moduli qo‘llanadi. Uning `Path` sinfi yo‘lni obyekt sifatida ifodalaydi va fayl tizimida turli amallarni bajarishga yordam beradi.
 
@@ -1413,7 +1413,7 @@ Ota katalog: loyiha/data
 
 Bu xususiyatlar fayl nomini tekshirish, uning kengaytmasini aniqlash yoki fayl joylashgan katalogni topishda foydalidir.
 
-## 5.2. Fayl va katalog mavjudligini tekshirish
+### 5.2. Fayl va katalog mavjudligini tekshirish
 
 Fayl tizimida amal bajarishdan oldin kerakli fayl yoki katalog mavjudligini tekshirish muhim. Buning uchun quyidagi metodlar ishlatiladi:
 
@@ -1444,7 +1444,7 @@ Natija fayl tizimidagi haqiqiy holatga bog‘liq.
 
 `exists()` faqat yo‘l mavjudligini bildiradi. Yo‘lning qanday obyekt ekanini aniqlash uchun `is_file()` yoki `is_dir()` metodidan foydalaniladi.
 
-## 5.3. Katalog yaratish va uning tarkibini ko‘rish
+### 5.3. Katalog yaratish va uning tarkibini ko‘rish
 
 Katalog yaratish uchun `Path.mkdir()` metodi qo‘llanadi.
 
@@ -1531,7 +1531,7 @@ for fayl in katalog.rglob("*.txt"):
 
 `glob("*.txt")` faqat berilgan katalogning bevosita ichida qidiradi, `rglob("*.txt")` esa ichki kataloglar bo‘ylab ham qidiradi.
 
-## 5.4. Faylni nusxalash, ko‘chirish va nomini o‘zgartirish
+### 5.4. Faylni nusxalash, ko‘chirish va nomini o‘zgartirish
 
 Fayl tizimida ko‘p uchraydigan amallardan biri fayl nusxasini yaratishdir. Buning uchun `shutil` moduli va uning `copy()` hamda `copy2()` funksiyalaridan foydalaniladi.
 
@@ -1618,7 +1618,7 @@ Yangi nom: yangi_nomi.txt
 
 `rename()` faylni shu katalog ichida boshqa nom bilan saqlash yoki boshqa katalogga yangi nom bilan ko‘chirish uchun ham ishlatilishi mumkin. Maqsad manzilda shu nomli fayl mavjud bo‘lsa, xatti-harakat operatsion tizimga bog‘liq farqlarga ega bo‘lishi mumkin. Shuning uchun amaliy dasturlarda maqsad yo‘lni oldindan tekshirish va kutilmagan almashtirishning oldini olish kerak.
 
-## 5.5. Fayl va kataloglarni o‘chirish
+### 5.5. Fayl va kataloglarni o‘chirish
 
 Faylni o‘chirish uchun `Path.unlink()` metodi ishlatiladi. Bo‘sh katalogni o‘chirish uchun `Path.rmdir()` qo‘llanadi. Ichida fayl yoki boshqa kataloglar bo‘lgan katalogni rekursiv o‘chirish uchun `shutil.rmtree()` mavjud.
 
@@ -1682,7 +1682,7 @@ else:
 
 Ushbu misolda tasdiqlash talab qilinadi. Haqiqiy loyihalarda foydalanuvchi kiritgan yo‘lni tekshirmasdan rekursiv o‘chirishga uzatish xavfli. Katalogning aynan kerakli loyiha ichida ekanini, uning nomini va tarkibini tekshirish lozim.
 
-## 5.6. `os` va `shutil` modullarining asosiy imkoniyatlari
+### 5.6. `os` va `shutil` modullarining asosiy imkoniyatlari
 
 `pathlib` fayl va katalog yo‘llarini obyektlar orqali boshqarish uchun qulay. `os` moduli operatsion tizim bilan bog‘liq amallarni, `shutil` esa fayl va kataloglarni yuqori darajada boshqarish operatsiyalarini taqdim etadi.
 
@@ -1747,7 +1747,7 @@ else:
 
 Yangi Python dasturlarida yo‘llarni ifodalash uchun ko‘pincha `pathlib` tanlanadi. Biroq `os` va `shutil` modullarini bilish fayl tizimi bilan bog‘liq kengroq vazifalarni bajarishda foydalidir.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Python’da fayl tizimini boshqarishda `pathlib`, `os` va `shutil` modullari muhim o‘rin tutadi. `Path` obyektlari yordamida fayl yo‘llari yaratiladi, ularning qismlari ajratiladi va mavjudligi tekshiriladi. `mkdir()` katalog yaratadi, `iterdir()` uning tarkibini ko‘rsatadi, `glob()` va `rglob()` esa mos fayllarni qidiradi.
 
@@ -1755,7 +1755,7 @@ Fayllarni nusxalash uchun `shutil.copy()` yoki `copy2()`, ko‘chirish uchun `sh
 
 `pathlib` yo‘llar bilan ishlashni qulaylashtiradi, `os` operatsion tizim bilan bog‘liq imkoniyatlarni beradi, `shutil` esa fayl va kataloglarni yuqori darajada boshqarishga xizmat qiladi.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. `pathlib` modulidagi `Path` sinfi nima uchun ishlatiladi?
 2. `mkdir()` metodidagi `parents=True` va `exist_ok=True` parametrlari qanday vazifalarni bajaradi?
@@ -1764,7 +1764,7 @@ Fayllarni nusxalash uchun `shutil.copy()` yoki `copy2()`, ko‘chirish uchun `sh
 5. `unlink()` va `rmdir()` metodlari qanday farqlanadi?
 6. Nima sababdan `shutil.rmtree()` funksiyasidan foydalanishda ehtiyot bo‘lish kerak?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** `pathlib` yordamida `oquv_loyiha` nomli katalog va uning ichida `data`, `hisobot`, `arxiv` kataloglarini yarating.
 
@@ -1778,15 +1778,15 @@ Fayllarni nusxalash uchun `shutil.copy()` yoki `copy2()`, ko‘chirish uchun `sh
 
 **6-topshiriq.** Sinov katalogini va uning ichidagi fayllarni `shutil.rmtree()` yordamida o‘chirish dasturini yozing. O‘chirishdan oldin foydalanuvchidan aniq tasdiq talab qiling.
 
-# 6-bob. CSV formatidagi jadvalli ma’lumotlar bilan ishlash
+## 6-bob. CSV formatidagi jadvalli ma’lumotlar bilan ishlash
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda jadval ko‘rinishidagi ma’lumotlarni CSV formatida saqlash, Python’da ularni o‘qish va yozish, satrlarni ro‘yxat hamda lug‘at ko‘rinishida qayta ishlash usullari o‘rganiladi. Buning uchun Python standart kutubxonasidagi `csv` modulidan foydalaniladi. Shuningdek, CSV fayldagi qiymatlarni saralash, filtrlash, sonli qiymatlarni hisoblash va natijalarni yangi faylga saqlash ko‘rib chiqiladi.
 
 Bob yakunida talaba CSV fayl tuzilishini tushuntira olishi, `csv.reader()`, `csv.writer()`, `DictReader` va `DictWriter` vositalaridan foydalana olishi hamda jadval ma’lumotlarini Python dasturida qayta ishlashi kerak.
 
-## 6.1. CSV formati va uning tuzilishi
+### 6.1. CSV formati va uning tuzilishi
 
 **CSV (Comma-Separated Values)** — jadval ko‘rinishidagi ma’lumotlarni oddiy matn shaklida saqlash uchun ishlatiladigan format. CSV faylida odatda har bir satr jadvalning bitta yozuviga, satr ichidagi qiymatlar esa ustunlarga mos keladi. Qiymatlar ko‘pincha vergul bilan ajratiladi.
 
@@ -1811,7 +1811,7 @@ CSV formati yagona ajratgich bilan cheklanmaydi. Amaliyotda nuqtali vergul (`;`)
 
 **Muhim:** CSV faylidagi qiymatlar o‘qilganda odatda satr (`str`) sifatida olinadi. Masalan, `"5"` qiymati avtomatik ravishda butun son `5` ga aylantirilmaydi. Sonli hisoblash kerak bo‘lsa, qiymatni `int()` yoki `float()` orqali mos turga o‘tkazish zarur.
 
-## 6.2. `csv.reader()` orqali jadval ma’lumotlarini o‘qish
+### 6.2. `csv.reader()` orqali jadval ma’lumotlarini o‘qish
 
 CSV faylni satrlar va ustunlar ko‘rinishida o‘qish uchun `csv.reader()` ishlatiladi. U fayl obyektini qabul qiladi va har bir satrni qiymatlar ro‘yxati sifatida qaytaradi.
 
@@ -1928,7 +1928,7 @@ Natija:
 
 Ajratgich faylning haqiqiy tuzilishiga mos tanlanishi kerak. Agar fayl nuqtali vergul bilan ajratilgan bo‘lsa, standart vergul ajratgichi noto‘g‘ri natija berishi mumkin.
 
-## 6.3. `csv.writer()` orqali jadval ma’lumotlarini yozish
+### 6.3. `csv.writer()` orqali jadval ma’lumotlarini yozish
 
 CSV faylga jadval ma’lumotlarini yozish uchun `csv.writer()` ishlatiladi. U fayl obyektiga bog‘langan yozuvchi obyektni qaytaradi. Jadval satrlari `writerow()` yoki `writerows()` metodlari yordamida yoziladi.
 
@@ -2034,7 +2034,7 @@ Ali,"Toshkent, Yunusobod",DI-101
 
 Manzil ichida vergul mavjud bo‘lgani uchun CSV yozuvchisi ushbu maydonni qo‘shtirnoq ichida saqladi. Shu sababli uni oddiy `split(",")` bilan ajratish ishonchli emas; CSV fayllarni `csv` moduli bilan o‘qish kerak.
 
-## 6.4. `DictReader` va `DictWriter` bilan ishlash
+### 6.4. `DictReader` va `DictWriter` bilan ishlash
 
 `csv.reader()` satrlarni ro‘yxat ko‘rinishida qaytaradi. Lekin katta jadvallarda ustun indekslarini yodda saqlash noqulay bo‘lishi mumkin. Bunday holatda `csv.DictReader` qulay: u har bir yozuvni ustun nomlari kalit bo‘lgan lug‘at (`dict`) ko‘rinishida qaytaradi.
 
@@ -2142,7 +2142,7 @@ print("Tanlangan talabalar alohida faylga yozildi.")
 
 Bu dastur `DI-101` guruhiga mansub talabalarni ajratib, yangi CSV faylga yozadi. `reader.fieldnames` manba fayldagi sarlavhalarni saqlaydi.
 
-## 6.5. CSV ma’lumotlarini ro‘yxat va lug‘atlarda saqlash
+### 6.5. CSV ma’lumotlarini ro‘yxat va lug‘atlarda saqlash
 
 CSV fayldan olingan ma’lumotlarni keyingi qayta ishlash uchun ro‘yxat yoki lug‘atda saqlash mumkin. Tanlov vazifaga bog‘liq:
 
@@ -2207,7 +2207,7 @@ Bu yerda har bir yozuv lug‘at ko‘rinishida saqlanadi. `dict(qator)` orqali `
 
 CSV qiymatlari dastlab satr bo‘lishini yana bir bor eslatamiz. Masalan, `Baho` maydonidagi `"5"` qiymatini sonli taqqoslash yoki hisoblashda `int(talaba["Baho"])` orqali butun songa aylantirish kerak.
 
-## 6.6. Jadval ma’lumotlarini filtrlash, hisoblash va qayta ishlash
+### 6.6. Jadval ma’lumotlarini filtrlash, hisoblash va qayta ishlash
 
 CSV fayldagi ma’lumotlarni o‘qish bilan bir qatorda ularni shart asosida tanlash, sonli qiymatlarni hisoblash va natijani boshqa faylga yozish ham mumkin.
 
@@ -2345,7 +2345,7 @@ Agar eng yuqori baho bir nechta talabada bir xil bo‘lsa, ushbu dastur birinchi
 - Faylda kutilmagan bo‘sh qiymatlar yoki noto‘g‘ri sonli qiymatlar bo‘lishi mumkin. Katta amaliy dasturlarda ularni tekshirish va xatoliklarni qayta ishlash kerak.
 - Juda katta CSV fayllarini birdan ro‘yxatga yig‘ish o‘rniga, `reader` yoki `DictReader` bo‘yicha ketma-ket ishlash xotira sarfini kamaytiradi.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 CSV — jadval ma’lumotlarini matn ko‘rinishida saqlash uchun qulay format. Python’da CSV fayllar bilan ishlash uchun standart `csv` moduli ishlatiladi. `csv.reader()` satrlarni ro‘yxatlar ko‘rinishida o‘qiydi, `csv.writer()` esa ro‘yxatlar yoki boshqa satrlar ketma-ketligini faylga yozadi.
 
@@ -2353,7 +2353,7 @@ Ustun nomlari orqali murojaat qilish uchun `DictReader` va `DictWriter` qulay. `
 
 CSV dan o‘qilgan qiymatlar odatda satr bo‘lgani sababli sonli hisoblashdan oldin `int()` yoki `float()` yordamida turini o‘zgartirish zarur. Jadval ma’lumotlarini filtrlash, o‘rtacha qiymat va eng yuqori qiymatni aniqlash, natijalarni yangi faylga yozish mumkin. To‘g‘ri ishlash uchun `encoding="utf-8"`, `newline=""` va kerakli `delimiter` parametrlarini tanlash muhim.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. CSV formati nima va unda satr hamda ustunlar qanday ifodalanadi?
 2. `csv.reader()` qanday ma’lumot tuzilmasini qaytaradi? `next(reader, None)` nima maqsadda ishlatiladi?
@@ -2362,7 +2362,7 @@ CSV dan o‘qilgan qiymatlar odatda satr bo‘lgani sababli sonli hisoblashdan o
 5. `DictReader` va `DictWriter` ning afzalligi nimada?
 6. CSV fayldan o‘qilgan sonli qiymatlarni nima sababdan `int()` yoki `float()` ga aylantirish kerak?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** `talabalar.csv` faylini `csv.reader()` yordamida o‘qing. Har bir satrni alohida ro‘yxat sifatida ekranga chiqaring.
 
@@ -2376,15 +2376,15 @@ CSV dan o‘qilgan qiymatlar odatda satr bo‘lgani sababli sonli hisoblashdan o
 
 **6-topshiriq.** CSV fayldagi baholarni son turiga aylantirib, o‘rtacha bahoni hisoblang. Fayl bo‘sh bo‘lishi mumkinligini ham hisobga oling.
 
-# 7-bob. Fayllar bilan ishlash bo‘yicha kompleks amaliy mashg‘ulot
+## 7-bob. Fayllar bilan ishlash bo‘yicha kompleks amaliy mashg‘ulot
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda avvalgi boblarda o‘rganilgan fayl operatsiyalari yagona amaliy vazifalar orqali mustahkamlanadi. Matnli fayllarni o‘qish va yozish, kataloglarni boshqarish, CSV jadvalidan ma’lumotlarni olish, ularni tekshirish, filtrlash, hisoblash va natijalarni yangi fayllarda saqlash amallari birlashtiriladi.
 
 Bob yakunida talaba fayllar bilan ishlaydigan kichik amaliy dastur tuza olishi, ma’lumotlarni fayldan o‘qib qayta ishlashi, natijalarni matnli va CSV formatlarida saqlashi hamda xatoliklar yuz berganda dastur ishini to‘g‘ri boshqarishi kerak.
 
-## 7.1. Matnli fayllar bilan amaliy topshiriqlar
+### 7.1. Matnli fayllar bilan amaliy topshiriqlar
 
 Matnli fayllar hisobot, kundalik, izoh, jurnal va oddiy ro‘yxatlarni saqlashda qo‘llanadi. Ushbu bo‘limda fayldagi ma’lumotlarni izlash, hisoblash va natijani boshqa faylga yozish bo‘yicha amaliy misollar bajariladi.
 
@@ -2467,7 +2467,7 @@ else:
 
 Bu misolda fayl matni xotiraga olinib, boshqa faylga yoziladi. Juda katta fayllar uchun bunday usul ko‘p xotira talab qilishi mumkin. Katta fayllarda ma’lumotni satrma-satr yoki qismlarga bo‘lib ko‘chirish maqsadga muvofiq.
 
-## 7.2. CSV fayllar asosida ma’lumotlarni qayta ishlash
+### 7.2. CSV fayllar asosida ma’lumotlarni qayta ishlash
 
 Jadvalli ma’lumotlarni CSV formatida saqlash va qayta ishlashda `csv` moduli qo‘llanadi. Ushbu amaliy mashg‘ulotda talabalar ro‘yxati, guruhlar va baholar bilan ishlaymiz.
 
@@ -2561,7 +2561,7 @@ print("Tanlangan guruh ma’lumotlari saqlandi.")
 
 Yaratilgan `di101_talabalar.csv` faylida faqat `DI-101` guruhiga tegishli talabalar va ustun sarlavhalari saqlanadi.
 
-## 7.3. Kompleks amaliy loyiha: talabalar natijalarini tahlil qilish
+### 7.3. Kompleks amaliy loyiha: talabalar natijalarini tahlil qilish
 
 Ushbu loyihada fayl tizimi, matnli fayllar va CSV jadvali bilan ishlash bitta dasturda birlashtiriladi.
 
@@ -2854,7 +2854,7 @@ Guruhdagi talabalar soni: 3
 
 Natijalar namuna CSV fayli va dasturdagi 1–5 baholash shkalasi asosida keltirilgan. Boshqa ma’lumotlarda hisob-kitoblar va guruhdagi talabalar soni o‘zgaradi.
 
-## 7.4. Xatoliklarni aniqlash va ma’lumotlar yaxlitligini tekshirish
+### 7.4. Xatoliklarni aniqlash va ma’lumotlar yaxlitligini tekshirish
 
 Fayllar bilan ishlaydigan dastur faqat muvaffaqiyatli holatlarni emas, noto‘g‘ri yoki kutilmagan ma’lumotlarni ham hisobga olishi kerak. Ayniqsa, tashqi manbadan olingan CSV fayllarda sarlavha yetishmasligi, bo‘sh qiymat, noto‘g‘ri son yoki ortiqcha ustun uchrashi mumkin.
 
@@ -2902,7 +2902,7 @@ Muhim natijalarni yangilashdan oldin zaxira nusxa yaratish ham foydali.
 
 Fayl boshqa dastur tomonidan bloklangan, katalogga yozish ruxsati cheklangan yoki diskda joy yetarli bo‘lmagan bo‘lishi mumkin. Bunday vaziyatlarda `OSError` turkumidagi istisnolar yuzaga kelishi ehtimoli bor. Xatolikni ushlab, foydalanuvchiga mazmunli xabar berish kerak.
 
-## 7.5. Mustaqil kompleks topshiriqlar
+### 7.5. Mustaqil kompleks topshiriqlar
 
 Quyidagi topshiriqlar avvalgi boblarda o‘rganilgan ko‘nikmalarni birgalikda qo‘llashga mo‘ljallangan.
 
@@ -2946,7 +2946,7 @@ Berilgan katalog ichidagi `.txt` va `.csv` fayllarni aniqlang. Har bir tur uchun
 
 Berilgan loyiha katalogining nusxasini boshqa katalogga yarating. `shutil.copytree()` dan foydalaning. Nusxa yaratilgandan keyin fayllar sonini tekshirib, natijani `hisobot.txt` fayliga yozing.
 
-## 7.6. Yakuniy nazorat savollari
+### 7.6. Yakuniy nazorat savollari
 
 1. Python’da matnli faylni satrma-satr o‘qish uchun qaysi usul qulay va u `read()` dan nimasi bilan farq qiladi?
 2. `w`, `a` va `x` rejimlarining vazifalarini tushuntiring.
@@ -2955,7 +2955,7 @@ Berilgan loyiha katalogining nusxasini boshqa katalogga yarating. `shutil.copytr
 5. `reader` va `DictReader` o‘rtasidagi farq nimada? CSV dan o‘qilgan qiymatlarni nima sababdan turga aylantirish kerak?
 6. Fayl bilan ishlashda yuzaga keladigan istisnolarni qanday qayta ishlash mumkin?
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Ushbu bobda matnli fayllar, fayl tizimi va CSV jadvallari bilan ishlash bo‘yicha avval o‘rganilgan bilimlar kompleks amaliy vazifalarda birlashtirildi. Matnli fayllardan ma’lumot qidirish, satrlar va belgilar sonini hisoblash, CSV jadvalidan yozuvlarni o‘qish va filtrlash, natijalarni yangi fayllarga yozish usullari ko‘rib chiqildi.
 

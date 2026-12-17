@@ -8,7 +8,7 @@ notionId: "42abf1d8-d31f-8149-89a2-ceaf011c82c4"
 updated: "2026-12-04T12:34:00.000Z"
 ---
 
-## Mundarija
+### Mundarija
 
 1. Python’dan bazaga ulanish: `sqlite3` moduli — ishlash tartibi, ulanish va kursor, natijani olish, Python va DB Browser’ni birga ishlatish qoidalari.
 2. Ma’lumot qo‘shish: `INSERT` — bitta satr qo‘shish, `?` parametrlari, foydalanuvchi kiritgan ma’lumot, `executemany()`, namuna ma’lumotlar fayli.
@@ -20,15 +20,15 @@ updated: "2026-12-04T12:34:00.000Z"
 
 ![](/notion/42cbf1d8d31f80378c03ec823b3834c3.png)
 
-# 1-bob. Python’dan bazaga ulanish: sqlite3 moduli
+## 1-bob. Python’dan bazaga ulanish: sqlite3 moduli
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 11-mavzuda “Universitet” bazasining jadvallarini yaratdik va `guruhlar` jadvaliga uchta guruhni DB Browser’da qo‘lda kiritdik. Ushbu mavzuda bazadagi ma’lumotlar bilan Python kodi orqali ishlashni o‘rganamiz. Bu bobda `sqlite3` modulining asosiy tushunchalari — ulanish, kursor, so‘rovni bajarish va natijani olish ko‘rib chiqiladi.
 
 Bob yakunida talaba Python’dan bazaga ulana olishi, so‘rov natijasini `fetchall()`, `fetchone()` va `for` sikli yordamida olishi hamda Python va DB Browser’ni bir vaqtda xatosiz ishlatish qoidalarini bilishi kerak.
 
-## 1.1. CRUD va sqlite3 bilan ishlash tartibi
+### 1.1. CRUD va sqlite3 bilan ishlash tartibi
 
 Ma’lumotlar bilan qilinadigan barcha ishlar to‘rtta asosiy amalga keltiriladi. Ular birgalikda **CRUD** deb ataladi:
 
@@ -49,7 +49,7 @@ Python’dan istalgan SQL buyrug‘i bir xil tartibda yuboriladi:
 | 4     | `kursor.fetchall()` yoki `ulanish.commit()`   | Natijani olish (`SELECT`) yoki o‘zgarishni saqlash (`INSERT`, `UPDATE`, `DELETE`) |
 | 5     | `ulanish.close()`                             | Ulanishni yopish                                                                  |
 
-## 1.2. Ulanish va kursor
+### 1.2. Ulanish va kursor
 
 **Ulanish** (connection) — dastur va baza fayli o‘rtasidagi aloqa. **Kursor** (cursor) — shu aloqa orqali so‘rov yuboradigan va natijani qaytaradigan obyekt. Hayotiy o‘xshatish: ulanish — telefon qo‘ng‘irog‘i, kursor — suhbat davomida beriladigan savollar.
 
@@ -80,7 +80,7 @@ Natija:
 
 **Eslatma:** `ulanish.execute(...)` deb yozish ham mumkin. Bu qisqa yozuv: u ichida kursor yaratib, uni qaytaradi. Keyingi misollarda ikkala usuldan ham foydalanamiz.
 
-## 1.3. Natijani olish usullari
+### 1.3. Natijani olish usullari
 
 | Usul                 | Nima qaytaradi                  | Qachon qulay                                       |
 | -------------------- | ------------------------------- | -------------------------------------------------- |
@@ -135,7 +135,7 @@ Natija:
 
 Har bir satr kortej bo‘lgani uchun uni `for` siklida darhol uchta o‘zgaruvchiga ajratdik. Bu usul eng ko‘p ishlatiladi.
 
-## 1.4. Python va DB Browser’ni birga ishlatish
+### 1.4. Python va DB Browser’ni birga ishlatish
 
 Python dasturi va DB Browser bitta `universitet.db` fayli bilan ishlaydi. Ular bir-biriga xalaqit bermasligi uchun uchta qoidaga amal qiling:
 
@@ -147,11 +147,11 @@ Python dasturi va DB Browser bitta `universitet.db` fayli bilan ishlaydi. Ular b
 
 **Diqqat:** `database is locked` (baza band) xatosi chiqsa, DB Browser’ga o‘ting va **Write Changes** yoki **Revert Changes** tugmasini bosing. So‘ng Python dasturini qayta ishga tushiring.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Ma’lumotlar bilan ishlashning to‘rt asosiy amali — CRUD: `INSERT`, `SELECT`, `UPDATE`, `DELETE`. Python’da bazaga `sqlite3.connect()` bilan ulaniladi, so‘rov kursor orqali `execute()` bilan yuboriladi. `SELECT` natijasi `fetchall()`, `fetchone()` yoki `for` sikli bilan olinadi; har bir satr kortej ko‘rinishida keladi. Python va DB Browser birga ishlaganda `commit()`, **Write Changes** va yangilash (`F5`) haqida unutmaslik kerak.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. CRUD qisqartmasi qanday amallarni bildiradi? Har biriga mos SQL buyrug‘ini ayting.
 2. Ulanish va kursor nima? Ularning farqi nimada?
@@ -159,7 +159,7 @@ Ma’lumotlar bilan ishlashning to‘rt asosiy amali — CRUD: `INSERT`, `SELECT
 4. `fetchone()` natijasidagi kortejdan ikkinchi ustun qiymatini qanday olish mumkin?
 5. `database is locked` xatosi nima sababdan chiqadi va uni qanday hal qilish mumkin?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** 1-misolni ishga tushiring va natijani DB Browser’ning **Browse Data** bo‘limidagi `guruhlar` jadvali bilan solishtiring.
 
@@ -171,15 +171,15 @@ Ma’lumotlar bilan ishlashning to‘rt asosiy amali — CRUD: `INSERT`, `SELECT
 
 ---
 
-# 2-bob. Ma’lumot qo‘shish: INSERT
+## 2-bob. Ma’lumot qo‘shish: INSERT
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda bazaga yangi ma’lumot qo‘shishni o‘rganamiz. Avval `fanlar` jadvalini to‘ldiramiz, so‘ng tayyor fayl yordamida talabalar va ularning baholarini qo‘shamiz. Shuningdek, nima uchun qiymatlarni SQL matniga to‘g‘ridan-to‘g‘ri yozmasdan, `?` parametrlari orqali berish kerakligi ko‘rib chiqiladi.
 
 Bob yakunida talaba `INSERT INTO` buyrug‘ini yoza olishi, `?` parametrlaridan foydalana olishi, foydalanuvchi kiritgan ma’lumotni bazaga yoza olishi va `executemany()` yordamida bir nechta satrni bittada qo‘sha olishi kerak.
 
-## 2.1. INSERT INTO buyrug‘i
+### 2.1. INSERT INTO buyrug‘i
 
 Jadvalga yangi satr qo‘shish buyrug‘i:
 
@@ -210,7 +210,7 @@ Natija:
 
 **Muhim:** `commit()` ni yozishni unutmang. Usiz dastur tugaganda qo‘shilgan satr yo‘qoladi.
 
-## 2.2. Parametrlar: `?` belgisi
+### 2.2. Parametrlar: `?` belgisi
 
 Amalda qiymatlar odatda o‘zgaruvchilarda bo‘ladi. Ularni SQL buyrug‘iga qo‘yishning to‘g‘ri usuli — **`?`** **belgisi** (parametr). Buyruqdagi har bir `?` o‘rniga ikkinchi argumentdagi kortejdan bittadan qiymat qo‘yiladi:
 
@@ -271,7 +271,7 @@ f-satr bilan hosil bo‘lgan buyruq `... = 'Qo'chqorov'` ko‘rinishida bo‘lad
 
 **Diqqat:** bitta qiymat berilganda ham u kortej bo‘lishi kerak: `(familiya,)` — oxirida vergul bilan.
 
-## 2.3. Foydalanuvchi kiritgan ma’lumotni qo‘shish
+### 2.3. Foydalanuvchi kiritgan ma’lumotni qo‘shish
 
 **4-misol. Fan nomini klaviaturadan kiritish**
 
@@ -298,7 +298,7 @@ Fan qo‘shildi.
 
 `input()` har doim matn qaytaradi, shuning uchun kredit `int()` bilan butun songa aylantirildi.
 
-## 2.4. Bir nechta satrni qo‘shish: executemany()
+### 2.4. Bir nechta satrni qo‘shish: executemany()
 
 Bir nechta satrni qo‘shish uchun sikl yozish shart emas. `executemany()` bitta buyruqni ro‘yxatdagi har bir element uchun bajaradi.
 
@@ -335,11 +335,11 @@ Natija:
 
 > 📷 RASM: 12_fanlar_browse — Python orqali qo‘shilgan fanlar
 
-## 2.5. Namuna ma’lumotlar fayli
+### 2.5. Namuna ma’lumotlar fayli
 
 Keyingi mashqlar uchun bazada talabalar va baholar kerak. Ularni bittalab kiritmaslik uchun `universitet` papkasida `namuna_malumotlar.py` faylini yarating. Fayl katta ko‘rinsa ham, uning ko‘p qismi ma’lumotlar ro‘yxati; asosiy ish oxirgi 8 qatorda bajariladi va u 5-misol bilan bir xil.
 
-**6-misol. namuna_**[**malumotlar.py**](http://malumotlar.py/)
+**6-misol. namuna_****malumotlar.py**
 
 ```python
 # namuna_malumotlar.py — talabalar va baholarni bazaga qo‘shadi
@@ -396,11 +396,11 @@ Ba’zi talabalarning telefoni `None` qilib berilgan: bazada bu `NULL` (qiymat y
 
 > 📷 RASM: 12_talabalar_browse — talabalar jadvali
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Jadvalga satr `INSERT INTO jadval (ustunlar) VALUES (qiymatlar)` buyrug‘i bilan qo‘shiladi, o‘zgarish `commit()` bilan saqlanadi. Qiymatlar SQL matniga f-satr bilan emas, `?` parametrlari orqali beriladi: bu apostrofli matnlarda xatoning va SQL in’ektsiyaning oldini oladi. `lastrowid` yangi satrning ID raqamini qaytaradi, `executemany()` esa bir nechta satrni bittada qo‘shadi.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. `INSERT INTO` buyrug‘ining tuzilishini tushuntiring.
 2. Nima uchun `INSERT` dan keyin `commit()` kerak?
@@ -408,7 +408,7 @@ Jadvalga satr `INSERT INTO jadval (ustunlar) VALUES (qiymatlar)` buyrug‘i bila
 4. `kursor.lastrowid` nima qaytaradi va u qachon kerak bo‘ladi?
 5. `execute()` va `executemany()` farqi nimada?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** 4-misol yordamida o‘zingiz tanlagan yangi fan qo‘shing va uni DB Browser’da toping.
 
@@ -420,15 +420,15 @@ Jadvalga satr `INSERT INTO jadval (ustunlar) VALUES (qiymatlar)` buyrug‘i bila
 
 ---
 
-# 3-bob. Ma’lumotlarni o‘qish: SELECT
+## 3-bob. Ma’lumotlarni o‘qish: SELECT
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Bazada ma’lumot paydo bo‘ldi. Ushbu bobda ularni o‘qishni o‘rganamiz: barcha ustunlarni yoki faqat keraklilarini tanlash, oddiy shart bo‘yicha satrlarni ajratish, bitta yozuvni topish va natijani o‘qishga qulay ko‘rinishda chiqarish. Murakkab shartlar, saralash va guruhlash 13-mavzuda o‘rganiladi.
 
 Bob yakunida talaba `SELECT ... FROM ... WHERE` buyrug‘ini yoza olishi, so‘rovni avval DB Browser’da sinab, so‘ng Python’ga ko‘chira olishi va natijani jadval ko‘rinishida chiqara olishi kerak.
 
-## 3.1. SELECT buyrug‘i
+### 3.1. SELECT buyrug‘i
 
 ```sql
 SELECT ustun1, ustun2 FROM jadval;
@@ -463,7 +463,7 @@ Aliyev Sardor
 
 Bu yerda Python’ning ro‘yxat kesimi `[:5]` yordamida faqat dastlabki beshta talaba chiqarildi. 13-mavzuda buni SQL’ning o‘zida qilishni (`LIMIT`) o‘rganamiz.
 
-## 3.2. Oddiy shart: WHERE
+### 3.2. Oddiy shart: WHERE
 
 `WHERE` so‘zidan keyin shart yoziladi va faqat shu shartga mos satrlar qaytariladi:
 
@@ -504,7 +504,7 @@ Nazarova Shahzoda
 
 Natija DB Browser’dagi bilan bir xil. Endi `guruh_id` qiymatini o‘zgartirib, istalgan guruh ro‘yxatini olish mumkin.
 
-## 3.3. Bitta yozuvni topish
+### 3.3. Bitta yozuvni topish
 
 ID bo‘yicha qidirilganda ko‘pi bilan bitta satr topiladi, shuning uchun `fetchone()` ishlatiladi. Agar yozuv topilmasa, `fetchone()` `None` qaytaradi va buni tekshirish kerak.
 
@@ -536,7 +536,7 @@ Natija:
 
 2-talabaning telefoni bazada `NULL`, Python’da esa u `None` bo‘lib keldi. 50-talaba yo‘q, shuning uchun `fetchone()` `None` qaytardi.
 
-## 3.4. Natijani chiroyli chiqarish
+### 3.4. Natijani chiroyli chiqarish
 
 Kortejlarni to‘g‘ridan-to‘g‘ri chiqarish o‘qishga noqulay. 3-mavzuda o‘rganilgan f-satr formatlash yordamida natijani jadval ko‘rinishiga keltiramiz.
 
@@ -567,11 +567,11 @@ ID  Familiya    Ism       Telefon
 
 `telefon or '—'` ifodasi telefon `None` bo‘lsa, uning o‘rniga chiziqcha chiqaradi.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Ma’lumot `SELECT ustunlar FROM jadval` buyrug‘i bilan o‘qiladi, `*` barcha ustunlarni bildiradi. `WHERE` faqat shartga mos satrlarni qaytaradi, shartdagi qiymat `?` orqali beriladi. So‘rovni avval DB Browser’ning **Execute SQL** bo‘limida sinab, so‘ng Python’ga ko‘chirish qulay. Bitta yozuv `fetchone()` bilan olinadi va topilmaganda `None` qaytadi; bazadagi `NULL` Python’da `None` bo‘ladi.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. `SELECT *` va `SELECT familiya, ism` farqi nimada? Qaysi biri ma’qul?
 2. `WHERE` nima uchun kerak?
@@ -579,7 +579,7 @@ Ma’lumot `SELECT ustunlar FROM jadval` buyrug‘i bilan o‘qiladi, `*` barcha
 4. `fetchone()` yozuv topilmasa nima qaytaradi? Buni qanday tekshirish kerak?
 5. Bazadagi `NULL` qiymati Python’da qanday ko‘rinishda keladi?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** Barcha fanlarning nomi va kreditini chiqaring.
 
@@ -591,15 +591,15 @@ Ma’lumot `SELECT ustunlar FROM jadval` buyrug‘i bilan o‘qiladi, `*` barcha
 
 ---
 
-# 4-bob. O‘zgartirish va o‘chirish: UPDATE, DELETE
+## 4-bob. O‘zgartirish va o‘chirish: UPDATE, DELETE
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda mavjud ma’lumotlarni o‘zgartirish va o‘chirishni o‘rganamiz. Bu amallar xavfli: bitta xato buyruq butun jadvalni o‘zgartirib yuborishi mumkin. Shuning uchun `WHERE` shartining ahamiyati, o‘zgarishni bekor qilish (`rollback()`) va tashqi kalitlar o‘chirishga qanday ta’sir qilishi ham ko‘rib chiqiladi.
 
 Bob yakunida talaba `UPDATE` va `DELETE` buyruqlarini to‘g‘ri yoza olishi, `rowcount` yordamida natijani tekshira olishi va bog‘langan ma’lumotlarni to‘g‘ri tartibda o‘chira olishi kerak.
 
-## 4.1. Mashq uchun talaba qo‘shish
+### 4.1. Mashq uchun talaba qo‘shish
 
 Asosiy ma’lumotlarni buzmaslik uchun bu bobda mashq uchun alohida talaba qo‘shamiz va bob oxirida uni o‘chiramiz.
 
@@ -629,7 +629,7 @@ Talaba ID: 13
 
 `lastrowid` yordamida yangi talabaning ID raqamini oldik va darhol unga baho qo‘ydik.
 
-## 4.2. UPDATE buyrug‘i
+### 4.2. UPDATE buyrug‘i
 
 ```sql
 UPDATE jadval SET ustun = yangi_qiymat WHERE shart;
@@ -666,7 +666,7 @@ O‘zgargan satrlar soni: 1
 
 > 📷 RASM: 12_update_browse — UPDATE dan keyingi talabalar jadvali
 
-## 4.3. WHERE siz buyruq xavfi va rollback()
+### 4.3. WHERE siz buyruq xavfi va rollback()
 
 **Diqqat:** `UPDATE` yoki `DELETE` buyrug‘ida `WHERE` yozilmasa, buyruq jadvalning **barcha** satrlariga ta’sir qiladi.
 
@@ -696,7 +696,7 @@ Bitta buyruq barcha baholarni 100 ga aylantirdi. Baxtimizga `commit()` hali chaq
 
 **Amaliy tavsiya:** `UPDATE` yoki `DELETE` yozishdan oldin xuddi shu `WHERE` shartli `SELECT` so‘rovini DB Browser’da bajarib ko‘ring. Qaysi satrlar chiqsa, aynan o‘shalar o‘zgaradi.
 
-## 4.4. DELETE buyrug‘i
+### 4.4. DELETE buyrug‘i
 
 ```sql
 DELETE FROM jadval WHERE shart;
@@ -763,11 +763,11 @@ CRUD amallarini jamlab olamiz:
 | O‘zgartirish | `UPDATE ... SET ... WHERE`      | `rowcount`                    | Ha                 |
 | O‘chirish    | `DELETE FROM ... WHERE`         | `rowcount`                    | Ha                 |
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 `UPDATE ... SET ... WHERE` mavjud satrlarni o‘zgartiradi, `DELETE FROM ... WHERE` ularni o‘chiradi; `rowcount` nechta satrga ta’sir qilinganini ko‘rsatadi. `WHERE` siz bu buyruqlar butun jadvalga ta’sir qiladi, shuning uchun avval shu shartli `SELECT` ni sinash foydali. `commit()` dan oldin `rollback()` o‘zgarishni bekor qiladi. Tashqi kalit yoqilganda bog‘langan yozuvlar avval o‘chiriladi: avval baholar, keyin talaba.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. `UPDATE` buyrug‘ining tuzilishini tushuntiring.
 2. `rowcount` nimani ko‘rsatadi? U `0` bo‘lsa nimani bildiradi?
@@ -775,7 +775,7 @@ CRUD amallarini jamlab olamiz:
 4. `rollback()` qachon ishlaydi va qachon endi yordam bermaydi?
 5. Nima uchun bahosi bor talabani to‘g‘ridan-to‘g‘ri o‘chirib bo‘lmaydi? To‘g‘ri tartib qanday?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** `Rahimova Madina` ning telefon raqamini kiriting va natijani DB Browser’da tekshiring.
 
@@ -787,15 +787,15 @@ CRUD amallarini jamlab olamiz:
 
 ---
 
-# 5-bob. Amaliy mashg‘ulot: “Universitet” dasturi
+## 5-bob. Amaliy mashg‘ulot: “Universitet” dasturi
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda o‘rganilgan CRUD amallarini bitta kichik dasturga jamlaymiz. Dastur menyu orqali ishlaydi: talabalar ro‘yxatini ko‘rsatadi, yangi talaba qo‘shadi, baho qo‘yadi, bahoni o‘zgartiradi va talabani o‘chiradi. Har bir amaldan keyin natijani DB Browser’da tekshiramiz.
 
 Bob yakunida talaba CRUD amallarini funksiyalarga ajrata olishi, menyuli dastur tuzishi va dastur ishini DB Browser yordamida tekshira olishi kerak.
 
-## 5.1. Dastur tuzilishi
+### 5.1. Dastur tuzilishi
 
 Dastur `universitet` papkasidagi `dastur.py` faylida bo‘ladi. Har bir amal alohida funksiya:
 
@@ -809,9 +809,9 @@ Dastur `universitet` papkasidagi `dastur.py` faylida bo‘ladi. Har bir amal alo
 
 Dastur ishga tushganda bazaga bir marta ulanadi, foydalanuvchi `0` ni tanlaguncha menyuni ko‘rsatib turadi va oxirida ulanishni yopadi.
 
-## 5.2. Dastur kodi
+### 5.2. Dastur kodi
 
-**1-misol.** [**dastur.py**](http://dastur.py/)
+**1-misol.** **dastur.py**
 
 ```python
 # dastur.py — "Universitet" dasturi: talabalar va baholar bilan ishlash
@@ -885,7 +885,7 @@ Kod uzun ko‘rinsa ham, har bir funksiya oldingi boblardagi bitta misolning o�
 - **`amallar`** **lug‘ati** (6-mavzu) menyu raqamini funksiyaga bog‘laydi: `amallar["2"]()` yozuvi `talaba_qoshish()` funksiyasini chaqiradi. Bu uzun `if-elif` zanjiridan qisqaroq.
 - **`try-except`** (9-mavzu) ikki xil xatoni ushlaydi: `ValueError` — son o‘rniga harf kiritilsa, `sqlite3.IntegrityError` — baza cheklovi buzilsa (masalan, ball 150 yoki mavjud bo‘lmagan guruh). Xato bo‘lsa ham dastur to‘xtamaydi.
 
-## 5.3. Dasturni sinash
+### 5.3. Dasturni sinash
 
 Dasturni ishga tushiring va quyidagi amallarni bajaring: yangi talaba qo‘shing, unga “Dasturlash asoslari” (`fan_id = 1`) fanidan baho qo‘ying, so‘ng bahoni o‘zgartiring. Bir marta ataylab xato ball kiriting.
 
@@ -975,7 +975,7 @@ Dastur yakunlandi.
 
 Tursunov va uning bahosi o‘chirildi, ro‘yxatda yana 12 ta talaba qoldi. Bu holat 13-mavzu uchun kerak.
 
-## 5.4. Mustaqil topshiriqlar
+### 5.4. Mustaqil topshiriqlar
 
 **1-topshiriq.** Menyuga `6-Fanlar ro‘yxati` bandini qo‘shing: barcha fanlarning ID raqami, nomi va kreditini chiqarsin.
 
@@ -987,7 +987,7 @@ Tursunov va uning bahosi o‘chirildi, ro‘yxatda yana 12 ta talaba qoldi. Bu h
 
 **5-topshiriq.** Dasturni ishga tushirib, har bir menyu bandini sinab ko‘ring. Har bir amaldan keyin DB Browser’da `F5` ni bosib, o‘zgarishni toping.
 
-## Yakuniy nazorat savollari
+### Yakuniy nazorat savollari
 
 1. CRUD amallari va ularga mos SQL buyruqlarini sanab bering.
 2. Python’dan SQL buyrug‘ini yuborishning besh qadamini ayting.

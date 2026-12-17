@@ -9,7 +9,7 @@ notionId: "41dbf1d8-d31f-8115-ab4d-c178b94c89bb"
 updated: "2026-12-16T12:36:00.000Z"
 ---
 
-## Mundarija
+### Mundarija
 
 1. Xotira manzili va `&` operatori — bayt va xotira modeli, o‘zgaruvchining nomi, turi, qiymati va manzili, manzil olish va uni ekranga chiqarish, `sizeof`.
 2. Ko‘rsatkichlar: e’lon qilish va `*` operatori — ko‘rsatkich tushunchasi, e’lon qilish, manzil berish, qiymatga murojaat, ko‘rsatkich orqali o‘zgartirish va qayta yo‘naltirish, `&` va `*` bog‘liqligi.
@@ -20,15 +20,15 @@ updated: "2026-12-16T12:36:00.000Z"
 
 ---
 
-# 1-bob. Xotira manzili va `&` operatori
+## 1-bob. Xotira manzili va `&` operatori
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda kompyuter xotirasining tuzilishi, bayt va xotira manzili tushunchalari, o‘zgaruvchining xotirada joylashuvi hamda `&` (manzil olish) operatori o‘rganiladi. Bob yakunida talaba o‘zgaruvchining nomi, turi, qiymati va manzilini bir-biridan farqlashi, `&` operatori yordamida manzilni olib ekranga chiqarishi hamda `sizeof` yordamida o‘zgaruvchi egallagan baytlar sonini aniqlashi kerak.
 
 **Eslatma:** ko‘rsatkich arifmetikasi, massiv va ko‘rsatkich munosabati hamda dinamik xotira (`new` va `delete`) 11-mavzuda o‘rganiladi. Ko‘rsatkichga ko‘rsatkich, funksiya ko‘rsatkichlari va aqlli ko‘rsatkichlar keyingi kurslarda ko‘riladi.
 
-## 1.1. Dastur ma’lumotni qayerda saqlaydi?
+### 1.1. Dastur ma’lumotni qayerda saqlaydi?
 
 Dasturda quyidagi qatorni yozdik:
 
@@ -47,7 +47,7 @@ Kompilyator `int yosh = 20;` qatorini ko‘rganda ikkita ish qiladi:
 
 Demak, o‘zgaruvchi nomi aslida xotiradagi joyga qo‘yilgan qulay “yorliq”. Ish davomida biz manzilni ko‘rmaymiz, chunki kompilyator nomni manzilga o‘zi almashtirib beradi. Ammo ko‘rsatkichlarni tushunish uchun aynan shu manzilni ko‘ra olish va u bilan ishlay olish kerak. Shuning uchun bu mavzuni xotira manzilidan boshlaymiz: manzilni tushunmay turib ko‘rsatkichni tushunib bo‘lmaydi.
 
-## 1.2. Bayt, manzil va xotira modeli
+### 1.2. Bayt, manzil va xotira modeli
 
 **Bit** — axborotning eng kichik birligi, u faqat `0` yoki `1` qiymat oladi. **Bayt** — 8 ta bitdan iborat birlik. Bir bayt $2^{8} = 256$ xil qiymat (0 dan 255 gacha) saqlay oladi.
 
@@ -85,7 +85,7 @@ $$
 
 Masalan, `int` (4 bayt) 1000-manzildan boshlansa, u $1000 + 4 - 1 = 1003$ gacha bo‘lgan baytlarni, ya’ni 1000, 1001, 1002 va 1003-baytlarni band qiladi.
 
-## 1.3. O‘zgaruvchining to‘rt xususiyati: nom, tur, qiymat va manzil
+### 1.3. O‘zgaruvchining to‘rt xususiyati: nom, tur, qiymat va manzil
 
 Har bir o‘zgaruvchi to‘rtta xususiyatga ega:
 
@@ -123,7 +123,7 @@ Tur nima uchun muhim? Chunki xotiradagi baytlarning o‘zi ma’no anglatmaydi. 
 
 **Eslatma.** `sizeof(char)` har doim `1` ga teng. Qolgan turlarning hajmi kompilyator va platformaga bog‘liq. Bu qo‘llanmadagi natijalar 64 bitli Linux tizimida `g++` bilan olingan: `int` — 4, `double` — 8, `long long` — 8 bayt.
 
-## 1.4. Manzil olish operatori `&` va manzilni ekranga chiqarish
+### 1.4. Manzil olish operatori `&` va manzilni ekranga chiqarish
 
 Savol: o‘zgaruvchining manzilini dasturda qanday ko‘rish mumkin?
 
@@ -242,7 +242,7 @@ Uch qatorda bitta manzil uch xil ko‘rinishda yozilgan: `0x7ffe98fd304c` o‘n 
 cout << static_cast<void*>(&harf);
 ```
 
-## 1.5. Amaliy misol: o‘zgaruvchilarning manzillari va hajmlari
+### 1.5. Amaliy misol: o‘zgaruvchilarning manzillari va hajmlari
 
 Endi turli turdagi o‘zgaruvchilarning qiymati, hajmi va manzilini bir dasturda chiqaramiz:
 
@@ -357,13 +357,13 @@ error: invalid conversion from 'int*' to 'int'
 
 Kompilyator xabaridagi `int*` — “`int` turidagi o‘zgaruvchining manzili” degan alohida tur. Uni oddiy `int` ga o‘zlashtirib bo‘lmaydi. Manzilni saqlash uchun maxsus o‘zgaruvchi — ko‘rsatkich kerak. Aynan shu keyingi bobning mavzusi.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Dastur ishlayotganda barcha o‘zgaruvchilar operativ xotirada saqlanadi. Xotira baytlardan iborat ketma-ketlik bo‘lib, har bir baytning 0 dan boshlanuvchi tartib raqami — manzili bor. Manzillar odatda o‘n oltilik sanoq sistemasida (`0x...`) yoziladi. Har bir o‘zgaruvchi nom, tur, qiymat va manzilga ega: tur o‘zgaruvchi necha bayt egallashini belgilaydi, manzil esa uning birinchi baytining raqami bo‘ladi. Ko‘p baytli o‘zgaruvchi ketma-ket joylashgan baytlarni band qiladi.
 
 `&` operatori o‘zgaruvchining manzilini beradi. Uni faqat xotirada joyi bor narsaga (o‘zgaruvchiga) qo‘llash mumkin. Manzil dastur har ishga tushganda o‘zgarishi mumkin va u oddiy butun son emas, alohida turdagi qiymat. `char` turidagi o‘zgaruvchi manzilini chiqarishda `static_cast\<void*>(...)` ishlatiladi. Keyingi bobda ana shu manzilni saqlaydigan o‘zgaruvchi — ko‘rsatkich bilan tanishamiz.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. Bayt nima va xotiradagi har bir baytning manzili qanday aniqlanadi?
 2. Nima uchun xotira manzillari odatda o‘n oltilik sanoq sistemasida yoziladi?
@@ -372,7 +372,7 @@ Dastur ishlayotganda barcha o‘zgaruvchilar operativ xotirada saqlanadi. Xotira
 5. Nima uchun `&5` yozuvi kompilyatsiya xatosiga olib keladi?
 6. `char` turidagi o‘zgaruvchi manzilini chiqarishda nima uchun `static_cast\<void*>(...)` ishlatiladi?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** `int`, `double` va `char` turidagi bittadan o‘zgaruvchi e’lon qiling. Har birining qiymati, hajmi (`sizeof`) va manzilini chiqaring. Eslatma: `char` manzilini chiqarishda `static_cast\<void*>` dan foydalaning.
 
@@ -394,13 +394,13 @@ cout << &(x + 1);
 
 ---
 
-# 2-bob. Ko‘rsatkichlar: e’lon qilish va `*` operatori
+## 2-bob. Ko‘rsatkichlar: e’lon qilish va `*` operatori
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda ko‘rsatkich (pointer) tushunchasi, uning xotiradagi tuzilishi, e’lon qilinishi, unga manzil berilishi hamda `*` (qiymatga murojaat) operatori o‘rganiladi. Bob yakunida talaba ko‘rsatkichni e’lon qila olishi, unga o‘zgaruvchining manzilini berishi, ko‘rsatkich orqali qiymatni o‘qishi va o‘zgartirishi, ko‘rsatkichni boshqa o‘zgaruvchiga yo‘naltirishi hamda `&` va `*` operatorlarining o‘zaro bog‘liqligini tushuntirishi kerak.
 
-## 2.1. Manzilni saqlash muammosi va ko‘rsatkich tushunchasi
+### 2.1. Manzilni saqlash muammosi va ko‘rsatkich tushunchasi
 
 1-bobda `&` operatori yordamida o‘zgaruvchining manzilini olishni o‘rgandik. Lekin manzilni faqat ekranga chiqarib ko‘rishning o‘zi kam. Uni **saqlab qo‘yish** va keyinroq undan foydalanish kerak. Masalan, quyidagi urinish xato:
 
@@ -536,7 +536,7 @@ $$
 | Qiymatga murojaat (dereference) | Ko‘rsatkich ko‘rsatayotgan joydagi qiymatga `*` operatori orqali kirish                  |
 | Ko‘rsatilayotgan o‘zgaruvchi    | Ko‘rsatkich manzilini saqlayotgan o‘zgaruvchi                                            |
 
-## 2.2. Ko‘rsatkichni e’lon qilish
+### 2.2. Ko‘rsatkichni e’lon qilish
 
 Ko‘rsatkich e’loni quyidagi ko‘rinishda yoziladi:
 
@@ -613,7 +613,7 @@ Natija:
 
 **Eslatma.** E’lon qilingan, lekin hali manzil berilmagan ko‘rsatkich xavfli. Bu holat va uning oqibatlari 3-bobda alohida o‘rganiladi. Hozircha ko‘rsatkichni e’lon qilish bilan bir vaqtda unga manzil berishni odat qiling.
 
-## 2.3. Ko‘rsatkichga manzil berish
+### 2.3. Ko‘rsatkichga manzil berish
 
 Ko‘rsatkichga qiymat sifatida o‘zgaruvchining manzili beriladi. Manzilni `&` operatori beradi (1-bob). Buni ikki usulda yozish mumkin:
 
@@ -643,7 +643,7 @@ Bu yerda muhim qoidalar:
 
 Ko‘rsatkichga manzil berilgach, ko‘rsatkichning qiymati shu o‘zgaruvchi egallagan **birinchi baytning manzili** bo‘ladi. Qolgan baytlarni kompilyator ko‘rsatkichning turidan (`int*` uchun 4 bayt) bilib oladi.
 
-## 2.4. Qiymatga murojaat qilish: `*` operatori
+### 2.4. Qiymatga murojaat qilish: `*` operatori
 
 Ko‘rsatkich ichida manzil bor. Endi shu manzildagi **qiymatga** qanday yetib boramiz? Buning uchun **qiymatga murojaat operatori** `*` (dereference) ishlatiladi. U ko‘rsatkich nomi oldiga qo‘yiladi:
 
@@ -704,7 +704,7 @@ Xuddi `&` kabi, `*` belgisi ham joyiga qarab turli ma’no beradi:
 
 E’londagi `*` “bu ko‘rsatkich” deb aytadi, ifodadagi `*` esa “shu manzildagi qiymatni ol” deb buyuradi. Bu ikki holatni aralashtirmaslik kerak.
 
-## 2.5. Ko‘rsatkich orqali qiymatni o‘zgartirish va uni boshqa o‘zgaruvchiga yo‘naltirish
+### 2.5. Ko‘rsatkich orqali qiymatni o‘zgartirish va uni boshqa o‘zgaruvchiga yo‘naltirish
 
 `*p` faqat o‘qish uchun emas. U tenglikning chap tomonida ham turishi mumkin. Bunda ko‘rsatkich ko‘rsatayotgan **o‘zgaruvchining o‘zi** o‘zgaradi:
 
@@ -815,7 +815,7 @@ Xotira modeli (`p = &b;` dan keyin):
                 +---------+
 ```
 
-## 2.6. `&` va `*` operatorlarining o‘zaro bog‘liqligi
+### 2.6. `&` va `*` operatorlarining o‘zaro bog‘liqligi
 
 `&` va `*` operatorlari bir-biriga teskari amallar bajaradi:
 
@@ -867,7 +867,7 @@ Ikkala operatorni umumiy ko‘rinishda bir jadvalga jamlaymiz:
 
 Amalda `*&x` kabi yozuvlar deyarli ishlatilmaydi. Ular faqat ikki operatorning teskari ekanini tushunish uchun kerak.
 
-## 2.7. Amaliy misol: ko‘rsatkich orqali ikki o‘zgaruvchi bilan ishlash
+### 2.7. Amaliy misol: ko‘rsatkich orqali ikki o‘zgaruvchi bilan ishlash
 
 Do‘kondagi ikki mahsulot narxini ko‘rsatkichlar orqali boshqaramiz. Bu misolda 2.3–2.5-bo‘limlardagi barcha amallar birga qo‘llanadi.
 
@@ -1003,13 +1003,13 @@ error: invalid conversion from 'int*' to 'int'
 
 `*p` — `int` turidagi joy, unga manzil yozib bo‘lmaydi. Agar `x` ga `y` ning qiymatini yozmoqchi bo‘lsangiz: `*p = y;`. Agar `p` ni `y` ga yo‘naltirmoqchi bo‘lsangiz: `p = &y;`.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Ko‘rsatkich — qiymati boshqa o‘zgaruvchining manzili bo‘lgan o‘zgaruvchi. U ham xotirada joy egallaydi va o‘z manziliga ega (64 bitli tizimda 8 bayt, ko‘rsatilayotgan tur hajmiga bog‘liq emas). Ko‘rsatkich `tur* nom;` shaklida e’lon qilinadi, uning turi ko‘rsatilayotgan o‘zgaruvchi turiga mos bo‘lishi kerak. Bitta qatorda `int* x, y;` deb yozilganda faqat `x` ko‘rsatkich bo‘ladi.
 
 Ko‘rsatkichga manzil `&` operatori bilan beriladi. `*` operatori manzildagi qiymatga murojaat qiladi: `p` — manzil, `*p` — qiymat. `*p` yordamida qiymatni nafaqat o‘qish, balki o‘zgartirish ham mumkin, bunda ko‘rsatkich ko‘rsatayotgan o‘zgaruvchining o‘zi o‘zgaradi. Ko‘rsatkichga yangi manzil berib, uni boshqa o‘zgaruvchiga yo‘naltirish mumkin: `p = &b;` ko‘rsatkichni, `*p = 25;` esa qiymatni o‘zgartiradi. `&` va `*` o‘zaro teskari amallardir. Keyingi bobda ko‘rsatkich hali hech qaysi manzilga ko‘rsatmaganda yuzaga keladigan xavflar va bo‘sh ko‘rsatkich bilan tanishamiz.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. Ko‘rsatkich nima va u oddiy o‘zgaruvchidan nimasi bilan farq qiladi?
 2. Nima uchun `int*`, `double*` va `char*` ko‘rsatkichlarining hajmi bir xil, lekin ko‘rsatkich turi baribir muhim?
@@ -1018,7 +1018,7 @@ Ko‘rsatkichga manzil `&` operatori bilan beriladi. `*` operatori manzildagi qi
 5. `p = &b;` va `*p = b;` yozuvlarining farqi nimada?
 6. `*&x` va `&*p` ifodalari nimaga teng va nima uchun?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** `int yosh = 19;` o‘zgaruvchisi va unga ko‘rsatuvchi ko‘rsatkich e’lon qiling. Quyidagilarni chiqaring: `yosh`, `&yosh`, `p`, `*p`, `&p`. Qaysi ikkita ifoda bir xil natija berishini aniqlang va sababini yozing.
 
@@ -1054,13 +1054,13 @@ cout << *n << endl;
 
 ---
 
-# 3-bob. Bo‘sh va aniqlanmagan ko‘rsatkichlar
+## 3-bob. Bo‘sh va aniqlanmagan ko‘rsatkichlar
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda hech qaysi o‘zgaruvchiga ko‘rsatmayotgan ko‘rsatkichlar bilan bog‘liq muammolar, aniqlanmagan ko‘rsatkichning xavfi, bo‘sh ko‘rsatkich (`nullptr`), ko‘rsatkichni ishlatishdan oldin tekshirish va osilib qolgan ko‘rsatkich o‘rganiladi. Bob yakunida talaba ko‘rsatkichni har doim aniq qiymat bilan boshlashi, `nullptr` ni to‘g‘ri ishlatishi, murojaatdan oldin tekshirishi hamda xavfli holatlarni aniqlab, ularning oldini olishi kerak.
 
-## 3.1. Aniqlanmagan ko‘rsatkich muammosi va uning xavfi
+### 3.1. Aniqlanmagan ko‘rsatkich muammosi va uning xavfi
 
 2-bobda ko‘rsatkichni har doim aniq o‘zgaruvchining manziliga yo‘naltirdik. Lekin amalda ko‘rsatkich hali hech narsaga ko‘rsatmaydigan paytlar bo‘ladi. Masalan:
 
@@ -1147,7 +1147,7 @@ C++ standartida bunday holat **aniqlanmagan xatti-harakat** (undefined behavior)
 
 **Qoida:** ko‘rsatkich e’lon qilinganda unga darhol qiymat bering: o‘zgaruvchi manzilini yoki `nullptr` ni.
 
-## 3.2. Bo‘sh ko‘rsatkich: `nullptr`
+### 3.2. Bo‘sh ko‘rsatkich: `nullptr`
 
 Agar ko‘rsatkichga berish uchun hali manzil bo‘lmasa, uni “hech narsaga ko‘rsatmayapti” deb aniq belgilash kerak. Buning uchun C++11 dan boshlab maxsus qiymat — `nullptr` mavjud:
 
@@ -1195,7 +1195,7 @@ Natijani tahlil qilamiz:
 
 Nol manzilni operatsion tizim dastur uchun yopib qo‘ygan: u yerga hech qachon biror o‘zgaruvchi joylashtirilmaydi. Aynan shuning uchun “nol” manzil “hech qayerga ko‘rsatmayapman” belgisi bo‘lib xizmat qiladi.
 
-## 3.3. `nullptr`, `NULL` va `0` orasidagi farq
+### 3.3. `nullptr`, `NULL` va `0` orasidagi farq
 
 Eski C++ kodlarida (va C tilida) bo‘sh ko‘rsatkich uchun `0` yoki `NULL` ishlatiladi. Zamonaviy C++ da faqat `nullptr` tavsiya etiladi. Uchala yozuv ham ko‘rsatkichni bo‘sh qila oladi:
 
@@ -1272,7 +1272,7 @@ Demak, `nullptr` kodni xavfsizroq qiladi: kompilyator uni faqat ko‘rsatkich si
 
 **Eslatma.** Qo‘llanmaning qolgan qismida bo‘sh ko‘rsatkich uchun faqat `nullptr` ishlatiladi. Funksiyalarni bir xil nom bilan ortiqcha yuklash (overloading) alohida mavzu, bu yerda u faqat farqni ko‘rsatish uchun keltirildi.
 
-## 3.4. Ko‘rsatkichni ishlatishdan oldin tekshirish va bo‘sh ko‘rsatkichga murojaat oqibati
+### 3.4. Ko‘rsatkichni ishlatishdan oldin tekshirish va bo‘sh ko‘rsatkichga murojaat oqibati
 
 Ko‘rsatkich `nullptr` bo‘lishi mumkin bo‘lsa, unga murojaat qilishdan **oldin** tekshirish kerak. Tekshirishning ikki xil yozilishi bor:
 
@@ -1343,7 +1343,7 @@ Segmentation fault
 
 Muhim jihat: bu aniqlanmagan ko‘rsatkichdan **yaxshiroq**. Aniqlanmagan ko‘rsatkich jimgina boshqa ma’lumotni buzishi mumkin, bo‘sh ko‘rsatkich esa xatoni darrov va aniq ko‘rsatadi. Biroq dastur foydalanuvchi ko‘z o‘ngida to‘xtab qolishi ham yaxshi emas. Shuning uchun murojaatdan oldin tekshirish (3.4-bo‘lim) shart.
 
-## 3.5. Osilib qolgan ko‘rsatkich
+### 3.5. Osilib qolgan ko‘rsatkich
 
 **Osilib qolgan ko‘rsatkich (dangling pointer)** — ko‘rsatgan o‘zgaruvchisi endi mavjud bo‘lmagan, lekin hali ham o‘sha eski manzilni saqlayotgan ko‘rsatkich.
 
@@ -1410,7 +1410,7 @@ p bo'sh: ko'rsatilgan o'zgaruvchi endi mavjud emas
 
 Endi dastur xatoni “ko‘radi” va xavfsiz davom etadi. Osilib qolgan ko‘rsatkichning boshqa ko‘rinishlari (funksiyadan lokal o‘zgaruvchi manzilini qaytarish) 5-bobda ko‘riladi.
 
-## 3.6. Ko‘rsatkichlar bilan xavfsiz ishlash qoidalari
+### 3.6. Ko‘rsatkichlar bilan xavfsiz ishlash qoidalari
 
 Avval ko‘rsatkichning uch holatini taqqoslab olamiz:
 
@@ -1443,7 +1443,7 @@ int* p = nullptr;       // tashqarida
 
 Ko‘rsatkich o‘zgaruvchidan **uzoqroq** yashasa, osilib qolish xavfi tug‘iladi. Shuning uchun ko‘rsatkichni imkon qadar kerak bo‘ladigan joyning o‘zida e’lon qiling va uning “umri” ko‘rsatgan o‘zgaruvchinikidan oshmasin.
 
-## 3.7. Amaliy misol: shartga qarab tanlanadigan ko‘rsatkich
+### 3.7. Amaliy misol: shartga qarab tanlanadigan ko‘rsatkich
 
 **Masala.** Foydalanuvchi ikkita hisobdagi summani kiritadi. Dastur summasi kattaroq hisobni topishi va undan 100 so‘m komissiya ushlab qolishi kerak. Agar summalar teng bo‘lsa, “katta hisob” yo‘q, shuning uchun hech narsa o‘zgarmaydi.
 
@@ -1593,13 +1593,13 @@ error: cannot convert 'std::nullptr_t' to 'int' in initialization
 
 Birinchisi `NULL` ni funksiyaga berishda, ikkinchisi `nullptr` ni butun songa o‘zlashtirishda chiqadi. Ikkala holatda ham yechim: ko‘rsatkich o‘rniga `nullptr` ni, butun son o‘rniga butun sonni ishlatish.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Ko‘rsatkich uch holatda bo‘lishi mumkin: yaroqli (mavjud o‘zgaruvchi manzili), bo‘sh (`nullptr`) va yaroqsiz (aniqlanmagan yoki osilib qolgan). Boshlang‘ich qiymat berilmagan lokal ko‘rsatkichda tasodifiy manzil bo‘ladi, u orqali yozish aniqlanmagan xatti-harakatga olib keladi: dastur to‘xtashi yoki jimgina boshqa ma’lumotni buzishi mumkin. Shuning uchun ko‘rsatkich e’lon qilinganda darhol `&x` yoki `nullptr` bilan boshlanishi kerak.
 
 `nullptr` — “hech qayerga ko‘rsatmayapman” degan aniq belgi. U `0` va `NULL` dan farqli alohida tur bo‘lib, ortiqcha noaniqliklarning oldini oladi. Bo‘sh bo‘lishi mumkin ko‘rsatkichga murojaatdan oldin `p != nullptr` tekshiruvi qilinadi, chunki `nullptr` ga murojaat dasturni to‘xtatadi. Tekshiruv faqat `nullptr` ni ushlaydi, aniqlanmagan yoki osilib qolgan ko‘rsatkichni ushlamaydi. Osilib qolgan ko‘rsatkichga qarshi o‘zgaruvchi tugashidan oldin ko‘rsatkichni `nullptr` ga qaytarish kerak. Keyingi bobda `const` kalit so‘zi yordamida ko‘rsatkichdan va u ko‘rsatgan qiymatdan tasodifiy o‘zgartirishni qanday taqiqlash mumkinligini o‘rganamiz.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. Aniqlanmagan ko‘rsatkich nima va nima uchun u xavfli?
 2. `nullptr` nima? U aniqlanmagan ko‘rsatkichdan nimasi bilan farq qiladi?
@@ -1608,7 +1608,7 @@ Ko‘rsatkich uch holatda bo‘lishi mumkin: yaroqli (mavjud o‘zgaruvchi manzi
 5. `if (p != nullptr)` tekshiruvi qaysi xatolardan himoya qiladi va qaysilaridan himoya qilmaydi?
 6. Osilib qolgan ko‘rsatkich nima? Uning oldini olish uchun qanday usul qo‘llanadi?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** Uchta ko‘rsatkich e’lon qiling: biri `nullptr` ga, ikkitasi turli `int` o‘zgaruvchilarga ko‘rsatsin. Har biri uchun “bo‘sh” yoki “manzil bor” deb chiqaring. Ikki ko‘rsatkich bir-biriga tengmi? Faqat `nullptr` bilan taqqoslash orqali aniqlang.
 
@@ -1651,13 +1651,13 @@ cout << *q << endl;
 
 ---
 
-# 4-bob. O‘zgarmasga ko‘rsatkich va o‘zgarmas ko‘rsatkich
+## 4-bob. O‘zgarmasga ko‘rsatkich va o‘zgarmas ko‘rsatkich
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda `const` kalit so‘zi, uning ko‘rsatkichlarga qo‘llanishi, o‘zgarmasga ko‘rsatkich (`const int*`), o‘zgarmas ko‘rsatkich (`int* const`) va o‘zgarmasga o‘zgarmas ko‘rsatkich (`const int* const`) o‘rganiladi. Bob yakunida talaba ushbu uch ko‘rinishni bir-biridan farqlashi, deklaratsiyani o‘ngdan chapga o‘qib ma’nosini aniqlashi, moslik qoidalarini qo‘llashi va har bir vaziyat uchun mos ko‘rinishni tanlay olishi kerak.
 
-## 4.1. `const` nima uchun kerak: qiymatni tasodifan o‘zgartirish muammosi
+### 4.1. `const` nima uchun kerak: qiymatni tasodifan o‘zgartirish muammosi
 
 Dasturda qiymati hech qachon o‘zgarmasligi kerak bo‘lgan ma’lumotlar bo‘ladi: soliq stavkasi, hafta kunlari soni, tizim sozlamalari. Bunday qiymatni oddiy o‘zgaruvchida saqlasak, uni kimdir tasodifan o‘zgartirib yuborishi mumkin. Buning oldini olish uchun `const` (constant — o‘zgarmas) kalit so‘zi ishlatiladi:
 
@@ -1721,7 +1721,7 @@ Bu yerda `p` ning vazifasi faqat ballni **o‘qish** edi. Unga qiymat o‘zgarti
 
 Ikkinchi muammo: ba’zan ko‘rsatkich bir marta ma’lum o‘zgaruvchiga bog‘langach, uni boshqa o‘zgaruvchiga yo‘naltirib yubormaslik kerak. Masalan, ko‘rsatkich hisobning joyini bildiradi va u o‘zgarmasligi lozim. Buning uchun **o‘zgarmas ko‘rsatkich** ishlatiladi (4.3-bo‘lim).
 
-## 4.2. O‘zgarmasga ko‘rsatkich (Pointer to Constant): `const int*`
+### 4.2. O‘zgarmasga ko‘rsatkich (Pointer to Constant): `const int*`
 
 **O‘zgarmasga ko‘rsatkich** — ko‘rsatayotgan qiymatni o‘zi orqali o‘zgartirishga ruxsat bermaydigan ko‘rsatkich. U `const` kalit so‘zini `*` belgisidan **oldin** yozib e’lon qilinadi:
 
@@ -1805,7 +1805,7 @@ const int* p = &a;
 error: assignment of read-only location '* p'
 ```
 
-## 4.3. O‘zgarmas ko‘rsatkich (Constant Pointer): `int* const`
+### 4.3. O‘zgarmas ko‘rsatkich (Constant Pointer): `int* const`
 
 **O‘zgarmas ko‘rsatkich** — bir marta manzil olgach, boshqa manzilga yo‘naltirib bo‘lmaydigan ko‘rsatkich. U `const` kalit so‘zini `*` belgisidan **keyin** yozib e’lon qilinadi:
 
@@ -1867,7 +1867,7 @@ error: uninitialized 'const p' [-fpermissive]
 
 Taqqoslash uchun: `const int* p;` (4.2) qiymatsiz e’lon qilinishi mumkin, chunki ko‘rsatkichning o‘zi o‘zgarmas emas. Lekin 3-bobda ko‘rganimizdek, bunday qoldirish xavfli.
 
-## 4.4. O‘zgarmasga o‘zgarmas ko‘rsatkich: `const int* const`
+### 4.4. O‘zgarmasga o‘zgarmas ko‘rsatkich: `const int* const`
 
 **O‘zgarmasga o‘zgarmas ko‘rsatkich** — ham manzilni, ham u ko‘rsatayotgan qiymatni o‘zgartirishga ruxsat bermaydi. U `const` ni ikki joyga yozib e’lon qilinadi:
 
@@ -1917,7 +1917,7 @@ error: assignment of read-only variable 'p'
 
 Bu holatda ko‘rsatkichdan faqat o‘qish uchun foydalanish mumkin, boshqa hech narsa qilib bo‘lmaydi.
 
-## 4.5. Deklaratsiyani o‘ngdan chapga o‘qish va uch ko‘rinishni taqqoslash
+### 4.5. Deklaratsiyani o‘ngdan chapga o‘qish va uch ko‘rinishni taqqoslash
 
 Uch ko‘rinishda `const` faqat joyi bilan farq qiladi, shuning uchun ularni aralashtirish oson. Buning uchun oddiy qoida bor: **deklaratsiyani o‘zgaruvchi nomidan boshlab, o‘ngdan chapga o‘qing.** `*` belgisini “ko‘rsatkich” deb o‘qiymiz.
 
@@ -2001,7 +2001,7 @@ Aralashtirib yuborish ehtimoli eng yuqori bo‘lgan ikki holat `const int*` va `
 | `*p` orqali qiymatni o‘zgartirish mumkinmi? | Yo‘q                                     | Ha                                     |
 | Kompilyator xabari                          | `assignment of read-only location '* p'` | `assignment of read-only variable 'p'` |
 
-## 4.6. O‘zgarmas o‘zgaruvchi va ko‘rsatkichlar bilan moslik qoidalari
+### 4.6. O‘zgarmas o‘zgaruvchi va ko‘rsatkichlar bilan moslik qoidalari
 
 Bir ko‘rsatkichni boshqasiga o‘zlashtirganda yoki `const` o‘zgaruvchining manzilini olganda kompilyator `const` “kafolati” buzilmasligini tekshiradi. Asosiy g‘oya shunday: **o‘zgartirish huquqini qo‘shib bo‘lmaydi, olib tashlash mumkin**. Ya’ni “o‘zgartirish mumkin” dan “o‘zgartirish mumkin emas” ga o‘tish xavfsiz, aksincha — yo‘q.
 
@@ -2053,7 +2053,7 @@ cout << x << " " << *r << endl;     // 9 9
 
 **Eslatma.** C++ da `const` ni majburan olib tashlash vositasi (`const_cast`) mavjud, lekin u kafolatni buzadi va ko‘p holda aniqlanmagan xatti-harakatga olib keladi. U ushbu qo‘llanmada o‘rganilmaydi va boshlang‘ich dasturlarda kerak bo‘lmaydi.
 
-## 4.7. Qaysi ko‘rinishni qachon ishlatish kerak?
+### 4.7. Qaysi ko‘rinishni qachon ishlatish kerak?
 
 Tanlash uchun ikki savolga javob bering:
 
@@ -2168,13 +2168,13 @@ error: invalid conversion from 'const int*' to 'int*' [-fpermissive]
 
 Agar bu ruxsat berilganida, `*p = 10;` orqali `const` o‘zgaruvchi o‘zgarib ketar edi. Kompilyator bunga yo‘l qo‘ymaydi.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 `const` — o‘zgartirish mumkin emasligini kompilyatorga bildiruvchi kalit so‘z, u tasodifiy xatolarni dastur ishga tushguncha ushlaydi. Ko‘rsatkichda ikki narsa bor — ko‘rsatkichning o‘zi va u ko‘rsatayotgan qiymat. `const` ning joyi qaysi biri qulflanishini belgilaydi.
 
 `const int*` (o‘zgarmasga ko‘rsatkich) orqali qiymat o‘qiladi, lekin o‘zgartirilmaydi, ko‘rsatkichni esa boshqa o‘zgaruvchiga yo‘naltirish mumkin. `int* const` (o‘zgarmas ko‘rsatkich) doim bir o‘zgaruvchiga bog‘langan, uning qiymatini o‘zgartirish mumkin, e’londa qiymat berilishi shart. `const int* const` ikkalasini ham qulflaydi. Deklaratsiyani o‘ngdan chapga o‘qish va `const` `*` ning qaysi tomonida turganiga qarash — ma’noni aniqlashning ishonchli usuli. `const` o‘zgaruvchi manzili faqat `const T*` ga berilishi mumkin: o‘zgartirish huquqini qo‘shib bo‘lmaydi, olib tashlash mumkin. Faqat o‘qish kerak bo‘lsa, doim `const` ishlating. Keyingi bobda ko‘rsatkichni funksiyaga uzatishni o‘rganamiz va bu yerda o‘rganilgan `const` ko‘rinishlari funksiya parametrlarida qo‘llanadi.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. `const` kalit so‘zi nima uchun kerak? `const` o‘zgaruvchi e’londa qanday shartga ega?
 2. `const int*` va `int* const` farqi nimada? Har biri uchun qaysi amallar mumkin, qaysilari mumkin emas?
@@ -2183,7 +2183,7 @@ Agar bu ruxsat berilganida, `*p = 10;` orqali `const` o‘zgaruvchi o‘zgarib k
 5. Nima uchun `const int c = 5; int* p = &c;` kompilyatsiya xatosi beradi?
 6. Qaysi vaziyatda `const int*`, qaysi vaziyatda `int* const` ishlatish kerak?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** `int x = 5, y = 8;` berilgan. To‘rt turdagi ko‘rsatkich e’lon qiling (`int*`, `const int*`, `int* const`, `const int* const`), hammasi `x` ga ko‘rsatsin. Har biri uchun ikki amalni sinab ko‘ring: `*p = 1;` va `p = &y;`. Mumkin bo‘lmagan amalni izohga olib, jadvalda qaysi amal ishlashini yozing. Kutilayotgan jadval 4.5-bo‘limdagi bilan bir xil bo‘ladi.
 
@@ -2233,13 +2233,13 @@ Javob: (a) to‘g‘ri, (b) xato, (c) to‘g‘ri, (d) to‘g‘ri, (e) xato.
 
 ---
 
-# 5-bob. Ko‘rsatkichni funksiyaga uzatish
+## 5-bob. Ko‘rsatkichni funksiyaga uzatish
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda funksiyaga o‘zgaruvchining qiymatini emas, manzilini uzatish, shu orqali asl o‘zgaruvchini funksiya ichida o‘zgartirish, funksiyadan bir nechta natija olish, `const` parametrlar va funksiya ichida `nullptr` tekshiruvi o‘rganiladi. Bob yakunida talaba ko‘rsatkich parametrli funksiyani yoza olishi, uni to‘g‘ri chaqirishi, ko‘rsatkichning o‘zi funksiyaga nusxa sifatida uzatilishini tushuntirishi, ko‘rsatkich va havola orqali uzatishni taqqoslashi hamda lokal o‘zgaruvchi manzilini qaytarish xatosining oldini olishi kerak.
 
-## 5.1. Muammo: qiymat bo‘yicha uzatishda asl o‘zgaruvchi o‘zgarmaydi
+### 5.1. Muammo: qiymat bo‘yicha uzatishda asl o‘zgaruvchi o‘zgarmaydi
 
 Funksiyani oddiy usulda chaqirganda unga o‘zgaruvchining **nusxasi** beriladi. Buni **qiymat bo‘yicha uzatish** deyiladi. Quyidagi dasturga qarang:
 
@@ -2299,7 +2299,7 @@ a = 3, b = 7
 
 Funksiya o‘z nusxalarining o‘rnini almashtirdi, `a` va `b` o‘z joyida qoldi. Funksiya asl o‘zgaruvchilarga kira olmadi, chunki u ularning **joyini** bilmaydi. Yechim: funksiyaga qiymat emas, **manzil** berish. Manzil bilan funksiya asl o‘zgaruvchiga yetib borib, uni o‘zgartira oladi. Bu 1–2-boblarda o‘rgangan `&` va `*` operatorlarining eng muhim qo‘llanilishi.
 
-## 5.2. Funksiya parametri sifatida ko‘rsatkich
+### 5.2. Funksiya parametri sifatida ko‘rsatkich
 
 Ko‘rsatkich parametrli funksiya quyidagicha yoziladi:
 
@@ -2358,7 +2358,7 @@ Bosqichma-bosqich tushuntirish:
 3. `*p = *p + 10;` — `p` ko‘rsatgan joydagi qiymat (`a` ning o‘zi) 10 ga oshdi.
 4. Funksiya tugagach, `p` yo‘qoladi, lekin `a` o‘zgargan holda qoladi.
 
-## 5.3. Manzil orqali asl qiymatni o‘zgartirish: `swap` funksiyasi va uning ishlash tamoyili
+### 5.3. Manzil orqali asl qiymatni o‘zgartirish: `swap` funksiyasi va uning ishlash tamoyili
 
 5.1-bo‘limdagi o‘rin almashtirish masalasini endi ko‘rsatkich yordamida hal qilamiz. C++ kutubxonasida tayyor `std::swap` funksiyasi bor, biz esa mashq uchun o‘zimiz yozamiz va uni `almashtir` deb ataymiz:
 
@@ -2455,7 +2455,7 @@ Xotira modeli (o‘quv modeli):
    +------------------------------------ ikkalasi ham a ga ko'rsatadi
 ```
 
-## 5.4. Funksiya orqali bir nechta natija qaytarish
+### 5.4. Funksiya orqali bir nechta natija qaytarish
 
 `return` operatori funksiyadan faqat **bitta** qiymat qaytara oladi. Agar funksiya bir nechta natija hisoblashi kerak bo‘lsa, ko‘rsatkich parametrlari yordam beradi: funksiyaga natijalar yoziladigan o‘zgaruvchilarning manzillari beriladi. Bunday parametrlar **chiquvchi parametrlar** (output parameters) deyiladi.
 
@@ -2512,7 +2512,7 @@ Bu naqsh (`bool` natija + chiquvchi parametrlar) amalda juda keng tarqalgan.
 
 **Qoida.** Funksiya imzosini o‘qiganda tushunarli bo‘lishi uchun: kirish ma’lumotlari — oddiy qiymat, natijalar yoziladigan parametrlar — ko‘rsatkich, nomi ham natija ekanini bildirsin (`yigindi`, `bolinma`).
 
-## 5.5. Faqat o‘qish uchun uzatish: `const` parametr
+### 5.5. Faqat o‘qish uchun uzatish: `const` parametr
 
 Ba’zan funksiya ko‘rsatkich orqali qiymatni faqat **o‘qishi**, lekin o‘zgartirmasligi kerak. 4-bobda o‘rgangan `const int*` aynan shunday vaziyat uchun mos:
 
@@ -2571,7 +2571,7 @@ error: invalid conversion from 'const int*' to 'int*' [-fpermissive]
 
 **Qoida:** funksiya qiymatni faqat o‘qisa, ko‘rsatkich parametrini `const T*` shaklida e’lon qiling. O‘zgartirishi kerak bo‘lsagina oddiy `T*` ishlating. Bu holda funksiya imzosining o‘zi “bu parametr faqat o‘qiladi” yoki “o‘zgaradi” deb hujjatlashtiradi.
 
-## 5.6. Funksiya ichida `nullptr` tekshiruvi
+### 5.6. Funksiya ichida `nullptr` tekshiruvi
 
 Funksiya yozayotganda uni kim va qanday chaqirishini oldindan bilmaymiz. Chaqiruvchi tasodifan `nullptr` uzatishi mumkin. Agar funksiya tekshirmasdan `*p` ga murojaat qilsa, dastur to‘xtaydi (3.4-bo‘lim). Shuning uchun ko‘rsatkich parametrini ishlatishdan oldin tekshirish — yaxshi odat. Bunday tekshiruv funksiya boshida qo‘yiladi va noto‘g‘ri holatda funksiyani darrov tugatadi:
 
@@ -2617,7 +2617,7 @@ Bosqichma-bosqich tushuntirish:
 
 **Eslatma.** Tekshiruv faqat `nullptr` ni ushlaydi. Aniqlanmagan yoki osilib qolgan ko‘rsatkich (3-bob) `nullptr` emas, shuning uchun tekshiruvdan o‘tib ketadi. Funksiyadan tashqarida ko‘rsatkichni to‘g‘ri boshlash — hamon chaqiruvchining javobgarligi.
 
-## 5.7. Ko‘rsatkichning o‘zi nusxa sifatida uzatilishi
+### 5.7. Ko‘rsatkichning o‘zi nusxa sifatida uzatilishi
 
 5.3-bo‘limda ko‘rdik: funksiyadagi `p` — chaqiruvchidagi ko‘rsatkichning **nusxasi**. Bundan muhim oqibat kelib chiqadi:
 
@@ -2659,7 +2659,7 @@ Funksiya ichida `p` `b` ga yo‘naltirildi, shuning uchun `*p` 2 chiqdi. Lekin `
 
 Demak, funksiya ichida ko‘rsatkichni boshqa joyga yo‘naltirish chaqiruvchidagi ko‘rsatkichga ta’sir qilmaydi. Agar chaqiruvchining ko‘rsatkichini o‘zgartirish kerak bo‘lsa, “ko‘rsatkichga ko‘rsatkich” yoki havola kerak bo‘ladi. Ko‘rsatkichga ko‘rsatkich bu qo‘llanmada o‘rganilmaydi (keyingi kurslarda).
 
-## 5.8. Ko‘rsatkich va havola orqali uzatishni taqqoslash
+### 5.8. Ko‘rsatkich va havola orqali uzatishni taqqoslash
 
 C++ da asl o‘zgaruvchini o‘zgartirishning ikkinchi usuli bor: **havola** (reference). Havola — o‘zgaruvchiga berilgan ikkinchi nom. Parametr `int&` shaklida yoziladi, chaqirishda esa `&` yozilmaydi:
 
@@ -2700,7 +2700,7 @@ Ikkala usul ham asl `a` ni o‘zgartirdi. Farqlar:
 
 Qisqa tavsiya: argument doim bo‘lishi shart bo‘lsa, havola qulayroq. Argument bo‘lmasligi mumkin bo‘lsa (`nullptr` “yo‘q” degani), ko‘rsatkich ishlatiladi. Havola mavzusini kengroq o‘rganish boshqa mavzuga tegishli, bu yerda u faqat solishtirish uchun keltirildi.
 
-## 5.9. Lokal o‘zgaruvchi manzilini qaytarish xatosi
+### 5.9. Lokal o‘zgaruvchi manzilini qaytarish xatosi
 
 Funksiyaning lokal o‘zgaruvchilari funksiya tugashi bilan yo‘qoladi (3.5-bo‘limdagi blok tugashiga o‘xshash). Agar funksiya lokal o‘zgaruvchining manzilini qaytarsa, qaytarilgan ko‘rsatkich **osilib qolgan** bo‘ladi:
 
@@ -2848,13 +2848,13 @@ Funksiya oddiy `int` kutyapti, unga manzil berilgan. Agar funksiya qiymat bilan 
 
 Bu ikki xato oldingi bo‘limlarda batafsil ko‘rildi: tekshirmasdan `*p` yozish (5.7, shuningdek 3.6) va lokal o‘zgaruvchi manzilini qaytarish (5.10). Ikkalasi ham kompilyatsiya bosqichida xato bermaydi, faqat ishga tushganda yoki umuman bilinmay buziladi. Shuning uchun `-Wall -Wextra` bilan kompilyatsiya qilib, ogohlantirishlarni (masalan, `address of local variable returned`) diqqat bilan o‘qing.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 C++ da funksiya argumentlari nusxa sifatida uzatiladi, shuning uchun qiymat bo‘yicha uzatilganda funksiya asl o‘zgaruvchini o‘zgartira olmaydi. Funksiyaga o‘zgaruvchining manzilini (`&a`) ko‘rsatkich parametri (`int* p`) orqali uzatsak, funksiya `*p` yordamida asl o‘zgaruvchiga yetib boradi va uni o‘zgartira oladi. Shu usul bilan o‘rin almashtirish (`almashtir`) kabi funksiyalarni yozish va bir nechta natija qaytarish (chiquvchi parametrlar, `bool` bilan birga) mumkin.
 
 Ko‘rsatkichning o‘zi ham funksiyaga nusxa bo‘lib uzatiladi: `*p = ...` chaqiruvchiga ta’sir qiladi, `p = ...` esa yo‘q. Faqat o‘qiladigan parametrlar `const T*` shaklida e’lon qilinadi, funksiya boshida `nullptr` tekshiruvi qo‘yiladi. Havola (`int&`) ham asl o‘zgaruvchini o‘zgartirish usuli: u `nullptr` bo‘la olmaydi, chaqiruvi sodda. Funksiya lokal o‘zgaruvchining manzilini qaytarmasligi shart, aks holda osilib qolgan ko‘rsatkich hosil bo‘ladi. Keyingi bobda bu bilimlarning barchasini birlashtirib, kichik kompleks loyiha ishlab chiqamiz.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. Qiymat bo‘yicha uzatishda funksiya nima uchun asl o‘zgaruvchini o‘zgartira olmaydi?
 2. Ko‘rsatkich parametrli funksiyani qanday e’lon qilamiz va qanday chaqiramiz?
@@ -2863,7 +2863,7 @@ Ko‘rsatkichning o‘zi ham funksiyaga nusxa bo‘lib uzatiladi: `*p = ...` cha
 5. Funksiya qanday qilib bir nechta natija qaytara oladi? `bool` qaytarish nima uchun foydali?
 6. Nima uchun funksiyadan lokal o‘zgaruvchi manzilini qaytarish xavfli? Uning o‘rniga nima qilish mumkin?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** `void kvadrat(int* p)` funksiyasini yozing: u `*p` ni o‘zining kvadratiga almashtirsin. `n = 7` uchun chaqirib, natijani tekshiring. Kutilayotgan natija: `49`.
 
@@ -2914,13 +2914,13 @@ int main() {
 
 ---
 
-# 6-bob. Kompleks amaliy loyiha: “Hisob-kitob yordamchisi”
+## 6-bob. Kompleks amaliy loyiha: “Hisob-kitob yordamchisi”
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda oldingi boblarda o‘rganilgan barcha bilimlar bitta kichik konsol dasturida birlashtiriladi: `&` va `*` operatorlari, ko‘rsatkichni funksiyaga uzatish, chiquvchi parametrlar, bo‘sh ko‘rsatkich va uni tekshirish, `const` ko‘rsatkichlar hamda funksiyadan mavjud o‘zgaruvchiga ko‘rsatkich qaytarish. Bob yakunida talaba nisbatan katta dasturni funksiyalarga to‘g‘ri bo‘la olishi, har bir funksiyaning parametrlarini (qiymat, ko‘rsatkich, `const` ko‘rsatkich) ongli tanlashi, dasturni sinab ko‘rishi va ko‘rsatkichlar bilan bog‘liq xatolarni qasddan chaqirib, ularni aniqlay olishi kerak.
 
-## 6.1. Loyiha masalasi va talablar
+### 6.1. Loyiha masalasi va talablar
 
 **Masala.** Kichik tadbirkor uchun konsolda ishlaydigan “Hisob-kitob yordamchisi” dasturini yarating. Dasturda ikkita hisob bor: **asosiy** va **zaxira**. Foydalanuvchi menyudan amalni tanlaydi, dastur uni bajaradi va natijani chiqaradi. Dastur noto‘g‘ri kiritishlar va xato holatlarda to‘xtab qolmasligi kerak.
 
@@ -2968,7 +2968,7 @@ Narx ko‘paytmasi `int` turiga sig‘ishi kerak. `int` ning eng katta qiymati $
 
 Loyihada ataylab ishlatilmaydi: massivlar va ko‘rsatkich arifmetikasi, dinamik xotira (`new`/`delete`) — 11-mavzuda o‘rganiladi; struktura (`struct`) va fayllar bilan ishlash — boshqa mavzular. Shuning uchun hisoblar oddiy `int` o‘zgaruvchilarda saqlanadi va dastur yopilganda ma’lumotlar yo‘qoladi.
 
-## 6.2. Funksiyalarni loyihalash: kirish va chiqish parametrlari
+### 6.2. Funksiyalarni loyihalash: kirish va chiqish parametrlari
 
 Dasturni yozishdan oldin funksiyalarni loyihalaymiz. Har bir funksiya uchun uchta savolga javob beramiz:
 
@@ -3016,7 +3016,7 @@ Jadvaldan ikki muhim jihat:
 - `hisobot` faqat o‘qiydi, shuning uchun uning barcha parametrlari `const int*`: u hisoblarni tasodifan o‘zgartira olmaydi (5.5-bo‘lim).
 - `kattaHisob` funksiyasi **chaqiruvchining o‘z o‘zgaruvchisiga** ko‘rsatkich qaytaradi (`a` yoki `b`). Bu 5.9-bo‘limdagi xatodan farqli: u yerda funksiyaning lokal o‘zgaruvchisi manzili qaytarilgan edi, bu yerda esa funksiya tugagandan keyin ham mavjud bo‘lgan o‘zgaruvchi manzili qaytariladi, shuning uchun xavfsiz.
 
-## 6.3. Funksiyalarni bosqichma-bosqich yozish
+### 6.3. Funksiyalarni bosqichma-bosqich yozish
 
 Dasturni bir yo‘la emas, qismlarga bo‘lib yozamiz va har bir qismni alohida sinaymiz. Bu katta dasturlarda xatoni tez topish uchun yaxshi odat.
 
@@ -3208,7 +3208,7 @@ katta == &asosiy: true, *katta = 200000
 teng bo'lsa nullptr: true
 ```
 
-## 6.4. Asosiy dastur va menyu
+### 6.4. Asosiy dastur va menyu
 
 Funksiyalar tayyor. Endi ularni `main` da birlashtiramiz. `main` ning vazifasi: o‘zgaruvchilarni e’lon qilish, menyuni chiqarish, foydalanuvchi tanlovini o‘qish va mos funksiyani chaqirish.
 
@@ -3285,7 +3285,7 @@ case 5: {
 
 Bu yerda ko‘rsatkichlar solishtirilmoqda: `katta == &asosiy` — qaytarilgan manzil `asosiy` ning manzilimi? Shu orqali qaysi hisob katta ekanini bilamiz.
 
-## 6.5. Loyihaning to‘liq kodi
+### 6.5. Loyihaning to‘liq kodi
 
 Barcha qismlarni birlashtirib, to‘liq dasturni keltiramiz. Uni `hisob.cpp` fayliga saqlab, `g++ -std=c++17 -Wall -Wextra -o hisob hisob.cpp` buyrug‘i bilan kompilyatsiya qiling. Kompilyator hech qanday ogohlantirish bermasligi kerak.
 
@@ -3468,7 +3468,7 @@ int main() {
 }
 ```
 
-## 6.6. Dasturni sinash va natijalar
+### 6.6. Dasturni sinash va natijalar
 
 Dasturni ikki xil sinaymiz: odatiy ishlash va xato holatlar. Quyidagi ikkala sessiya haqiqiy terminal seansidan olingan (foydalanuvchi kiritgan qiymatlar “Tanlang:” va boshqa so‘rovlardan keyin ko‘rinadi).
 
@@ -3594,7 +3594,7 @@ Barcha xato amallardan keyin hisoblar o‘zgarmay qoldi: bu himoya shartlari o�
 
 Qo‘shimcha tekshiruv: agar kiritish oqimi tugasa (masalan, dasturga kiritish fayldan yo‘naltirilsa va fayl tugasa), dastur cheksiz aylanmaydi, balki tugaydi. Bunga `oqiButun` dagi `cin.eof()` tekshiruvi sabab bo‘ladi.
 
-## 6.7. Xatolarni qasddan chaqirib ko‘rish va ularni topish
+### 6.7. Xatolarni qasddan chaqirib ko‘rish va ularni topish
 
 Ko‘rsatkichlar bilan bog‘liq xatolarni tushunishning eng yaxshi usuli — ularni qasddan yaratib, kompilyator va dastur qanday javob berishini ko‘rish. Loyihaning funksiyalariga ozgina o‘zgartirish kiritib, quyidagi tajribalarni o‘tkazdik. Har bir tajriba uchun natija haqiqiy ishga tushirishdan olingan.
 
@@ -3660,7 +3660,7 @@ kod = 0, chegirma = -12949672, yakuniy = 42949672
 
 Kompilyator ham, dastur ham xabar bermadi, lekin natija noto‘g‘ri: ko‘paytma $30\,000\,000 \cdot 100 = 3\,000\,000\,000$ `int` ning chegarasi $2\,147\,483\,647$ dan oshib ketdi (butun sonning to‘lib ketishi). To‘g‘ri chegirma 30 000 000, yakuniy narx 0 bo‘lishi kerak edi. Bu xato ko‘rsatkichlarga bog‘liq emas, lekin muhim saboq beradi: kiritilayotgan qiymatlarni funksiya boshida tekshirish nafaqat `nullptr` uchun, balki qiymatlar diapazoni uchun ham kerak. C++ da butun sonlarning to‘lib ketishi (belgili `int` uchun) standart bo‘yicha aniqlanmagan xatti-harakat bo‘lgani sababli, bu natija ham har doim bir xil bo‘lishi kafolatlanmaydi.
 
-## 6.8. Loyihani takomillashtirish yo‘nalishlari
+### 6.8. Loyihani takomillashtirish yo‘nalishlari
 
 Loyiha ataylab kichik va faqat shu mavzu doirasida yozilgan. Uni kengaytirish mumkin bo‘lgan yo‘nalishlar (bular keyingi mavzularning mazmuni):
 
@@ -3675,7 +3675,7 @@ Loyiha ataylab kichik va faqat shu mavzu doirasida yozilgan. Uni kengaytirish mu
 
 Bu yo‘nalishlar ushbu qo‘llanma doirasidan tashqarida va faqat qayerga borishni ko‘rsatish uchun keltirildi.
 
-## 6.9. Mustaqil kompleks topshiriqlar
+### 6.9. Mustaqil kompleks topshiriqlar
 
 **1-topshiriq. “Zaxiradan asosiyga qaytarish” bandi**
 
@@ -3725,7 +3725,7 @@ int main() {
 
 Sinov: 70, 90, 80 ballar uchun eng yuqori ball 90, o‘rtacha 80. Noto‘g‘ri ball (masalan, 120) kiritilganda `false` qaytishi va qiymat o‘zgarmasligi kerak.
 
-## 6.10. Yakuniy nazorat savollari
+### 6.10. Yakuniy nazorat savollari
 
 1. Loyihadagi qaysi funksiyalar parametrni qiymat bo‘yicha, qaysilari ko‘rsatkich orqali, qaysilari `const` ko‘rsatkich orqali oladi? Nima uchun?
 2. `int* const joriy = &asosiy;` va `const int* const chiqimLimiti = &LIMIT;` deklaratsiyalarini o‘ngdan chapga o‘qib bering. Nima uchun aynan shu ko‘rinishlar tanlangan?
@@ -3734,7 +3734,7 @@ Sinov: 70, 90, 80 ballar uchun eng yuqori ball 90, o‘rtacha 80. Noto‘g‘ri 
 5. `chiqim` funksiyasida mablag‘ tekshiruvi limit tekshiruvidan oldin turibdi. Tartib o‘zgarsa, 5 000 000 chiqimga qanday xabar chiqadi?
 6. 8-tajribada nima uchun natija noto‘g‘ri chiqdi va uni qanday oldini olish mumkin?
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Kompleks loyihada ko‘rsatkichlar bilan ishlashning barcha asosiy qoidalari bir joyga keltirildi. O‘zgaradigan yoki natija yoziladigan ma’lumotlar funksiyalarga ko‘rsatkich (`int*`) bilan uzatildi, faqat o‘qiladigan ma’lumotlar `const int*` bilan (`hisobot`, `chiqim` ning `limit` parametri), kichik qiymatlar esa oddiy qiymat sifatida (`summa`, `foiz`). Har bir funksiya boshida ko‘rsatkichlar `nullptr` ga tekshirildi va noto‘g‘ri holatlarda amal bajarilmasdan natija kodi qaytarildi, shuning uchun xato kiritishlar dasturni to‘xtata olmadi va hisoblar buzilmadi.
 

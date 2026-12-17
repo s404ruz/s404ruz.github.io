@@ -8,7 +8,7 @@ notionId: "31abf1d8-d31f-81a8-a363-ed0fe52f7455"
 updated: "2026-10-20T02:28:00.000Z"
 ---
 
-# Sikllar
+## Sikllar
 
 Sikllar (takrorlash konstruktsiyalari) dasturda bir xil yoki o‘xshash amallarni ko‘p marotaba bajarish uchun qo‘llaniladi. Sikl odatda quyidagi ikki tarkibiy qismdan iborat bo‘ladi:
 
@@ -22,7 +22,7 @@ Python tilida sikllarning asosiy ikki turi mavjud:
 
 ---
 
-## `while` sikli
+### `while` sikli
 
 `while` sikli har bir iteratsiya (takrorlanish) boshida shartni tekshiradi. Shart `True` bo‘lsa, sikl tanasi bajariladi. Shart `False` bo‘lganda esa sikl to‘xtaydi.
 
@@ -75,7 +75,7 @@ number = 4
 Dastur tugadi
 ```
 
-### `while` da `else` bloki
+#### `while` da `else` bloki
 
 Python’da `while` sikliga `else` blokini ham qo‘shish mumkin. `else` bloki sikl **odatiy tarzda tugaganda**, ya’ni shart `False` bo‘lib sikl to‘xtaganidan keyin bajariladi:
 
@@ -117,7 +117,7 @@ Bu yerda `number = 10` bo‘lgani uchun `number < 5` sharti darhol `False` bo‘
 
 ---
 
-## `for` sikli
+### `for` sikli
 
 `for` sikli ma’lum bir **to‘plam** (iterable) elementlarini ketma-ket aylanib chiqib, har bir element uchun sikl tanasini bajaradi.
 
@@ -147,7 +147,7 @@ l
 o
 ```
 
-### `range()` funksiyasi
+#### `range()` funksiyasi
 
 `for` sikli amaliyotda ko‘pincha `range()` funksiyasi bilan birga ishlatiladi. `range()` sonlar ketma-ketligini hosil qiladi.
 
@@ -177,7 +177,7 @@ for n in range(0, 10, 2):
 
 > 💡 `range(boshi, oxiri, qadam)` ko‘rinishida **oxiri** parametri ko‘rsatilgan qiymatni o‘z ichiga olmaydi.
 
-### `for` da `else` bloki
+#### `for` da `else` bloki
 
 `for` siklida ham `else` bloki mavjud bo‘lishi mumkin. U sikl odatiy tugagach bajariladi:
 
@@ -206,7 +206,7 @@ Dastur tugadi
 
 ---
 
-## Ichma-ich sikllar
+### Ichma-ich sikllar
 
 Bir sikl tanasi ichida yana boshqa sikl bo‘lishi mumkin. Bunday tuzilma **ichma-ich (nested) sikl** deyiladi. Masalan, ko‘paytirish jadvalini chiqarish:
 
@@ -247,7 +247,7 @@ ba
 
 ---
 
-## `break` va `continue` operatorlari
+### `break` va `continue` operatorlari
 
 Sikl bajarilishini boshqarish uchun ikki ta maxsus operator mavjud:
 
@@ -256,7 +256,7 @@ Sikl bajarilishini boshqarish uchun ikki ta maxsus operator mavjud:
 | `break`    | Sikldan to'liq chiqadi                          |
 | `continue` | Joriy iteratsiyani o'tkazib, keyingisiga o'tadi |
 
-### `break` — sikldan chiqish
+#### `break` — sikldan chiqish
 
 ```python
 number = 0
@@ -276,7 +276,7 @@ number = 2
 
 Bu misolda `number` 3 ga yetganda `break` ishlaydi va sikl darhol to‘xtaydi.
 
-### `continue` — keyingi iteratsiyaga o‘tish
+#### `continue` — keyingi iteratsiyaga o‘tish
 
 ```python
 number = 0

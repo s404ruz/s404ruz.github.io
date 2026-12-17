@@ -85,5 +85,2332 @@
       "C"
     ],
     "explanation": "a = 2, b = 3, demak c = a + b = 5. Kompilyator bu amalni LOAD, ADD va STORE kabi mashina buyruqlariga aylantiradi."
+  },
+  {
+    "id": "438bf1d8d31f81e9a106fea530940bf6",
+    "course": "dasturlash-1",
+    "lesson": 1,
+    "question": "Windows uchun CLion tarkibida qaysi kompilyator to'plami tayyor holda keladi?",
+    "options": [
+      {
+        "key": "A",
+        "text": "MSVC"
+      },
+      {
+        "key": "B",
+        "text": "MinGW"
+      },
+      {
+        "key": "C",
+        "text": "Cygwin"
+      },
+      {
+        "key": "D",
+        "text": "WSL"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "Windows uchun CLion MinGW to'plami (kompilyator, bog'lovchi, debugger) bilan birga keladi. MSVC, Cygwin yoki WSL ni Toolchains bo'limida qo'lda ulash mumkin."
+  },
+  {
+    "id": "438bf1d8d31f812ea7eec06a55163628",
+    "course": "dasturlash-1",
+    "lesson": 1,
+    "question": "`main` funksiyasi haqida qaysi fikrlar to'g'ri?",
+    "options": [
+      {
+        "key": "A",
+        "text": "`main` nomini istalgan boshqa nomga almashtirish mumkin, dastur baribir ishlaydi"
+      },
+      {
+        "key": "B",
+        "text": "Operatsion tizim dasturni ishga tushirganda bajarishni aynan shu funksiyadan boshlaydi"
+      },
+      {
+        "key": "C",
+        "text": "Bajariluvchi C++ dasturida `main` funksiyasi aynan bitta bo'lishi shart"
+      },
+      {
+        "key": "D",
+        "text": "`main` oxirida `return 0;` yozilmasa, kompilyator uni avtomatik qo'shadi"
+      }
+    ],
+    "answer": [
+      "B",
+      "C",
+      "D"
+    ],
+    "explanation": "`main` — dasturning kirish nuqtasi, uning nomi qat'iy belgilangan va u bitta bo'lishi shart. `main` da `return 0;` yozilmasa, kompilyator uni o'zi qo'shib qo'yadi."
+  },
+  {
+    "id": "438bf1d8d31f8130b30ecf42f9d70a5e",
+    "course": "dasturlash-1",
+    "lesson": 1,
+    "question": "Quyidagi xatolardan qaysilari dastur ishga tushishidan oldin — kompilyatsiya yoki bog'lash bosqichida aniqlanadi?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Operator oxirida `;` unutilgan"
+      },
+      {
+        "key": "B",
+        "text": "Foydalanuvchi bo'luvchi sifatida `0` kiritganda dastur to'xtab qolishi"
+      },
+      {
+        "key": "C",
+        "text": "Ochilgan `(` ga mos yopuvchi `)` yozilmagan"
+      },
+      {
+        "key": "D",
+        "text": "E'lon qilinmagan nom ishlatilgan"
+      }
+    ],
+    "answer": [
+      "A",
+      "C",
+      "D"
+    ],
+    "explanation": "Unutilgan `;`, qavs juftligining buzilishi va e'lon qilinmagan nom kompilyator tomonidan dastur ishga tushmasdan topiladi. Nolga bo'lish esa bajarilish vaqtidagi xato bo'lib, faqat dastur ishlayotganda yuzaga keladi."
+  },
+  {
+    "id": "438bf1d8d31f81538129c8294457886a",
+    "course": "dasturlash-1",
+    "lesson": 1,
+    "question": "Quyidagi dastur yig'ilganda (Build) nima bo'ladi?",
+    "code": "#include <iostream>\n\nint Main() {\nstd::cout << \"Salom\" << std::endl;\nreturn 0;\n}",
+    "options": [
+      {
+        "key": "A",
+        "text": "Kompilyatsiyadan o'tadi, lekin bog'lash bosqichida `undefined reference to 'main'` xabari chiqadi"
+      },
+      {
+        "key": "B",
+        "text": "`Salom` chiqadi, chunki `Main` va `main` kompilyator uchun bir xil nom"
+      },
+      {
+        "key": "C",
+        "text": "Kompilyatsiya bosqichida `expected ';'` xatosi chiqadi"
+      },
+      {
+        "key": "D",
+        "text": "Dastur ishga tushadi, lekin ekranga hech narsa chiqarmasdan tugaydi"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "C++ da katta va kichik harflar farqlanadi, `Main` va `main` turli nomlar. Sintaksis to'g'ri, lekin kirish nuqtasi (`main`) topilmaydi, shuning uchun xabarni bog'lovchi beradi."
+  },
+  {
+    "id": "438bf1d8d31f81699027e7608b8fd4ef",
+    "course": "dasturlash-1",
+    "lesson": 1,
+    "question": "Dastur `a` va `b` sonlarining yig'indisini chiqarishi kerak edi, lekin ekranda `6` chiqdi. Kompilyator hech qanday xabar bermagan. Bu qanday xato?",
+    "code": "#include <iostream>\n\nint main() {\nint a = 10;\nint b = 4;\nstd::cout << a - b << std::endl;\nreturn 0;\n}",
+    "options": [
+      {
+        "key": "A",
+        "text": "Sintaktik xato — kompilyator buni topishi va xabar berishi kerak edi"
+      },
+      {
+        "key": "B",
+        "text": "Mantiqiy xato — dastur to'g'ri yig'iladi, ammo noto'g'ri amal yozilgan"
+      },
+      {
+        "key": "C",
+        "text": "Bog'lash xatosi — bog'lovchi chiqarish funksiyasini topa olmagan"
+      },
+      {
+        "key": "D",
+        "text": "Bajarilish vaqtidagi xato — dastur ishlash paytida to'xtab qolgan"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "Kompilyator faqat sintaksisni tekshiradi, `-` esa sintaktik jihatdan to'g'ri. Natija noto'g'ri bo'lsa-da xabar chiqmaydi — bu mantiqiy xato bo'lib, uni testlash va debugging orqali topiladi."
+  },
+  {
+    "id": "438bf1d8d31f817a9091c60ba59b2a99",
+    "course": "dasturlash-1",
+    "lesson": 1,
+    "question": "IDE da \"Build\" tugmasi bosilganda nima sodir bo'ladi?",
+    "options": [
+      {
+        "key": "A",
+        "text": "IDE tashqi kompilyatorsiz, o'zi dastur matnini mashina kodiga o'girib, bajariluvchi fayl hosil qiladi"
+      },
+      {
+        "key": "B",
+        "text": "IDE dasturni ishga tushirmasdan, faqat matn muharririda sintaksis xatolarini qidirib chiqadi"
+      },
+      {
+        "key": "C",
+        "text": "IDE dastur matnini kompilyatsiya qilmay, uni to'g'ridan-to'g'ri satrma-satr bajarishni boshlaydi"
+      },
+      {
+        "key": "D",
+        "text": "IDE kompilyator va bog'lovchini ketma-ket ishga tushiradi, xatolarni manba fayl satrlariga bog'laydi"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": "IDE kompilyatorni o'zida saqlamaydi, unga murojaat qiladi. \"Build\" bosilganda kompilyator va bog'lovchi ishga tushadi, ularning xabarlari esa manba fayldagi aniq satrga bog'lanadi."
+  },
+  {
+    "id": "438bf1d8d31f8188a494fa2619b0ecc2",
+    "course": "dasturlash-1",
+    "lesson": 1,
+    "question": "Quyidagi fikrlardan qaysilari to'g'ri?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Otstup qoidalariga amal qilmay yozilgan dastur kompilyatsiya bo'lmaydi"
+      },
+      {
+        "key": "B",
+        "text": "`son`, `Son` va `SON` — uchta turli identifikator"
+      },
+      {
+        "key": "C",
+        "text": "Ortiqcha bo'sh joylar va satr ko'chirishlar kompilyator uchun ahamiyatsiz"
+      },
+      {
+        "key": "D",
+        "text": "Yopuvchi `}` unutilsa, kompilyator xato o'rnini aniq ko'rsatib beradi"
+      }
+    ],
+    "answer": [
+      "B",
+      "C"
+    ],
+    "explanation": "C++ katta va kichik harflarni farqlaydi, format esa erkin: bir xil dasturni bitta satrda ham, bir necha satrda ham yozish mumkin. Yopuvchi qavs unutilsa, kompilyator faylning oxirigacha o'qiydi va xato o'rnini aniq ko'rsata olmaydi."
+  },
+  {
+    "id": "438bf1d8d31f81a1858ae803544465b0",
+    "course": "dasturlash-1",
+    "lesson": 1,
+    "question": "Dasturda xato (bug) bor. Uni Run tugmasi bilan oddiy ishga tushirsangiz, nimani ko'rasiz?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Faqat xato xabarini yoki chiqqan natijani; dastur yozilganidek bajariladi"
+      },
+      {
+        "key": "B",
+        "text": "Dastur har bir satrda to'xtab, o'zgaruvchilarning joriy qiymatlarini ko'rsatib boradi"
+      },
+      {
+        "key": "C",
+        "text": "IDE xato topilgan satrni o'zi tuzatib, dasturni avtomatik qayta ishga tushiradi"
+      },
+      {
+        "key": "D",
+        "text": "Dastur to'xtash nuqtalarida to'xtab, chaqiruvlar stekini ekranda ko'rsatadi"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "Run — oddiy ishga tushirish: dastur qanday yozilgan bo'lsa, shunday bajariladi. To'xtash nuqtalari, qadamma-qadam bajarish va o'zgaruvchilarni kuzatish Debug rejimiga xos."
+  },
+  {
+    "id": "438bf1d8d31f81ac95dcd9aa0a8fdf6e",
+    "course": "dasturlash-1",
+    "lesson": 1,
+    "question": "`using namespace std;` yozuvining eng jiddiy kamchiligi nima?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Dastur hajmi ancha oshadi va u sezilarli sekinroq ishlay boshlaydi"
+      },
+      {
+        "key": "B",
+        "text": "`cout` va `cin` obyektlaridan foydalanish imkoni butunlay yo'qoladi"
+      },
+      {
+        "key": "C",
+        "text": "O'z nomingiz `std` dagi nom bilan bir xil bo'lsa, nomlar to'qnashuvi xatosi chiqishi mumkin"
+      },
+      {
+        "key": "D",
+        "text": "Har bir faylda `<iostream>` sarlavhasini ikki marta ulash majburiy bo'lib qoladi"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "`std` nomlar fazosi yuzlab nomni o'z ichiga oladi. Shu nomlardan biri bilan bir xil nomli o'zgaruvchi yoki funksiya yaratilsa, kompilyator qaysi birini ishlatishni bilmay xato beradi (Name Collision)."
+  },
+  {
+    "id": "438bf1d8d31f81d3830ed8034b1a26d2",
+    "course": "dasturlash-1",
+    "lesson": 1,
+    "question": "Bu dastur nima uchun kompilyatsiya bo'lmaydi?",
+    "code": "#include <iostream>\n\nint main() {\ncout << \"Salom\" << endl;\nreturn 0;\n}",
+    "options": [
+      {
+        "key": "A",
+        "text": "`<iostream>` sarlavha fayli ulanmagan, shuning uchun `<<` operatori ishlamaydi"
+      },
+      {
+        "key": "B",
+        "text": "`main` funksiyasida parametrlar ro'yxati ko'rsatilmagan, uni yozish shart"
+      },
+      {
+        "key": "C",
+        "text": "`<<` operatori kiritish uchun mo'ljallangan, chiqarish uchun `>>` ishlatiladi"
+      },
+      {
+        "key": "D",
+        "text": "`cout` va `endl` `std` nomlar fazosida turadi, `std::` prefiksi yoki `using namespace std;` yozilmagan"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": "`cout` va `endl` `std` nomlar fazosi ichida joylashgan. Ularni `std::cout`, `std::endl` deb yozish yoki `using namespace std;` qo'shish kerak."
+  },
+  {
+    "id": "438bf1d8d31f81d3b9dcc7d2b62f06c1",
+    "course": "dasturlash-1",
+    "lesson": 1,
+    "question": "Kompilyator `kvadrat` nomini tanimayapti. Sababi nima?",
+    "code": "#include <iostream>\n\nint main() {\nstd::cout << kvadrat(5) << std::endl;\nreturn 0;\n}\n\nint kvadrat(int son) {\nreturn son * son;\n}",
+    "options": [
+      {
+        "key": "A",
+        "text": "`kvadrat` `main` dan keyin yozilgan va oldindan e'lon qilinmagan, kompilyator esa faylni yuqoridan pastga o'qiydi"
+      },
+      {
+        "key": "B",
+        "text": "`std::cout` bilan funksiya natijasini bevosita chiqarib bo'lmaydi, avval uni o'zgaruvchiga yozish kerak"
+      },
+      {
+        "key": "C",
+        "text": "Funksiya ta'rifining yopuvchi `}` qavsidan keyin nuqtali vergul qo'yilmagan"
+      },
+      {
+        "key": "D",
+        "text": "Funksiyani chaqirishda `5` o'rniga o'zgaruvchi uzatilishi shart"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "C++ da har qanday nom ishlatilishidan oldin e'lon qilingan bo'lishi kerak: kompilyator faylni yuqoridan pastga bir marta o'qiydi. Yechim — funksiya prototipini `main` dan oldin yozish yoki ta'rifni `main` dan yuqoriga ko'chirish."
+  },
+  {
+    "id": "438bf1d8d31f81dda351ef0d145cbcb3",
+    "course": "dasturlash-1",
+    "lesson": 1,
+    "question": "O'zingiz yozgan `matematika.h` fayli loyiha papkasida turibdi. Uni dasturga ulash uchun qaysi yozuv to'g'ri?",
+    "options": [
+      {
+        "key": "A",
+        "text": "`#include \"matematika.h\"` — avval joriy loyiha katalogidan qidiriladi"
+      },
+      {
+        "key": "B",
+        "text": "`#include <matematika.h>` — standart kutubxona kataloglaridan qidiriladi"
+      },
+      {
+        "key": "C",
+        "text": "`#include \"matematika.h\";` — direktiva nuqtali vergul bilan tugashi shart"
+      },
+      {
+        "key": "D",
+        "text": "`include \"matematika.h\"` — `#` belgisi faqat standart kutubxonalar uchun yoziladi"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "Qo'shtirnoqli shakl avval joriy loyiha katalogidan qidiradi, burchakli qavslar esa standart kutubxona kataloglariga qaraydi. Preprotsessor direktivasi `#` bilan boshlanadi va `;` bilan tugamaydi."
+  },
+  {
+    "id": "438bf1d8d31f81e08120d2ed65e894c4",
+    "course": "dasturlash-1",
+    "lesson": 1,
+    "question": "`<<` va `>>` operatorlari haqidagi qaysi fikrlar to'g'ri?",
+    "options": [
+      {
+        "key": "A",
+        "text": "`<<` ma'lumotni `cout` oqimi tomon yo'naltiradi (chiqarish operatori)"
+      },
+      {
+        "key": "B",
+        "text": "`>>` ma'lumotni `cin` oqimidan olib, o'zgaruvchiga joylashtiradi (kiritish operatori)"
+      },
+      {
+        "key": "C",
+        "text": "`std::cin >> a >> b;` uchun qiymatlarni faqat alohida satrlarda kiritish shart"
+      },
+      {
+        "key": "D",
+        "text": "`std::cout << yosh;` o'zgaruvchining nomini, ya'ni `yosh` matnini ekranga chiqaradi"
+      }
+    ],
+    "answer": [
+      "A",
+      "B"
+    ],
+    "explanation": "Operator shakli ma'lumot yo'nalishini ko'rsatadi: `<<` — oqim tomon, `>>` — o'zgaruvchi tomon. Qiymatlarni bo'sh joy yoki alohida satrlar bilan kiritish mumkin, qo'shtirnoqsiz nom esa o'zgaruvchining qiymati bilan almashtiriladi."
+  },
+  {
+    "id": "438bf1d8d31f81e1b799e1e0faeddc62",
+    "course": "dasturlash-1",
+    "lesson": 1,
+    "question": "Ubuntu da CLion o'rnatishdan oldin nima uchun `sudo apt install build-essential gdb cmake` buyrug'i bajariladi?",
+    "options": [
+      {
+        "key": "A",
+        "text": "CLion arxivi faqat shu paketlar o'rnatilgandagina `tar` yordamida ochila oladi"
+      },
+      {
+        "key": "B",
+        "text": "Windowsdagi kabi MinGW to'plamini Linuxga ko'chirib, CLion ga ulash uchun"
+      },
+      {
+        "key": "C",
+        "text": "Linuxda CLion kompilyatorsiz keladi, shuning uchun `g++`, `gdb` va `cmake` alohida o'rnatiladi"
+      },
+      {
+        "key": "D",
+        "text": "Bu buyruq CLion ning o'zini yuklab olib, ish stolida yorliq yaratib beradi"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "Windowsdan farqli, Linuxda CLion tarkibida kompilyator yo'q. Buyruq `g++`, `make`, debugger (`gdb`) va `cmake` ni o'rnatadi, muhit tayyorligi esa `--version` buyruqlari bilan tekshiriladi."
+  },
+  {
+    "id": "438bf1d8d31f81e49963fffd19344a06",
+    "course": "dasturlash-1",
+    "lesson": 1,
+    "question": "Talaba kompyuteriga hech narsa o'rnatmasdan, Replit orqali brauzerda kod yozmoqda. Bu muhit ishlash muhiti bo'yicha qaysi toifaga kiradi?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Lokal"
+      },
+      {
+        "key": "B",
+        "text": "Bulutli"
+      },
+      {
+        "key": "C",
+        "text": "Ixtisoslashgan"
+      },
+      {
+        "key": "D",
+        "text": "Universal"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "Brauzer orqali ishlaydigan va hisoblash serverda bajariladigan muhit (Replit, GitHub Codespaces) bulutli IDE hisoblanadi. Lokal IDE foydalanuvchi kompyuteriga o'rnatiladi."
+  },
+  {
+    "id": "438bf1d8d31f81e59b02d43201c8bd1a",
+    "course": "dasturlash-1",
+    "lesson": 1,
+    "question": "Quyidagi dastur ekranga nima chiqaradi?",
+    "code": "#include <iostream>\nusing namespace std;\n\nint main() {\ncout << \"Satr1\\nSatr2\\n\";\nreturn 0;\n}",
+    "options": [
+      {
+        "key": "A",
+        "text": "Ikki satr: `Satr1` va `Satr2`"
+      },
+      {
+        "key": "B",
+        "text": "Ikki satr: `Satr1` va `Satr2\\n`"
+      },
+      {
+        "key": "C",
+        "text": "Bitta satr: `Satr1\\nSatr2\\n`"
+      },
+      {
+        "key": "D",
+        "text": "Uch satr: `Satr1`, `Satr2` va bo'sh satr"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "Birinchi `\\n` yangi satrga o'tkazadi. `\\\\` esa teskari chiziqning o'zini chiqaradi, undan keyingi `n` oddiy harf bo'lib qoladi, shuning uchun ikkinchi satr `Satr2\\n`."
+  },
+  {
+    "id": "438bf1d8d31f81e895a6d850c849c5e8",
+    "course": "dasturlash-1",
+    "lesson": 1,
+    "question": "Kompilyator `std` oldidan nuqtali vergul (`;`) kutilganini xabar qildi. Nuqtali vergul aslida qaysi satrda unutilgan? (Satrlar birinchi satrdan sanaladi.)",
+    "code": "#include <iostream>\n\nint main() {\nint a = 5\nstd::cout << a << std::endl;\nreturn 0;\n}",
+    "options": [
+      {
+        "key": "A",
+        "text": "3-satrda (`int main() {`)"
+      },
+      {
+        "key": "B",
+        "text": "5-satrda (`std::cout << a << std::endl;`)"
+      },
+      {
+        "key": "C",
+        "text": "4-satrda (`int a = 5`)"
+      },
+      {
+        "key": "D",
+        "text": "6-satrda (`return 0;`)"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "Nuqtali vergul tushib qolsa, kompilyator ikki operatorni bitta deb o'qiydi va xatoni keyingi satrda ko'radi. Shu sababli xabar ko'rsatgan satrdan bir qator yuqoriga qarash kerak."
+  },
+  {
+    "id": "438bf1d8d31f81ee87dadc16e0c17885",
+    "course": "dasturlash-1",
+    "lesson": 1,
+    "question": "Millionlab marta chiqarish bajariladigan dasturda nima uchun `\"\\n\"` odatda `std::endl` dan afzal ko'riladi?",
+    "options": [
+      {
+        "key": "A",
+        "text": "`std::endl` yangi satrga o'tmaydi, faqat kursorni joyida qoldiradi"
+      },
+      {
+        "key": "B",
+        "text": "`std::endl` har safar buferni majburan tozalab, ma'lumotni uzatadi, `\"\\n\"` esa tozalamaydi"
+      },
+      {
+        "key": "C",
+        "text": "`\"\\n\"` bir vaqtda ikkita bo'sh satr tashlaydi, shu sababli natija ixchamroq bo'ladi"
+      },
+      {
+        "key": "D",
+        "text": "`\"\\n\"` buferni har safar majburan tozalaydi, `std::endl` esa tozalamaydi"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "Ikkalasi ham yangi satrga o'tadi, farqi bufer bilan bog'liq: `std::endl` buferni tozalaydi (bu vaqt oladi), `\"\\n\"` esa tozalamaydi va tezroq ishlaydi."
+  },
+  {
+    "id": "438bf1d8d31f81f0ae72d3c96113d34c",
+    "course": "dasturlash-1",
+    "lesson": 1,
+    "question": "Quyidagi dastur ekranga nima chiqaradi?",
+    "code": "#include <iostream>\nusing namespace std;\n\nint main() {\ncout << \"A\";\n/* cout << \"B\";\ncout << \"C\"; */\ncout << \"D\"; // cout << \"E\";\nreturn 0;\n}",
+    "options": [
+      {
+        "key": "A",
+        "text": "`ACD`"
+      },
+      {
+        "key": "B",
+        "text": "`ADE`"
+      },
+      {
+        "key": "C",
+        "text": "`AD`"
+      },
+      {
+        "key": "D",
+        "text": "`ABCD`"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "`/* ... */` orasidagi ikkala satr, shuningdek `//` dan keyingi qism izoh bo'lgani uchun kompilyator ularni e'tiborga olmaydi. Faqat `A` va `D` chiqariladi."
+  },
+  {
+    "id": "438bf1d8d31f81fba2f8cd31236d58a7",
+    "course": "dasturlash-1",
+    "lesson": 1,
+    "question": "Dastur ekranga ikki satr chiqaradi. Qaysi variant to'g'ri?",
+    "code": "#include <iostream>\nusing namespace std;\n\nint main() {\nint yosh = 20;\ncout << \"yosh\" << yosh << \"\\n\";\ncout << \"yosh = \" << yosh << endl;\nreturn 0;\n}",
+    "options": [
+      {
+        "key": "A",
+        "text": "`yosh 20` va `yosh = 20`"
+      },
+      {
+        "key": "B",
+        "text": "`yosh20` va `yosh = yosh`"
+      },
+      {
+        "key": "C",
+        "text": "`20` va `yosh = 20`"
+      },
+      {
+        "key": "D",
+        "text": "`yosh20` va `yosh = 20`"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": "Qo'shtirnoq ichidagi matn o'zgarishsiz chiqadi, qo'shtirnoqsiz `yosh` esa qiymati (20) bilan almashtiriladi. `<<` o'zi bo'sh joy qo'shmaydi, shuning uchun birinchi satr `yosh20`."
+  },
+  {
+    "id": "438bf1d8d31f81fda669e543b4193f1b",
+    "course": "dasturlash-1",
+    "lesson": 1,
+    "question": "Izohlar (kommentariylar) haqida qaysi fikrlar to'g'ri?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Yaxshi izoh kod nima qilayotganini emas, nega shunday qilinayotganini tushuntiradi"
+      },
+      {
+        "key": "B",
+        "text": "Izohlar mashina kodiga o'tkaziladi va bajariluvchi fayl hajmini oshiradi"
+      },
+      {
+        "key": "C",
+        "text": "Kompilyatsiya vaqtida izohlar e'tiborga olinmaydi va dastur ishlashiga ta'sir qilmaydi"
+      },
+      {
+        "key": "D",
+        "text": "C++ tilida faqat ko'p qatorli izoh turi mavjud"
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "explanation": "Izohlar kompilyatsiyada tashlab yuboriladi va dastur hajmiga ta'sir qilmaydi. C++ da bir qatorli (`//`) va ko'p qatorli (`/* */`) izohlar bor, yaxshi izoh esa \"nega\" degan savolga javob beradi."
+  },
+  {
+    "id": "439bf1d8d31f8107b22bdd3227673cbb",
+    "course": "dasturlash-1",
+    "lesson": 2,
+    "question": "Quyidagi e'lonlardan qaysilarida o'zgaruvchi `true` qiymat oladi?",
+    "options": [
+      {
+        "key": "A",
+        "text": "`bool a = 0;`"
+      },
+      {
+        "key": "B",
+        "text": "`bool b = -5;`"
+      },
+      {
+        "key": "C",
+        "text": "`bool c = 0.0;`"
+      },
+      {
+        "key": "D",
+        "text": "`bool d = 42;`"
+      }
+    ],
+    "answer": [
+      "B",
+      "D"
+    ],
+    "explanation": "C++ da nol (0 va 0.0) `false` hisoblanadi, noldan farqli har qanday qiymat, shu jumladan manfiy son ham, `true` bo'ladi."
+  },
+  {
+    "id": "439bf1d8d31f812a8dbdc658a168fac6",
+    "course": "dasturlash-1",
+    "lesson": 2,
+    "question": "Quyidagi dastur ekranga nima chiqaradi?",
+    "code": "#include <iostream>\n\nint main() {\nint a = 10;\nint b = 4;\ndouble r1 = static_cast<double>(a / b);\ndouble r2 = static_cast<double>(a) / b;\nstd::cout << r1 << \" \" << r2 << std::endl;\nreturn 0;\n}",
+    "options": [
+      {
+        "key": "A",
+        "text": "`2.5 2.5`"
+      },
+      {
+        "key": "B",
+        "text": "`2 2.5`"
+      },
+      {
+        "key": "C",
+        "text": "`2.5 2`"
+      },
+      {
+        "key": "D",
+        "text": "`2 2`"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "Birinchi holatda `a / b` hali butun bo'lish sifatida bajariladi (10 / 4 = 2), keyin 2 `double` ga aylanadi. Ikkinchida `a` avval `double` ga o'tadi, shuning uchun bo'lish kasrli bo'ladi: 2.5."
+  },
+  {
+    "id": "439bf1d8d31f8140ab72fc9fb906fd69",
+    "course": "dasturlash-1",
+    "lesson": 2,
+    "question": "Quyidagi dastur ekranga nima chiqaradi?",
+    "code": "#include <iostream>\n\nint main() {\nint x = 3.99;\nint y = -3.99;\nstd::cout << x << \" \" << y << std::endl;\nreturn 0;\n}",
+    "options": [
+      {
+        "key": "A",
+        "text": "`3 -3`"
+      },
+      {
+        "key": "B",
+        "text": "`4 -4`"
+      },
+      {
+        "key": "C",
+        "text": "`3 -4`"
+      },
+      {
+        "key": "D",
+        "text": "`4 -3`"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "`int` ga kasrli qiymat o'zlashtirilganda kasr qismi yaxlitlanmaydi, kesib tashlanadi: 3.99 dan 3, -3.99 dan -3 hosil bo'ladi. Bu ma'lumot yo'qolishiga olib keladi."
+  },
+  {
+    "id": "439bf1d8d31f8162ae2bc4fcc700527d",
+    "course": "dasturlash-1",
+    "lesson": 2,
+    "question": "Quyidagi dastur ekranga nima chiqaradi?",
+    "code": "#include <iostream>\n\nint main() {\nint a = 8;\nint b = a++;\nint c = ++a;\nstd::cout << a << \" \" << b << \" \" << c << std::endl;\nreturn 0;\n}",
+    "options": [
+      {
+        "key": "A",
+        "text": "`9 8 10`"
+      },
+      {
+        "key": "B",
+        "text": "`10 9 10`"
+      },
+      {
+        "key": "C",
+        "text": "`10 8 10`"
+      },
+      {
+        "key": "D",
+        "text": "`10 8 9`"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "`a++` avval eski qiymat 8 ni `b` ga beradi, keyin `a` 9 bo'ladi. `++a` esa avval `a` ni 10 ga oshiradi, so'ng shu qiymatni `c` ga beradi."
+  },
+  {
+    "id": "439bf1d8d31f816e8ab5feb2cb8b8840",
+    "course": "dasturlash-1",
+    "lesson": 2,
+    "question": "Quyidagi dastur ekranga nima chiqaradi?",
+    "code": "#include <iostream>\n\nint main() {\nint a = 26;\nint b = 5;\nstd::cout << a % b << \" \" << 4 % b << std::endl;\nreturn 0;\n}",
+    "options": [
+      {
+        "key": "A",
+        "text": "`5 0`"
+      },
+      {
+        "key": "B",
+        "text": "`1 4`"
+      },
+      {
+        "key": "C",
+        "text": "`1 0`"
+      },
+      {
+        "key": "D",
+        "text": "`5 4`"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "`%` butun bo'lishdan qoldiqni beradi: 26 % 5 = 26 - 5 * 5 = 1. 4 ichida 5 bir marta ham sig'maydi, shuning uchun 4 % 5 = 4."
+  },
+  {
+    "id": "439bf1d8d31f8172a512f7cb30970dc8",
+    "course": "dasturlash-1",
+    "lesson": 2,
+    "question": "Arifmetik amallar haqida qaysi fikrlar to'g'ri?",
+    "options": [
+      {
+        "key": "A",
+        "text": "`%` amali faqat butun sonlar bilan ishlaydi, `double` operandlari bilan kompilyatsiya xatosi chiqadi"
+      },
+      {
+        "key": "B",
+        "text": "`*`, `/` va `%` amallari `+` va `-` dan yuqori ustuvorlikka ega"
+      },
+      {
+        "key": "C",
+        "text": "Ifodada qavs ishlatish amallar ustuvorligi tartibini o'zgartira olmaydi"
+      },
+      {
+        "key": "D",
+        "text": "Unar amal ikkita operand ustida bajariladi"
+      }
+    ],
+    "answer": [
+      "A",
+      "B"
+    ],
+    "explanation": "Qoldiq amali butun bo'lishga asoslangani uchun kasrli sonlar bilan ishlamaydi. `*`, `/`, `%` ustuvorligi yuqori, murakkab ifodalarda qavs bilan tartibni aniq belgilash tavsiya etiladi. Unar amal bitta operand ustida bajariladi."
+  },
+  {
+    "id": "439bf1d8d31f8175af83cc059687997f",
+    "course": "dasturlash-1",
+    "lesson": 2,
+    "question": "Quyidagi e'lonlardan qaysi biri kompilyatsiya xatosi beradi?",
+    "options": [
+      {
+        "key": "A",
+        "text": "`const int n = 22;`"
+      },
+      {
+        "key": "B",
+        "text": "`const int n {22};`"
+      },
+      {
+        "key": "C",
+        "text": "`int n = 22; n = 30;`"
+      },
+      {
+        "key": "D",
+        "text": "`const int n;`"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": "Konstantaning qiymati e'lon paytida berilishi shart, chunki keyin uni o'zgartirib bo'lmaydi. `int n = 22; n = 30;` esa oddiy o'zgaruvchi, unga yangi qiymat berish mumkin."
+  },
+  {
+    "id": "439bf1d8d31f81889b66d74d7b42f83b",
+    "course": "dasturlash-1",
+    "lesson": 2,
+    "question": "Tur kompilyatorga qaysi savollarga javob beradi?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Qancha bayt ajratilsin?"
+      },
+      {
+        "key": "B",
+        "text": "Ajratilgan baytlar qanday talqin qilinsin?"
+      },
+      {
+        "key": "C",
+        "text": "Qiymat xotiraning qaysi manziliga yozilsin?"
+      },
+      {
+        "key": "D",
+        "text": "Qiymat ustida qanday amallarga ruxsat etiladi?"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "explanation": "Tur xotira hajmini, baytlarni talqin qilish usulini va ruxsat etilgan amallarni belgilaydi. O'zgaruvchi qaysi manzilga joylashishini tur emas, tizim hal qiladi."
+  },
+  {
+    "id": "439bf1d8d31f819ba044e5824ccf6c08",
+    "course": "dasturlash-1",
+    "lesson": 2,
+    "question": "O'zgaruvchini initsializatsiya qilish haqida qaysi fikrlar to'g'ri?",
+    "options": [
+      {
+        "key": "A",
+        "text": "`int n {22.5};` kompilyatsiya bo'ladi, chunki kasr qismi kesib tashlanadi"
+      },
+      {
+        "key": "B",
+        "text": "`int n(23.5);` kasr qismini kesib tashlab, `23` ni saqlaydi"
+      },
+      {
+        "key": "C",
+        "text": "Initsializatsiyaning uch ko'rinishi bor: `=`, `()` va `{}`"
+      },
+      {
+        "key": "D",
+        "text": "`=` belgisi dasturlashda matematikadagi kabi tenglikni tekshiradi"
+      }
+    ],
+    "answer": [
+      "B",
+      "C"
+    ],
+    "explanation": "Qiymat berish (`=`), funksional (`()`) va figurali (`{}`) notatsiyalar mavjud. `=` va `()` kasr qismini kesib tashlaydi, `{}` esa toraytiruvchi o'zgartirishni rad etadi. `=` belgisi \"o'ng tomondagi qiymatni chapdagi o'zgaruvchiga yukla\" degan buyruq."
+  },
+  {
+    "id": "439bf1d8d31f819d9993e5a812d4a675",
+    "course": "dasturlash-1",
+    "lesson": 2,
+    "question": "`bool` ga bitta bit yetarli bo'lsa ham, nima uchun u amalda 1 bayt egallaydi?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Kompilyator `true` va `false` ni matn ko'rinishida saqlaydi"
+      },
+      {
+        "key": "B",
+        "text": "`bool` qiymatlari `char` qiymatlariga qaraganda ko'proq xotira talab qiladi"
+      },
+      {
+        "key": "C",
+        "text": "Xotirani tejash uchun bitlar baytlarga avtomatik birlashtiriladi"
+      },
+      {
+        "key": "D",
+        "text": "Bayt xotiraning eng kichik manzillanadigan birligi, alohida bitga bevosita murojaat qilib bo'lmaydi"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": "Protsessor xotiraga bayt darajasida murojaat qiladi va alohida bitni o'qiy olmaydi. Bu xotira isrofi emas, apparat darajasidagi cheklov natijasi."
+  },
+  {
+    "id": "439bf1d8d31f819db15acde20116ce53",
+    "course": "dasturlash-1",
+    "lesson": 2,
+    "question": "Quyidagi o'zgaruvchi nomlaridan qaysilari to'g'ri?",
+    "options": [
+      {
+        "key": "A",
+        "text": "`raqam1`"
+      },
+      {
+        "key": "B",
+        "text": "`1raqam`"
+      },
+      {
+        "key": "C",
+        "text": "`talaba_soni`"
+      },
+      {
+        "key": "D",
+        "text": "`return`"
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "explanation": "Nom lotin harflari, raqamlar va pastki chiziqdan iborat bo'lishi mumkin, ammo raqam bilan boshlanmaydi va C++ kalit so'zi (`return`, `int`, `if`) bo'lmaydi."
+  },
+  {
+    "id": "439bf1d8d31f81a397c0e9517472ffb6",
+    "course": "dasturlash-1",
+    "lesson": 2,
+    "question": "Quyidagi dastur ekranga nima chiqaradi?",
+    "code": "#include <iostream>\n\nint main() {\nunsigned char kichik = 255;\nkichik++;\nstd::cout << static_cast<int>(kichik) << std::endl;\nreturn 0;\n}",
+    "options": [
+      {
+        "key": "A",
+        "text": "`256`"
+      },
+      {
+        "key": "B",
+        "text": "`-1`"
+      },
+      {
+        "key": "C",
+        "text": "`0`"
+      },
+      {
+        "key": "D",
+        "text": "`255`"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "`unsigned char` 0 dan 255 gacha qiymat saqlaydi. 255 ga 1 qo'shilsa, qiymat diapazonning quyi chetiga \"aylanib\" o'tib 0 bo'ladi (overflow), xato xabari esa chiqmaydi."
+  },
+  {
+    "id": "439bf1d8d31f81a3a956e134b228eb27",
+    "course": "dasturlash-1",
+    "lesson": 2,
+    "question": "Quyidagi kodda qaysi e'lon kompilyatsiya xatosiga olib keladi?",
+    "code": "#include <iostream>\n\nint main() {\nint a = 7.8;\nint b(7.8);\nint c{7.8};\nstd::cout << a << b << c << std::endl;\nreturn 0;\n}",
+    "options": [
+      {
+        "key": "A",
+        "text": "`int a = 7.8;`"
+      },
+      {
+        "key": "B",
+        "text": "`int b(7.8);`"
+      },
+      {
+        "key": "C",
+        "text": "`int c{7.8};`"
+      },
+      {
+        "key": "D",
+        "text": "`std::cout` satri, chunki uchta o'zgaruvchini ketma-ket chiqarib bo'lmaydi"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "Figurali qavslar toraytiruvchi o'zgartirishni (narrowing conversion) rad etadi. `=` va `()` esa kasr qismini xabarsiz kesib tashlaydi, shuning uchun ular xato bermaydi."
+  },
+  {
+    "id": "439bf1d8d31f81a6a3dfe1376cf2c99e",
+    "course": "dasturlash-1",
+    "lesson": 2,
+    "question": "C++ da `int son = 5; son = \"salom\";` yozuvi nega xato va u qachon aniqlanadi?",
+    "options": [
+      {
+        "key": "A",
+        "text": "C++ statik turlangan: tur kompilyatsiya vaqtida aniqlanadi va o'zgarmaydi, xato dastur ishga tushishidan oldin topiladi"
+      },
+      {
+        "key": "B",
+        "text": "`int` turiga satr o'zlashtirib bo'lmaydi, lekin bu xato faqat dastur ishlayotganda aniqlanadi"
+      },
+      {
+        "key": "C",
+        "text": "O'zgaruvchi turini ish jarayonida o'zgartirish mumkin, buning uchun `auto` yozish kifoya"
+      },
+      {
+        "key": "D",
+        "text": "Satr qiymatlari faqat `char` ga yoziladi, shuning uchun kompilyator xatoni o'zi tuzatadi"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "Statik turlashda turga oid xatolar kompilyatsiya bosqichida to'siladi, dinamik tillarda (Python, JavaScript) esa ular faqat dastur bajarilganda chiqishi mumkin."
+  },
+  {
+    "id": "439bf1d8d31f81c09d5ecddf6f37c51a",
+    "course": "dasturlash-1",
+    "lesson": 2,
+    "question": "Nima uchun `auto x;` kompilyatsiya xatosi beradi?",
+    "options": [
+      {
+        "key": "A",
+        "text": "`auto` faqat butun sonlar bilan ishlaydi, shuning uchun `x` ning turi noaniq qoladi"
+      },
+      {
+        "key": "B",
+        "text": "`auto` turni boshlang'ich qiymatdan aniqlaydi, qiymat berilmagani uchun kompilyator turni bilolmaydi"
+      },
+      {
+        "key": "C",
+        "text": "`auto` bilan e'lon qilingan o'zgaruvchi har doim `const` bo'lishi shart"
+      },
+      {
+        "key": "D",
+        "text": "`auto` faqat figurali qavs `{}` bilan initsializatsiya qilinganda ishlaydi"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "`auto` bilan e'lon qilingan o'zgaruvchi albatta boshlang'ich qiymat bilan initsializatsiya qilinishi kerak, chunki tur aynan shu qiymatga qarab aniqlanadi."
+  },
+  {
+    "id": "439bf1d8d31f81c1aae3fe32668fb724",
+    "course": "dasturlash-1",
+    "lesson": 2,
+    "question": "`std::cout << (0.1 + 0.2 == 0.3);` ifodasi `0` (yolg'on) chiqaradi. Sababi nima?",
+    "options": [
+      {
+        "key": "A",
+        "text": "`==` operatori kasrli sonlarni taqqoslay olmaydi, u faqat butun sonlar uchun ishlaydi"
+      },
+      {
+        "key": "B",
+        "text": "`0.1 + 0.2` kompilyatorda `0.3` dan kichik butun songa aylantiriladi"
+      },
+      {
+        "key": "C",
+        "text": "0.1 va 0.2 ikkilik sanoqda aniq ifodalanmaydi, shu sababli yig'indi 0.3 ga aynan teng chiqmaydi"
+      },
+      {
+        "key": "D",
+        "text": "`cout` mantiqiy ifoda natijasini har doim `0` deb chiqaradi"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "Kasrli sonlar suzuvchi nuqtali ko'rinishda saqlanadi va ko'p qiymatlar (masalan, 0.1) ikkilik sanoqda taxminiy ifodalanadi, xuddi o'nlikda 1/3 ni aniq yozib bo'lmagani kabi."
+  },
+  {
+    "id": "439bf1d8d31f81e9869cd10216fc055e",
+    "course": "dasturlash-1",
+    "lesson": 2,
+    "question": "Xotiradagi `01000001` baytini bir holatda `65` soni, boshqasida `'A'` harfi sifatida chiqarish mumkin. Bu nimani ko'rsatadi?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Bayt ichidagi bitlar `int` va `char` turlarida har xil saqlanadi"
+      },
+      {
+        "key": "B",
+        "text": "Bitlarning o'zi ma'noga ega emas, ma'noni ularni o'qish usuli, ya'ni tur belgilaydi"
+      },
+      {
+        "key": "C",
+        "text": "Kompilyator belgini chiqarishdan oldin bitlarni boshqa baytga ko'chiradi"
+      },
+      {
+        "key": "D",
+        "text": "Belgilarni saqlash uchun alohida turdagi xotira ishlatiladi"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "Xotiradagi bitlar o'zgarmaydi: ularni butun son, belgi kodi yoki mantiqiy qiymat sifatida talqin qilish mumkin. Aynan shu talqin usulini ma'lumot turi belgilaydi."
+  },
+  {
+    "id": "439bf1d8d31f81f3ae0cff3be472d70a",
+    "course": "dasturlash-1",
+    "lesson": 2,
+    "question": "Quyidagi dastur ekranga nima chiqaradi?",
+    "code": "#include <iostream>\n\nint main() {\nint a = 26;\nint b = 5;\ndouble c = a / b;\nstd::cout << c << std::endl;\nreturn 0;\n}",
+    "options": [
+      {
+        "key": "A",
+        "text": "`5.2`"
+      },
+      {
+        "key": "B",
+        "text": "`6`"
+      },
+      {
+        "key": "C",
+        "text": "`0`"
+      },
+      {
+        "key": "D",
+        "text": "`5`"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": "Ikkala operand `int` bo'lgani uchun `a / b` butun bo'lish: 26 / 5 = 5, kasr qismi tashlanadi. Natija `double` ga yozilsa ham, yo'qolgan kasr qaytmaydi."
+  },
+  {
+    "id": "439bf1d8d31f81f493cef058789e0a2d",
+    "course": "dasturlash-1",
+    "lesson": 2,
+    "question": "Quyidagi dastur ekranga nima chiqaradi?",
+    "code": "#include <iostream>\n\nint main() {\nchar belgi = 'A';\nstd::cout << belgi << \" \" << static_cast<int>(belgi) + 1 << std::endl;\nreturn 0;\n}",
+    "options": [
+      {
+        "key": "A",
+        "text": "`A 66`"
+      },
+      {
+        "key": "B",
+        "text": "`B 66`"
+      },
+      {
+        "key": "C",
+        "text": "`65 66`"
+      },
+      {
+        "key": "D",
+        "text": "`A 65`"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "`belgi` `char` turida, shuning uchun u `A` bo'lib chiqadi. `static_cast<int>(belgi)` bir xil baytni son sifatida o'qiydi (65), unga 1 qo'shilsa 66 bo'ladi."
+  },
+  {
+    "id": "439bf1d8d31f81fca5c1d18aa422ac1d",
+    "course": "dasturlash-1",
+    "lesson": 2,
+    "question": "Talaba kasrli son uchun `float` o'rniga `double` tanladi. Bu tanlov nimani o'zgartiradi?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Odatda 4 o'rniga 8 bayt joy ketadi, aniqlik esa 6–7 o'rniga taxminan 15–16 raqamga yetadi"
+      },
+      {
+        "key": "B",
+        "text": "Hajm o'zgarmaydi, faqat saqlanadigan qiymatlar diapazoni kengayadi, aniqlik avvalgicha qoladi"
+      },
+      {
+        "key": "C",
+        "text": "`double` kasr qismini saqlay olmaydi, chunki u asosan butun sonlar uchun mo'ljallangan"
+      },
+      {
+        "key": "D",
+        "text": "Son xotirada ikkilik emas, o'nlik sanoq sistemasida kodlanadi va aniqlik cheksiz bo'ladi"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "`float` odatda 4 bayt va verguldan keyin taxminan 6–7 raqam aniqlik beradi, `double` esa 8 bayt va taxminan 15–16 raqam. Ikkalasi ham ikkilik suzuvchi nuqtali kodlashdan foydalanadi."
+  },
+  {
+    "id": "439bf1d8d31f81169eecf8c254b4da5b",
+    "course": "dasturlash-1",
+    "lesson": 3,
+    "question": "`switch (ifoda)` da ifoda sifatida qaysi birini ishlatib bo'lmaydi?",
+    "options": [
+      {
+        "key": "A",
+        "text": "`char` turidagi belgi"
+      },
+      {
+        "key": "B",
+        "text": "`int` turidagi butun son"
+      },
+      {
+        "key": "C",
+        "text": "`double` turidagi kasrli son"
+      },
+      {
+        "key": "D",
+        "text": "`a % 3` ifodasi (natijasi butun son)"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "`switch` ifodasi butun son (`int`, `char`) yoki sanaladigan tur (`enum`) bo'lishi kerak. `double` va `std::string` bilan ishlamaydi."
+  },
+  {
+    "id": "439bf1d8d31f811b89a7f72bf5e48182",
+    "course": "dasturlash-1",
+    "lesson": 3,
+    "question": "`x = 7` bo'lsa, qaysi shartlar `true` bo'ladi?",
+    "options": [
+      {
+        "key": "A",
+        "text": "`x < 5 || x == 8`"
+      },
+      {
+        "key": "B",
+        "text": "`x > 5 && x < 10`"
+      },
+      {
+        "key": "C",
+        "text": "`!(x == 7)`"
+      },
+      {
+        "key": "D",
+        "text": "`x >= 7 && x != 8`"
+      }
+    ],
+    "answer": [
+      "B",
+      "D"
+    ],
+    "explanation": "`7 > 5 && 7 < 10` rost; `7 >= 7 && 7 != 8` rost. `x < 5 || x == 8` ikkala qismi yolg'on, `!(x == 7)` esa `!true` = `false`."
+  },
+  {
+    "id": "439bf1d8d31f81228b7ed2c6e44e4063",
+    "course": "dasturlash-1",
+    "lesson": 3,
+    "question": "`switch (x)` da `case 1`, `case 2`, `case 3` va `default` bloklari bor. `x = 7` bo'lsa nima bo'ladi?",
+    "options": [
+      {
+        "key": "A",
+        "text": "`default` bloki bajariladi, chunki hech bir `case` mos kelmadi"
+      },
+      {
+        "key": "B",
+        "text": "Dastur xato xabari bilan to'xtaydi, chunki `7` uchun `case` yo'q"
+      },
+      {
+        "key": "C",
+        "text": "Qiymatga eng yaqin bo'lgan `case 3` bloki bajariladi"
+      },
+      {
+        "key": "D",
+        "text": "Hech qaysi blok bajarilmaydi, `default` faqat `break` dan keyin ishlaydi"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "`default` (ixtiyoriy) bloki yuqoridagi `case` larning birortasi ham mos kelmagan holda bajariladi."
+  },
+  {
+    "id": "439bf1d8d31f812381d8e70b9b1bf110",
+    "course": "dasturlash-1",
+    "lesson": 3,
+    "question": "`c = (a > b) ? a : b;` ifodasi qaysi `if-else` bilan bir xil natija beradi?",
+    "options": [
+      {
+        "key": "A",
+        "text": "`if (a > b) { c = b; } else { c = a; }`"
+      },
+      {
+        "key": "B",
+        "text": "`if (a > b) { c = a; } else { c = b; }`"
+      },
+      {
+        "key": "C",
+        "text": "`if (a > b) { c = a; } c = b;`"
+      },
+      {
+        "key": "D",
+        "text": "`if (a < b) { c = a; } else { c = b; }`"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "Ternar operatori `shart ? ifoda1 : ifoda2` shart rost bo'lsa `ifoda1`, aks holda `ifoda2` ni qaytaradi. Demak, `a > b` bo'lsa `c = a`, aks holda `c = b`."
+  },
+  {
+    "id": "439bf1d8d31f812593a6f50b603acaff",
+    "course": "dasturlash-1",
+    "lesson": 3,
+    "question": "Quyidagi dastur ekranga nima chiqaradi?",
+    "code": "#include <iostream>\n\nint main() {\nint a = 3;\nif (a == 8)\nstd::cout << \"X\";\nstd::cout << \"Y\";\n}",
+    "options": [
+      {
+        "key": "A",
+        "text": "`X`"
+      },
+      {
+        "key": "B",
+        "text": "`XY`"
+      },
+      {
+        "key": "C",
+        "text": "Ekranga hech narsa chiqmaydi"
+      },
+      {
+        "key": "D",
+        "text": "`Y`"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": "Figurali qavssiz `if` ga faqat bitta instruksiya tegishli. Ikkinchi `cout` `if` dan tashqarida, shuning uchun shart yolg'on bo'lsa ham `Y` chiqadi."
+  },
+  {
+    "id": "439bf1d8d31f812e927aff9043da2718",
+    "course": "dasturlash-1",
+    "lesson": 3,
+    "question": "`bool a {true}; bool b {false};` bo'lsa, qaysi ifodalar `true` qaytaradi?",
+    "options": [
+      {
+        "key": "A",
+        "text": "`!b`"
+      },
+      {
+        "key": "B",
+        "text": "`a && b`"
+      },
+      {
+        "key": "C",
+        "text": "`a ^ true`"
+      },
+      {
+        "key": "D",
+        "text": "`a || b`"
+      }
+    ],
+    "answer": [
+      "A",
+      "D"
+    ],
+    "explanation": "`!false` rost, `true || false` rost. `a && b` yolg'on (b yolg'on), `a ^ true` ham yolg'on, chunki XOR bir xil qiymatlarda `false` beradi."
+  },
+  {
+    "id": "439bf1d8d31f8151a135cdf7c001b6f3",
+    "course": "dasturlash-1",
+    "lesson": 3,
+    "question": "Quyidagi dastur ekranga nima chiqaradi?",
+    "code": "#include <iostream>\n\nint main() {\nbool x = true || false && false;\nbool y = (true || false) && false;\nstd::cout << std::boolalpha << x << \" \" << y << std::endl;\nreturn 0;\n}",
+    "options": [
+      {
+        "key": "A",
+        "text": "`true false`"
+      },
+      {
+        "key": "B",
+        "text": "`false false`"
+      },
+      {
+        "key": "C",
+        "text": "`true true`"
+      },
+      {
+        "key": "D",
+        "text": "`false true`"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "`&&` ning ustuvorligi `||` dan yuqori, shuning uchun `x` = `true || (false && false)` = `true`. Qavs tartibni o'zgartiradi: `y` = `(true || false) && false` = `false`."
+  },
+  {
+    "id": "439bf1d8d31f815fa0c9eca0de996704",
+    "course": "dasturlash-1",
+    "lesson": 3,
+    "question": "Quyidagi dastur ekranga nima chiqaradi?",
+    "code": "#include <iostream>\n\nint main() {\nchar op = '-';\nint n = 10;\nswitch (op) {\ncase '+': std::cout << n + 2; break;\ncase '-':\ncase '*': std::cout << n - 2; break;\ndefault: std::cout << 0;\n}\n}",
+    "options": [
+      {
+        "key": "A",
+        "text": "`8`"
+      },
+      {
+        "key": "B",
+        "text": "`12`"
+      },
+      {
+        "key": "C",
+        "text": "`20`"
+      },
+      {
+        "key": "D",
+        "text": "`0`"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "`case '-'` da kod ham `break` ham yo'q, shuning uchun bajarish pastga, `case '*'` blokiga o'tadi va `n - 2` = 8 chiqadi. Bir nechta `case` uchun bitta blokni shu tarzda birlashtirish mumkin."
+  },
+  {
+    "id": "439bf1d8d31f81609e97d760f249117c",
+    "course": "dasturlash-1",
+    "lesson": 3,
+    "question": "Quyidagi dastur ekranga nima chiqaradi?",
+    "code": "#include <iostream>\n\nint main() {\nint x = 3;\nint y = 0;\nif (x) std::cout << \"1\";\nif (y) std::cout << \"2\";\nif (x - 3) std::cout << \"3\";\nif (-y + 7) std::cout << \"4\";\nreturn 0;\n}",
+    "options": [
+      {
+        "key": "A",
+        "text": "`134`"
+      },
+      {
+        "key": "B",
+        "text": "`1`"
+      },
+      {
+        "key": "C",
+        "text": "`124`"
+      },
+      {
+        "key": "D",
+        "text": "`14`"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": "Shartda nol `false`, noldan farqli har qanday son `true` hisoblanadi. `x` = 3 (true), `y` = 0 (false), `x - 3` = 0 (false), `-y + 7` = 7 (true), shuning uchun `1` va `4` chiqadi."
+  },
+  {
+    "id": "439bf1d8d31f817494fae47c4a6a56b2",
+    "course": "dasturlash-1",
+    "lesson": 3,
+    "question": "`int a {10}; int b {4};` bo'lsa, qaysi ifodalar `true` qaytaradi?",
+    "options": [
+      {
+        "key": "A",
+        "text": "`a >= 10`"
+      },
+      {
+        "key": "B",
+        "text": "`a <= b`"
+      },
+      {
+        "key": "C",
+        "text": "`a != b`"
+      },
+      {
+        "key": "D",
+        "text": "`a == b`"
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "explanation": "`10 >= 10` va `10 != 4` rost. `10 <= 4` va `10 == 4` esa yolg'on."
+  },
+  {
+    "id": "439bf1d8d31f81878ffdf44222c3c9fd",
+    "course": "dasturlash-1",
+    "lesson": 3,
+    "question": "Quyidagi dastur ekranga nima chiqaradi?",
+    "code": "#include <iostream>\n\nint main() {\nint a = 5, b = 8;\nint c = (a > b) ? a : b;\nint d = (c == 8) ? c * 2 : c + 1;\nstd::cout << c << \" \" << d << std::endl;\n}",
+    "options": [
+      {
+        "key": "A",
+        "text": "`5 6`"
+      },
+      {
+        "key": "B",
+        "text": "`8 9`"
+      },
+      {
+        "key": "C",
+        "text": "`8 16`"
+      },
+      {
+        "key": "D",
+        "text": "`5 16`"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "`a > b` yolg'on, shuning uchun `c` ga ikkinchi ifoda (`b` = 8) beriladi. `c == 8` rost, demak `d` = `c * 2` = 16."
+  },
+  {
+    "id": "439bf1d8d31f818cb18ac308e5c99cfc",
+    "course": "dasturlash-1",
+    "lesson": 3,
+    "question": "Bu dastur nima uchun kompilyatsiya bo'lmaydi?",
+    "code": "#include <iostream>\n\nint main() {\nint a = 10;\nint b = 3;\nif (int q {a % b}; q == 0) {\nstd::cout << \"Qoldiqsiz\";\n} else {\nstd::cout << q;\n}\nstd::cout << q;\n}",
+    "options": [
+      {
+        "key": "A",
+        "text": "`q` o'zgaruvchisi faqat `if-else` ichida mavjud, undan keyin ko'rinmaydi"
+      },
+      {
+        "key": "B",
+        "text": "`if` ichida o'zgaruvchi e'lon qilib bo'lmaydi, uni oldindan yozish shart"
+      },
+      {
+        "key": "C",
+        "text": "`a % b` ifodasini figurali qavs ichida hisoblab bo'lmaydi"
+      },
+      {
+        "key": "D",
+        "text": "`else` blokida `q` ni chiqarish uchun uni qayta e'lon qilish kerak"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "C++17 da `if` ichida e'lon qilingan o'zgaruvchi faqat shu `if-else` konstruksiyasi doirasida \"yashaydi\". Oxirgi satrda `q` allaqachon mavjud emas, kompilyator xato beradi."
+  },
+  {
+    "id": "439bf1d8d31f819c8a03fddaf6b97fe5",
+    "course": "dasturlash-1",
+    "lesson": 3,
+    "question": "Qaysi ifoda `true` qiymat qaytaradi?",
+    "options": [
+      {
+        "key": "A",
+        "text": "`true ^ true`"
+      },
+      {
+        "key": "B",
+        "text": "`true ^ false`"
+      },
+      {
+        "key": "C",
+        "text": "`false || false`"
+      },
+      {
+        "key": "D",
+        "text": "`true && false`"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "XOR (`^`) operandlar har xil bo'lgandagina `true` qaytaradi: `true ^ false` rost, `true ^ true` esa yolg'on. `false || false` va `true && false` ham `false` bo'ladi."
+  },
+  {
+    "id": "439bf1d8d31f81a2b811f6f149b4f6b1",
+    "course": "dasturlash-1",
+    "lesson": 3,
+    "question": "Quyidagi dastur ekranga nima chiqaradi?",
+    "code": "#include <iostream>\n\nint main() {\nint n = 15;\nif (n > 10) { std::cout << \"A\"; }\nif (n > 5) { std::cout << \"B\"; }\nelse if (n > 0) { std::cout << \"C\"; }\nelse { std::cout << \"D\"; }\nreturn 0;\n}",
+    "options": [
+      {
+        "key": "A",
+        "text": "`A`"
+      },
+      {
+        "key": "B",
+        "text": "`ABC`"
+      },
+      {
+        "key": "C",
+        "text": "`AB`"
+      },
+      {
+        "key": "D",
+        "text": "`ABCD`"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "Bu ikkita alohida zanjir. Birinchi `if` (n > 10) mustaqil bajariladi va `A` chiqadi. Ikkinchi zanjirda `n > 5` birinchi rost shart, `B` chiqadi va `else if`, `else` tekshirilmaydi."
+  },
+  {
+    "id": "439bf1d8d31f81bc9dd6c9d54c795bd6",
+    "course": "dasturlash-1",
+    "lesson": 3,
+    "question": "Quyidagi dastur ekranga nima chiqaradi?",
+    "code": "#include <iostream>\n\nint main() {\nint a = 6;\nint b = 8;\nbool r = (a == 5) && (++b > 0);\nstd::cout << b << \" \" << r << std::endl;\nreturn 0;\n}",
+    "options": [
+      {
+        "key": "A",
+        "text": "`9 0`"
+      },
+      {
+        "key": "B",
+        "text": "`8 0`"
+      },
+      {
+        "key": "C",
+        "text": "`9 1`"
+      },
+      {
+        "key": "D",
+        "text": "`8 1`"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "`a == 5` yolg'on, shuning uchun `&&` natijasi aniq (`false`) va ikkinchi shart tekshirilmaydi: `++b` bajarilmaydi, `b` 8 ligicha qoladi. `false` esa `0` bo'lib chiqadi."
+  },
+  {
+    "id": "439bf1d8d31f81c682b8e1a22ba64a4e",
+    "course": "dasturlash-1",
+    "lesson": 3,
+    "question": "Quyidagi dastur ekranga nima chiqaradi?",
+    "code": "#include <iostream>\n\nint main() {\nint a = 5, b = 3;\nif (a == 5) {\nif (b == 8) std::cout << \"X\";\nelse std::cout << \"Y\";\n}\nstd::cout << \"Z\";\n}",
+    "options": [
+      {
+        "key": "A",
+        "text": "`Z`"
+      },
+      {
+        "key": "B",
+        "text": "`XZ`"
+      },
+      {
+        "key": "C",
+        "text": "`Y`"
+      },
+      {
+        "key": "D",
+        "text": "`YZ`"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": "Tashqi shart (`a == 5`) rost, ichki shart (`b == 8`) yolg'on, shuning uchun ichki `else` ishlaydi va `Y` chiqadi. Tashqi blokdan keyingi `Z` doim chiqadi."
+  },
+  {
+    "id": "439bf1d8d31f81d98252c7b8b9b64f8c",
+    "course": "dasturlash-1",
+    "lesson": 3,
+    "question": "`bool a {true}; bool b {!a}; bool c {!b};` bajarilgandan keyin `b` va `c` ning qiymatlari qanday bo'ladi?",
+    "options": [
+      {
+        "key": "A",
+        "text": "`b = true`, `c = true`"
+      },
+      {
+        "key": "B",
+        "text": "`b = true`, `c = false`"
+      },
+      {
+        "key": "C",
+        "text": "`b = false`, `c = true`"
+      },
+      {
+        "key": "D",
+        "text": "`b = false`, `c = false`"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "`!` qiymatni teskarisiga o'zgartiradi: `b = !true = false`, keyin `c = !false = true`."
+  },
+  {
+    "id": "439bf1d8d31f81e19d2dde855325cdb5",
+    "course": "dasturlash-1",
+    "lesson": 3,
+    "question": "Quyidagi dastur ekranga nima chiqaradi?",
+    "code": "#include <iostream>\n\nint main() {\nint x = 2;\nswitch (x) {\ncase 1: std::cout << \"A\";\ncase 2: std::cout << \"B\";\ncase 3: std::cout << \"C\"; break;\ncase 4: std::cout << \"D\"; break;\ndefault: std::cout << \"E\";\n}\n}",
+    "options": [
+      {
+        "key": "A",
+        "text": "`B`"
+      },
+      {
+        "key": "B",
+        "text": "`BC`"
+      },
+      {
+        "key": "C",
+        "text": "`BCD`"
+      },
+      {
+        "key": "D",
+        "text": "`BCDE`"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "`case 2` mos keladi va `B` chiqadi. Bu blokda `break` yo'q, shuning uchun bajarish keyingi `case 3` ga o'tadi (fallthrough) va `C` chiqadi. `case 3` oxiridagi `break` switch dan chiqaradi."
+  },
+  {
+    "id": "439bf1d8d31f81e1aa5ed85de58635a5",
+    "course": "dasturlash-1",
+    "lesson": 3,
+    "question": "`switch-case` haqida qaysi fikrlar to'g'ri?",
+    "options": [
+      {
+        "key": "A",
+        "text": "`case` ichida o'zgaruvchi e'lon qilinsa, uning bloki `{}` ga olinishi shart"
+      },
+      {
+        "key": "B",
+        "text": "C++17 dan `switch (int k {2}; op)` ko'rinishida o'zgaruvchini `switch` ning o'zida e'lon qilish mumkin"
+      },
+      {
+        "key": "C",
+        "text": "`if (int q {a % b}; q == 0)` da e'lon qilingan `q` `if-else` tugagandan keyin ham mavjud bo'ladi"
+      },
+      {
+        "key": "D",
+        "text": "`break` butun `switch` dan emas, faqat joriy `case` ning birinchi qatoridan chiqaradi"
+      }
+    ],
+    "answer": [
+      "A",
+      "B"
+    ],
+    "explanation": "Figurali qavs `case` uchun alohida ko'rinish doirasini yaratadi. C++17 da `if` va `switch` ichida e'lon qilingan o'zgaruvchi faqat shu konstruksiya doirasida mavjud, `break` esa butun `switch` dan chiqaradi."
+  },
+  {
+    "id": "439bf1d8d31f81f98907d0187d4c2de9",
+    "course": "dasturlash-1",
+    "lesson": 3,
+    "question": "Operatorlar ustuvorligi haqida qaysi fikrlar to'g'ri?",
+    "options": [
+      {
+        "key": "A",
+        "text": "`||` amali `&&` amalidan yuqori ustuvorlikka ega"
+      },
+      {
+        "key": "B",
+        "text": "`!` amali ro'yxatdagi eng yuqori ustuvorlikka ega"
+      },
+      {
+        "key": "C",
+        "text": "Taqqoslash amallari (`==`, `>`) mantiqiy amallardan (`&&`, `||`) yuqori ustuvorlikka ega"
+      },
+      {
+        "key": "D",
+        "text": "`==` va `<` amallari bir xil ustuvorlik darajasida turadi"
+      }
+    ],
+    "answer": [
+      "B",
+      "C"
+    ],
+    "explanation": "Tartib: `!`, so'ng `<`, `<=`, `>`, `>=`, so'ng `==`, `!=`, keyin `&&`, eng pastda `||`. Shu sababli `a == 5 && b > 8` da avval taqqoslashlar, keyin `&&` hisoblanadi."
+  },
+  {
+    "id": "439bf1d8d31f8102bf0cfcf82fa51f0d",
+    "course": "dasturlash-1",
+    "lesson": 4,
+    "question": "`break` va `continue` haqida qaysi fikrlar to'g'ri?",
+    "options": [
+      {
+        "key": "A",
+        "text": "`continue` siklni butunlay to'xtatadi"
+      },
+      {
+        "key": "B",
+        "text": "`break` siklni darhol to'xtatadi, dastur sikldan keyingi qatordan davom etadi"
+      },
+      {
+        "key": "C",
+        "text": "`break` faqat cheksiz sikllarda ishlaydi"
+      },
+      {
+        "key": "D",
+        "text": "`continue` dan keyingi kod joriy iteratsiyada bajarilmaydi, sikl keyingi iteratsiyaga o'tadi"
+      }
+    ],
+    "answer": [
+      "B",
+      "D"
+    ],
+    "explanation": "`break` siklni tugatadi, `continue` esa faqat joriy iteratsiyani to'xtatib, keyingisiga o'tadi. `break` istalgan siklda ishlaydi, faqat cheksiz sikllarda emas."
+  },
+  {
+    "id": "439bf1d8d31f811f99edd757a562fbcf",
+    "course": "dasturlash-1",
+    "lesson": 4,
+    "question": "`for (int i {1}; i < 10; i++)` sikli nechta iteratsiya bajaradi?",
+    "options": [
+      {
+        "key": "A",
+        "text": "`8`"
+      },
+      {
+        "key": "B",
+        "text": "`10`"
+      },
+      {
+        "key": "C",
+        "text": "`11`"
+      },
+      {
+        "key": "D",
+        "text": "`9`"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": "`i` ning qiymatlari 1, 2, ..., 9. `i` = 10 bo'lganda `i < 10` yolg'on bo'ladi va sikl to'xtaydi. Demak, 9 ta iteratsiya."
+  },
+  {
+    "id": "439bf1d8d31f813292c0e0b44179a0b7",
+    "course": "dasturlash-1",
+    "lesson": 4,
+    "question": "Quyidagi dastur ekranga nima chiqaradi?",
+    "code": "#include <iostream>\n\nint main() {\nint i = 1;\nint s = 0;\nwhile (i <= 4) {\ns += i;\ni++;\n}\nstd::cout << s << \" \" << i << std::endl;\n}",
+    "options": [
+      {
+        "key": "A",
+        "text": "`10 4`"
+      },
+      {
+        "key": "B",
+        "text": "`10 5`"
+      },
+      {
+        "key": "C",
+        "text": "`6 4`"
+      },
+      {
+        "key": "D",
+        "text": "`15 6`"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "Sikl `i` = 1, 2, 3, 4 uchun ishlaydi va `s` = 1 + 2 + 3 + 4 = 10 bo'ladi. `i` = 5 bo'lganda `i <= 4` yolg'on bo'lib sikl to'xtaydi, shuning uchun `i` sikldan keyin 5 ga teng."
+  },
+  {
+    "id": "439bf1d8d31f81329f1fe0743d7ba6ef",
+    "course": "dasturlash-1",
+    "lesson": 4,
+    "question": "Diapazonli `for` (`for (int n : {2, 3, 4, 5})`) haqida qaysi fikrlar to'g'ri?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Ketma-ketlikdagi har bir element navbatma-navbat vaqtinchalik o'zgaruvchiga yuklanadi"
+      },
+      {
+        "key": "B",
+        "text": "Elementlarning indekslarini qo'lda boshqarish talab qilinadi"
+      },
+      {
+        "key": "C",
+        "text": "U faqat `int` turidagi sonlar bilan ishlaydi"
+      },
+      {
+        "key": "D",
+        "text": "U massivlar, qatorlar (string) va boshqa ketma-ketliklar bilan ishlash uchun mo'ljallangan"
+      }
+    ],
+    "answer": [
+      "A",
+      "D"
+    ],
+    "explanation": "Diapazonli `for` ketma-ketlikning har bir elementini o'zi navbatma-navbat oladi, hisoblagich yoki indeks yozish shart emas. U massiv, qator va boshqa ketma-ketliklar uchun mo'ljallangan."
+  },
+  {
+    "id": "439bf1d8d31f813bbd7cf9a7a9783304",
+    "course": "dasturlash-1",
+    "lesson": 4,
+    "question": "Qaysi `while` kodi `for (int i {1}; i < 10; i++) { /* tana */ }` bilan bir xil ishlaydi?",
+    "options": [
+      {
+        "key": "A",
+        "text": "`int i {1}; while (i <= 10) { /* tana */ i++; }`"
+      },
+      {
+        "key": "B",
+        "text": "`int i {1}; while (i < 10) { /* tana */ i++; }`"
+      },
+      {
+        "key": "C",
+        "text": "`int i {1}; while (i < 10) { i++; /* tana */ }`"
+      },
+      {
+        "key": "D",
+        "text": "`int i {0}; while (i < 10) { /* tana */ i++; }`"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "`for` ning initsializatori sikldan oldin yoziladi (`int i {1};`), shart `while` sharti bo'ladi, iteratsiya qismi (`i++`) esa tana oxirida joylashadi."
+  },
+  {
+    "id": "439bf1d8d31f8166bd4cce27996e8362",
+    "course": "dasturlash-1",
+    "lesson": 4,
+    "question": "Qaysi `for` sarlavhalari to'g'ri yozilgan? (`i` sikldan oldin e'lon qilingan holda ham)",
+    "options": [
+      {
+        "key": "A",
+        "text": "`for (int i {1}, i < 10, i++)`"
+      },
+      {
+        "key": "B",
+        "text": "`for (; i < 10;)`"
+      },
+      {
+        "key": "C",
+        "text": "`for (int i {1}; i < 10; i++)`"
+      },
+      {
+        "key": "D",
+        "text": "`for (int i {1}; i < 10)`"
+      }
+    ],
+    "answer": [
+      "B",
+      "C"
+    ],
+    "explanation": "`for` ning qismlarini yozmasa ham bo'ladi, lekin ikkita nuqtali vergul (`;`) saqlanishi shart. Vergul bilan ajratilgan yoki bitta nuqtali verguldan iborat sarlavha xato."
+  },
+  {
+    "id": "439bf1d8d31f816ca4a4db68bf6b4173",
+    "course": "dasturlash-1",
+    "lesson": 4,
+    "question": "Quyidagi dastur ekranga nima chiqaradi?",
+    "code": "#include <iostream>\n\nint main() {\nint n = 0;\nfor (int i = 1; i <= 10; i++) {\nif (i * i > 20) break;\nn = i;\n}\nstd::cout << n;\n}",
+    "options": [
+      {
+        "key": "A",
+        "text": "`5`"
+      },
+      {
+        "key": "B",
+        "text": "`10`"
+      },
+      {
+        "key": "C",
+        "text": "`20`"
+      },
+      {
+        "key": "D",
+        "text": "`4`"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": "`i` = 1–4 da `i * i` 20 dan oshmaydi va `n` yangilanadi. `i` = 5 da 25 > 20, `break` siklni darhol to'xtatadi va `n = i` bajarilmaydi, shuning uchun `n` = 4."
+  },
+  {
+    "id": "439bf1d8d31f81899940c4243de62b90",
+    "course": "dasturlash-1",
+    "lesson": 4,
+    "question": "Quyidagi dastur ekranga nima chiqaradi?",
+    "code": "#include <iostream>\n\nint main() {\nfor (int i = 5; i > 0; i -= 2) {\nstd::cout << i << \" \";\n}\n}",
+    "options": [
+      {
+        "key": "A",
+        "text": "`5 3 1`"
+      },
+      {
+        "key": "B",
+        "text": "`5 3`"
+      },
+      {
+        "key": "C",
+        "text": "`5 3 1 -1`"
+      },
+      {
+        "key": "D",
+        "text": "`3 1`"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "Initsializator `i = 5`. Shart `i > 0` har iteratsiya oldidan tekshiriladi, `i -= 2` esa tana bajarilgandan keyin ishlaydi: 5, 3, 1 chiqadi. Keyin `i` = -1 bo'lib, shart yolg'on bo'ladi."
+  },
+  {
+    "id": "439bf1d8d31f8190bbeafea65d836b75",
+    "course": "dasturlash-1",
+    "lesson": 4,
+    "question": "Dastur nechta satr chiqaradi va har bir satrda nechta `*` bo'ladi?",
+    "code": "#include <iostream>\n\nint main() {\nfor (int i = 1; i <= 3; i++) {\nfor (int j = 1; j <= i; j++) std::cout << \"*\";\nstd::cout << \"\\n\";\n}\n}",
+    "options": [
+      {
+        "key": "A",
+        "text": "3 satr, har birida 3 ta `*`"
+      },
+      {
+        "key": "B",
+        "text": "1 satr, jami 6 ta `*`"
+      },
+      {
+        "key": "C",
+        "text": "3 satr: mos ravishda 1, 2 va 3 ta `*`"
+      },
+      {
+        "key": "D",
+        "text": "3 satr: mos ravishda 3, 2 va 1 ta `*`"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "Ichki siklning chegarasi `i` ga bog'liq: `i` = 1 da bitta, `i` = 2 da ikkita, `i` = 3 da uchta `*` chiqadi. Har bir ichki sikl tugagach yangi satrga o'tiladi."
+  },
+  {
+    "id": "439bf1d8d31f819699ddd2778ff661fc",
+    "course": "dasturlash-1",
+    "lesson": 4,
+    "question": "Karra jadvalini chiqaruvchi ichma-ich siklda (tashqi `i`, ichki `j`) qatordan keyin yangi satrga o'tish `std::endl` qayerda turishi kerak?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Ichki sikl tanasida, har bir ko'paytma chiqarilgandan keyin"
+      },
+      {
+        "key": "B",
+        "text": "Tashqi sikl tanasida, ichki sikl tugagandan keyin"
+      },
+      {
+        "key": "C",
+        "text": "Tashqi sikldan oldin, bir marta"
+      },
+      {
+        "key": "D",
+        "text": "Ichki siklning shart qismida"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "Tashqi sikl qatorlarni, ichki sikl esa har bir qatordagi ustunlarni boshqaradi. Bir qator tugagach (ichki sikl tugagach) yangi satrga o'tiladi, shuning uchun `std::endl` tashqi sikl tanasida, ichki sikldan keyin yoziladi."
+  },
+  {
+    "id": "439bf1d8d31f819abb34cd5b5e1913e8",
+    "course": "dasturlash-1",
+    "lesson": 4,
+    "question": "Quyidagi dastur ekranga nima chiqaradi?",
+    "code": "#include <iostream>\n\nint main() {\nint n = 0;\nwhile (true) {\nn += 3;\nif (n > 10) break;\n}\nstd::cout << n;\n}",
+    "options": [
+      {
+        "key": "A",
+        "text": "`12`"
+      },
+      {
+        "key": "B",
+        "text": "`10`"
+      },
+      {
+        "key": "C",
+        "text": "`9`"
+      },
+      {
+        "key": "D",
+        "text": "`13`"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "`while (true)` cheksiz sikl, uni `break` to'xtatadi. `n` ketma-ket 3, 6, 9, 12 bo'ladi; 12 > 10 bo'lganda `break` ishlaydi va 12 chiqadi."
+  },
+  {
+    "id": "439bf1d8d31f819ba16ac408f7d04875",
+    "course": "dasturlash-1",
+    "lesson": 4,
+    "question": "Qaysi sikllar aynan 5 marta aylanadi?",
+    "options": [
+      {
+        "key": "A",
+        "text": "`for (int i {0}; i < 5; i++)`"
+      },
+      {
+        "key": "B",
+        "text": "`for (int i {1}; i <= 5; i++)`"
+      },
+      {
+        "key": "C",
+        "text": "`for (int i {1}; i < 5; i++)`"
+      },
+      {
+        "key": "D",
+        "text": "`for (int i {0}; i <= 5; i++)`"
+      }
+    ],
+    "answer": [
+      "A",
+      "B"
+    ],
+    "explanation": "A da `i` = 0–4, B da `i` = 1–5: ikkalasida 5 ta iteratsiya. C da `i` = 1–4 (4 marta), D da `i` = 0–5 (6 marta)."
+  },
+  {
+    "id": "439bf1d8d31f81a899b8d0b4405d7542",
+    "course": "dasturlash-1",
+    "lesson": 4,
+    "question": "Quyidagi dastur ekranga nima chiqaradi?",
+    "code": "#include <iostream>\n\nint main() {\nint s = 0;\nfor (int i = 1; i <= 6; i++) {\nif (i % 3 == 0) continue;\ns += i;\n}\nstd::cout << s;\n}",
+    "options": [
+      {
+        "key": "A",
+        "text": "`21`"
+      },
+      {
+        "key": "B",
+        "text": "`12`"
+      },
+      {
+        "key": "C",
+        "text": "`9`"
+      },
+      {
+        "key": "D",
+        "text": "`15`"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "`i` 3 va 6 bo'lganda `continue` `s += i;` ni o'tkazib yuboradi. Qo'shiladigan sonlar: 1 + 2 + 4 + 5 = 12."
+  },
+  {
+    "id": "439bf1d8d31f81bdbb65f706edfa42d1",
+    "course": "dasturlash-1",
+    "lesson": 4,
+    "question": "Quyidagi dastur ekranga nima chiqaradi?",
+    "code": "#include <iostream>\n\nint main() {\nint i = 10;\ndo {\nstd::cout << i << \" \";\ni++;\n} while (i < 5);\nstd::cout << i;\n}",
+    "options": [
+      {
+        "key": "A",
+        "text": "`11`"
+      },
+      {
+        "key": "B",
+        "text": "`10`"
+      },
+      {
+        "key": "C",
+        "text": "`10 11`"
+      },
+      {
+        "key": "D",
+        "text": "Ekranga hech narsa chiqmaydi"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "`do...while` da shart tana bajarilgandan keyin tekshiriladi, shuning uchun tana shart yolg'on bo'lsa ham kamida bir marta ishlaydi: `10 ` chiqadi va `i` 11 bo'ladi. Keyin `11 < 5` yolg'on, sikl to'xtaydi va `11` chiqadi."
+  },
+  {
+    "id": "439bf1d8d31f81cd9743e54739ee385c",
+    "course": "dasturlash-1",
+    "lesson": 4,
+    "question": "Quyidagi dastur ekranga nima chiqaradi?",
+    "code": "#include <iostream>\n\nint main() {\nint c = 0;\nfor (int i = 1; i <= 3; i++) {\nfor (int j = 1; j <= 3; j++) {\nif (j == 2) break;\nc++;\n}\n}\nstd::cout << c;\n}",
+    "options": [
+      {
+        "key": "A",
+        "text": "`3`"
+      },
+      {
+        "key": "B",
+        "text": "`6`"
+      },
+      {
+        "key": "C",
+        "text": "`9`"
+      },
+      {
+        "key": "D",
+        "text": "`1`"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "`break` faqat o'zi turgan ichki siklni to'xtatadi. Tashqi sikl 3 marta aylanadi va har safar ichki siklda faqat `j` = 1 uchun `c++` bajariladi: 3 marta."
+  },
+  {
+    "id": "439bf1d8d31f81dabc79c362f396348c",
+    "course": "dasturlash-1",
+    "lesson": 4,
+    "question": "Qaysi sikl `break` bo'lmasa cheksiz aylanadi?",
+    "options": [
+      {
+        "key": "A",
+        "text": "`while (false) { }`"
+      },
+      {
+        "key": "B",
+        "text": "`for (int i {1}; i < 1; i++) { }`"
+      },
+      {
+        "key": "C",
+        "text": "`for (;;) { }`"
+      },
+      {
+        "key": "D",
+        "text": "`do { } while (false);`"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "`for` ning bo'sh sarlavhasida shart yo'q, shuning uchun u doim rost hisoblanadi. Shu sababli `for (;;)` cheksiz sikl bo'ladi. Boshqa variantlarda shart yolg'on bo'ladi va sikl to'xtaydi."
+  },
+  {
+    "id": "439bf1d8d31f81de829dda71519c3ebf",
+    "course": "dasturlash-1",
+    "lesson": 4,
+    "question": "`for (int i {1}; i < 10; i++)` siklida `i++` qachon bajariladi?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Sikl boshlanishidan oldin, faqat bir marta"
+      },
+      {
+        "key": "B",
+        "text": "Har bir iteratsiya boshlanishidan oldin, shart tekshirilishidan avval"
+      },
+      {
+        "key": "C",
+        "text": "Faqat shart yolg'on bo'lganda, sikl tugashidan oldin"
+      },
+      {
+        "key": "D",
+        "text": "Har bir iteratsiyada sikl tanasi bajarib bo'linganidan keyin"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": "Initsializator sikl boshida bir marta, shart har iteratsiya oldidan tekshiriladi, iteratsiya qismi (`i++`) esa tana bajarib bo'linganidan so'ng ishlaydi."
+  },
+  {
+    "id": "439bf1d8d31f81e39059c0911f122141",
+    "course": "dasturlash-1",
+    "lesson": 4,
+    "question": "Quyidagi dastur ekranga nima chiqaradi?",
+    "code": "#include <iostream>\n\nint main() {\nint s = 0;\nfor (int n : {2, 3, 4, 5}) {\nif (n % 2 == 0) s += n;\n}\nstd::cout << s;\n}",
+    "options": [
+      {
+        "key": "A",
+        "text": "`14`"
+      },
+      {
+        "key": "B",
+        "text": "`8`"
+      },
+      {
+        "key": "C",
+        "text": "`6`"
+      },
+      {
+        "key": "D",
+        "text": "`5`"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "Diapazonli `for` har bir elementni navbatma-navbat `n` ga yuklaydi. Faqat juft sonlar (2 va 4) qo'shiladi: 2 + 4 = 6."
+  },
+  {
+    "id": "439bf1d8d31f81e4883ac66a101abb0d",
+    "course": "dasturlash-1",
+    "lesson": 4,
+    "question": "Qaysi sikllarning tanasi kamida bir marta bajariladi?",
+    "options": [
+      {
+        "key": "A",
+        "text": "`for (int i {1}; i < 10; i++) { /* tana */ }`"
+      },
+      {
+        "key": "B",
+        "text": "`int i {7}; while (i < 3) { /* tana */ }`"
+      },
+      {
+        "key": "C",
+        "text": "`int i {7}; do { /* tana */ } while (i < 3);`"
+      },
+      {
+        "key": "D",
+        "text": "`for (int i {7}; i < 3; i++) { /* tana */ }`"
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "explanation": "`while` va `for` da shart tanadan oldin tekshiriladi, yolg'on bo'lsa tana umuman ishlamaydi (B, D). `do...while` da shart tanadan keyin tekshiriladi, shuning uchun tana kamida bir marta bajariladi."
+  },
+  {
+    "id": "439bf1d8d31f81feb38ef04c74ffb628",
+    "course": "dasturlash-1",
+    "lesson": 4,
+    "question": "Bu dastur nima uchun to'xtamaydi?",
+    "code": "#include <iostream>\n\nint main() {\nint i = 1;\nwhile (i < 10) {\nstd::cout << i * i << std::endl;\n}\n}",
+    "options": [
+      {
+        "key": "A",
+        "text": "`i` qiymati sikl ichida o'zgarmaydi, shu sababli shart doim rost bo'lib qoladi"
+      },
+      {
+        "key": "B",
+        "text": "`i * i` ifodasi `int` diapazonidan chiqib ketadi"
+      },
+      {
+        "key": "C",
+        "text": "`while` sharti `<` bilan emas, `<=` bilan yozilishi kerak"
+      },
+      {
+        "key": "D",
+        "text": "`std::endl` sikl to'xtashiga to'sqinlik qiladi"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "Sikl tanasida hisoblagich (`i++`) yo'q, `i` doim 1 ga teng va `i < 10` hech qachon yolg'on bo'lmaydi. Shuning uchun dastur `1` ni cheksiz chiqaradi."
   }
 ]

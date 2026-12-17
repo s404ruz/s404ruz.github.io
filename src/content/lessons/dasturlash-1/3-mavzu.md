@@ -9,7 +9,7 @@ notionId: "26cbf1d8-d31f-8025-8e98-e75b7fdd8a9b"
 updated: "2026-12-16T12:35:00.000Z"
 ---
 
-## Shartli Ifodalar va taqqoslash amallari (C++)
+### Shartli Ifodalar va taqqoslash amallari (C++)
 
 **Shartli ifodalar** - bu ma'lum bir **shartni ifodalovchi** va **bool tipidagi qiymat** qaytaradigan ifodalar:
 
@@ -18,7 +18,7 @@ updated: "2026-12-16T12:35:00.000Z"
 
 Shartli ifodalarga **taqqoslash amallari** va **mantiqiy amallar** kiradi.
 
-### Taqqoslash amallari (Comparison Operators)
+#### Taqqoslash amallari (Comparison Operators)
 
 C++ dasturlash tilida quyidagi taqqoslash amallari mavjud:
 
@@ -80,9 +80,9 @@ bool c {10 != 4};   // true  (10 ≠ 4)
 bool d = 4 != 4;    // false (4 = 4)
 ```
 
-## Mantiqiy Amallar
+### Mantiqiy Amallar
 
-### **`!`** **(NOT — mantiqiy inkor)**
+#### **`!`** **(NOT — mantiqiy inkor)**
 
 Bu bitta operand bilan ishlaydigan (unar) amal boʻlib, agar operand `false` boʻlsa, `true` qaytaradi. Agar operand `true` boʻlsa, `false` qaytaradi.
 
@@ -92,7 +92,7 @@ bool b {!a};   // b ning qiymati false bo'ladi
 bool c {!b};   // c ning qiymati true bo'ladi
 ```
 
-### **`&&`** **(AND — "VA" - mantiqiy ko'paytirish)**
+#### **`&&`** **(AND — "VA" - mantiqiy ko'paytirish)**
 
 Bu amal ikkala operandi ham `true` bo'lgandagina `true` qaytaradi. Agar kamida bitta operand `false` bo'lsa, natija `false` bo'ladi.
 
@@ -103,7 +103,7 @@ bool c {a && b};    // false, chunki b - false
 bool d {a && true}; // true, chunki ikkalasi ham true
 ```
 
-### **`||`** **(OR — "YOKI" yoki mantiqiy qo'shish)**
+#### **`||`** **(OR — "YOKI" yoki mantiqiy qo'shish)**
 
 Bu amal kamida bitta operandi `true` bo'lsa, `true` qaytaradi. Faqatgina ikkala operandi ham `false` bo'lgandagina natija `false` bo'ladi.
 
@@ -114,7 +114,7 @@ bool c {a || b};      // true, chunki a - true
 bool d {b || false};  // false, chunki ikkalasi ham false
 ```
 
-### **`^`** **(XOR — istisno qiluvchi "YOKI")**
+#### **`^`** **(XOR — istisno qiluvchi "YOKI")**
 
 Bu amal operandlar **har xil** qiymatga ega bo'lgandagina `true` qaytaradi. Agar ikkala operand bir xil (`true` va `true` yoki `false` va `false`) bo'lsa, natija `false` bo'ladi.
 
@@ -169,7 +169,7 @@ int main()
 
     Bu yerda birinchi shart `a == 5` darhol `true` natija beradi. `||` amalining natijasi `true` bo'lishi uchun kamida bitta shart `true` bo'lishi yetarli. Birinchisi `true` bo'ldimi, demak, yakuniy natija aniq `true`! Kompilyator `b == 0` shartini tekshirmaydi.
 
-### Operatorlar ustuvorligi
+#### Operatorlar ustuvorligi
 
 | Daraja     | Operatorlar       |
 | ---------- | ----------------- |
@@ -179,7 +179,7 @@ int main()
 | 4          | `&&`              |
 | 5 (past)   | `||`              |
 
-# `if-else` Konstruksiyasi
+## `if-else` Konstruksiyasi
 
 `if-else` konstruksiyasi shartga bog'liq ravishda dastur oqimini bir nechta mumkin bo'lgan yo'llardan biriga yo'naltiradi. U shartning rostligini tekshiradi va agar shart rost bo'lsa, ma'lum bir instruksiyalar blokini bajaradi.
 
@@ -248,7 +248,7 @@ if(a == 8)
     std::cout << "a == 8" << std::endl;
 ```
 
-## `if-else` — "Aks holda"
+### `if-else` — "Aks holda"
 
 `if` konstruksiyasining to'liq shakli `else` operatorini o'z ichiga oladi.
 
@@ -284,7 +284,7 @@ int main()
 
 Bu yerda `n > 22` sharti yolg'on, shuning uchun `else` bloki bajariladi va ekranga `"n <= 22"` yozuvi chiqadi.
 
-## `if-else if-else` — Zanjirsimon shartlar
+### `if-else if-else` — Zanjirsimon shartlar
 
 Ko'pincha bizda ikkita emas, balki bir nechta variant bo'ladi. Bunday hollarda `else if` konstruksiyasidan foydalanamiz.
 
@@ -331,7 +331,7 @@ std::cout << "a=5 va b=8" << std::endl;
 }
 ```
 
-### **`if`** **ichida o'zgaruvchi e'lon qilish (C++17 dan boshlab)**
+#### **`if`** **ichida o'zgaruvchi e'lon qilish (C++17 dan boshlab)**
 
 Ba'zan o'zgaruvchi faqat `if-else` bloki uchun kerak bo'ladi. Bunday o'zgaruvchini `if` shartining o'zida e'lon qilish mumkin:
 
@@ -358,7 +358,7 @@ int main()
 
 Buning afzalligi shundaki, `qoldiq` o'zgaruvchisi faqat `if-else` bloki ichida "yashaydi" va tashqaridagi kodni "ifloslantirmaydi".
 
-## Ternar Operatori (`? :`)
+### Ternar Operatori (`? :`)
 
 Ternar operatori — bu `if-else` konstruksiyasining juda qisqa va ixcham ko'rinishi. U uchta operand qabul qiladi:
 `shart ? ifoda1 : ifoda2`
@@ -384,11 +384,11 @@ int c = (a > b) ? a : b; // Agar a>b bo'lsa c=a, aks holda c=b
 // c = 8
 ```
 
-## switch/case
+### switch/case
 
 Agar `if-else` zanjiri ketma-ket savollar berib, to'g'ri javobni topishga o'xshasa, `switch-case` ko'p qavatli binodagi liftga o'xshaydi. Siz unga aniq bir qavat raqamini berasiz va u to'g'ridan-to'g'ri o'sha qavatga boradi.
 
-### `switch-case` konstruksiyasi
+#### `switch-case` konstruksiyasi
 
 `switch-case` konstruksiyasi bitta ifodaning qiymatini bir nechta mumkin bo'lgan qiymatlar to'plami bilan solishtirish imkonini beradi. Uning umumiy ko'rinishi quyidagicha:
 
@@ -413,7 +413,7 @@ switch (ifoda)
 - Agar moslik topilsa, o'sha `case` bloki ichidagi instruksiyalar bajariladi.
 - `default` bloki (ixtiyoriy) yuqoridagi `case` larning birortasi ham mos kelmagan holda bajariladi.
 
-### `break` operatori
+#### `break` operatori
 
 Har bir `case` blokining oxirida **`break`** operatori turadi. Uning vazifasi — mos kelgan blok bajarilgandan so'ng, butun `switch` konstruksiyasidan chiqib ketishni ta'minlash.
 **Misol (break bilan):**
@@ -449,7 +449,7 @@ int main()
 x = 2
 ```
 
-### `break` bo'lmasa nima bo'ladi?
+#### `break` bo'lmasa nima bo'ladi?
 
 Agar `break` operatorini yozmasak, dastur mos kelgan `case` dan boshlab, keyingi `break` ga duch kelguncha (yoki `switch` tugaguncha) **barcha** **`case`** **larni ketma-ket bajarib ketaveradi**. Bunga "fallthrough" deyiladi.
 **Misol (breaksiz):**
@@ -481,7 +481,7 @@ x = 3
 x noma'lum
 ```
 
-### **Shartlarni birlashtirish**
+#### **Shartlarni birlashtirish**
 
 Bir nechta `case` uchun bitta instruksiyalar to'plamini belgilash mumkin. Bu "pastga yeyilish"(fallThrouhg) holatidan foydali maqsadda foydalanishdir.
 

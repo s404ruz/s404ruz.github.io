@@ -8,7 +8,7 @@ notionId: "26cbf1d8-d31f-80a4-ac07-ceb121584497"
 updated: "2026-12-16T12:35:00.000Z"
 ---
 
-### Ma'ruza (80 daqiqa)
+#### Ma'ruza (80 daqiqa)
 
 | Vaqt  | Bo'lim                | Asosiy g'oya                                                            |
 | ----- | --------------------- | ----------------------------------------------------------------------- |
@@ -18,7 +18,7 @@ updated: "2026-12-16T12:35:00.000Z"
 | 45–65 | Arifmetik operatorlar | `/` va `%`, ustuvorlik, `++`/`--`                                       |
 | 65–80 | Konversiyalar         | Yashirin konversiya, ma'lumot yo'qolishi, `static_cast`                 |
 
-# Ma'lumot turi nima uchun kerak?
+## Ma'lumot turi nima uchun kerak?
 
 Kursning boshlang'ich bosqichida to'rtta asosiy tur bilan ishlaymiz:
 
@@ -42,7 +42,7 @@ Savol o'rinli va uning javobi tilning tasodifiy shartida emas, balki **kompyuter
 
 ---
 
-## Xotira qanday tashkil etilgan
+### Xotira qanday tashkil etilgan
 
 **1. Bit va bayt.** Kompyuter xotirasi — juda ko'p sonli elementar hujayralar to'plami. Har bir hujayra ikki holatdan birida bo'lishi mumkin: kuchlanish bor yoki yo'q. Shartli ravishda bu holatlar **0** va **1** raqamlari bilan belgilanadi.
 
@@ -101,7 +101,7 @@ Demak, ma'lumotni saqlashning o'zi yetarli emas — uni **qanday o'qish keraklig
 
 ---
 
-## Ma'lumot turining ta'rifi
+### Ma'lumot turining ta'rifi
 
 **Ma'lumot turi** (ing. _data type_) — qiymatlarning mumkin bo'lgan to'plamini, ularning xotirada tasvirlanish usulini va ular ustida bajarilishi mumkin bo'lgan amallar majmuasini belgilovchi tushuncha.
 
@@ -214,7 +214,7 @@ Satrdan sonni ayirish amali ma'nosiz. Bu yerda muhim uslubiy nuqta bor: **kompil
 
 ---
 
-## Statik va dinamik turlash
+### Statik va dinamik turlash
 
 C++ **statik turlangan** tildir. Bu shuni anglatadiki, har bir o'zgaruvchining turi **kompilyatsiya vaqtida**, ya'ni dastur ishga tushirilishidan oldin ma'lum bo'ladi va keyinchalik o'zgarmaydi.
 
@@ -237,7 +237,7 @@ son = "salom"       # ruxsat etiladi
 
 ---
 
-# Ma’lumot turlari (Data Types)
+## Ma’lumot turlari (Data Types)
 
 1. **`int`** **— butun sonlar turi.** 
 
@@ -441,7 +441,7 @@ int main() {
 }
 ```
 
-### **`auto`** **spetsifikatori**
+#### **`auto`** **spetsifikatori**
 
 Ba’zan ifodaning **aniq turini oldindan belgilash qiyin** bo‘lishi mumkin. Bunday vaziyatlarda turini qo‘l bilan yozish o‘rniga, **kompilyatorning o‘zi turini aniqlashiga ruxsat berishimiz** mumkin.
 
@@ -465,7 +465,7 @@ Demak, **qiymat turini kompilyator o‘zi chiqarib beradi.**
 
 > Muhim eslatma `auto` bilan **turini yozmasdan e’lon qilingan, ammo qiymati berilmagan o‘zgaruvchi** xatolik beradi.
 
-### **Konstantalar (const)**
+#### **Konstantalar (const)**
 
 Ba’zan dasturda **o‘zgarmas qiymatlar** kerak bo‘ladi. Masalan, **matematik π soni (3.14)** hech qachon o‘zgarmaydi. Bunday hollarda **konstanta** ishlatiladi.
 
@@ -482,16 +482,16 @@ const int n = 22;
 Agar konstanta qiymatini o‘zgartirmoqchi bo‘lsak, **kompilyator xatolik beradi.** 
 Konstanta **doimiy qiymatga ega bo‘lishi kerak**. Agar uni initsializatsiya qilmasak, dastur ham kompilyatsiyadan o‘tmaydi.
 
-# Arifmetik amallar
+## Arifmetik amallar
 
 Arifmetik amallar **sonlar ustida bajariladi**. Amallarda ishtirok etadigan qiymatlar **operandlar** deyiladi. C++ dasturlash tilida arifmetik amallar **ikki xil** bo'ladi:
 
 - **Binar amallar** - ikki operand ustida bajariladi
 - **Unar amallar** - bitta operand ustida bajariladi
 
-## Binary arifmetik amallar
+### Binary arifmetik amallar
 
-### **`+`** **(Qo'shish amali)**
+#### **`+`** **(Qo'shish amali)**
 
 Qo'shish amali ikki sonning **yig'indisini** qaytaradi:
 
@@ -502,7 +502,7 @@ int c = a + b;  // 17
 int d = 4 + b;  // 11
 ```
 
-### **`-`** **(Ayirish amali)**
+#### **`-`** **(Ayirish amali)**
 
 Ayirish amali ikki sonning **ayirmasini** qaytaradi:
 
@@ -513,7 +513,7 @@ int c {a - b};  // 3
 int d {4 - b};  // -3
 ```
 
-### `*` (Ko'paytirish amali)
+#### `*` (Ko'paytirish amali)
 
 Ko'paytirish amali ikki sonning **ko'paytmasini** qaytaradi:
 
@@ -524,7 +524,7 @@ int c {a * b};  // 70
 int d {4 * b};  // 28
 ```
 
-### **`/`** **(Bo'lish amali)**
+#### **`/`** **(Bo'lish amali)**
 
 Bo'lish amali ikki sonning **bo'linmasini** qaytaradi:
 
@@ -565,7 +565,7 @@ std::cout << "d = " << d << std::endl;
 }
 ```
 
-### **`%`** **(Qoldiqni topish amali)**
+#### **`%`** **(Qoldiqni topish amali)**
 
 Bu amal **butun sonli bo'lishdan qoldiqni** qaytaradi:
 
@@ -584,7 +584,7 @@ int d {4 % b};      // d = 4 % 5 = 4
 
 > **Akademik eslatma:** C++ tilida arifmetik amallarning **ustuvorligi (precedence)** mavjud. Masalan, `*`, `/`, `%` amallari `+` va `-` amallaridan **yuqori ustuvorlikka** ega. Murakkab ifodalarda **qavs** ishlatish tavsiya etiladi.
 
-## Inkrement va Dekrement amallari
+### Inkrement va Dekrement amallari
 
 C++ dasturlash tilida **bitta son ustida bajariladigan** ikkita unar arifmetik amal mavjud:
 
@@ -593,7 +593,7 @@ C++ dasturlash tilida **bitta son ustida bajariladigan** ikkita unar arifmetik a
 
 Har bir amal **ikki xil ko'rinishga** ega: **prefiks** va **postfiks**.
 
-### Inkrement amali (`++`): **Prefiks inkrement (****`++x`****)**
+#### Inkrement amali (`++`): **Prefiks inkrement (****`++x`****)**
 
 O'zgaruvchi qiymatini **birga oshiradi** va **olingan natija** ifoda qiymati sifatida ishlatiladi.
 
@@ -611,7 +611,7 @@ int main()
 
 **Izoh:** Bu yerda `++a` **avval** `a` ning qiymatini 9 ga oshiradi, **keyin** bu qiymat `b` ga tayinlanadi.
 
-### **Postfiks inkrement (****`x++`****)**
+#### **Postfiks inkrement (****`x++`****)**
 
 O'zgaruvchi qiymatini **birga oshiradi**, lekin ifoda qiymati sifatida **oshirishdan oldingi qiymat** ishlatiladi.
 
@@ -631,7 +631,7 @@ int main()
 
 **Izoh:** Bu yerda `a++` **avval** eski qiymat (8) ni `b` ga tayinlaydi, **keyin** `a` ning qiymatini 9 ga oshiradi.
 
-### Dekrement amali (`-`): p**refiks dekrement (****`-x`****)**
+#### Dekrement amali (`-`): p**refiks dekrement (****`-x`****)**
 
 O'zgaruvchi qiymatini **birga kamaytiradi** va **olingan natija** ifoda qiymati sifatida ishlatiladi.
 
@@ -649,7 +649,7 @@ int main()
 }
 ```
 
-### **Postfiks dekrement (****`x--`****)**
+#### **Postfiks dekrement (****`x--`****)**
 
 O'zgaruvchi qiymatini **birga kamaytiradi**, lekin ifoda qiymati sifatida **kamaytirishdan oldingi qiymat** ishlatiladi.
 
@@ -680,7 +680,7 @@ int y = x++ + ++x;  // y = 5 + 7 = 12, x = 7 // Bu turdagi ifodalarda ehtiyot bo
 
 > **Akademik eslatma:** Inkrement va dekrement amallari C++ tilining **eng samarali** amallaridandir, chunki ular to'g'ridan-to'g'ri **protsessor darajasida** amalga oshiriladi.
 
-## Tip o'zgartirishlari (Type Conversion)
+### Tip o'zgartirishlari (Type Conversion)
 
 C++ tilida **ikkita asosiy tip o'zgartirish usuli** mavjud:
 
@@ -756,7 +756,7 @@ double correct = 5.0 / 2; // double/int → double (2.5)
     }
     ```
 
-# O’zgaruvchilar
+## O’zgaruvchilar
 
 Dastur - bu ma'lumotlar bilan ishlash demakdir, **o'zgaruvchilar** esa aynan shu ma'lumotlarni saqlash va boshqarish uchun bizning asosiy vositamiz hisoblanadi.
 
@@ -773,7 +773,7 @@ o’zgaruvchini e’lon qilish s**intaksisi** quyidagicha**:**
 
 `ma'lumot_turi o'zgaruvchi_nomi;`
 
-### **Initsializatsiya**
+#### **Initsializatsiya**
 
 O'zgaruvchini e'lon qilgandan so'ng, unga qiymat berish (assignment) mumkin. O'zgaruvchiga ilk bor qiymat berish **initsializatsiya** (initialization) deyiladi.
 
@@ -898,7 +898,7 @@ error: narrowing conversion of '2.25e+1' from 'double' to 'int’
 > yangi C++ standartlarida `{}` (figurali qavslar) bilan initsializatsiya qilish eng xavfsiz va tavsiya etilgan usul hisoblanadi.  
 > 
 
-### **O'zgaruvchilarni nomlash qoidalari**
+#### **O'zgaruvchilarni nomlash qoidalari**
 
 O'zgaruvchilarga nom berishda bir nechta qat'iy qoidalar va yozilmagan tavsiyalar mavjud.
 

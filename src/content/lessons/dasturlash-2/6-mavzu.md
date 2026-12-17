@@ -8,7 +8,7 @@ notionId: "305bf1d8-d31f-80eb-af56-f8b945840910"
 updated: "2026-12-16T12:36:00.000Z"
 ---
 
-## Mundarija
+### Mundarija
 
 1. Bitta havola, turli obyektlar. Shakllar hisoboti, statik va dinamik tur, «tur» maydoni va `switch` yechimi, polimorfizm nima.
 2. `virtual` funksiya. Bitta kalit so‘z, bank hisobidagi teshikni yopish, virtual xususiyatning meros o‘tishi, obyektni qiymat bo‘yicha uzatish, bazaviy versiyani chaqirish, nima virtual bo‘la olmaydi.
@@ -18,15 +18,15 @@ updated: "2026-12-16T12:36:00.000Z"
 6. Bazaviy ko‘rsatkichlar massivi va `dynamic_cast`. Aralash ro‘yxat, obyektlarga kim egalik qiladi, yangi tur qo‘shish, hosilaga qaytish, `dynamic_cast` ning to‘g‘ri va noto‘g‘ri ishlatilishi.
 7. Kompleks loyiha: bildirishnomalar tizimi. SMS, email va Telegram kanallari, navbat va egalik, yangi kanal qo‘shish, keyingi mavzuga ko‘prik.
 
-# 1-bob. Bitta havola, turli obyektlar
+## 1-bob. Bitta havola, turli obyektlar
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 5-darsning oxirida bank hisoblari loyihasida teshik qoldi: `otkazish(Hisob& dan, ...)` funksiyasi jamg‘arma hisobidan pul yechganda jamg‘armaning oylik limiti tekshirilmadi. Funksiya faqat `Hisob&` ni bilardi va kompilyator `Hisob::yechish` ni tanladi. Bu tasodifiy xato emas, balki shu paytgacha o‘rgangan vositalarimizning chegarasi. Bu bobda o‘sha muammoni boshqa, soddaroq misolda sof holda ko‘ramiz, unga nom beramiz va virtual funksiyalarsiz uni qanday hal qilishga urinish mumkinligini va bu yo‘lning narxini ko‘ramiz.
 
 Bobdan keyin har bir ifodada obyektning statik va dinamik turini ajrata olishingiz, «tur» maydoni bilan yozilgan kod nima uchun o‘sib borgan sari og‘irlashishini tushuntira olishingiz va polimorfizm so‘zining aniq ma’nosini bilishingiz kerak.
 
-## 1.1. Hisobot hamma shakl uchun nol chiqaradi
+### 1.1. Hisobot hamma shakl uchun nol chiqaradi
 
 Chizma dasturida doiralar va to‘rtburchaklar bor. Har bir shaklning nomi bor va har biri o‘z yuzasini hisoblay oladi. 5-darsdagidek, umumiy qism (nom) bazaviy sinfga ajratiladi, har bir hosila sinf `yuza()` ni o‘zicha qayta aniqlaydi. Endi istalgan shakl haqida bitta qator chiqaradigan funksiya kerak. Uni har bir shakl uchun alohida yozgimiz kelmaydi, shuning uchun parametr `const Shakl&` bo‘ladi: 5-darsda ko‘rdikki, unga istalgan hosila obyekt sig‘adi.
 
@@ -93,7 +93,7 @@ Bu 5-darsning 5.6-bo‘limidagi holatning aynan o‘zi. `hisobot` funksiyasi bir
 
 Talabalar bu yerda ko‘pincha «demak, `Shakl::yuza` ni umuman yozmaslik kerak edi» degan xulosaga keladi. Urinib ko‘ring: uni o‘chirsangiz, `hisobot` kompilyatsiya bo‘lmaydi, chunki `Shakl` da `yuza` degan a’zo yo‘q. Kompilyator chaqiruvni havolaning turi bo‘yicha tekshiradi va bog‘laydi, obyektning turi bo‘yicha emas.
 
-## 1.2. Statik tur va dinamik tur
+### 1.2. Statik tur va dinamik tur
 
 Bu darsning hamma narsasi bitta farqqa tayanadi, shuning uchun unga aniq nom beramiz.
 
@@ -170,7 +170,7 @@ Oxirgi qatorga e’tibor bering. `s` havola emas, alohida obyekt. 5-darsda ko‘
 
 Xotirada nima bo‘lyapti? `p` o‘zida bitta manzilni saqlaydi, xolos. U manzil doiraning boshini ko‘rsatadi. Doira obyektining boshida uning bazaviy qismi (nom) turadi, undan keyin radius. Ko‘rsatkich orqali nomni o‘qish uchun obyektning qayerda ekanini bilish kifoya. Lekin obyektning o‘zida «men doiraman» degan hech qanday belgi yo‘q: oddiy sinf obyekti faqat o‘z maydonlaridan iborat. Shuning uchun dastur, xohlasa ham, ishlab turgan paytda haqiqiy turni bilib ololmaydi. Bu belgini kim va qanday qo‘shishini 4-bobda ko‘ramiz.
 
-## 1.3. Virtualsiz yechim: turni o‘zimiz saqlaymiz
+### 1.3. Virtualsiz yechim: turni o‘zimiz saqlaymiz
 
 Agar obyektda tur haqida belgi yo‘q bo‘lsa, uni o‘zimiz qo‘shishimiz mumkin. Bu C tilida yillar davomida ishlatilgan usul va hozir ham ko‘p eski kodlarda uchraydi. `Shakl` ga `enum class` turidagi maydon qo‘shamiz (1-dars), har bir hosila konstruktor uni to‘ldiradi, umumiy funksiya esa `switch` bilan turini tekshiradi.
 
@@ -255,7 +255,7 @@ Bundan ham chuqurroq muammo bor. 5-darsning 1.6-bo‘limida bazaviy sinf o‘z h
 
 Muammoni bir jumlada aytsak: tur haqidagi bilim kod bo‘ylab sochilib ketdi. Har bir joy «sen qanday shaklsan?» deb so‘raydi va javobga qarab o‘zi hisoblaydi. Biz esa har bir shaklning o‘zidan «yuzangni hisobla» deb so‘rashni va u o‘zi bilgan usulda javob berishini xohlaymiz.
 
-## 1.4. Polimorfizm so‘zining ma’nosi
+### 1.4. Polimorfizm so‘zining ma’nosi
 
 Polimorfizm yunoncha «ko‘p shakllilik» degani. Dasturlashda bu: bitta ifoda (bitta nom, bitta chaqiruv) turli turlar bilan ishlaganda har biri uchun o‘ziga mos amalni bajaradi. C++ da buning ikki ko‘rinishi bor va ular bir-biridan qaror qachon qabul qilinishi bilan farq qiladi.
 
@@ -270,17 +270,17 @@ Dinamik polimorfizmda qaror dastur ishlab turganda, obyektning dinamik turiga qa
 | Vositalar    | Qayta yuklash, operatorlar, shablonlar | Meros + virtual funksiyalar |
 | Kursda       | 4-dars, 9-dars                         | Shu dars, 7-dars            |
 
-## 1.5. Loyihalash qarori: so‘ramang, buyuring
+### 1.5. Loyihalash qarori: so‘ramang, buyuring
 
 Bu bobning asosiy saboqi bitta qoidaga sig‘adi: obyektdan turini so‘rab, keyin uning o‘rniga ishlamang, obyektga nima qilish kerakligini ayting. Ingliz tilidagi adabiyotda bu «Tell, don’t ask» deb ataladi. `switch (s.tur())` — so‘rash. `s.yuza()` — buyurish. Keyingi bobda buyurish haqiqatda ishlaydigan bo‘ladi.
 
 Lekin injener qoidani ko‘r-ko‘rona qo‘llamaydi, shuning uchun 1.3 dagi usulning ham o‘z o‘rni borligini aytib o‘tish kerak. Agar turlar to‘plami yopiq bo‘lsa (masalan, kalkulyatordagi tokenlar: son, operator, qavs — ular hech qachon ko‘paymaydi), yangi amallar esa tez-tez qo‘shilsa va hamma kod bitta jamoaning qo‘lida bo‘lsa, `switch` sodda va tushunarli bo‘lishi mumkin. Savol har doim bitta: kelajakda nima ko‘proq qo‘shiladi — yangi turlar yoki yangi amallar? Yangi turlar ko‘proq qo‘shiladigan bo‘lsa (shakllar, hisob turlari, to‘lov usullari, xabar kanallari), polimorfizm g‘olib.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Bazaviy havola yoki ko‘rsatkichga istalgan hosila obyektni bog‘lash mumkin, lekin shu paytgacha bunday havola orqali chaqirilgan funksiya havolaning statik turiga qarab, kompilyatsiya paytida tanlanadi. Statik tur — kod matnida e’lon qilingan tur, dinamik tur — dastur ishlaganda havola ortida turgan haqiqiy obyektning turi; ular faqat havola va ko‘rsatkichda farq qiladi. Oddiy sinf obyektida turi haqida hech qanday belgi yo‘q. Turni o‘zimiz saqlab, `switch` bilan tekshirish ishlaydi, lekin tur haqidagi bilim kod bo‘ylab sochiladi, bazaviy sinf hosilalarni bilishga majbur bo‘ladi va har yangi tur ko‘p joyni o‘zgartirishni talab qiladi. Polimorfizm — bitta ifodaning turli turlar uchun turlicha ishlashi; statik polimorfizm kompilyatsiyada, dinamik polimorfizm ish vaqtida hal qilinadi.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. 1-misolda nomlar to‘g‘ri chiqdi, yuzalar esa yo‘q. Nima uchun?
 2. Statik va dinamik turga ta’rif bering. `Tortburchak t(1, 2); Shakl& h = t; Shakl s = t;` qatorlaridagi `h` va `s` ning statik va dinamik turlari qanday?
@@ -289,7 +289,7 @@ Bazaviy havola yoki ko‘rsatkichga istalgan hosila obyektni bog‘lash mumkin, 
 5. `TurShakl` 5-darsdagi qaysi loyihalash qoidasini buzadi?
 6. Statik va dinamik polimorfizmning farqi nimada? Har biriga kursdan bittadan misol keltiring.
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 1. (Oson) 1-misolga `Kvadrat` sinfini qo‘shing (`Shakl` dan, bitta tomoni bilan) va uni `hisobot` ga bering. Natijani oldindan ayting, keyin tekshiring.
 2. (Oson) 3-misoldagi `yuza(const Shakl&)` ga `default: return -1;` qo‘shing, so‘ng `TurShakl` ga `Uchburchak` qiymatini qo‘shib, `case` yozmang. `-Wall` bilan kompilyatsiya qiling. `default` bo‘lganda va bo‘lmaganda kompilyator xabari qanday farq qiladi?
@@ -298,15 +298,15 @@ Bazaviy havola yoki ko‘rsatkichga istalgan hosila obyektni bog‘lash mumkin, 
 5. (Injenerlik) Hamkasbingiz taklif qildi: «`Shakl` ga `double yuza_` maydonini qo‘shamiz, har bir hosila konstruktori uni hisoblab yozib qo‘yadi, `Shakl::yuza()` esa shu maydonni qaytaradi. Virtual kerak emas». Bu yechim qaysi holatlarda ishlaydi va qaysi holatda buziladi (doira radiusi o‘zgarishi mumkin bo‘lsa-chi? «Chiz» kabi natija qaytarmaydigan amal bo‘lsa-chi)? Qaroringizni asoslang.
 6. (Injenerlik) Quyidagi ikki tizim uchun 1.5 dagi savolga javob bering va `switch` yoki polimorfizmni tanlang: (a) to‘lov tizimi, unga har yili yangi to‘lov usullari (karta, QR, hamyon...) qo‘shiladi; (b) protsessor emulyatori, unda 50 ta buyruq turi o‘zgarmaydi, lekin ular ustida bajariladigan amallar (bajarish, disassembler, statistika) ko‘payib boradi. Har bir tanlovni ikki-uch jumla bilan asoslang.
 
-# 2-bob. `virtual` funksiya
+## 2-bob. `virtual` funksiya
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 1-bobda bazaviy havola orqali chaqirilgan funksiya havolaning turiga qarab tanlanishini ko‘rdik va bizga obyektning haqiqiy turiga qarab tanlash kerakligini aniqladik. C++ da buning uchun bitta kalit so‘z bor: `virtual`. Bu bobda uni qo‘yib 1-bobdagi hisobotni tuzatamiz, 5-darsdagi bank hisobidagi teshikni yopamiz va virtual funksiyaning qoidalarini ko‘ramiz: u qachon ishlaydi, qachon ishlamaydi va nimani virtual qilib bo‘lmaydi.
 
 Bobdan keyin `virtual` funksiyani e’lon qila olishingiz, berilgan chaqiruvda qaysi versiya ishlashini aniq ayta olishingiz va obyektni qiymat bo‘yicha uzatish nima uchun polimorfizmni o‘chirib qo‘yishini tushuntira olishingiz kerak.
 
-## 2.1. Bitta kalit so‘z
+### 2.1. Bitta kalit so‘z
 
 1-bobning 1-misolini olamiz va faqat bitta narsani o‘zgartiramiz: `Shakl` dagi `yuza()` ning oldiga `virtual` so‘zini qo‘yamiz. Hosila sinflarga va `hisobot` ga tegmaymiz.
 
@@ -378,7 +378,7 @@ Endi `hisobot` har bir obyekt uchun uning o‘z `yuza()` sini chaqirdi. `hisobot
 
 Bazaviy sinfdagi virtual funksiyani hosila sinfda bir xil imzo bilan qayta yozish endi haqiqiy ma’noda qayta aniqlash (overriding) deyiladi. 5-darsdagi qayta aniqlash statik edi, bu esa dinamik. Ikkalasi bir xil yoziladi, farqi faqat bazaviy funksiyadagi bitta so‘zda.
 
-## 2.2. Bank hisobidagi teshik yopiladi
+### 2.2. Bank hisobidagi teshik yopiladi
 
 5-darsning kompleks loyihasiga qaytamiz. U yerdagi muammoni qisqartirilgan shaklda takrorlaymiz: jamg‘arma hisobidan oyiga faqat ikki marta pul yechish mumkin, `otkazish` esa faqat `Hisob&` ni biladi. Bu safar `Hisob::yechish` virtual.
 
@@ -469,7 +469,7 @@ E’tibor bering, `JamgarmaHisobi::yechish` ichida `Hisob::yechish(summa)` chaqi
 
 5-darsda teshikni shu dars vositalari bilan tuzatishning uchta yo‘lini sanagan edik: har bir tur uchun alohida `otkazish`, limitni bazaviy sinfga ko‘chirish yoki tur maydoni. Uchalasi ham bazaviy sinfni yoki umumiy kodni har yangi turda o‘zgartirishni talab qilardi. `virtual` bilan `otkazish` ham, `Hisob` ning tekshiruvi ham o‘zgarmadi. Ertaga `DepozitHisobi` o‘z qoidasi bilan qo‘shilsa, `otkazish` uni ham to‘g‘ri hurmat qiladi.
 
-## 2.3. Virtual xususiyat meros bo‘lib o‘tadi
+### 2.3. Virtual xususiyat meros bo‘lib o‘tadi
 
 Hosila sinflarda `virtual` so‘zini qayta yozish shart emas edi. Bazaviy sinfda bir marta virtual deb e’lon qilingan funksiya barcha avlodlarda, bir xil imzo bilan qayta aniqlangan har bir versiyada ham virtual bo‘lib qoladi. Buni uch darajali zanjirda tekshiramiz.
 
@@ -537,7 +537,7 @@ Teskarisi ishlamaydi. Agar `Shaxs::lavozim` oddiy funksiya bo‘lib, `virtual` f
 
 Hosila sinfda `virtual` ni qayta yozish xato emas, ko‘p eski kodlarda shunday qilingan. Lekin bu o‘quvchiga hech qanday qo‘shimcha kafolat bermaydi: funksiya bazaviyni haqiqatan qayta aniqlayaptimi yoki yangi virtual funksiya ochyaptimi, ko‘rinmaydi. Buni aniq yozishning to‘g‘ri yo‘lini 3-bobda ko‘ramiz.
 
-## 2.4. Obyektni qiymat bo‘yicha uzatsak
+### 2.4. Obyektni qiymat bo‘yicha uzatsak
 
 Talabalar ko‘pincha `hisobot` ni shunday yozadi: `void hisobot(Shakl s)`. Qisqaroq, `&` va `const` yo‘q. Nima bo‘lishini ko‘ramiz.
 
@@ -597,7 +597,7 @@ Funksiya virtual bo‘lsa ham, qiymat bo‘yicha uzatilganda `Shakl::yuza` ishla
 
 Kompilyator bunda xato ham, ogohlantirish ham bermaydi. Shuning uchun 5-darsdagi qoida endi qat’iy bo‘ladi: polimorfik ishlatiladigan obyektni hech qachon qiymat bo‘yicha uzatmang, faqat `const T&`, `T&` yoki ko‘rsatkich orqali. Massivlar uchun ham shunday: `Shakl royxat[3]` ichiga doira joylasangiz, u yerda doira emas, uning kesilgan nusxasi turadi. Turli shakllarni bitta massivda saqlash uchun ko‘rsatkichlar massivi kerak (6-bob).
 
-## 2.5. Bazaviy versiyani chaqirish
+### 2.5. Bazaviy versiyani chaqirish
 
 5-darsda hosila funksiyani `Shaxs::chiqar()` ni chaqirib kengaytirishni o‘rgangan edik. Bazaviy funksiya virtual bo‘lganda bu usul o‘zgarmaydi: nom oldiga sinf va `::` qo‘yilsa, chaqiruv virtual mexanizmni chetlab o‘tib, aynan ko‘rsatilgan versiyaga boradi.
 
@@ -654,7 +654,7 @@ Natija:
 
 Tashqaridan `s.Shaxs::chiqar()` yozish texnik jihatdan mumkin, lekin amalda kam ishlatiladi: hosila sinf qayta aniqlagan qoidani chetlab o‘tish ko‘pincha 2.2 dagi teshikning o‘zi.
 
-## 2.6. Nima virtual bo‘la olmaydi
+### 2.6. Nima virtual bo‘la olmaydi
 
 Virtual chaqiruv «qaysi obyekt uchun chaqirilyapti?» degan savolga tayanadi. Obyekti yo‘q funksiyalar uchun bu savolning ma’nosi yo‘q, shuning uchun ular virtual bo‘la olmaydi:
 
@@ -685,7 +685,7 @@ Destruktor esa virtual bo‘la oladi va ko‘pincha bo‘lishi shart. Bunga butu
 
 Operatorlarni qayta yuklashda ham bir nozik nuqta bor. 4-darsda `&lt;&lt;` operatorini `friend` erkin funksiya sifatida yozgan edik, demak u virtual bo‘la olmaydi. Lekin uni polimorfik qilish oson: operator ichida virtual a’zo funksiyani chaqirish kifoya. Bu amaliy topshiriqlardan birida.
 
-## 2.7. Loyihalash qarori: qaysi funksiyani virtual qilish kerak
+### 2.7. Loyihalash qarori: qaysi funksiyani virtual qilish kerak
 
 Virtual qilish yoki qilmaslikni bazaviy sinf muallifi hal qiladi va bu qaror hosila sinflarga beriladigan va’da. Virtual funksiya «buni o‘zgartirishingiz mumkin, umumiy kod sizning versiyangizni chaqiradi» deydi. Oddiy funksiya «bu hamma uchun bir xil va hech kim o‘zgartirmaydi» deydi.
 
@@ -695,11 +695,11 @@ Ikkinchi, xavfsizlik bilan bog‘liq tomoni ham bor. 5-darsdagi `Hisob` da balan
 
 Ayrim tillarda (masalan, Java) barcha a’zo funksiyalar sukut bo‘yicha virtual. C++ da teskarisi: virtual bo‘lishi kerakligini aniq yozish shart. Buning sababi narxda (4-bob) va yuqoridagi xavfsizlikda: qaysi joylar o‘zgartirilishi mumkinligini sinf muallifi ongli ravishda tanlasin.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Bazaviy sinfda `virtual` deb e’lon qilingan funksiya havola yoki ko‘rsatkich orqali chaqirilganda obyektning dinamik turiga qarab, dastur ishlab turgan paytda tanlanadi. Hosila sinfda bir xil imzo bilan qayta yozilgan versiya avtomatik virtual bo‘ladi va uni qayta aniqlash (overriding) deyiladi. Bitta kalit so‘z 1-bobdagi hisobotni ham, 5-darsdagi bank teshigini ham umumiy kodni o‘zgartirmasdan tuzatdi. Obyekt qiymat bo‘yicha uzatilsa yoki nusxalansa, hosila qismi kesiladi va virtual funksiya bazaviy versiyani chaqiradi, chunki obyektning haqiqiy turi bazaviy bo‘lib qoladi. `Baza::f()` yozuvi virtual mexanizmni chetlab o‘tadi va kengaytirish uchun ishlatiladi. Erkin, `friend`, `static` funksiyalar va konstruktor virtual bo‘la olmaydi. Qaysi funksiya virtual bo‘lishini bazaviy sinf muallifi hal qiladi; invariantni himoya qiladigan funksiyalar virtual qilinmaydi.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. 1-misolda `hisobot` funksiyasining kodi o‘zgarmagan bo‘lsa ham, natijasi nima uchun o‘zgardi?
 2. 2-misolda `otkazish` ichidagi `dan.yechish(summa)` qaysi funksiyani chaqiradi? `JamgarmaHisobi::yechish` ichidagi `Hisob::yechish(summa)` chi? Nima uchun ular farq qiladi?
@@ -708,7 +708,7 @@ Bazaviy sinfda `virtual` deb e’lon qilingan funksiya havola yoki ko‘rsatkich
 5. Nima uchun `static` a’zo funksiya va konstruktor virtual bo‘la olmaydi?
 6. Bank hisobidagi `balansniOzgartir` nima uchun virtual qilinmasligi kerak? Virtual qilinsa, qanday hujum yoki xato mumkin bo‘ladi?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 1. (Oson) 1-misolga `Kvadrat` va `Uchburchak` (asosi va balandligi bilan) sinflarini qo‘shing. `hisobot` ni o‘zgartirmasdan ular uchun ham to‘g‘ri yuza chiqishini tekshiring.
 2. (Oson) 3-misolda `virtual` so‘zini `Shaxs` dan olib, `Talaba` ga qo‘ying. Natijani oldindan yozing, keyin tekshiring va farqni tushuntiring.
@@ -717,15 +717,15 @@ Bazaviy sinfda `virtual` deb e’lon qilingan funksiya havola yoki ko‘rsatkich
 5. (Injenerlik) Hamkasbingiz taklif qildi: «xato qilmaslik uchun barcha a’zo funksiyalarni virtual qilib qo‘yamiz, Java’da ham shunday». 2.7 asosida bu taklifga qarshi va uning foydasiga bittadan dalil keltiring. 2-misoldagi `Hisob` da qaysi funksiyalarni virtual qilasiz va qaysilarini yo‘q? Har birini bir jumla bilan asoslang.
 6. (Injenerlik) 4-misoldagi kesish (slicing) muammosini kompilyatsiya xatosiga aylantirish mumkinmi? 3-darsda o‘rgangan `= delete` ni eslang. `Shakl` da nimani taqiqlash kerak, bundan keyin qaysi qatorlar kompilyatsiya bo‘lmaydi va bu qaror qanday noqulaylik keltiradi? Kod bilan tekshiring va qaroringizni yozing.
 
-# 3-bob. `override` va `final`
+## 3-bob. `override` va `final`
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Virtual funksiyani qayta aniqlash uchun hosila sinfda funksiya imzosi bazaviy sinfdagi bilan to‘liq bir xil bo‘lishi kerak. Bitta `const` ni unutsangiz yoki parametr turini bir oz o‘zgartirsangiz, kompilyator buni xato deb hisoblamaydi: u yangi, alohida funksiya yaratadi, qayta aniqlash esa sodir bo‘lmaydi. Dastur ishlaydi, lekin noto‘g‘ri natija beradi. Bu bobda bunday jim xatolarni ko‘ramiz va C++11 dan beri tildagi ikki so‘z — `override` va `final` — ularni qanday kompilyatsiya xatosiga aylantirishini o‘rganamiz.
 
 Bobdan keyin qayta aniqlash nima uchun sodir bo‘lmaganini kompilyator xabaridan topa olishingiz, har bir qayta aniqlashda `override` yozishni odat qilishingiz va `final` ni qachon qo‘yish kerakligini asoslay olishingiz kerak.
 
-## 3.1. `const` unutildi
+### 3.1. `const` unutildi
 
 Talabalar ishini tekshirganda eng ko‘p uchraydigan xato shu. Bazaviy sinfda `virtual double yuza() const`, hosila sinfda esa `double yuza()`.
 
@@ -778,7 +778,7 @@ To‘g‘ridan-to‘g‘ri chaqirilganda doira o‘z yuzasini qaytardi, bazaviy 
 
 g++ 13 `-Wall` bilan buni sezdi va «`was hidden`» deb ogohlantirdi. Bu yaxshi, lekin ogohlantirish xato emas: dastur kompilyatsiya bo‘ldi va ishga tushdi. Ogohlantirishlarga e’tibor bermaydigan talaba (va ishlab chiqarishdagi ko‘p jamoalar) buni ko‘rmaydi. Kompilyatorning eski versiyalari yoki boshqa kompilyatorlar esa umuman ogohlantirmasligi mumkin.
 
-## 3.2. Boshqa jim xatolar
+### 3.2. Boshqa jim xatolar
 
 `const` yagona tuzoq emas. Quyidagilarning har birida ham hosila funksiya bazaviyni qayta aniqlamaydi va dastur kompilyatsiya bo‘ladi:
 
@@ -794,7 +794,7 @@ Oxirgi qatorni ham alohida ta’kidlash kerak. Standart argument tufayli `chiqar
 
 Bu xatolarning umumiy jihati: dasturchi niyatini kompilyatorga aytmagan. Kompilyator «yangi funksiya yaratmoqchimisiz yoki bazaviyni almashtirmoqchimisiz?» deb so‘ray olmaydi va birinchisini tanlaydi.
 
-## 3.3. `override`: niyatni kompilyatorga aytamiz
+### 3.3. `override`: niyatni kompilyatorga aytamiz
 
 `override` funksiya imzosidan keyin yoziladi va «bu funksiya bazaviy sinfdagi virtual funksiyani qayta aniqlashi shart» deydi. Agar shunday funksiya topilmasa, kompilyatsiya xatosi chiqadi.
 
@@ -868,7 +868,7 @@ main.cpp:8:12: error: ‘double Tortburchak::Yuza() const’ marked ‘override�
 
 `override` ham, keyinroq ko‘radigan `final` ham to‘liq kalit so‘z emas: ular faqat funksiya e’lonining oxirida maxsus ma’noga ega. Shuning uchun `int override = 5;` kabi eski kodlar buzilmaydi. Lekin o‘zgaruvchini bunday nomlash, albatta, yaxshi fikr emas.
 
-## 3.4. Qaytariladigan tur
+### 3.4. Qaytariladigan tur
 
 Imzo faqat nom, parametrlar va `const` dan iborat, qaytariladigan tur unga kirmaydi. Unda bazaviy funksiya `double` qaytarsa-yu, hosila `int` qaytarsa nima bo‘ladi? Bu safar kompilyator jim turmaydi, hatto `override` siz ham.
 
@@ -902,7 +902,7 @@ main.cpp:8:9: error: conflicting return type specified for ‘virtual int Kvadra
 
 Mantiq oddiy: imzo mos keldi, demak kompilyator bu funksiyani qayta aniqlash deb hisoblaydi. Lekin `Shakl&` orqali chaqirgan kod `double` kutadi va `int` olsa, aldangan bo‘ladi. Shuning uchun qaytariladigan tur bir xil bo‘lishi kerak. Bitta istisno bor: bazaviy funksiya `Shakl*` yoki `Shakl&` qaytarsa, hosila `Doira*` yoki `Doira&` qaytarishi mumkin, chunki doira ko‘rsatkichi shakl kutilgan joyga sig‘adi. Bu bizga 7-bobda kerak bo‘lmaydi, faqat bilib qo‘ying.
 
-## 3.5. `final` funksiya: qayta aniqlashni to‘xtatish
+### 3.5. `final` funksiya: qayta aniqlashni to‘xtatish
 
 Ba’zan zanjirning qaysidir bosqichida virtual funksiyaning bajarilishi qat’iy bo‘lishi kerak. Misol: tizimga kirishni tekshirish. `Foydalanuvchi` sinfida virtual `kirishMumkin()` bor. `Xodim` uni qayta aniqlab, ish vaqti va bloklanganlikni tekshiradi. Agar endi kimdir `Xodim` dan `Stajyor` ni yaratib, `kirishMumkin()` ni «har doim `true`» qilib qayta aniqlasa, tekshiruv butunlay chetlab o‘tiladi. Xavfsizlik tekshiruvini hosila sinf o‘chirib qo‘ya olmasligi kerak.
 
@@ -947,7 +947,7 @@ main.cpp:20:10: error: virtual function ‘virtual bool Stajyor::kirishMumkin(in
 
 `Xodim::kirishMumkin` da `final` bor, shuning uchun `Stajyor` uni qayta aniqlay olmadi. `final` faqat virtual funksiyaga qo‘yiladi: oddiy funksiyaga qo‘yilsa, kompilyator «`marked 'final', but is not virtual`» deydi. Lekin `final` `override` ning o‘rnini to‘liq bosmaydi. `virtual void f() final` deb yangi virtual funksiya ochish ham mumkin, va imzodagi xato tufayli bazaviyni qayta aniqlamagan funksiya shunday holatga tushib qolsa, xato chiqmaydi. Shuning uchun ikkalasini birga yozish ham uchraydi: `bool kirishMumkin(int soat) const override final`. Bizda `Foydalanuvchi::kirishMumkin` bilan imzo mos, demak qayta aniqlash bor va `final` uni muhrlaydi.
 
-## 3.6. `final` sinf: merosni to‘xtatish
+### 3.6. `final` sinf: merosni to‘xtatish
 
 `final` sinf nomidan keyin ham yozilishi mumkin. Bunday sinfdan umuman meros olib bo‘lmaydi.
 
@@ -983,7 +983,7 @@ main.cpp:11:7: error: cannot derive from ‘final’ base ‘AesShifrlovchi’ i
 
 `final` sinf ikki narsani bildiradi. Birinchisi — o‘quvchiga: bu sinf meros uchun mo‘ljallanmagan, uning ichki tuzilishi hosilalarni hisobga olmay yozilgan. Ikkinchisi — kompilyatorga: `AesShifrlovchi&` orqali chaqirilgan virtual funksiyaning boshqa versiyasi bo‘lishi mumkin emas, demak, uni oddiy funksiya kabi to‘g‘ridan-to‘g‘ri chaqirish mumkin. Bu ish vaqtidagi tanlov qadamini olib tashlaydi (4-bobda bu qadamning narxini ko‘ramiz).
 
-## 3.7. Loyihalash qarori: har doim `override`, o‘ylab `final`
+### 3.7. Loyihalash qarori: har doim `override`, o‘ylab `final`
 
 Birinchi qoida bahsli emas: virtual funksiyani qayta aniqlagan har bir joyda `override` yozing. Uning narxi bitta so‘z, foydasi esa 3.2 dagi butun bir xatolar sinfini kompilyatsiya bosqichiga ko‘chirish. Ko‘p jamoalarda bu kod ko‘rib chiqishda (code review) majburiy talab. g++ da `-Wsuggest-override` parametri `override` yozilmagan qayta aniqlashlarni ko‘rsatadi. Bu darsdan boshlab misollarimizda `override` har doim yoziladi.
 
@@ -994,11 +994,11 @@ Birinchi qoida bahsli emas: virtual funksiyani qayta aniqlagan har bir joyda `ov
 
 «Tezroq ishlasin» deb `final` qo‘yish odatda yetarli sabab emas: tezlikdagi farq juda kichik va faqat o‘lchab ko‘rilgandan keyin ahamiyatli.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Virtual funksiya faqat to‘liq bir xil imzo (nom, parametrlar, `const`) bilan qayta aniqlanadi. Imzodagi har qanday farq yangi funksiya yaratadi va bazaviy funksiyani yashiradi; dastur kompilyatsiya bo‘ladi, polimorfik chaqiruv esa bazaviy versiyaga boradi. `override` bu niyatni kompilyatorga aytadi va qayta aniqlash sodir bo‘lmasa, kompilyatsiya xatosi beradi. Odatiy uslub: bazaviy sinfda `virtual`, hosilalarda `override`. Imzo mos kelib, qaytariladigan tur farq qilsa, kompilyator xato beradi. `final` funksiya keyingi avlodlarda qayta aniqlashni, `final` sinf esa merosni taqiqlaydi; ular xavfsizlik yoki to‘g‘rilik uchun muhim joylarda va meros uchun mo‘ljallanmagan sinflarda ishlatiladi.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. 1-misolda nima uchun `d.yuza()` va `hisobot(d)` turli natija berdi? Kompilyator ogohlantirishi nima deydi?
 2. 3.2 dagi jadvaldan uchta holatni tanlang va har birida nima uchun qayta aniqlash sodir bo‘lmasligini tushuntiring.
@@ -1007,7 +1007,7 @@ Virtual funksiya faqat to‘liq bir xil imzo (nom, parametrlar, `const`) bilan q
 5. `final` funksiya va `final` sinfning farqi nimada? Har biriga hayotiy misol keltiring.
 6. Nima uchun `final` ni keyinroq olib tashlash oson, lekin keyinroq qo‘shish qiyin?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 1. (Oson) 1-misolni uch xil yo‘l bilan tuzating: (a) `const` qo‘shish, (b) `const` va `override` qo‘shish, (c) `override` ni qo‘shib, `const` ni qo‘shmaslik. Har birida kompilyator nima deydi va natija qanday?
 2. (Oson) 3.2 dagi jadvalning 2- va 5-qatorlarini kodda takrorlang: avval `override` siz (natijani va ogohlantirishni yozing), keyin `override` bilan (xato xabarini yozing).
@@ -1016,15 +1016,15 @@ Virtual funksiya faqat to‘liq bir xil imzo (nom, parametrlar, `const`) bilan q
 5. (Injenerlik) Jamoangizda qoida taklif qilindi: «barcha sinflar sukut bo‘yicha `final` bo‘lsin, merosga ochiq bo‘lishi kerak bo‘lsa, buni alohida asoslang». Bu qoidaning foyda va zararlarini 3.7 asosida tahlil qiling. Siz bunday qoidani qaysi turdagi loyihada (kutubxona, ichki xizmat, o‘quv loyihasi) qabul qilardingiz?
 6. (Injenerlik) 5-misolda `Xodim` ning kirish qoidasiga hosila sinflar faqat qo‘shimcha cheklov qo‘sha olishi kerak (masalan, stajyor faqat 9 dan 18 gacha), lekin cheklovni yumshata olmasligi kerak. `final` va bitta qo‘shimcha virtual funksiya yordamida shunday loyihani taklif qiling va kodda amalga oshiring. (Ko‘rsatma: `kirishMumkin` `final` bo‘lib qoladi va ichida hosila beradigan qo‘shimcha tekshiruvni chaqiradi.)
 
-# 4-bob. Kompilyatsiya va ish vaqtidagi bog‘lanish
+## 4-bob. Kompilyatsiya va ish vaqtidagi bog‘lanish
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Endi bizda ikki xil chaqiruv bor: kompilyatsiya paytida hal qilinadigan va dastur ishlab turganda hal qilinadigan. Kod yozayotganda har bir chaqiruv qaysi turga kirishini ko‘ra bilish kerak, aks holda 2- va 3-boblardagi kabi kutilmagan natijalar paydo bo‘laveradi. Bu bobda ikkala bog‘lanishni yonma-yon qo‘yamiz, 1-bobdagi «obyekt o‘z turini bilmaydi» degan savolga javob beramiz, virtual funksiyaning narxini baholaymiz va eng xavfli tuzoqlardan birini — konstruktor ichidagi virtual chaqiruvni ko‘ramiz.
 
 Bobdan keyin istalgan chaqiruv uchun bog‘lanish qachon sodir bo‘lishini ayta olishingiz, virtual funksiyali sinf obyekti nima uchun kattaroq ekanini tushuntira olishingiz va konstruktor yoki destruktor ichidan virtual funksiyani chaqirmaslikni asoslay olishingiz kerak.
 
-## 4.1. Qaysi chaqiruv qachon tanlanadi
+### 4.1. Qaysi chaqiruv qachon tanlanadi
 
 Bitta dasturda barcha holatlarni ko‘ramiz. `Shakl` da ikkita funksiya bor: oddiy `tavsif()` va virtual `yuza()`. Har birini to‘rt xil yo‘l bilan chaqiramiz.
 
@@ -1085,7 +1085,7 @@ Bu jadvaldan bitta oddiy qoida chiqadi: ish vaqtidagi bog‘lanish faqat bitta h
 
 Atamalar ham shu yerda joyiga tushadi. Kompilyatsiya vaqtidagi bog‘lanish «erta bog‘lanish» (early binding), ish vaqtidagi bog‘lanish «kech bog‘lanish» (late binding) deb ham ataladi.
 
-## 4.2. Obyekt o‘z turini qanday biladi
+### 4.2. Obyekt o‘z turini qanday biladi
 
 1-bobda oddiy sinf obyektida turi haqida hech qanday belgi yo‘qligini aytgan edik. Unda `p->yuza()` ish vaqtida qaysi funksiyani chaqirishni qayerdan biladi? Javob: virtual funksiyasi bor sinf obyektiga kompilyator yashirincha bitta qo‘shimcha maydon qo‘shadi. Buni `sizeof` bilan ko‘rish mumkin.
 
@@ -1167,7 +1167,7 @@ Chizmada `Tortburchak` `chiz` ni qayta aniqlamagan deb faraz qilingan: uning jad
 
 Ingliz tilidagi adabiyotda jadval vtable (virtual table), obyekt ichidagi ko‘rsatkich vptr deb ataladi. Shuni bilish kerak: C++ standarti bu mexanizmni talab qilmaydi, u faqat natijani — dinamik tur bo‘yicha chaqiruvni — talab qiladi. Lekin amalda barcha keng tarqalgan kompilyatorlar aynan shunday ishlaydi.
 
-## 4.3. Virtualning narxi
+### 4.3. Virtualning narxi
 
 Hech narsa tekin emas, shuning uchun narxni aniq bilish kerak.
 
@@ -1179,7 +1179,7 @@ Haqiqiy narxi boshqa joyda. Kompilyator chaqiruvning qaysi funksiyaga borishini 
 
 Injenerlik qoidasi: tezlik haqida taxmin qilmang, o‘lchang. Virtual chaqiruv dasturning sekin joyi ekanini o‘lchov ko‘rsatmaguncha, loyihani u bilan buzmang.
 
-## 4.4. Konstruktor ichida virtual chaqiruv
+### 4.4. Konstruktor ichida virtual chaqiruv
 
 Endi bu bobning eng muhim tuzog‘i. Bazaviy sinf konstruktorida obyektni «tanishtirish» uchun virtual funksiyani chaqirish tabiiy fikrdek tuyuladi. Masalan, har bir hujjat yaratilganda o‘z turini jurnalga yozsin.
 
@@ -1268,7 +1268,7 @@ Yopildi: oddiy hujjat
 
 Bu misolda destruktor ham virtual qilingan — buning sababi 5-bobda. Hozir muhimi: `~Hujjat` ichidagi `tur()` bazaviy versiyani chaqirdi, chunki `Shartnoma` qismi allaqachon yo‘q qilingan edi.
 
-## 4.5. Standart argumentlar statik tanlanadi
+### 4.5. Standart argumentlar statik tanlanadi
 
 Bu kamroq uchraydigan, lekin topish juda qiyin bo‘lgan tuzoq. Virtual funksiyaning standart argumenti bo‘lsa va hosila sinf boshqa standart qiymat bersa nima bo‘ladi?
 
@@ -1309,7 +1309,7 @@ RangliPrinter: 1 nusxa
 
 `p.chopEt()` da funksiya hosiladan olindi (virtual, ish vaqtida), lekin argument bazaviydan (1). Standart argument chaqiruv joyida kompilyator tomonidan qo‘yiladi, ya’ni u ham statik tur bo‘yicha tanlanadi. Natijada «yarim bazaviy, yarim hosila» chaqiruv hosil bo‘ldi. Amaliy qoida: virtual funksiyaning standart argumentini hosilada o‘zgartirmang. Eng yaxshisi — virtual funksiyalarda standart argument ishlatmang.
 
-## 4.6. Loyihalash qarori: konstruktor faqat quradi
+### 4.6. Loyihalash qarori: konstruktor faqat quradi
 
 4.4 dan amaliy qoida: konstruktor va destruktor ichidan virtual funksiyani chaqirmang (to‘g‘ridan-to‘g‘ri ham, boshqa funksiya orqali bilvosita ham). Kompilyator bu haqda ogohlantirmaydi, chunki bunday chaqiruv texnik jihatdan to‘g‘ri — u faqat siz kutgan narsani qilmaydi.
 
@@ -1321,11 +1321,11 @@ Ikkinchisi — qurish va ishga tushirishni ajratish: obyekt to‘liq qurilgandan
 
 Umumiy tamoyil shunday: konstruktorning yagona vazifasi — obyektni to‘g‘ri holatda qurish (3-dars). Obyekt hali to‘liq bo‘lmagan paytda uning «aqlli» xatti-harakatiga tayanish xato.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Ish vaqtidagi bog‘lanish faqat virtual funksiya havola yoki ko‘rsatkich orqali, sinf nomi ko‘rsatilmasdan chaqirilganda sodir bo‘ladi; qolgan barcha chaqiruvlar kompilyatsiyada hal qilinadi. Virtual funksiyali sinfning har bir obyekti o‘z sinfining funksiyalar jadvaliga yashirin ko‘rsatkich saqlaydi va virtual chaqiruv shu ko‘rsatkich va jadval orqali bajariladi. Narxi: obyekt bir ko‘rsatkichga kattalashadi, chaqiruv ikki qadam uzayadi va kompilyator funksiyani joyiga qo‘ya olmaydi; ko‘p hollarda bu sezilmaydi. Konstruktor va destruktor ichida obyektning dinamik turi shu konstruktor yoki destruktor sinfining turi, shuning uchun u yerdan chaqirilgan virtual funksiya hosila versiyasiga bormaydi. Virtual funksiyaning standart argumenti statik tur bo‘yicha olinadi.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. 1-misoldagi beshta chaqiruvdan qaysilari ish vaqtida bog‘lanadi? Qolganlari nima uchun kompilyatsiyada hal qilinadi?
 2. 2-misolda nima uchun bitta virtual funksiya hajmni 4 dan 16 baytga oshirdi, ikkinchisi esa hech narsa qo‘shmadi?
@@ -1334,7 +1334,7 @@ Ish vaqtidagi bog‘lanish faqat virtual funksiya havola yoki ko‘rsatkich orqa
 5. 3-misolda konstruktor ichida nima uchun `Hujjat::tur` chaqirildi? Agar C++ bu yerda `Shartnoma::tur` ni chaqirganda nima bo‘lardi?
 6. 5-misolda `p.chopEt()` nima uchun «RangliPrinter: 1 nusxa» deb chiqardi?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 1. (Oson) 2-misolga virtual funksiyasi yo‘q, lekin virtual funksiyali sinfdan meros olgan `Hosila` sinfini qo‘shing (`Virtualli` dan, bitta qo‘shimcha `int` bilan). Uning hajmini oldindan hisoblang, keyin tekshiring.
 2. (Oson) 3-misolni 4.6 dagi birinchi yo‘l bilan tuzating: tur nomi konstruktor parametri orqali uzatilsin va konstruktor ichida to‘g‘ri chiqsin.
@@ -1343,15 +1343,15 @@ Ish vaqtidagi bog‘lanish faqat virtual funksiya havola yoki ko‘rsatkich orqa
 5. (Injenerlik) O‘yin dvigatelida 10 million zarracha bor, har birida `float x, y` va `virtual void yangila()`. Zarrachalarning 3 turi bor. Virtual funksiya qo‘shilishi xotiraga qanday ta’sir qiladi (hisoblang)? Polimorfizmsiz muqobil loyiha taklif qiling (masalan, har bir tur uchun alohida massiv) va ikkalasini xotira, tezlik va yangi tur qo‘shish qulayligi bo‘yicha solishtiring.
 6. (Injenerlik) Jamoadagi dasturchi `Hujjat` konstruktorida virtual `tekshir()` funksiyasini chaqirmoqchi: har bir hujjat turi yaratilishida o‘z formatini tekshirsin. 4.4 asosida bu nima uchun ishlamasligini tushuntiring va ikki xil to‘g‘ri yechimni taklif qiling. Qaysi biri afzal va nima uchun? Bittasini kodda amalga oshiring.
 
-# 5-bob. Virtual destruktor
+## 5-bob. Virtual destruktor
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Turli obyektlarni bazaviy ko‘rsatkich orqali boshqarish odatda ularni `new` bilan yaratishni anglatadi: 6-bobdagi aralash ro‘yxat ham, 7-bobdagi loyiha ham shunday quriladi. `new` bilan yaratilgan obyekt esa qachondir `delete` qilinishi kerak va bu `delete` ko‘pincha bazaviy ko‘rsatkich orqali bajariladi. Bu bobda shunday `delete` paytida nima noto‘g‘ri ketishi mumkinligini, buning nima uchun shunchaki «xotira sizib chiqishi» emas, balki ancha jiddiyroq xato ekanini va uni bitta qator bilan qanday tuzatishni ko‘ramiz.
 
 Bobdan keyin qaysi sinfga virtual destruktor kerakligini aniq ayta olishingiz, uning yo‘qligi qanday oqibatlarga olib kelishini tushuntira olishingiz va kompilyator ogohlantirishini taniy olishingiz kerak.
 
-## 5.1. Kalit xotirada qolib ketdi
+### 5.1. Kalit xotirada qolib ketdi
 
 Hujjatlar tizimida oddiy hujjat va shifrlangan hujjat bor. Shifrlangan hujjat o‘z kalitini dinamik xotirada saqlaydi. Kiberxavfsizlikda yaxshi odat bor: maxfiy ma’lumot kerak bo‘lmay qolganda xotirani bo‘shatishdan oldin uni nollar bilan ustidan yozish, aks holda kalit bo‘shatilgan xotirada qolib ketadi va keyinroq boshqa ma’lumot bilan birga «oqib chiqishi» mumkin. Destruktor aynan shu ishni qiladi. Ochiq qolgan kalitlarni sanash uchun 4-darsdagi kabi `static` hisoblagich qo‘shamiz.
 
@@ -1422,7 +1422,7 @@ main.cpp:41:5: warning: deleting object of polymorphic class type ‘Hujjat’ w
 
 Ogohlantirishni diqqat bilan o‘qing, unda barcha javob bor: «polimorfik sinf turidagi obyektni o‘chirish, uning destruktori virtual bo‘lmasa, aniqlanmagan xatti-harakatga olib kelishi mumkin». Bu ogohlantirish `-Wall` bilan chiqadi va uni hech qachon e’tiborsiz qoldirmang.
 
-## 5.2. Nima uchun shunday bo‘ldi
+### 5.2. Nima uchun shunday bo‘ldi
 
 `delete h` ikki ishni bajaradi: obyektning destruktorini chaqiradi va keyin uning xotirasini bo‘shatadi. Destruktor ham funksiya va u boshqa funksiyalar kabi tanlanadi. `h` ning statik turi `Hujjat*`, `~Hujjat` esa virtual emas. Demak, kompilyator 4-bobdagi jadvalga ko‘ra uni kompilyatsiya paytida, statik tur bo‘yicha tanlaydi — `~Hujjat`. Bu 1-bobdagi `hisobot` ning aynan o‘sha muammosi, faqat bu safar noto‘g‘ri tanlangan funksiya destruktor.
 
@@ -1430,7 +1430,7 @@ Natijada xotirada nima bo‘ldi? `new` `ShifrlanganHujjat` uchun butun obyektga 
 
 Nega bu «aniqlanmagan xatti-harakat», shunchaki xotira sizib chiqishi emas? C++ standarti bunday `delete` natijasini umuman belgilamaydi. g++ da biz ko‘rgan natija chiqdi, lekin standart dastur qulashi, xotira boshqaruvchisining buzilishi yoki boshqa har qanday natijaga yo‘l qo‘yadi. Masalan, xotirani bo‘shatish qismi qancha joy qaytarishni ham statik tur bo‘yicha hisoblashi mumkin, haqiqiy obyekt esa kattaroq. Ko‘p bazaviy sinfdan meros olingan holatlarda esa bazaviy ko‘rsatkich obyektning boshini ham ko‘rsatmasligi mumkin. Aniqlanmagan xatti-harakat «bugun ishladi» degani «doim ishlaydi» degani emasligini 1-darsdan beri ko‘rib kelyapmiz.
 
-## 5.3. Yechim: `virtual` destruktor
+### 5.3. Yechim: `virtual` destruktor
 
 Tuzatish bitta so‘z: bazaviy sinf destruktorini virtual qilish. Shunda `delete h` destruktorni ham ish vaqtida, obyektning dinamik turi bo‘yicha tanlaydi.
 
@@ -1500,7 +1500,7 @@ Ikki kichik eslatma. Birinchidan, hosila destruktoriga `override` yozish mumkin 
 virtual ~Shakl() = default;
 ```
 
-## 5.4. Virtuallik zanjir bo‘ylab o‘tadi
+### 5.4. Virtuallik zanjir bo‘ylab o‘tadi
 
 2-bobdagi qoida destruktorlarga ham tegishli: bazaviy destruktor virtual bo‘lsa, barcha hosila sinflarning destruktorlari, hatto siz yozmagan, kompilyator yaratgan destruktorlar ham, avtomatik virtual. Uch darajali zanjirda tekshiramiz.
 
@@ -1551,7 +1551,7 @@ Kamera* orqali delete:
 
 Qaysi darajadagi ko‘rsatkich orqali o‘chirilmasin, eng pastki hosiladan boshlab barcha destruktorlar tartib bilan ishladi. Virtual destruktorni har bir sinfda qayta yozish shart emas — faqat ierarxiyaning eng tepasida.
 
-## 5.5. Qachon kerak va qachon kerak emas
+### 5.5. Qachon kerak va qachon kerak emas
 
 Virtual destruktor tekin emas: 4-bobda ko‘rganimizdek, u sinfga funksiyalar jadvalini va har bir obyektga yashirin ko‘rsatkichni qo‘shadi (agar sinfda boshqa virtual funksiya bo‘lmasa). Shuning uchun uni hamma joyga qo‘yish ham to‘g‘ri emas.
 
@@ -1622,7 +1622,7 @@ main.cpp:10:12: error: ‘Hujjat::~Hujjat()’ is protected within this context
 
 Bu usul bazaviy sinf obyektlarni bazaviy ko‘rsatkich orqali o‘chirish uchun mo‘ljallanmagan holatlarda ishlatiladi. Bu kursda bizga asosan birinchi variant — `public virtual` — kerak bo‘ladi.
 
-## 5.6. Polimorfik sinf va nusxalash
+### 5.6. Polimorfik sinf va nusxalash
 
 Polimorfik bazaviy sinfda yana bir narsa haqida o‘ylash kerak. 2-bobda `Shakl s = d;` qatori doirani jimgina kesib tashlashini ko‘rdik. Polimorfik ierarxiyada bazaviy sinf obyektini nusxalash deyarli har doim xato: nusxa hosila sinfning ma’lumotlarini ham, qoidalarini ham yo‘qotadi. 3-darsda o‘rgangan `= delete` bu xatoni kompilyatsiya xatosiga aylantiradi.
 
@@ -1664,7 +1664,7 @@ main.cpp:23:10: error: use of deleted function ‘Hujjat::Hujjat(const Hujjat&)�
 
 2-bobdagi jim kesish endi kompilyatsiya xatosi. Narxi shundaki, bu sinflarning obyektlarini endi oddiy usulda nusxalab bo‘lmaydi, `Shartnoma` ni ham. Ko‘p polimorfik sinflar uchun bu to‘g‘ri: bank hisobi, ochiq fayl, tarmoq ulanishi nusxalanmasligi kerak (5-darsdagi bank loyihasida ham shunday qilgan edik). Agar polimorfik obyektni nusxalash rostdan ham kerak bo‘lsa, buning maxsus usuli bor (virtual «nusxa yarat» funksiyasi), uni 7-bobdagi topshiriqlardan birida ko‘rasiz.
 
-## 5.7. Loyihalash qarori: polimorfik bazaviy sinfning uch qatori
+### 5.7. Loyihalash qarori: polimorfik bazaviy sinfning uch qatori
 
 Bu bobni amaliy ro‘yxatga aylantiramiz. Polimorfik bazaviy sinf yozayotganda uning boshida deyarli har doim shu uch qator bo‘ladi:
 
@@ -1682,11 +1682,11 @@ Birinchi qator majburiy, qolgan ikkitasi — odatiy tanlov, lekin har safar «bu
 
 Bu qoidaning sababini yodda saqlang: bazaviy sinf muallifi uning qanday ishlatilishini oldindan bilmaydi. Sizning sinfingizdan kimdir meros olib, obyektni `new` bilan yaratadi va bazaviy ko‘rsatkich orqali o‘chiradi. Virtual destruktor bo‘lmasa, xato sizning sinfingizda emas, ularning kodida namoyon bo‘ladi va uni topish juda qiyin bo‘ladi.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Hosila obyekt bazaviy ko‘rsatkich orqali `delete` qilinganda destruktor ham boshqa funksiyalar kabi tanlanadi: virtual bo‘lmasa, statik tur bo‘yicha, ya’ni faqat bazaviy destruktor ishlaydi. Bu aniqlanmagan xatti-harakat: hosila qismi tozalanmaydi, resurslar qaytarilmaydi, maxfiy ma’lumot xotirada qolishi mumkin. g++ `-Wall` bu haqda ogohlantiradi. Yechim — bazaviy destruktorni `virtual` qilish (`virtual ~Baza() = default;`); shunda destruktorlar dinamik tur bo‘yicha, eng pastki hosiladan boshlab chaqiriladi va virtuallik butun ierarxiyaga o‘tadi. Virtual destruktor polimorfik bazaviy sinflarga kerak; qiymat sinflariga kerak emas. Bazaviy orqali o‘chirish umuman kutilmasa, destruktorni `protected` qilish mumkin. Polimorfik bazaviy sinfda nusxalashni taqiqlash kesish xatolarini kompilyatsiya bosqichiga ko‘chiradi.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. 1-misolda nima uchun `~ShifrlanganHujjat` ishlamadi, holbuki `h->ochish()` to‘g‘ri versiyani chaqirdi?
 2. `delete h` qanday ikki ishni bajaradi? Ulardan qaysi biri statik tur bo‘yicha tanlanganda muammo beradi?
@@ -1695,7 +1695,7 @@ Hosila obyekt bazaviy ko‘rsatkich orqali `delete` qilinganda destruktor ham bo
 5. 4-misolda bazaviy destruktor virtual bo‘lmasa ham, nima uchun ikkala destruktor ham ishladi?
 6. Qanday sinflarga virtual destruktor kerak va qanday sinflarga kerak emas? Har biriga ikkitadan misol keltiring.
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 1. (Oson) 1-misoldagi `delete h;` o‘rniga `delete static_cast&lt;ShifrlanganHujjat*&gt;(h);` yozing (destruktor virtual emas). Natija qanday o‘zgaradi? Nima uchun bu «yechim» amalda yaroqsiz?
 2. (Oson) 3-misoldagi `~Qurilma` dan `virtual` ni olib tashlang va hosila destruktorlaridagi `override` ni qoldiring. Kompilyator nima deydi? So‘ng `override` larni ham olib tashlang va natijani kuzating.
@@ -1704,15 +1704,15 @@ Hosila obyekt bazaviy ko‘rsatkich orqali `delete` qilinganda destruktor ham bo
 5. (Injenerlik) Ochiq kodli kutubxonaning `Logger` sinfida virtual `yoz()` funksiyasi bor, lekin destruktor virtual emas. Kutubxona yangi versiyasida destruktorni virtual qilish taklif qilinmoqda. Bu o‘zgarish mavjud foydalanuvchilarga qanday ta’sir qiladi (obyekt hajmi, ishlash, eski kodning to‘g‘riligi)? Foyda va xavflarni tortib, qaror qabul qiling.
 6. (Injenerlik) Jamoada «har bir sinfga, ehtiyot uchun, virtual destruktor qo‘yamiz» degan qoida taklif qilindi. 5.5 va 4-bobdagi narx asosida bu qoidaga baho bering. 4-darsdagi `Kasr` sinfi va 7-bobdagi `Bildirishnoma` sinfi misolida qoidaning to‘g‘ri va noto‘g‘ri tomonlarini ko‘rsating hamda o‘z qoidangizni bir jumla bilan yozing.
 
-# 6-bob. Bazaviy ko‘rsatkichlar massivi va `dynamic_cast`
+## 6-bob. Bazaviy ko‘rsatkichlar massivi va `dynamic_cast`
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Polimorfizmning asl kuchi bitta obyekt bilan emas, ko‘p turli obyektlar bilan ishlaganda ko‘rinadi. Universitetning oylik to‘lov hisobotida talabalar (stipendiya), o‘qituvchilar (soatbay maosh) va xodimlar (oklad) bor. Ularni bitta ro‘yxatda saqlab, bitta sikl bilan har biriga to‘g‘ri hisoblangan summani chiqarish kerak. Bu bobda shunday ro‘yxatni quramiz, undagi obyektlarga kim egalik qilishi va ularni kim o‘chirishi masalasini hal qilamiz, ro‘yxat kodiga tegmasdan yangi tur qo‘shamiz. So‘ng teskari yo‘nalishni — bazaviy ko‘rsatkichdan hosila turga qaytishni (`dynamic_cast`) — o‘rganamiz va u qachon to‘g‘ri, qachon esa dizayndagi xatoning belgisi ekanini ko‘ramiz.
 
 Bobdan keyin turli hosila obyektlarni bazaviy ko‘rsatkichlar massivida saqlab, ularni xavfsiz o‘chira olishingiz, `dynamic_cast` ni ko‘rsatkich va havola bilan ishlata olishingiz va uning o‘rniga virtual funksiya qo‘shish kerak bo‘lgan holatlarni taniy olishingiz kerak.
 
-## 6.1. Aralash ro‘yxat
+### 6.1. Aralash ro‘yxat
 
 2-bobda `Shakl royxat[3]` massiviga doira qo‘yilsa, u kesilishini ko‘rdik. Massiv elementlari bir xil o‘lchamli obyektlar bo‘lishi kerak, hosila obyektlar esa turli o‘lchamli. Yechim — massivda obyektlarning o‘zini emas, ularga ko‘rsatkichlarni saqlash. Barcha ko‘rsatkichlar bir xil o‘lchamli, har biri esa istalgan hosila obyektni ko‘rsata oladi. Obyektlarning o‘zi `new` bilan uyumda (heap) yaratiladi.
 
@@ -1802,7 +1802,7 @@ Siklning tanasi turlardan butunlay bexabar: unda na `if`, na `switch` bor. Har b
 
 Oxirgi sikl ham muhim: har bir obyekt `Shaxs*` orqali o‘chirildi va bu xavfsiz, chunki `~Shaxs` virtual (5-bob). Destruktor virtual bo‘lmaganda, bu sikl 5-bobning 1-misolidagi xatoni to‘rt marta takrorlagan bo‘lardi.
 
-## 6.2. Obyektlarga kim egalik qiladi
+### 6.2. Obyektlarga kim egalik qiladi
 
 1-misolda `delete` ni `main` ning oxirida qo‘lda yozdik. Haqiqiy dasturda bu xavfli: kimdir oxirgi siklni unutadi, kimdir ro‘yxatdan elementni olib tashlaganda uni o‘chirmaydi, kimdir esa bir obyektni ikki marta o‘chiradi. Har bir `new` uchun aniq bitta egasi bo‘lishi va aynan o‘sha ega uni o‘chirishi kerak. 3-darsdagi RAII tamoyili aynan shuni talab qiladi: resursni obyekt boshqarsin, destruktor uni qaytarsin.
 
@@ -1918,7 +1918,7 @@ Blokdan keyin tirik obyektlar: 0
 
 C++ standart kutubxonasida egalikni avtomatik boshqaradigan maxsus «aqlli ko‘rsatkichlar» bor (`std::unique_ptr`). Ular aynan shu bobdagi g‘oyani — har bir obyektning bitta egasi bor va ega uni o‘chiradi — tayyor shaklda beradi. Bu kursda ular o‘tilmaydi, lekin real loyihalarda qo‘lda yozilgan `delete` o‘rniga odatda ular ishlatiladi. Ichida nima bo‘layotganini tushunish uchun esa bir marta o‘zingiz yozib ko‘rishingiz kerak.
 
-## 6.3. Yangi tur qo‘shamiz
+### 6.3. Yangi tur qo‘shamiz
 
 Universitetda magistratura ochildi. Magistrant talaba, lekin stipendiyasiga ilmiy grant qo‘shiladi. 2-misolga nimani qo‘shish kerak?
 
@@ -2016,7 +2016,7 @@ Yangi sinf qo‘shildi va `main` da ishlatildi. `Shaxs`, `Talaba` va `Royxat` da
 
 Bu xususiyatning nomi bor: ochiq/yopiqlik tamoyili (Open/Closed Principle). Uni Bertrand Meyer 1988-yilda «Object-Oriented Software Construction» kitobida shunday ta’riflagan: dastur qismi kengaytirish uchun ochiq, o‘zgartirish uchun yopiq bo‘lishi kerak. Robert Martin 1990-yillarda tamoyilni aynan polimorfizm bilan bog‘lab qayta tushuntirgan va keyinchalik u SOLID deb ataladigan besh tamoyil qatoriga kirgan. Ta’rifni so‘zma-so‘z tushunmaslik kerak: «eski kodga hech qachon qo‘l tegizma» degani emas, xatolarni tuzatish va qayta tuzish (refactoring) doim bo‘ladi. Ma’nosi shunda: yangi turdagi talab paydo bo‘lganda, uni mavjud, sinovdan o‘tgan kodni o‘zgartirmasdan, yangi kod qo‘shish orqali bajarish mumkin bo‘lsin.
 
-## 6.4. Teskari yo‘nalish: bazaviydan hosilaga
+### 6.4. Teskari yo‘nalish: bazaviydan hosilaga
 
 Endi boshqa vazifa. Rektor buyrug‘i: barcha talabalarning stipendiyasi 10 foizga oshirilsin. `stipendiyaniOshir` funksiyasi faqat `Talaba` da bor va bu to‘g‘ri: xodimning stipendiyasi yo‘q. Lekin ro‘yxatda bizda faqat `Shaxs*` lar. Qaysi biri talaba ekanini qanday bilamiz?
 
@@ -2109,7 +2109,7 @@ Jasur -> 3320000
 
 Ikki narsaga e’tibor bering. Birinchidan, `dynamic_cast` xodim uchun `nullptr` qaytardi va biz uni tekshirdik. `dynamic_cast` natijasini tekshirmasdan ishlatish — talabalarning eng ko‘p qiladigan xatosi: `nullptr` orqali funksiya chaqirish dasturni qulatadi. Ikkinchidan, magistrant ham «talaba» deb tanildi. `dynamic_cast` «obyekt aynan `Talaba` mi?» deb emas, «obyekt `Talaba` sifatida ishlatilishi mumkinmi?» deb so‘raydi, ya’ni «is-a» munosabatini tekshiradi. Magistrantning stipendiyasi oshdi, granti o‘zgarmadi: 1 320 000 + 2 000 000.
 
-## 6.5. `dynamic_cast` havola bilan
+### 6.5. `dynamic_cast` havola bilan
 
 `dynamic_cast` havolalar bilan ham ishlaydi: `dynamic_cast&lt;Talaba&&gt;(s)`. Lekin «bo‘sh havola» degan narsa yo‘q, shuning uchun muvaffaqiyatsizlikni `nullptr` bilan bildirib bo‘lmaydi. Buning o‘rniga `dynamic_cast` istisno (exception) otadi — 3-darsda konstruktorda `throw` bilan ko‘rgan mexanizm. Istisno turi `std::bad_cast` (`&lt;typeinfo&gt;` sarlavhasida). Uni ushlash uchun `try`/`catch` bloki kerak. Istisnolar bilan ishlash bu kursda chuqur o‘rganilmaydi, shuning uchun eng sodda shaklini ko‘rsatamiz: `try` ichidagi kod istisno otsa, bajarilish to‘g‘ridan-to‘g‘ri mos `catch` blokiga o‘tadi.
 
@@ -2171,7 +2171,7 @@ Dilnoza: talaba emas
 
 Qaysi shaklni tanlash kerak? Agar obyekt kutilgan turda bo‘lmasligi oddiy, kutilgan holat bo‘lsa (4-misoldagidek, ro‘yxatda har xil odamlar bor), ko‘rsatkich shakli va `nullptr` tekshiruvi ishlatiladi. Agar obyekt albatta shu turda bo‘lishi kerak va boshqa tur dasturdagi xatoni bildirsa, havola shakli ishlatiladi: xato jim qolib ketmaydi.
 
-## 6.6. `static_cast` va `dynamic_cast`
+### 6.6. `static_cast` va `dynamic_cast`
 
 1-bobning 3-misolida `static_cast` bilan bazaviydan hosilaga o‘tgan edik. Ikkalasining farqini bitta misolda ko‘ramiz.
 
@@ -2245,7 +2245,7 @@ main.cpp:6:17: error: cannot ‘dynamic_cast’ ‘p’ (of type ‘class Shaxs*
 
 Kompilyator «manba turi polimorfik emas» deydi. Shu sababli 5-bobdagi virtual destruktor bu yerda ham yordam beradi: u sinfni polimorfik qiladi.
 
-## 6.7. Loyihalash qarori: `dynamic_cast` zanjiri — ogohlantiruvchi belgi
+### 6.7. Loyihalash qarori: `dynamic_cast` zanjiri — ogohlantiruvchi belgi
 
 `dynamic_cast` ni o‘rgangan talaba ko‘pincha uni hamma joyda ishlatishni boshlaydi. Masalan, 1-misoldagi to‘lov hisobotini shunday yozadi:
 
@@ -2266,11 +2266,11 @@ Bu kodni 1-bobning 3-misoli bilan solishtiring. Bu o‘sha `switch`, faqat chiro
 
 Qisqa qoida: `dynamic_cast` — favqulodda chiqish eshigi, asosiy kirish emas. Agar u har bir sikl ichida uchrasa, virtual funksiyalar kamligining belgisi.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Turli hosila obyektlarni bitta massivda saqlash uchun massivda bazaviy ko‘rsatkichlar saqlanadi, obyektlar esa `new` bilan yaratiladi; ular bilan ishlaydigan sikl virtual funksiyalar tufayli turlardan bexabar bo‘ladi. Bunday obyektlarning aniq bitta egasi bo‘lishi va u ularni o‘chirishi kerak; egalik qiluvchi sinf destruktorida obyektlarni o‘chiradi va nusxalashni taqiqlaydi, bazaviy destruktor esa virtual bo‘lishi shart. Yangi hosila tur ro‘yxat kodini o‘zgartirmasdan qo‘shiladi — bu ochiq/yopiqlik tamoyili. Bazaviydan hosilaga tekshirib o‘tish uchun `dynamic_cast` ishlatiladi: ko‘rsatkich bilan muvaffaqiyatsizlikda `nullptr`, havola bilan esa `std::bad_cast` istisnosi; u «is-a» munosabatini tekshiradi va faqat polimorfik sinflar bilan ishlaydi. `static_cast` tekshirmaydi va noto‘g‘ri turda aniqlanmagan xatti-harakatga olib keladi. `dynamic_cast` zanjiri ko‘pincha virtual funksiya yetishmasligining belgisi.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. Nima uchun turli shakllarni `Shakl` massivida emas, `Shakl*` massivida saqlash kerak?
 2. 2-misolda `Royxat` nima uchun nusxalashni taqiqlaydi? Taqiqlanmaganda `Royxat r2 = r;` qatoridan keyin nima bo‘lardi?
@@ -2279,7 +2279,7 @@ Turli hosila obyektlarni bitta massivda saqlash uchun massivda bazaviy ko‘rsat
 5. 4-misolda magistrant uchun `dynamic_cast&lt;Talaba*&gt;` nima uchun muvaffaqiyatli bo‘ldi? `dynamic_cast` ko‘rsatkich va havola bilan muvaffaqiyatsiz bo‘lganda nima qiladi?
 6. 6.7 dagi `tolov` funksiyasining kamchiliklarini sanang. `dynamic_cast` qanday holatda to‘g‘ri tanlov?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 1. (Oson) 1-misolga `Oqituvchi` dan meros olgan `Professor` sinfini qo‘shing (soatbay maoshga qo‘shimcha ilmiy ustama). Hisobot siklini o‘zgartirmasdan uni ro‘yxatga qo‘shing.
 2. (Oson) 4-misolni shunday o‘zgartiringki, stipendiya faqat magistrantlarga oshirilsin. Qaysi qatorni o‘zgartirdingiz? Natijada Madinaning to‘lovi qanday?
@@ -2288,15 +2288,15 @@ Turli hosila obyektlarni bitta massivda saqlash uchun massivda bazaviy ko‘rsat
 5. (Injenerlik) 6.7 dagi `tolov` funksiyasini kod bazangizda topdingiz va unga yana uchta tur qo‘shilishi kutilmoqda. Kodni qanday qayta tuzasiz (refactoring)? Qadamlarni yozing: nima qaysi sinfga ko‘chadi, qaysi funksiyalar yo‘qoladi, qayta tuzishdan keyin dastur avvalgidek ishlashini qanday tekshirasiz?
 6. (Injenerlik) Universitet tizimida ba’zi xodimlar bir vaqtning o‘zida dars ham beradi (o‘rindoshlik). Bu holatni modellashtirishning kamida ikki yo‘lini taklif qiling (masalan, ko‘p sinfdan meros, kompozitsiya — «xodimda o‘qituvchilik yuklamasi bor»). Har bir yo‘lda oylik to‘lov qanday hisoblanadi va `dynamic_cast` kerak bo‘ladimi? Bittasini tanlab, asoslang.
 
-# 7-bob. Kompleks loyiha: bildirishnomalar tizimi
+## 7-bob. Kompleks loyiha: bildirishnomalar tizimi
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Universitetning axborot tizimi talabalar va xodimlarga xabar yuboradi: tasdiqlash kodlari SMS orqali, imtihon jadvallari email orqali, dars o‘zgarishlari Telegram orqali. Har bir kanalning o‘z qoidalari bor: SMS pullik va uzun matnni bo‘laklarga bo‘ladi, email ilova hajmini cheklaydi, Telegram esa foydalanuvchi botni ishga tushirgan bo‘lsagina yuboradi. Xabarlarni yig‘ib, oylik byudjet doirasida yuboradigan navbat esa bu kanallarning birortasini ham bilmasligi kerak, chunki ertaga yangi kanal qo‘shiladi. Bu bobda shu darsning barcha vositalari — virtual funksiyalar, `override` va `final`, virtual destruktor, bazaviy ko‘rsatkichlar massivi va egalik — bitta loyihada ishlaydi. Bob oxirida loyihada javobsiz qolgan bitta savolni topamiz: u keyingi darsga ko‘prik bo‘ladi.
 
 Loyihani o‘qiyotganda har bir sinf va funksiya uchun o‘zingizga ikki savol bering: bu qaror shu darsning qaysi bobiga tayanadi va uning muqobili nima edi?
 
-## 7.1. Vazifa
+### 7.1. Vazifa
 
 1. Har bir bildirishnomaning qabul qiluvchisi va matni bor. Matni bo‘sh bildirishnoma hech qaysi kanal orqali yuborilmaydi.
 2. SMS: qabul qiluvchi `+998XXXXXXXXX` ko‘rinishidagi telefon raqami. Matn 160 belgilik bo‘laklarga bo‘linadi, har bir bo‘lak 50 so‘m.
@@ -2307,7 +2307,7 @@ Loyihani o‘qiyotganda har bir sinf va funksiya uchun o‘zingizga ikki savol b
 7. Bildirishnomalarni navbat boshqaradi va o‘chiradi. Navbat yopilganda xotirada birorta bildirishnoma qolmasligi kerak, buni dastur o‘zi ko‘rsatsin.
 8. Bildirishnoma va navbatni nusxalab bo‘lmaydi: bitta xabar ikki marta yuborilmasligi kerak.
 
-## 7.2. Loyiha va qarorlar
+### 7.2. Loyiha va qarorlar
 
 Ierarxiya:
 
@@ -2340,7 +2340,7 @@ Eng qiziq qaror — `yubor()` ning virtual emasligi. Birinchi xayolga kelgan yo�
 
 `tekshir` va `uzat` nima uchun `protected`? Ularni tashqaridan chaqirish ma’nosiz va xavfli: `uzat()` ni to‘g‘ridan-to‘g‘ri chaqirgan kod tekshiruvlarni chetlab o‘tadi. Virtual funksiyaning `protected` bo‘lishi uni qayta aniqlashga to‘sqinlik qilmaydi: bazaviy sinfning `yubor()` i ularni chaqiradi va virtual mexanizm hosila versiyasini tanlaydi.
 
-## 7.3. Dastur
+### 7.3. Dastur
 
 **1-misol. Bildirishnomalar tizimi**
 
@@ -2613,7 +2613,7 @@ Yuborildi: 4, rad etildi: 5, sarflandi: 200 so‘m (byudjet 200)
 Navbat yopildi. Xotirada qolgan bildirishnomalar: 0
 ```
 
-## 7.4. Natijani o‘qiymiz
+### 7.4. Natijani o‘qiymiz
 
 Har bir qator bitta talabni tekshiradi. To‘g‘ri raqamli SMS bitta bo‘lak bilan yuborildi, `+998` siz raqam esa SMS ning o‘z tekshiruvida rad etildi (2-talab). Birinchi email yuborildi, ikkinchisi 25 MB ilova tufayli rad etildi (3-talab). Botni ishga tushirmagan foydalanuvchiga Telegram xabari bormadi (4-talab). 400 belgili SMS uchta bo‘lakka bo‘lindi va 150 so‘m turdi.
 
@@ -2623,13 +2623,13 @@ Oxirgi bildirishnomaning matni bo‘sh va uni `SmsBildirishnoma` emas, `Bildiris
 
 Oxirida navbat blokdan chiqdi, uning destruktori to‘qqizta bildirishnomaning hammasini `Bildirishnoma*` orqali o‘chirdi va hisoblagich nolga tushdi (7-talab). Bu faqat `~Bildirishnoma` virtual bo‘lgani uchun to‘g‘ri ishladi: har bir obyektning o‘z destruktori, keyin bazaviy destruktor chaqirildi. `EmailBildirishnoma` ichidagi `mavzu_` satri ham to‘g‘ri yo‘q qilindi.
 
-## 7.5. Yangi kanal qo‘shildi
+### 7.5. Yangi kanal qo‘shildi
 
 Dasturdagi `PushBildirishnoma` loyiha tayyor bo‘lgandan keyin qo‘shilgan kanal. Uni qo‘shish uchun nima qilindi? Bitta yangi sinf yozildi va `main` da bitta qator qo‘shildi. `Bildirishnoma`, uchta eski kanal va `Navbat` da birorta belgi o‘zgarmadi (6-talab). Push o‘z qoidasini (matn 100 belgidan oshmasin) va narxini (5 so‘m) o‘zi olib keldi, navbat esa uni darhol to‘g‘ri boshqardi: narxini byudjet bilan solishtirdi va 7.4 da ko‘rganimizdek, pul qolmaganini aniqladi. Byudjetni 300 ga oshirib ko‘ring — push ham yuboriladi. Bu 6-bobdagi ochiq/yopiqlik tamoyilining amaldagi ko‘rinishi.
 
 Taqqoslash uchun 1-bobdagi usulni eslang. Agar `Navbat` `switch (b.tur())` bilan ishlaganda, push qo‘shish uchun turlar ro‘yxatini, narx hisoblashni, tekshiruvni va uzatishni — kamida to‘rt joyni o‘zgartirish kerak bo‘lardi.
 
-## 7.6. Loyihadagi savol
+### 7.6. Loyihadagi savol
 
 Endi dasturdagi bitta g‘alati joyga qarang: `Bildirishnoma::uzat()`. U «kanal tanlanmagan, hech narsa yuborilmadi» deb chop etadi. `Bildirishnoma::kanal()` esa `"?"` qaytaradi. Bu funksiyalarning bazaviy versiyasi nima qilishi kerak edi?
 
@@ -2642,7 +2642,7 @@ Shu darsning vositalari bilan buni qanday tuzatish mumkin?
 
 Bizga kerak bo‘lgan narsa: «bu funksiyaning bazaviy bajarilishi yo‘q, har bir hosila sinf uni albatta qayta aniqlashi shart, aks holda bu sinfdan obyekt yaratib bo‘lmaydi» deb kompilyatorga aytish. C++ da buning uchun sof virtual funksiyalar va abstrakt sinflar bor va bu 7-darsning mavzusi. Bitta qator — `virtual void uzat() const = 0;` — yuqoridagi ikkala muammoni kompilyatsiya xatosiga aylantiradi. 7-darsda `Bildirishnoma` kabi sinflar faqat shartnomadan iborat bo‘lgan interfeyslarga aylanadi va dastur qismlarini bir-biridan ajratishda qanday ishlatilishini ko‘rasiz.
 
-## 7.7. Mustaqil kompleks topshiriqlar
+### 7.7. Mustaqil kompleks topshiriqlar
 
 1. (Oson) `main` ga `navbat.qosh(new Bildirishnoma("kimdir", "salom"));` qatorini qo‘shing. Natijada nima chiqadi va navbat uni qanday hisobladi? 7.6 dagi muammoni o‘z ko‘zingiz bilan ko‘ring.
 2. (Oson) `main` ga `Navbat nusxa = navbat;` qatorini qo‘shing. Kompilyator xabarini o‘qing va 8-talab qaysi qaror bilan bajarilganini tushuntiring. Agar bu taqiq bo‘lmaganida dastur oxirida nima bo‘lardi?
@@ -2651,7 +2651,7 @@ Bizga kerak bo‘lgan narsa: «bu funksiyaning bazaviy bajarilishi yo‘q, har b
 5. (Injenerlik) Muhim xabarlar (masalan, parolni tiklash kodi) SMS orqali yetib bormasa, Telegram orqali qayta yuborilishi kerak. Bu talabni amalga oshirishning kamida ikki loyihasini taklif qiling: (a) `Navbat` ichida `dynamic_cast` bilan; (b) yangi `ZaxiraliBildirishnoma` sinfi bilan, u ichida ikki bildirishnomaga egalik qiladi va avval birinchisini, bo‘lmasa ikkinchisini yuboradi. Qaysi biri 6.7 va ochiq/yopiqlik tamoyiliga mos? Tanlaganingizni kodda amalga oshiring va egalik masalasini (kim nimani o‘chiradi) alohida tushuntiring.
 6. (Injenerlik) Navbatdagi bildirishnomani nusxalash kerak bo‘ldi: masalan, bitta xabarni boshqa navbatga ham qo‘yish uchun. Nusxa konstruktori taqiqlangan va bazaviy ko‘rsatkich orqali haqiqiy turini bilmaymiz. `Bildirishnoma` ga `virtual Bildirishnoma* nusxaYarat() const` funksiyasini qo‘shish g‘oyasini o‘rganing: har bir kanal o‘z turidagi yangi obyektni qaytaradi. Nusxa konstruktorlarini qayerda va qanday ruxsat berish kerak? 3.4 dagi qaytariladigan tur istisnosi bu yerda qanday foyda beradi? Qaroringizni kod va yozma asoslash bilan bering.
 
-## 7.8. Yakuniy nazorat savollari
+### 7.8. Yakuniy nazorat savollari
 
 1. `Navbat` kanallarni bilmasdan qanday qilib narxni hisoblaydi va har bir kanalning qoidasini qo‘llaydi? Bu qaysi chaqiruvlarda ish vaqtidagi bog‘lanish sodir bo‘lishini sanang.
 2. Nima uchun `yubor()` virtual emas, `tekshir()` va `uzat()` esa virtual va `protected`? `yubor()` virtual bo‘lganda qaysi talab xavf ostida qolardi?
@@ -2660,6 +2660,6 @@ Bizga kerak bo‘lgan narsa: «bu funksiyaning bazaviy bajarilishi yo‘q, har b
 5. Agar `EmailBildirishnoma::tekshir` da `const` unutilganda va `override` yozilmaganda nima bo‘lardi? `override` bilan-chi?
 6. 7.6 dagi muammo nimada? Uni shu dars vositalari bilan tuzatishning har bir yo‘li nima uchun yetarli emas?
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Bildirishnomalar tizimida umumiy qism (qabul qiluvchi, matn, yuborish tartibi va umumiy tekshiruv) bitta `Bildirishnoma` sinfida, har bir kanal esa faqat o‘ziga xos qoidani, narxni va uzatish usulini qo‘shadi. Navbat faqat bazaviy sinf interfeysi bilan ishlaydi: virtual `kanal()` va `narx()` hamda ichida virtual qadamlarni chaqiradigan `yubor()` orqali har bir kanalni to‘g‘ri boshqaradi va byudjetni hisoblaydi, shuning uchun yangi kanal navbat kodini o‘zgartirmasdan qo‘shildi. Yuborish tartibi virtual bo‘lmagan funksiyada qotirildi, kanallar esa faqat `protected virtual` qadamlarni qayta aniqlaydi, shuning uchun umumiy qoidani chetlab o‘ta olmaydi. Barcha qayta aniqlashlar `override` bilan, meros uchun mo‘ljallanmagan kanallar `final`. Navbat bildirishnomalarga egalik qiladi va ularni virtual destruktor orqali xavfsiz o‘chiradi; nusxalash taqiqlangan. Loyiha bitta savolni ochiq qoldirdi: bazaviy sinfda ma’noli bajarilishi bo‘lmagan virtual funksiyalar xavfli. Bu muammo 7-darsda sof virtual funksiyalar va abstrakt sinflar bilan hal qilinadi.

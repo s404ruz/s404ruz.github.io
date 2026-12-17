@@ -9,7 +9,7 @@ notionId: "338bf1d8-d31f-805b-8fc4-c6d075c3e891"
 updated: "2026-12-16T12:36:00.000Z"
 ---
 
-## Mundarija
+### Mundarija
 
 1. Protsedurali yondashuvdan obyektga yo‘naltirilgan yondashuvga — 1-dars muammolari, ma’lumot va amallarning ajralganligi, ikki yondashuvni bitta masalada solishtirish, OYD tamoyillari xaritasi.
 2. Sinf va obyekt — `class` e’loni, tur va nusxa, obyektlarning mustaqil holati, `struct` va `class` farqi, obyekt xotirada nimani saqlaydi.
@@ -20,15 +20,15 @@ updated: "2026-12-16T12:36:00.000Z"
 
 ---
 
-# 1-bob. Protsedurali yondashuvdan obyektga yo‘naltirilgan yondashuvga
+## 1-bob. Protsedurali yondashuvdan obyektga yo‘naltirilgan yondashuvga
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda 1-dars oxirida qolgan savoldan boshlaymiz: `struct` ma’lumotlarni yaxlit qildi, lekin ularning qoidalarini himoya qilmadi. Bu muammoning ildizi protsedurali yondashuvning o‘zida ekani ko‘rsatiladi. So‘ng bitta masala ikki usulda yechiladi va obyektga yo‘naltirilgan dasturlashning (OYD) asosiy g‘oyasi — ma’lumot va u ustidagi amallarni bitta tur ichida birlashtirish — bilan tanishiladi.
 
 Bob yakunida talaba protsedurali va obyektga yo‘naltirilgan yondashuvlarning farqini kod misolida ko‘rsata olishi, «qoida kimga tegishli?» degan savolga ikki yondashuvda qanday javob berilishini tushuntira olishi va OYD ning to‘rt tamoyili qaysi mavzularda o‘rganilishini bilishi kerak.
 
-## 1.1. 1-darsdan qolgan savol
+### 1.1. 1-darsdan qolgan savol
 
 1-darsning yakuniy loyihasida `Ishtirokchi` strukturasi va uning ustida ishlovchi o‘nlab funksiyalar yozildi. Loyiha ishladi, ammo oxirgi bo‘limda to‘rtta muammo aniqlandi:
 
@@ -39,7 +39,7 @@ Bob yakunida talaba protsedurali va obyektga yo‘naltirilgan yondashuvlarning f
 
 Bu darsda birinchi va uchinchi muammolar hal qilinadi. Ikkinchisi 3-darsda (konstruktorlar), to‘rtinchisi 4-darsda (operatorlarni qayta yuklash) hal qilinadi. Ammo yechimga o‘tishdan oldin muammoning sababini aniqroq ko‘rib chiqamiz. Buning uchun ishtirokchidan ham soddaroq, lekin qoidasi juda aniq bo‘lgan obyektni olamiz — bank hisobini.
 
-## 1.2. Protsedurali yondashuv: ma’lumot bir joyda, amallar boshqa joyda
+### 1.2. Protsedurali yondashuv: ma’lumot bir joyda, amallar boshqa joyda
 
 Bank hisobining qoidasi bitta: **balans hech qachon manfiy bo‘lmaydi**. Hisobga faqat musbat summa qo‘yiladi, hisobdan esa balansdan oshmaydigan summa yechiladi.
 
@@ -140,7 +140,7 @@ Ikkala holatda ham kompilyator hech qanday ogohlantirish bermadi. Balans manfiy 
 
 E’tibor bering: `pulYechish` funksiyasida hech qanday xato yo‘q. Xato boshqa joyda — qoidani bilmagan yoki unutgan kodda. Katta loyihada `Hisob` bilan ishlaydigan funksiyalar yuzlab bo‘lishi va ularni turli dasturchilar yozishi mumkin. Har biri qoidani eslab qolishi va to‘g‘ri tekshirishi kerak. Bitta unutilgan tekshiruv butun tizimni buzadi.
 
-## 1.3. Muammoning ildizi
+### 1.3. Muammoning ildizi
 
 1-darsda parallel massivlar haqida «bog‘liqlik faqat dasturchining tasavvurida» degan xulosaga kelgan edik. `struct` bu muammoni ma’lumotlar uchun hal qildi: egasi va balans endi bitta obyektda. Ammo xuddi shu muammo boshqa darajada qaytdi:
 
@@ -151,7 +151,7 @@ Bu holat tasodif emas, balki **protsedurali yondashuvning** tabiiy natijasi. Pro
 
 Muammo dastur kattalashganda paydo bo‘ladi. Bir xil ma’lumot bilan ishlovchi funksiyalar dastur bo‘ylab tarqalib ketadi, ma’lumotning qoidalari esa ularning har biriga «yoyilib» ketadi.
 
-## 1.4. Yechim g‘oyasi: ma’lumot va amallar bitta turda
+### 1.4. Yechim g‘oyasi: ma’lumot va amallar bitta turda
 
 Agar qoidani har bir funksiyaga ishonib topshirmasdan, uni **turning o‘ziga** biriktirsak-chi? Boshqacha aytganda:
 
@@ -244,7 +244,7 @@ main.cpp:13:7: error: ‘long long int Hisob::balans’ is private within this c
 
 2-misoldagi xato endi **kompilyatsiya xatosiga** aylandi: dastur umuman yig‘ilmaydi. Qoidani buzuvchi kod ishga tushishidan oldin, dasturchining kompyuterida to‘xtatildi. Xatoni ish vaqtida (yoki umuman topilmay) emas, kompilyatsiya vaqtida aniqlash — dasturlashdagi eng arzon va eng ishonchli himoya.
 
-## 1.5. Ikki yondashuvni solishtirish
+### 1.5. Ikki yondashuvni solishtirish
 
 | Mezon                 | Protsedurali yondashuv                   | Obyektga yo‘naltirilgan yondashuv                               |
 | --------------------- | ---------------------------------------- | --------------------------------------------------------------- |
@@ -263,7 +263,7 @@ Ikkita muhim izoh.
 
 Tarixiy ma’lumot. Sinf va obyekt g‘oyasi birinchi marta 1967-yilda Norvegiyada yaratilgan Simula 67 tilida paydo bo‘lgan. Bjarne Stroustrup 1979-yilda C tiliga Simula sinflarini qo‘shish ustida ish boshlagan; loyiha avval «C with Classes» («sinfli C») deb atalgan, 1983-yilda esa C++ nomini olgan. Shuning uchun C++ da ikki yondashuv yonma-yon yashaydi: C dan meros protsedurali vositalar va Simula dan olingan sinflar.
 
-## 1.6. OYD tamoyillari xaritasi
+### 1.6. OYD tamoyillari xaritasi
 
 Obyektga yo‘naltirilgan dasturlash odatda to‘rt tamoyil orqali tavsiflanadi. Ularning barchasi «Dasturlash 2» fanida bosqichma-bosqich o‘rganiladi:
 
@@ -276,11 +276,11 @@ Obyektga yo‘naltirilgan dasturlash odatda to‘rt tamoyil orqali tavsiflanadi.
 
 Bu darsda asosiy e’tibor birinchi tamoyilga — inkapsulyatsiyaga va uning asosi bo‘lgan sinf tushunchasiga qaratiladi.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Protsedurali yondashuvda ma’lumot (struktura) va uning ustidagi amallar (erkin funksiyalar) alohida yashaydi. Shu sababli ma’lumotning qoidasi har bir funksiyada takrorlanadi va qoidani bilmagan kod uni kompilyatorning qarshiligisiz buza oladi. Obyektga yo‘naltirilgan yondashuv ma’lumot va amallarni bitta turda — sinfda birlashtiradi va ichki holatni tashqi koddan yopadi. Natijada qoida bir joyda yoziladi, uni buzishga urinish esa kompilyatsiya xatosiga aylanadi. OYD protsedurali kodni bekor qilmaydi: u kodni tashkil etish usuli bo‘lib, a’zo funksiyalarning ichi oddiy protsedurali koddan iborat.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. Protsedurali yondashuvda ma’lumot va amallar qanday tashkil etiladi? 1-dars loyihasidan misol keltiring.
 2. 2-misolda `pulYechish` funksiyasi to‘g‘ri yozilgan bo‘lsa ham, nima uchun balans manfiy bo‘lib qoldi?
@@ -289,7 +289,7 @@ Protsedurali yondashuvda ma’lumot (struktura) va uning ustidagi amallar (erkin
 5. OYD protsedurali dasturlashni to‘liq almashtiradimi? Javobingizni asoslang.
 6. Qanday dasturlarda sinf yaratish ortiqcha bo‘ladi? Ikkita misol keltiring.
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** 1-misolga `pulOtkazish(Hisob& kimdan, Hisob& kimga, long long summa)` funksiyasini qo‘shing. O‘tkazma faqat `kimdan` hisobida yetarli mablag‘ bo‘lsa bajarilsin.
 
@@ -303,15 +303,15 @@ Protsedurali yondashuvda ma’lumot (struktura) va uning ustidagi amallar (erkin
 
 **6-topshiriq.** Quyidagi tushunchalarning har biri uchun bittadan qoida yozing va ularni sinf sifatida ifodalash oqlanadimi yoki yo‘qligini aniqlang: kvadrat tenglama ildizlari, telefon kontakti, elektron navbat, ikki sonning EKUBi, svetofor.
 
-# 2-bob. Sinf va obyekt
+## 2-bob. Sinf va obyekt
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda sinfni e’lon qilish sintaksisi, sinf (tur) va obyekt (nusxa) o‘rtasidagi farq hamda bir sinfdan yaratilgan obyektlarning bir-biridan mustaqilligi o‘rganiladi. `struct` va `class` kalit so‘zlari o‘rtasidagi haqiqiy farq aniqlanadi. Bob oxirida obyekt xotirada nimani saqlashi va a’zo funksiyalar qayerda turishi haqida qisqacha tushuncha beriladi.
 
 Bob yakunida talaba sinf e’lon qilib, undan bir nechta obyekt yarata olishi, `struct` va `class` farqini bir jumlada aytib bera olishi va obyekt xotirada nimani saqlashini tushuntira olishi kerak.
 
-## 2.1. Sinfni e’lon qilish
+### 2.1. Sinfni e’lon qilish
 
 Sinf `class` kalit so‘zi bilan e’lon qilinadi. Undan keyin sinf nomi va jingalak qavslar ichida sinf a’zolari keladi:
 
@@ -374,7 +374,7 @@ Malika Rahimova, 1-kurs, o‘rtacha baho: 4.8
 
 Maydonlarga ham, a’zo funksiyaga ham murojaat nuqta (`.`) operatori orqali bo‘ladi: `a.ism`, `a.chiqarish()`. `chiqarish` ichida esa maydonlar nomi oldida hech qanday obyekt nomi yo‘q — `ism`, `kurs`, `ortacha`. Shunga qaramay `a.chiqarish()` Azizni, `b.chiqarish()` esa Malikani chiqardi. Funksiya qaysi obyekt uchun chaqirilganini qanday biladi — bu savolga 3-bobda javob beramiz.
 
-## 2.2. Sinf va obyekt: tur va nusxa
+### 2.2. Sinf va obyekt: tur va nusxa
 
 1-darsda «struktura e’loni xotira ajratmaydi, u faqat yangi turni ta’riflaydi» degan xulosaga kelgan edik. Sinf uchun ham xuddi shunday:
 
@@ -465,7 +465,7 @@ Bobur Aliyev (3-kurs)
 Bobur Aliyev (nusxa) (4-kurs)
 ```
 
-## 2.3. Obyektlar massivi
+### 2.3. Obyektlar massivi
 
 Sinf — to‘laqonli tur, shuning uchun undan massiv yaratish mumkin. Har bir element alohida obyekt bo‘lib, uning a’zo funksiyasi `massiv[i].funksiya()` shaklida chaqiriladi.
 
@@ -515,7 +515,7 @@ Bobur Aliyev — 4.6
 
 `alochimi()` funksiyasi «a’lochi» qoidasini (o‘rtacha 4.5 va undan yuqori) sinf ichiga joylaydi. Agar keyinchalik chegara o‘zgarsa, uni faqat bir joyda tuzatish kifoya. 1-darsda bunday tekshiruvlar `main` yoki erkin funksiyalar ichida turardi.
 
-## 2.4. struct va class: haqiqiy farq
+### 2.4. struct va class: haqiqiy farq
 
 1-darsda `struct` ni «faqat maydonlardan iborat tur» sifatida o‘rgandik. Endi bir ajablanarli faktni aytish vaqti keldi: C++ da `struct` ham a’zo funksiyalarga va murojaat darajalariga ega bo‘lishi mumkin. C++ tilida `struct` va `class` o‘rtasidagi **yagona** farq — sukut bo‘yicha murojaat darajasi:
 
@@ -586,7 +586,7 @@ Til nuqtai nazaridan farq shu bilan tugaydi. Lekin dasturchilar orasida qabul qi
 
 Kod o‘qiyotgan dasturchi `struct` so‘zini ko‘rib «bu oddiy ma’lumotlar to‘plami», `class` so‘zini ko‘rib esa «bu yerda himoya qilinadigan qoida bor» deb tushunadi. Bu kelishuv C++ Core Guidelines (C.2, C.8) tavsiyalarida ham keltirilgan.
 
-## 2.5. Obyekt xotirada
+### 2.5. Obyekt xotirada
 
 Sinf ichida a’zo funksiyalar paydo bo‘lgach, talabalar ko‘pincha shunday savol berishadi: «Agar har bir obyektda `chiqarish()` funksiyasi bo‘lsa, yuzta obyekt yuzta funksiya nusxasini saqlaydimi?» Javob — yo‘q.
 
@@ -602,11 +602,11 @@ Funksiya esa ma’lumot emas, balki protsessor bajaradigan buyruqlar ketma-ketli
 
 Bir qiziq chekka holat bor: maydonlari umuman bo‘lmagan sinf obyekti ham 1 bayt joy egallaydi. Sababi — C++ da har bir obyekt o‘z manziliga ega bo‘lishi kerak. Agar bo‘sh obyekt 0 bayt bo‘lganida, bunday obyektlar massivining barcha elementlari bir xil manzilda turib qolardi va ularni bir-biridan farqlab bo‘lmasdi.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Sinf `class` kalit so‘zi bilan e’lon qilinadi, nuqtali vergul bilan tugaydi va a’zo o‘zgaruvchilar hamda a’zo funksiyalarni o‘z ichiga oladi. Sinf — tur, obyekt — uning xotirada joy egallovchi nusxasi; har bir obyektning holati mustaqil, `=` esa barcha maydonlarni nusxalaydi. C++ da `struct` va `class` faqat sukut bo‘yicha murojaat darajasi bilan farq qiladi (`public` va `private`); kelishuvga ko‘ra qoidasi bo‘lgan turlar uchun `class` ishlatiladi. A’zo funksiyalar obyekt ichida saqlanmaydi: ularning kodi bitta va barcha obyektlar uchun umumiy, obyekt esa faqat o‘z maydonlarini saqlaydi.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. Sinf va obyekt o‘rtasidagi farqni `int` turi va `int x;` o‘zgaruvchisi bilan qiyoslab tushuntiring.
 2. Obyektning «holati» deganda nima tushuniladi? 2-misoldagi ikki obyektning holatini yozing.
@@ -615,7 +615,7 @@ Sinf `class` kalit so‘zi bilan e’lon qilinadi, nuqtali vergul bilan tugaydi 
 5. Yuzta obyekt yaratilsa, a’zo funksiya kodi nechta bo‘ladi? Obyekt ichida nima saqlanadi?
 6. `Hisoblagich` obyektini funksiyaga qiymat bo‘yicha uzatib, funksiya ichida `oshirish()` chaqirilsa, asl obyekt o‘zgaradimi? Nima uchun?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** `Kitob` sinfini yarating: nomi, muallifi, sahifalar soni va kitob haqida bir qatorda ma’lumot chiqaruvchi `chiqarish()` funksiyasi. Ikkita obyekt yaratib, ularni chiqaring.
 
@@ -629,15 +629,15 @@ Sinf `class` kalit so‘zi bilan e’lon qilinadi, nuqtali vergul bilan tugaydi 
 
 **6-topshiriq.** 3-misoldagi `Talaba` obyektini `Talaba b = a;` o‘rniga ikki xil usulda nusxalang: avval har bir maydonni alohida o‘zlashtirib, keyin `=` bilan. Sinfga yangi maydon qo‘shilganda qaysi usulda xato qilish xavfi kattaroq?
 
-# 3-bob. A’zo o‘zgaruvchilar va a’zo funksiyalar
+## 3-bob. A’zo o‘zgaruvchilar va a’zo funksiyalar
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda sinfning ikki turdagi a’zosi batafsil o‘rganiladi. A’zo o‘zgaruvchilarga sukut bo‘yicha qiymat berish, a’zo funksiyalarni sinf ichida va sinfdan tashqarida ta’riflash, `::` operatorining ma’nosi ko‘rib chiqiladi. A’zo funksiya qaysi obyekt bilan ishlayotganini qayerdan bilishi tushuntiriladi. Bob oxirida obyektlarni funksiyalarga uzatish va bir obyektning a’zo funksiyasi orqali boshqa obyekt bilan ishlash o‘rganiladi.
 
 Bob yakunida talaba a’zo funksiyani sinf ichida ham, tashqarisida ham to‘g‘ri yoza olishi, bitta a’zo funksiya kodi turli obyektlar bilan qanday ishlashini tushuntira olishi kerak.
 
-## 3.1. Atamalar
+### 3.1. Atamalar
 
 Bir xil narsalar turli kitoblarda turlicha nomlanadi. Ushbu qo‘llanmada quyidagi atamalar ishlatiladi:
 
@@ -650,7 +650,7 @@ Bir xil narsalar turli kitoblarda turlicha nomlanadi. Ushbu qo‘llanmada quyida
 
 «Metod» so‘zi ko‘proq Java va C# tillarida ishlatiladi; C++ standartida rasmiy atama — «a’zo funksiya». Ikkalasini ham bir xil ma’noda tushunish mumkin.
 
-## 3.2. A’zo o‘zgaruvchilar va sukut bo‘yicha qiymat
+### 3.2. A’zo o‘zgaruvchilar va sukut bo‘yicha qiymat
 
 A’zo o‘zgaruvchilar sinf ichida oddiy o‘zgaruvchilar kabi e’lon qilinadi. 1-darsdan bilamizki, sonli maydonlari initsializatsiya qilinmagan lokal obyektda «tasodifiy» qiymatlar turadi. Sinflar uchun ham xuddi shunday. Shuning uchun har bir maydonga **sukut bo‘yicha qiymat** berish yaxshi odat hisoblanadi. Buning ikki teng kuchli yozuvi bor: `=` va jingalak qavslar.
 
@@ -722,7 +722,7 @@ main.cpp:12:35: error: no matching function for call to ‘Hisob::Hisob(<brace-e
 
 Xabarda «`Hisob::Hisob(...)` nomli mos funksiya topilmadi» deyilmoqda. Bu nomli funksiya — **konstruktor**, ya’ni obyektni yaratish paytida uning maydonlarini to‘g‘ri qiymatlar bilan to‘ldiruvchi maxsus a’zo funksiya. Konstruktorlar 3-darsda o‘rganiladi. Hozircha obyektni sukut bo‘yicha qiymatlar bilan yaratib, so‘ng a’zo funksiyalar orqali to‘ldiramiz.
 
-## 3.3. A’zo funksiyani sinf ichida ta’riflash
+### 3.3. A’zo funksiyani sinf ichida ta’riflash
 
 A’zo funksiya oddiy funksiya kabi yoziladi, faqat sinf ichida joylashadi. Uning ikkita muhim xususiyati bor:
 
@@ -791,7 +791,7 @@ Natija:
 
 `hisobot()` ichidagi `yuza()` chaqiruvi oldida obyekt nomi yo‘q. Bu «hisobot qaysi obyekt uchun chaqirilgan bo‘lsa, aynan o‘sha obyektning yuzasi» degan ma’noni beradi: `t.hisobot()` ichida bu `t` ning yuzasi, `k.hisobot()` ichida esa `k` niki.
 
-## 3.4. A’zo funksiyani sinfdan tashqarida ta’riflash
+### 3.4. A’zo funksiyani sinfdan tashqarida ta’riflash
 
 Sinf kattalashgani sari uning e’loni o‘qish qiyin bo‘lib qoladi: maydonlar va funksiya nomlari orasida o‘nlab satr funksiya tanasi turadi. Shuning uchun a’zo funksiyani ikki qismga ajratish mumkin:
 
@@ -879,7 +879,7 @@ Kompilyator nuqtai nazaridan `double yuza()` — hech qanday sinfga tegishli bo�
 
 Qaysi usulni tanlash kerak? Bir-ikki satrli qisqa funksiyalar (`yuza()` kabi) odatda sinf ichida yoziladi. Uzunroq funksiyalar tashqarida yoziladi. Sinf ichida ta’riflangan funksiya avtomatik ravishda `inline` hisoblanadi: kompilyator uning tanasini chaqiruv joyiga to‘g‘ridan-to‘g‘ri qo‘yishi mumkin, bu esa qisqa funksiyalarda chaqiruv xarajatini yo‘qotadi.
 
-## 3.5. A’zo funksiya qaysi obyekt bilan ishlayotganini qayerdan biladi?
+### 3.5. A’zo funksiya qaysi obyekt bilan ishlayotganini qayerdan biladi?
 
 2-bobda a’zo funksiya kodi barcha obyektlar uchun **bitta** ekanini aytdik. Unda savol tug‘iladi: `t.yuza()` va `k.yuza()` bir xil kodni bajarsa, bu kod `eni` ni qaysi obyektdan o‘qishni qayerdan biladi?
 
@@ -889,7 +889,7 @@ Boshqacha aytganda, a’zo funksiya — bu 1-bobdagi `void pulQoyish(Hisob& h, l
 
 Bundan muhim amaliy xulosa chiqadi: sinf dasturni sekinlashtirmaydi. `h.pulQoyish(500)` chaqiruvi protsessor uchun `pulQoyish(h, 500)` erkin funksiyasini chaqirish bilan bir xil ish. Sinflar kodni tartibli qiladi, lekin buning uchun tezlikdan voz kechish shart emas.
 
-## 3.6. Obyektlar va funksiyalar
+### 3.6. Obyektlar va funksiyalar
 
 Obyektni erkin funksiyaga uzatish 1-darsdagi strukturalar bilan bir xil ishlaydi: qiymat bo‘yicha uzatilsa — nusxa, `&` orqali uzatilsa — asl obyektning o‘zi.
 
@@ -966,11 +966,11 @@ Malika: 300000 so‘m
 
 1-darsda katta strukturalarni o‘zgartirmasdan uzatish uchun `const&` ishlatilgan edi. Sinf obyektini `const&` orqali uzatish ham mumkin, lekin bunday obyekt uchun faqat «holatni o‘zgartirmaslikka va’da bergan» a’zo funksiyalarni chaqirish mumkin. Bunday va’da beruvchi `const` a’zo funksiyalar 4-darsda o‘rganiladi; ungacha sinf obyektlarini `&` orqali uzatamiz.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 A’zo o‘zgaruvchilarga `=` yoki `{}` orqali sukut bo‘yicha qiymat berish obyektni noaniq holatdan saqlaydi. Yopiq maydonli sinf obyektini ro‘yxat bilan initsializatsiya qilib bo‘lmaydi — buning uchun konstruktor kerak (3-dars). A’zo funksiya o‘z obyektining maydonlari va boshqa a’zo funksiyalarini nuqtasiz ishlatadi. U sinf ichida yoki sinfdan tashqarida `SinfNomi::funksiya` shaklida ta’riflanishi mumkin; tashqarida `SinfNomi::` unutilsa, funksiya erkin funksiyaga aylanib qoladi. A’zo funksiyaga kompilyator obyekt manzilini yashirincha uzatadi, shuning uchun bitta kod istalgan obyekt bilan ishlaydi va sinflar dasturni sekinlashtirmaydi. A’zo funksiya shu sinfning boshqa obyektlari bilan ham ishlashi mumkin.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. Maydonga sukut bo‘yicha qiymat berishning qanday ikki yozuvi bor? Nima uchun bu yaxshi odat?
 2. Nima uchun `Hisob h{"Aziz", 500};` yozuvi yopiq maydonli sinf uchun kompilyatsiya bo‘lmaydi? Kompilyator xabarida qaysi funksiya tilga olingan?
@@ -979,7 +979,7 @@ A’zo o‘zgaruvchilarga `=` yoki `{}` orqali sukut bo‘yicha qiymat berish ob
 5. `t.yuza()` va `k.yuza()` bitta kodni bajaradi. Bu kod qaysi obyektning maydonlarini o‘qishni qayerdan biladi?
 6. `otkazish` funksiyasida `balans` va `qabulQiluvchi.balans` yozuvlari qaysi obyektlarga tegishli?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** `Doira` sinfini yozing: radius maydoni (sukut bo‘yicha 1), `yuza()`, `uzunlik()` va `kattalashtirish(double k)` a’zo funksiyalari. Funksiyalarni sinfdan tashqarida ta’riflang.
 
@@ -993,15 +993,15 @@ A’zo o‘zgaruvchilarga `=` yoki `{}` orqali sukut bo‘yicha qiymat berish ob
 
 **6-topshiriq.** `Nuqta` sinfiga `double masofa(Nuqta& boshqa)` a’zo funksiyasini qo‘shing. Uchta nuqtadan iborat uchburchakning perimetrini shu funksiya yordamida hisoblang.
 
-# 4-bob. Murojaat darajalari: public, private, protected
+## 4-bob. Murojaat darajalari: public, private, protected
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda sinf a’zolariga kim murojaat qila olishini belgilovchi uchta kalit so‘z — `public`, `private` va `protected` o‘rganiladi. Ichki holatni yopish orqali obyektning **invariantini** (doimo to‘g‘ri bo‘lishi kerak bo‘lgan qoidasini) himoya qilish ko‘rsatiladi. Murojaat nazorati qaysi darajada — obyekt yoki sinf darajasida ishlashi aniqlanadi. Bob oxirida murojaat darajalari dastur ishlayotganda nima qilishi va `private` nima uchun xavfsizlik chegarasi emasligi tushuntiriladi.
 
 Bob yakunida talaba sinf a’zolarini to‘g‘ri murojaat darajalariga ajrata olishi, «invariant» atamasini misol bilan tushuntira olishi, kompilyatorning «is private within this context» xabarini o‘qiy olishi va `private` nimadan himoya qiladi-yu, nimadan himoya qilmasligini ayta olishi kerak.
 
-## 4.1. public va private
+### 4.1. public va private
 
 Murojaat darajasi kalit so‘zdan va ikki nuqtadan iborat **bo‘lim belgisi** sifatida yoziladi. U o‘zidan keyingi barcha a’zolarga keyingi belgigacha (yoki sinf oxirigacha) amal qiladi:
 
@@ -1109,7 +1109,7 @@ main.cpp:19:22: error: ‘void Hisob::amalniQaydEtish()’ is private within thi
 
 Xabarni so‘zma-so‘z o‘qiymiz: «`void Hisob::amalniQaydEtish()` bu kontekstda **yopiq**». «Kontekst» — murojaat qilinayotgan joy, ya’ni `main` funksiyasi. Xuddi shu chaqiruv `pulQoyish` ichida — sinfning o‘z kontekstida — muammosiz ishladi. G++ xabarning davomida `note: declared private here` deb a’zo qaysi satrda yopiq deb e’lon qilinganini ham ko‘rsatadi.
 
-## 4.2. Invariant: sinf kafolatlaydigan qoida
+### 4.2. Invariant: sinf kafolatlaydigan qoida
 
 **Invariant** — obyekt mavjud bo‘lgan har bir paytda (har bir ochiq a’zo funksiya chaqiruvidan oldin va keyin) to‘g‘ri bo‘lishi kerak bo‘lgan shart. Bank hisobi uchun invariant: `balans >= 0`. Yuqoridagi `Hisob` uchun yana bittasi bor: `amallar` — muvaffaqiyatli bajarilgan amallar soniga teng.
 
@@ -1191,7 +1191,7 @@ Tashqi kod endi `soni = 50` deb yozib, massiv chegarasidan tashqariga chiqishga 
 
 `MAKS` o‘zgarmasi 1-darsdagi `MASALALAR` kabi sinfdan tashqarida e’lon qilingan. O‘zgarmasni sinfning o‘ziga biriktirish ham mumkin — buning uchun `static` a’zolar kerak, ular 4-darsda o‘rganiladi.
 
-## 4.3. Murojaat nazorati sinf darajasida ishlaydi
+### 4.3. Murojaat nazorati sinf darajasida ishlaydi
 
 3-bobdagi `otkazish` funksiyasini eslang: u `qabulQiluvchi.balans` ga murojaat qilardi. Agar `balans` yopiq bo‘lsa, bu ishlaydimi? Axir `qabulQiluvchi` — boshqa obyekt.
 
@@ -1252,7 +1252,7 @@ Ishlaydi. Sababi: C++ da murojaat nazorati **sinf darajasida** ishlaydi, obyekt 
 
 Bu mantiqiy: qoidalarni sinf yozgan dasturchi belgilaydi va u o‘z sinfining barcha obyektlari invariantini bir xil tushunadi. Bir hisobdan boshqasiga o‘tkazishda ikkala hisobning invariantini saqlash — aynan shu sinfning vazifasi.
 
-## 4.4. protected
+### 4.4. protected
 
 Uchinchi murojaat darajasi `protected` (himoyalangan). Tashqi kod uchun u `private` bilan bir xil: bunday a’zoga `main` dan yoki erkin funksiyadan murojaat qilib bo‘lmaydi.
 
@@ -1292,7 +1292,7 @@ Uchala murojaat darajasini umumlashtiramiz:
 
 Sukut bo‘yicha: `class` da — `private`, `struct` da — `public` (2-bob).
 
-## 4.5. private dastur ishlayotganda ham himoya qiladimi?
+### 4.5. private dastur ishlayotganda ham himoya qiladimi?
 
 Talabalar ko‘pincha `private` ni qulf deb tasavvur qilishadi: go‘yo dastur ishlayotganda ham kimdir yopiq maydonni qo‘riqlab turadi. Aslida unday emas. Murojaat darajalarini **faqat kompilyator** va **faqat kompilyatsiya vaqtida** tekshiradi. Kompilyator kodni o‘qib chiqadi, qoidaga zid murojaatni topsa xato beradi, topmasa dasturni yig‘adi. Tayyor dasturda `private` va `public` so‘zlaridan hech qanday iz qolmaydi: yopiq maydon ham, ochiq maydon ham xotirada oddiy baytlar bo‘lib turadi va protsessor ularni farqlamaydi. Bir xil sinfning `public` va `private` variantlari bir xil mashina kodiga aylanadi.
 
@@ -1304,11 +1304,11 @@ Ikkinchisi muhimroq: `private` — **xatolardan** himoya, **hujumlardan** emas. 
 
 Kiberxavfsizlik yo‘nalishi talabalari uchun bu ayniqsa muhim. Parol yoki PIN-kodni `private` maydonga qo‘yish uni maxfiy qilmaydi. Maxfiy ma’lumotlar uchun boshqa choralar kerak: ularni xotirada kerakli vaqtdan ortiq saqlamaslik, ishlatib bo‘lgach o‘chirib tashlash, parolning o‘zini emas, uning xesh qiymatini saqlash. Bu choralar xavfsiz dasturlash fanlarida batafsil o‘rganiladi.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 `public` a’zolar sinfning interfeysini, `private` a’zolar esa uning ichki tuzilishini tashkil etadi. Maydonlar va yordamchi funksiyalarni yopib, holatni faqat tekshiruvli ochiq funksiyalar orqali o‘zgartirish obyektning invariantini himoya qiladi: invariantni faqat sinfning a’zo funksiyalari buzishi mumkin, demak uni tekshirish uchun butun dasturni emas, faqat sinfni ko‘rib chiqish kifoya. Murojaat nazorati sinf darajasida ishlaydi — a’zo funksiya o‘z sinfining istalgan obyektining yopiq a’zolarini ko‘ra oladi. `protected` tashqi kod uchun `private` kabi, lekin hosila sinflarga ochiq; uning ma’nosi merosxo‘rlik mavzusida to‘liq ochiladi. Murojaat darajalari faqat kompilyatsiya vaqtida tekshiriladi va tayyor dasturda iz qoldirmaydi, shuning uchun `private` xavfsizlik chegarasi emas.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. Sinfning interfeysi va ichki tuzilishi deganda nima tushuniladi? Ular qaysi murojaat darajalariga mos keladi?
 2. Invariant nima? 3-misoldagi `Talaba` sinfining invariantlarini sanab bering.
@@ -1317,7 +1317,7 @@ Kiberxavfsizlik yo‘nalishi talabalari uchun bu ayniqsa muhim. Parol yoki PIN-k
 5. `protected` va `private` o‘rtasidagi farq nimada? Tashqi kod uchun ular farq qiladimi?
 6. `private` murojaat darajasini kim va qachon tekshiradi? Nima uchun u parollarni himoya qilmaydi?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** `Termometr` sinfini yozing: yopiq `harorat` maydoni, `bool ornatish(double h)` (−50 dan +100 gacha bo‘lsa qabul qiladi), `double qiymat()`, shuningdek, eng yuqori va eng past o‘rnatilgan haroratni saqlovchi yopiq maydonlar va ularni o‘qish funksiyalari. Sinf invariantini izoh sifatida yozing.
 
@@ -1331,15 +1331,15 @@ Kiberxavfsizlik yo‘nalishi talabalari uchun bu ayniqsa muhim. Parol yoki PIN-k
 
 **6-topshiriq.** `Karta` sinfini yozing: yopiq `pin` va `urinishlar` maydonlari, ochiq `bool pinTogrimi(int kiritilgan)` funksiyasi. Har bir noto‘g‘ri urinishda `urinishlar` oshsin, uch noto‘g‘ri urinishdan keyin funksiya har doim `false` qaytarsin. Bu sinf qanday xatolardan himoya qiladi-yu, qanday hujumlardan himoya qilmaydi? 4.5-bo‘lim asosida fikringizni yozing.
 
-# 5-bob. Sinf interfeysi va ichki tuzilishi
+## 5-bob. Sinf interfeysi va ichki tuzilishi
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Oldingi boblarda sinf yozish vositalari o‘rganildi. Ushbu bobda ularni **qanday ishlatish** — sinfni loyihalash masalasi ko‘rib chiqiladi: qaysi a’zolar ochiq, qaysilari yopiq bo‘lishi kerak, ochiq funksiyalar qanday tanlanadi va yopiq maydonni ochiq maydondan farqsiz qilib qo‘yadigan xato qanday ko‘rinadi. Yordamchi yopiq funksiyalar va ichki tasvirni tashqi kodga ta’sir qilmasdan almashtirish imkoniyati misollarda ko‘rsatiladi.
 
 Bob yakunida talaba sinf interfeysini masala sohasidagi amallar asosida tanlay olishi, invariantni buzadigan interfeysni aniqlay olishi va ichki tasvirni yashirish nima uchun foydali ekanini misol bilan tushuntira olishi kerak.
 
-## 5.1. Interfeys — sinfning shartnomasi
+### 5.1. Interfeys — sinfning shartnomasi
 
 Avtomobil haydovchisi rul, pedallar va uzatmalar qutisi bilan ishlaydi. Dvigatel ichida nima bo‘layotgani — yonilg‘i qanday purkalishi, klapanlar qachon ochilishi — uni qiziqtirmaydi. Bundan ikkita foyda bor: haydovchi dvigatelni buzib qo‘ya olmaydi, ishlab chiqaruvchi esa keyingi modelda dvigatelni butunlay almashtirishi mumkin va haydovchi qayta o‘rganishga majbur bo‘lmaydi.
 
@@ -1349,7 +1349,7 @@ Ikki xil dasturchi bor deb tasavvur qiling: sinfni **yozuvchi** va sinfni **ishl
 
 Bu g‘oya 1-bobdagi to‘rtinchi tamoyil — **abstraksiya** bilan bevosita bog‘liq: foydalanuvchiga faqat muhim xususiyatlar ko‘rsatiladi, tafsilotlar esa yashiriladi.
 
-## 5.2. Interfeysni qanday tanlash kerak
+### 5.2. Interfeysni qanday tanlash kerak
 
 Interfeysni tanlashda yangi boshlovchilar ko‘pincha quyidagi yo‘ldan boradi: barcha maydonlarni `private` qilish va har biri uchun «qiymatni o‘rnatish» funksiyasini ochish. Bu tashqaridan to‘g‘ri ko‘rinadi, lekin aslida hech narsani himoya qilmaydi.
 
@@ -1399,7 +1399,7 @@ Interfeys tanlashning asosiy qoidalari:
 3. **Interfeys — minimal.** Har bir ochiq funksiya — sinf yozuvchisining abadiy majburiyati: uni ishlatuvchi kod paydo bo‘lgach, uni o‘chirish yoki o‘zgartirish qiyin. Kerak bo‘lmagan narsa ochilmaydi.
 4. **O‘qish funksiyalari — kerak bo‘lsa.** Holatni ko‘rsatish (`joriyBalans()`) odatda xavfsiz, lekin har bir maydon uchun avtomatik ravishda yozilmaydi.
 
-## 5.3. Yordamchi yopiq funksiyalar
+### 5.3. Yordamchi yopiq funksiyalar
 
 Sinfning ochiq funksiyalari ko‘pincha bir xil ichki hisob-kitoblarga muhtoj bo‘ladi. Ularni takrorlamaslik uchun yordamchi funksiyalar yoziladi va yopiq qismga joylanadi: ular tashqi foydalanuvchi uchun ma’nosiz yoki xavfli bo‘lishi mumkin.
 
@@ -1489,7 +1489,7 @@ Natija:
 
 E’tibor bering: `Sana s;` yozilgan zahoti obyekt 01.01.2000 holatida, ya’ni allaqachon haqiqiy sana. Buni sukut bo‘yicha qiymatlar ta’minladi. Agar ular bo‘lmaganida, `ornatish` chaqirilgunga qadar obyekt noaniq holatda turardi. Obyektni yaratilish paytidayoq kerakli sana bilan to‘ldirish (masalan, `Sana s(28, 2, 2028);`) konstruktor yordamida mumkin bo‘ladi — 3-dars.
 
-## 5.4. Ichki tasvirni almashtirish
+### 5.4. Ichki tasvirni almashtirish
 
 Ichki tuzilishni yashirishning eng katta foydasi shundaki, uni keyinchalik **tashqi kodni o‘zgartirmasdan** almashtirish mumkin. Buni bitta interfeysli, lekin ichki tuzilishi butunlay boshqacha bo‘lgan ikki sinfda ko‘ramiz.
 
@@ -1638,7 +1638,7 @@ Bitta muhim tafsilot: tashqi kod **matn** jihatidan o‘zgarmasa ham, obyekt haj
 
 Shu g‘oyaning amaliy misoli — pul. Ko‘p dasturlarda pul miqdori `double` da «so‘m.tiyin» ko‘rinishida saqlanadi va bu xatolarga olib keladi: `0.1 + 0.2` ikkilik sanoq tizimida aniq `0.3` ga teng emas. Shuning uchun moliyaviy tizimlarda summalar ichkarida eng kichik birlikda (tiyinda) butun son sifatida saqlanadi. Agar `Hisob` sinfi interfeysi to‘g‘ri tanlangan bo‘lsa, bunday o‘tishni ham tashqi kodga sezdirmasdan bajarish mumkin.
 
-## 5.5. Sinf yozish tartibi
+### 5.5. Sinf yozish tartibi
 
 Yangi sinfni loyihalashda quyidagi tartib tavsiya etiladi:
 
@@ -1650,11 +1650,11 @@ Yangi sinfni loyihalashda quyidagi tartib tavsiya etiladi:
 
 Nomlash bo‘yicha kelishuvlar (ushbu qo‘llanmada): sinf nomlari katta harf bilan boshlanadi (`Hisob`), a’zo funksiyalar va maydonlar kichik harf bilan, so‘zlar tutashtirilib (`pulYechish`, `joriyBalans`); amal bajaruvchi funksiyalar — fe’l, holatni so‘rovchi funksiyalar — ot yoki savol shaklida (`ortacha()`, `alochimi()`).
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Sinf interfeysi — uning foydalanuvchi bilan shartnomasi: ochiq funksiyalar orqali amal bajariladi, sinf esa invariantni saqlashga kafolat beradi. Interfeys maydonlardan emas, masala sohasidagi amallardan kelib chiqishi kerak; har bir maydon uchun tekshiruvsiz «o‘rnatish» funksiyasi yopiq maydonni ochiq maydondan farqsiz qiladi. Takrorlanadigan ichki hisob-kitoblar yopiq yordamchi funksiyalarga ajratiladi. Ichki tasvirni yashirish uni keyinchalik tashqi kodni qayta yozmasdan almashtirish imkonini beradi: `Vaqt` sinfi ikki maydondan bitta `short` ga o‘tkazilganda `main` o‘zgarmadi, obyekt esa to‘rt barobar kichraydi.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. Sinf interfeysi nima uchun «shartnoma» deb ataladi? Shartnomaning ikki tomoni kim va ular nimaga majbur?
 2. 1-misoldagi sinf maydoni yopiq bo‘lsa ham, nima uchun u hech narsani himoya qilmaydi?
@@ -1663,7 +1663,7 @@ Sinf interfeysi — uning foydalanuvchi bilan shartnomasi: ochiq funksiyalar orq
 5. 3- va 4-misollarda interfeys bir xil bo‘lsa ham, tashqi kodni nima uchun qayta kompilyatsiya qilish kerak?
 6. Pul miqdorini `double` da saqlash qanday muammoga olib keladi va bu muammo sinf ichida qanday hal qilinadi?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** 1-misoldagi `Hisob` ni qayta loyihalang: `balansniOrnatish` o‘rniga soha amallaridan iborat interfeys yarating va har bir funksiya invariantni qanday saqlashini izohda yozing.
 
@@ -1677,15 +1677,15 @@ Sinf interfeysi — uning foydalanuvchi bilan shartnomasi: ochiq funksiyalar orq
 
 **6-topshiriq.** 5.5-bo‘limdagi tartib bo‘yicha `Svetofor` sinfini loyihalang: tushuncha ta’rifi, invariant, interfeys (masalan, `keyingiHolat()`, `otishMumkinmi()`), ichki tasvir (`enum class` dan foydalaning) va yordamchi funksiyalar. So‘ng sinfni yozing va sinab ko‘ring.
 
-# 6-bob. Kompleks loyiha: «Olimpiada reestri — sinflar bilan»
+## 6-bob. Kompleks loyiha: «Olimpiada reestri — sinflar bilan»
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda 1-darsning yakuniy loyihasi — dasturlash olimpiadasi ishtirokchilari reestri — sinflar yordamida qayta quriladi. Loyiha darsda o‘rganilgan barcha vositalarni birlashtiradi: sinf va obyekt, yopiq maydonlar va invariantlar, soha amallaridan iborat interfeys, yopiq yordamchi funksiyalar, boshqa obyekt bilan ishlovchi a’zo funksiyalar, obyektlar massivini saqlovchi sinf. Bob oxirida natija 1-dars loyihasi bilan solishtiriladi va sinflar hali hal qilmagan muammolar aniqlanadi.
 
 Bob yakunida talaba masala tushunchalarini sinflarga ajratib, har biri uchun invariant va interfeys tanlay olishi, bir sinf boshqa sinf obyektlarini qanday saqlashi va boshqarishini tushuntira olishi kerak.
 
-## 6.1. Loyiha vazifasi
+### 6.1. Loyiha vazifasi
 
 Olimpiada tashkilotchilari uchun dastur kerak. U quyidagilarni bajarishi lozim:
 
@@ -1699,7 +1699,7 @@ Olimpiada tashkilotchilari uchun dastur kerak. U quyidagilarni bajarishi lozim:
 
 Loyihani soddaroq tutish uchun 1-dars versiyasidagi tug‘ilgan sana, manzil, dasturlash tili va mukofot maydonlari tushirib qoldirildi. Ularni qo‘shish mustaqil topshiriqlarda beriladi.
 
-## 6.2. Loyihalash: tushunchalar, invariantlar, interfeys
+### 6.2. Loyihalash: tushunchalar, invariantlar, interfeys
 
 5-bobdagi tartib bo‘yicha ishlaymiz. Masalada ikki tushuncha bor:
 
@@ -1715,7 +1715,7 @@ Bir nechta loyihaviy qarorni oldindan izohlaymiz:
 - **Ishtirokchilarni** **`Reestr`** **ro‘yxatga oladi.** `qoshish` funksiyasi id band emasligini tekshiradi va ishtirokchini ro‘yxatga oladi. Shu tarzda «barcha id lar har xil» degan invariant bir joyda ta’minlanadi.
 - **`topish`** **ko‘rsatkich qaytaradi.** U reestr ichidagi obyektning manzilini beradi (topilmasa — `nullptr`). Tashqi kod ishtirokchini o‘zgartira oladi, lekin **faqat uning interfeysi orqali** — ya’ni ishtirokchi invariantini buza olmaydi. Id ni o‘zgartiruvchi funksiya yo‘qligi sababli reestr invarianti ham buzilmaydi.
 
-## 6.3. To‘liq dastur
+### 6.3. To‘liq dastur
 
 **1-misol. Olimpiada reestri**
 
@@ -2006,7 +2006,7 @@ Yakuniy reyting (4 ishtirokchi):
   4  104  Jasur Karimov       100  100  100  100    0    400       0  chetlatildi
 ```
 
-## 6.4. Natijani tahlil qilish
+### 6.4. Natijani tahlil qilish
 
 Dastur boshida va musobaqa davomida qoidani buzishga qaratilgan sakkizta urinish qilindi va ularning barchasi rad etildi:
 
@@ -2027,7 +2027,7 @@ Reytingga ham e’tibor bering. Sardor ham, Kamola ham 260 ball to‘pladi, leki
 
 `Reestr::saralash` esa butun obyektlarni `=` bilan almashtiradi. 2-bobda ko‘rganimizdek, bunda barcha maydonlar, shu jumladan yopiqlari ham nusxalanadi. Nusxalash ishtirokchi invariantini buzmaydi: to‘g‘ri obyektning aniq nusxasi ham to‘g‘ri obyekt.
 
-## 6.5. 1-dars loyihasi bilan solishtirish
+### 6.5. 1-dars loyihasi bilan solishtirish
 
 1-dars yakunida to‘rt muammo sanab o‘tilgan edi. Ulardan qaysilari hal bo‘ldi?
 
@@ -2038,7 +2038,7 @@ Reytingga ham e’tibor bering. Sardor ham, Kamola ham 260 ball to‘pladi, leki
 | 3 | Ma’lumot va amallar bog‘lanmagan | Erkin funksiyalar                                 | ✅ Hal bo‘ldi: amallar sinf a’zolari                                                                               |
 | 4 | Standart operatorlar ishlamaydi  | `==`, `&lt;&lt;` yo‘q                             | ❌ Hal bo‘lmadi                                                                                                    |
 
-## 6.6. Sinflar chegaralari va keyingi qadam
+### 6.6. Sinflar chegaralari va keyingi qadam
 
 Ikkinchi muammoni yaqinroqdan ko‘ramiz. `Ishtirokchi` obyektini `Reestr` ni chetlab, to‘g‘ridan-to‘g‘ri yaratish mumkin:
 
@@ -2150,7 +2150,7 @@ Qolgan muammolar va ularning yechimlari:
 | Sinfga tegishli umumiy qiymatlar (`MAKS_ISHTIROKCHI` kabi)                    | 4-dars: `static` a’zolar            |
 | `==`, `&lt;`, `&lt;&lt;` operatorlari                                         | 4-dars: operatorlarni qayta yuklash |
 
-## 6.7. Mustaqil kompleks topshiriqlar
+### 6.7. Mustaqil kompleks topshiriqlar
 
 **1-topshiriq.** Reestrga foydalanuvchi bilan muloqot qiluvchi menyu qo‘shing: 1 — ishtirokchi qo‘shish, 2 — ball qo‘yish, 3 — jarima, 4 — chetlatish, 5 — reyting, 0 — chiqish. Barcha kiritilgan qiymatlar sinflar tomonidan tekshirilishi kerak; `main` da qo‘shimcha tekshiruv yozmang.
 
@@ -2164,7 +2164,7 @@ Qolgan muammolar va ularning yechimlari:
 
 **6-topshiriq.** Har bir masala bo‘yicha to‘liq (100 ball) yechganlar sonini va eng qiyin masalani chiqaruvchi `Reestr::masalaStatistikasi()` funksiyasini yozing. Buning uchun `Ishtirokchi` interfeysiga qanday funksiya qo‘shish kerak bo‘ladi? Barcha ballarni bir massiv qilib tashqariga berish yaxshi yechimmi?
 
-## 6.8. Yakuniy nazorat savollari
+### 6.8. Yakuniy nazorat savollari
 
 1. Protsedurali va obyektga yo‘naltirilgan yondashuvlarda «olimpiada qoidalari» kodning qayerida joylashadi? Ikki loyihani solishtirib javob bering.
 2. `Ishtirokchi` va `Reestr` sinflarining invariantlarini sanab bering. Ularning har birini qaysi funksiyalar ta’minlaydi?
@@ -2173,6 +2173,6 @@ Qolgan muammolar va ularning yechimlari:
 5. `royxatda` maydoni nima uchun kerak bo‘ldi va qaysi C++ vositasi uni ortiqcha qiladi?
 6. `private` maydonlar loyihadagi ma’lumotlarni xotirani o‘qiy oladigan hujumchidan himoya qiladimi? Javobingizni 4-bob asosida tushuntiring.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Loyiha masala tushunchalarini ikki sinfga ajratishdan boshlandi: bitta qatnashchi — `Ishtirokchi`, ularning to‘plami — `Reestr`. Har bir sinf uchun avval invariantlar, so‘ng ularni saqlovchi soha amallari tanlandi; maydonlar va yordamchi funksiyalar yopildi. Natijada qoidani buzishga qaratilgan barcha urinishlar sinflarning o‘zi tomonidan rad etildi, maydonlarga to‘g‘ridan-to‘g‘ri yozish esa kompilyatsiya xatosiga aylandi. 1-dars muammolaridan ikkitasi — himoyasiz qoidalar va ma’lumot bilan amallarning ajralganligi — hal bo‘ldi. Yaratilish paytidagi tekshiruv, holatni o‘zgartirmaydigan funksiyalarni belgilash va standart operatorlar hali yo‘q; ular keyingi mavzularda — konstruktorlar, `const` a’zo funksiyalar va operatorlarni qayta yuklash orqali hal qilinadi.

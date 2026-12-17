@@ -13,9 +13,9 @@ C++ dasturlash tilida **shablonlar (templates)** — bu bir xil mantiqiy algorit
 
 ---
 
-## Shablonlarga kirish
+### Shablonlarga kirish
 
-### 1.1. Muammo: nima uchun shablonlar kerak?
+#### 1.1. Muammo: nima uchun shablonlar kerak?
 
 Dasturlash jarayonida ko'pincha bir xil mantiqiy amalni turli ma'lumot turlari uchun bajarish zaruriyati tug'iladi. Masalan, ikkita sonning kattasini topish funksiyasi `int`, `double`, `float` turlari uchun bir xil ishlaydi - faqat tur nomi farq qiladi.
 
@@ -44,13 +44,13 @@ Ko'rib turganingizdek, uchta funksiyaning tanasi (body) mutlaqo bir xil - faqat 
 - **Xatolik ehtimoli:** Bitta funksiyada xato topsangiz, qolgan barcha nusxalarni ham qo'lda tuzatishingiz kerak.
 - **Kengaytirish qiyinligi:** Yangi tur qo'shmoqchi bo'lsangiz (masalan, `long long`), yana bitta funksiya yozishingiz shart.
 
-### 1.2. DRY tamoyili va shablonlarning paydo bo'lish sababi
+#### 1.2. DRY tamoyili va shablonlarning paydo bo'lish sababi
 
 Dasturlashda **DRY (Don't Repeat Yourself — O'zingni takrorlama)** tamoyili mavjud. Bu tamoyilga ko'ra, dasturda har qanday ma'lumot yoki mantiq faqat bitta joyda ifodalanishi kerak. Agar bir xil kod ikki va undan ortiq joyda takrorlansa, demak arxitekturada muammo bor.
 
 Aynan shu muammoni hal qilish uchun C++ tiliga **shablonlar (templates)** mexanizmi kiritilgan. Shablon yordamida dasturchi algoritmni **ma'lumot turidan mustaqil (type-independent)** holda bir marta yozadi. Kompilyator esa dastur kodida qaysi turlar bilan foydalanilganini tahlil qilib, kerakli nusxalarni o'zi avtomatik yaratadi.
 
-### 1.3. Shablon tushunchasi va `template <typename T>` sintaksisi
+#### 1.3. Shablon tushunchasi va `template <typename T>` sintaksisi
 
 Shablon yaratish uchun funksiya yoki sinf deklaratsiyasi oldidan `template` kalit so'zi yoziladi va burchakli qavslar ichida **tip parametri** ko'rsatiladi:
 
@@ -74,7 +74,7 @@ int natija1 = maksimal(10, 20);       // T = int
 double natija2 = maksimal(3.14, 2.71); // T = double
 ```
 
-### 1.4. `typename` va `class` kalit so'zlarining farqi
+#### 1.4. `typename` va `class` kalit so'zlarining farqi
 
 Shablon parametrini e'lon qilishda `typename` va `class` kalit so'zlarini ishlatish mumkin. Ular shablon kontekstida **mutlaqo bir xil** ma'noni anglatadi:
 
@@ -89,9 +89,9 @@ Ikkala yozuv ham to'g'ri va bir xil natija beradi. Tarixiy sabablarga ko'ra `cla
 
 ---
 
-## Funksiya shablonlari (Function Templates)
+### Funksiya shablonlari (Function Templates)
 
-### 2.1. Funksiya shablonining sintaksisi va ishlash mexanizmi
+#### 2.1. Funksiya shablonining sintaksisi va ishlash mexanizmi
 
 Funksiya shabloni — bu kompilyatorga berilgan "retsept" dir. U hali tayyor funksiya emas, balki kompilyator uchun ko'rsatmadir: "Agar mening kodimda shu shablon biror aniq tur bilan chaqirilsa, shu turga mos funksiyani yaratib ber."
 
@@ -106,7 +106,7 @@ qaytarish_turi funksiya_nomi(parametrlar) {
 
 Kompilyator shablon kodini o'zi bajarishga harakat qilmaydi. U faqat dastur kodida shu shablon qaysi turlar bilan chaqirilganini tekshiradi va har bir tur uchun alohida funksiya nusxasini generatsiya qiladi. Bu jarayonni **shablon instantsiyalash (template instantiation)** deb ataladi.
 
-### 2.2. Birinchi misol: `swap`, `max`, `min` funksiyalari
+#### 2.2. Birinchi misol: `swap`, `max`, `min` funksiyalari
 
 Keling, shablonlarning eng klassik qo'llanilishini ko'rib chiqamiz — ikkita qiymatni almashtirish:
 
@@ -156,7 +156,7 @@ Kattasi: 3.14
 Kichigi: A
 ```
 
-### 2.3. Shablon instantsiyalash (Template Instantiation)
+#### 2.3. Shablon instantsiyalash (Template Instantiation)
 
 Qachonki dastur kodida `almashtiruv(x, y)` deb yozilsa (bu yerda `x` va `y` `int` turiga mansub), kompilyator quyidagi ishni bajaradi:
 
@@ -176,7 +176,7 @@ Agar dasturda `almashtiruv(d1, d2)` ham chaqirilsa (bu yerda `d1`, `d2` `double`
 
 Bu jarayon **kompilyatsiya vaqtida** sodir bo'ladi, shuning uchun dastur ishlash tezligiga hech qanday salbiy ta'sir ko'rsatmaydi.
 
-### 2.4. Argument deduction — kompilyator T tipini qanday aniqlaydi?
+#### 2.4. Argument deduction — kompilyator T tipini qanday aniqlaydi?
 
 Kompilyator funksiyaga berilgan argumentlar turidan `T` ning haqiqiy turini **avtomatik ravishda aniqlash** qobiliyatiga ega. Bu jarayon **Template Argument Deduction** (Shablon argumentini chiqarish) deb ataladi.
 
@@ -207,7 +207,7 @@ T qoshish(T a, T b) { return a + b; }
 
 Bu muammoni hal qilish yo'llari keyingi bo'limlarda ko'rsatiladi.
 
-### 2.5. Aniq tip ko'rsatish (Explicit Template Argument)
+#### 2.5. Aniq tip ko'rsatish (Explicit Template Argument)
 
 Ba'zida kompilyatorga turni avtomatik aniqlashiga ishonmasdan, dasturchi o'zi aniq ko'rsatishi mumkin yoki kerak bo'ladi. Buning uchun funksiya nomidan keyin burchakli qavslar ichida tur yoziladi:
 
@@ -229,7 +229,7 @@ Aniq tip ko'rsatish quyidagi hollarda foydali:
 - Boshqa turga majburiy  o’tish paytida.
 - Qaytarish turi parametrlardan farq qilgan paytda.
 
-### 2.6. Bir nechta shablon parametrlari
+#### 2.6. Bir nechta shablon parametrlari
 
 Shablon faqat bitta `T` bilan cheklanmaydi. Bir nechta mustaqil tip parametrlarini ko'rsatish mumkin:
 
@@ -262,7 +262,7 @@ int main() {
 }
 ```
 
-### 2.7. Non-type (qiymat) shablon parametrlari
+#### 2.7. Non-type (qiymat) shablon parametrlari
 
 Shablon parametri faqat tip bo'lishi shart emas. U **aniq qiymat** ham bo'lishi mumkin. Bunday parametrlar **non-type template parameters** deb ataladi. Bu qiymat kompilyatsiya vaqtida ma'lum bo'lishi (konstanta bo'lishi) shart.
 
@@ -295,7 +295,7 @@ Massiv (3 ta element): 1.1 2.2 3.3
 
 Bu yerda `N` kompilyatsiya vaqtida aniqlanadi — kompilyator massivning uzunligini avtomatik ravishda hisoblab, `N` parametriga o'rnatadi. Bu `sizeof` dan ko'ra xavfsizroq va qulay usuldir.
 
-### 2.8. Funksiya shabloni va oddiy funksiya overloading bilan birga ishlashi
+#### 2.8. Funksiya shabloni va oddiy funksiya overloading bilan birga ishlashi
 
 Agar bitta nomli oddiy (non-template) funksiya va shablon funksiya bir vaqtda mavjud bo'lsa, kompilyator quyidagi ustuvorlik tartibiga amal qiladi:
 
@@ -329,9 +329,9 @@ Uchinchi chaqiruvda `"Salom"` ning turi `const char*` bo'lgani uchun kompilyator
 
 ---
 
-## Class shablonlari (Class Templates)
+### Class shablonlari (Class Templates)
 
-### 3.1. Class shablonining sintaksisi va tuzilishi
+#### 3.1. Class shablonining sintaksisi va tuzilishi
 
 Funksiya shablonlari faqat bitta funksiyani umumlashtiradi. Lekin ko'pincha butun bir sinf — uning barcha o'zgaruvchilari va metodlari — turli ma'lumot turlari bilan ishlashi kerak bo'ladi. Bunday holatlarda **class shabloni** ishlatiladi.
 
@@ -350,7 +350,7 @@ public:
 
 Class shabloni kompilyatorga quyidagicha buyruq beradi: "Bu sinfni men qaysi tur bilan ishlatishimni ko'rsatganimda, shu turga moslashtirilgan alohida sinf versiyasini yarat."
 
-### 3.2. Birinchi misol: `Quti<T>` — universal saqlash sinfi
+#### 3.2. Birinchi misol: `Quti<T>` — universal saqlash sinfi
 
 Keling, har qanday turdagi bitta qiymatni saqlaydigan oddiy sinf yaratamiz:
 
@@ -397,7 +397,7 @@ int main() {
 
 **Muhim:** Funksiya shablonidan farqli o'laroq, class shablonidan obyekt yaratishda turni **albatta aniq ko'rsatish kerak**: `Quti<int>`, `Quti<string>`. Kompilyator bu yerda turni avtomatik aniqlay olmaydi (C++17 dagi CTAD bundan mustasno — bu haqda keyinroq).
 
-### 3.3. A'zo funksiyalarni sinf ichida va tashqarisida aniqlash
+#### 3.3. A'zo funksiyalarni sinf ichida va tashqarisida aniqlash
 
 Shablon sinf a'zo funksiyalarini ikki usulda yozish mumkin:
 
@@ -442,7 +442,7 @@ void Hisob<T>::qoshish(T mikdor) {
 
 Sinf tashqarisida yozishda har bir metod oldiga `template <typename T>` qayta yozilishi va sinf nomi `Hisob<T>::` shaklida ko'rsatilishi shart. Bu sintaksis dastlab murakkab ko'rinishi mumkin, lekin amaliyotda tez o'rganiladi.
 
-### 3.4. Shablon klass obyektini yaratish
+#### 3.4. Shablon klass obyektini yaratish
 
 Shablon sinfdan obyekt yaratishda tur burchakli qavslar ichida ko'rsatiladi:
 
@@ -457,7 +457,7 @@ cout << butunHisob.olish() << endl; // 1500
 
 Har bir `Hisob<int>`, `Hisob<double>` va `Hisob<long long>` — bular kompilyator tomonidan yaratilgan **alohida mustaqil sinflardir**. Ular xotirada bir-biridan butunlay ajralgan holda mavjud bo'ladi.
 
-### 3.5. Bir nechta shablon parametrlari: `Juftlik<K, V>`
+#### 3.5. Bir nechta shablon parametrlari: `Juftlik<K, V>`
 
 Class shabloni ham bir nechta tip parametrlarini qabul qilishi mumkin. Klassik misol — kalit-qiymat juftligi:
 
@@ -497,7 +497,7 @@ int main() {
 
 Bu tuzilma STL dagi `std::pair<T1, T2>` ning soddalashtirilgan versiyasidir.
 
-### 3.6. Non-type parametrlar class shablonida
+#### 3.6. Non-type parametrlar class shablonida
 
 Class shablonlarida ham qiymat parametrlari (non-type parameters) ishlatish mumkin. Bu ayniqsa massiv o'lchamini kompilyatsiya vaqtida belgilashda juda qulay:
 
@@ -550,7 +550,7 @@ int main() {
 
 `Hajm` parametri kompilyatsiya vaqtida aniqlanadi, shuning uchun massiv stek xotirasida (stack) joylashadi va dinamik xotira ajratish (heap allocation) talab qilinmaydi. Bu esa dasturning ishlash tezligini oshiradi.
 
-### 3.7. Default shablon argumentlari class shablonida
+#### 3.7. Default shablon argumentlari class shablonida
 
 Class shablonlarida ham standart (default) tip argumentlarini berish mumkin:
 
@@ -582,15 +582,15 @@ int main() {
 
 ---
 
-## Shablonlarni ixtisoslashtirish (Template Specialization)
+### Shablonlarni ixtisoslashtirish (Template Specialization)
 
-### 4.1. Nima uchun ixtisoslashtirish kerak?
+#### 4.1. Nima uchun ixtisoslashtirish kerak?
 
 Shablon umumiy holat uchun yoziladi, lekin ba'zan ma'lum bir tur uchun **butunlay boshqacha mantiq** kerak bo'ladi. Masalan, umumiy shablon sonlarni taqqoslaydi, lekin `const char*` (C-string) uchun `strcmp` ishlatish kerak — chunki ko'rsatkichlarni `>` bilan taqqoslash manzillarni taqqoslaydi, satr mazmunini emas.
 
 Bunday hollarda shu muayyan tur uchun shablonning **maxsus versiyasini** yozish mumkin. Bu jarayon **Template Specialization** (Shablonni ixtisoslashtirish) deb ataladi.
 
-### 4.2. To'liq ixtisoslashtirish (Full/Explicit Specialization)
+#### 4.2. To'liq ixtisoslashtirish (Full/Explicit Specialization)
 
 To'liq ixtisoslashtirishda shablon parametrining **aniq bir qiymati** uchun alohida versiya yoziladi:
 
@@ -621,7 +621,7 @@ int main() {
 
 Sintaksisga e'tibor bering: `template <>` bo'sh burchakli qavslar — bu kompilyatorga "bu shablonning ixtisoslashtirilgan versiyasi" ekanligini bildiradi. `kattasi<const char*>` esa qaysi tur uchun ixtisoslashtirish qilinganini ko'rsatadi.
 
-### 4.3. Qisman ixtisoslashtirish (Partial Specialization)
+#### 4.3. Qisman ixtisoslashtirish (Partial Specialization)
 
 Qisman ixtisoslashtirish **faqat class shablonlari** uchun ishlaydi (funksiya shablonlari uchun emas). Bunda shablon parametrlarining faqat bir qismi aniqlanadi.
 
@@ -668,7 +668,7 @@ int main() {
 }
 ```
 
-### 4.4. Amaliy misol: `Printer<T>` sinfi
+#### 4.4. Amaliy misol: `Printer<T>` sinfi
 
 Quyidagi misolda turli tiplar uchun chop etish uslubini ixtisoslashtirish ko'rsatilgan:
 
@@ -715,9 +715,9 @@ int main() {
 
 ---
 
-# Shablonlar bilan ishlashda muhim qoidalar
+## Shablonlar bilan ishlashda muhim qoidalar
 
-### 5.1. Shablonlar va header fayllar — nima uchun `.h` da yozish kerak?
+#### 5.1. Shablonlar va header fayllar — nima uchun `.h` da yozish kerak?
 
 Oddiy sinf va funksiyalarni yozishda ko'pincha deklaratsiyani `.h` faylga, realizatsiyani esa `.cpp` faylga joylaymiz. Lekin **shablonlar bilan bu yondashuv ishlamaydi.**
 
@@ -763,7 +763,7 @@ T Quti<T>::ochish() const { return qiymat; }
 
 Bu C++ shablonlarining eng ko'p xato qilinadigan joylaridan biri. Qoida oddiy: **shablon kodi to'liq header (****`.h`****) faylda yozilishi kerak.**
 
-### 5.2. Kompilyatsiya modeli: Inclusion Model
+#### 5.2. Kompilyatsiya modeli: Inclusion Model
 
 Yuqoridagi qoida C++ ning **Inclusion Model** (Qo'shish modeli) deb ataladigan kompilyatsiya yondashuviga asoslanadi:
 
@@ -773,7 +773,7 @@ Yuqoridagi qoida C++ ning **Inclusion Model** (Qo'shish modeli) deb ataladigan k
 
 Shuning uchun shablon ta'rifini `.cpp` faylda qoldirish — kompilyatorning "ko'r" qolishiga olib keladi.
 
-### 5.3. Eng ko'p uchraydigan xatolar va ularning yechimlari
+#### 5.3. Eng ko'p uchraydigan xatolar va ularning yechimlari
 
 **Xato 1: Shablon ta'rifini** **`.cpp`** **faylga qo'yish**
 
@@ -801,7 +801,7 @@ vector<vector<int> > matritsa;  // C++03 da bo'sh joy kerak edi
 
 Zamonaviy kompilyatorlarda bu muammo hal qilingan, lekin eski kodlar bilan ishlashda bilish foydali.
 
-### 5.4. `static` a'zolar shablon klasslarda
+#### 5.4. `static` a'zolar shablon klasslarda
 
 Shablon sinfda `static` a'zo e'lon qilinsa, **har bir instantsiya o'zining alohida** **`static`** **nusxasiga** ega bo'ladi:
 
@@ -828,7 +828,7 @@ int main() {
 
 `Hisoblagich<int>` va `Hisoblagich<double>` — bular alohida sinflar, shuning uchun ularning `soni` o'zgaruvchilari ham alohida.
 
-### 5.5. `typedef` va `using` bilan shablon turlarini soddalashtirish
+#### 5.5. `typedef` va `using` bilan shablon turlarini soddalashtirish
 
 Shablon turlari ko'pincha uzun va o'qishga qiyin bo'ladi. `typedef` va `using` (C++11) yordamida ularni soddalashtirish mumkin:
 
@@ -856,9 +856,9 @@ int main() {
 
 ---
 
-## STL bilan bog'liqlik
+### STL bilan bog'liqlik
 
-### 6.1. STL nima va u shablonlarga qanday asoslangan?
+#### 6.1. STL nima va u shablonlarga qanday asoslangan?
 
 **STL (Standard Template Library)** — C++ standart kutubxonasining asosiy qismi bo'lib, u **to'liq shablonlar asosida** qurilgan. STL dagi har bir konteyner, iterator va algoritm — bular aslida shablon sinf yoki shablon funksiyalardir.
 
@@ -868,7 +868,7 @@ STL ning uchta asosiy tarkibiy qismi:
 - **Algoritmlar (Algorithms):** `sort()`, `find()`, `count()` — bular funksiya shablonlari.
 - **Iteratorlar (Iterators):** Konteyner elementlarini ko'rib chiqish uchun umumlashtirilgan ko'rsatkichlar.
 
-### 6.2. STL konteynerlari — class shablonlariga misollar
+#### 6.2. STL konteynerlari — class shablonlariga misollar
 
 Quyidagi STL konteynerlari aslida bizning o'rgangan class shablonlarimizning professional versiyalaridir:
 
@@ -897,7 +897,7 @@ int main() {
 }
 ```
 
-### 6.3. STL algoritmlari — funksiya shablonlariga misollar
+#### 6.3. STL algoritmlari — funksiya shablonlariga misollar
 
 STL algoritmlari ham shablonlar asosida ishlaydi. Ular har qanday konteyner va har qanday tur bilan ishlash qobiliyatiga ega:
 
@@ -929,7 +929,7 @@ int main() {
 }
 ```
 
-### 6.4. O'z shablon klassimizni STL uslubida yozish
+#### 6.4. O'z shablon klassimizni STL uslubida yozish
 
 Endi biz STL dagi `vector` ga o'xshash soddalashtirilgan dinamik massivni o'zimiz yozamiz:
 
@@ -1003,9 +1003,9 @@ int main() {
 
 ---
 
-## Amaliy loyiha
+### Amaliy loyiha
 
-### 7.1. `Stack<T>` — universal stek klassi
+#### 7.1. `Stack<T>` — universal stek klassi
 
 Stek — bu LIFO (Last In, First Out — Oxirgi kirgan birinchi chiqadi) tamoyili asosida ishlaydigan ma'lumotlar tuzilmasi. Keling, uni shablon sinf sifatida yozamiz:
 
@@ -1090,7 +1090,7 @@ int main() {
 }
 ```
 
-### 7.2. `Calculator<T>` — universal kalkulyator
+#### 7.2. `Calculator<T>` — universal kalkulyator
 
 Turli sonli turlar bilan ishlaydigan kalkulyator sinfi:
 
@@ -1166,9 +1166,9 @@ Bu loyihada **zanjirli chaqiruv** (method chaining) usuli qo'llangan: `qoshish(5
 
 ---
 
-## Xulosa va tavsiyalar
+### Xulosa va tavsiyalar
 
-### 8.1. Shablonlar qachon ishlatilishi kerak, qachon kerak emas
+#### 8.1. Shablonlar qachon ishlatilishi kerak, qachon kerak emas
 
 **Ishlating:**
 
@@ -1182,7 +1182,7 @@ Bu loyihada **zanjirli chaqiruv** (method chaining) usuli qo'llangan: `qoshish(5
 - Xato xabarlarini tushunish qiyin bo'lib qolganda (shablon xatolari juda uzun bo'lishi mumkin).
 - Kompilyatsiya vaqti muhim bo'lganda (ko'p shablonlar kompilyatsiyani sekinlashtiradi).
 
-### 8.2. Funksiya vs Class shablonlari — qiyosiy jadval
+#### 8.2. Funksiya vs Class shablonlari — qiyosiy jadval
 
 | **Xususiyat**                | **Funksiya shabloni**           | **Class shabloni**                      |
 | ---------------------------- | ------------------------------- | --------------------------------------- |
@@ -1192,7 +1192,7 @@ Bu loyihada **zanjirli chaqiruv** (method chaining) usuli qo'llangan: `qoshish(5
 | **Default argumentlar**      | C++11 dan boshlab               | Doim mavjud                             |
 | **Misol (STL)**              | `sort()`, `find()`, `swap()`    | `vector<T>`, `map<K,V>`, `stack<T>`     |
 
-### 8.3. Eng ko'p yo'l qo'yiladigan xatolar
+#### 8.3. Eng ko'p yo'l qo'yiladigan xatolar
 
 1. **Shablon kodini** **`.cpp`** **faylga qo'yish** — linker xatosi kelib chiqadi.
 2. **Tip nomuvofiqligini e'tiborsiz qoldirish** — `shablon(int, double)` kabi chaqiruvlar xato beradi.
@@ -1200,7 +1200,7 @@ Bu loyihada **zanjirli chaqiruv** (method chaining) usuli qo'llangan: `qoshish(5
 4. **Shablon xato xabarlaridan cho'chish** — ularni oxiridan o'qish va "required from here" qatorini topish foydali.
 5. **`static`** **a'zolarning har bir instantsiyada alohida ekanini unutish** — `Sinf<int>::soni` va `Sinf<double>::soni` bular ikki xil o'zgaruvchi.
 
-### 8.4. Mustaqil mashqlar
+#### 8.4. Mustaqil mashqlar
 
 **1-mashq (oson):** `minimum` va `maximum` shablonlarini yozing. Ularni `int`, `double`, `char` va `string` turlari bilan sinab ko'ring.
 

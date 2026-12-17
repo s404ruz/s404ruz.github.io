@@ -9,7 +9,7 @@ notionId: "3fcbf1d8-d31f-81c7-a07f-c4e63c84eda3"
 updated: "2026-11-25T05:55:00.000Z"
 ---
 
-## Mundarija
+### Mundarija
 
 1. Nima uchun bitta o‘zgaruvchi yetmaydi? — ko‘p qiymatni alohida o‘zgaruvchilarda saqlash muammosi, xotira nuqtai nazari, bitta nom va indeks g‘oyasi, ma’lumotlar tuzilmasi va ketma-ketlik.
 2. Ro‘yxat (list) xotirada qanday saqlanadi? — element manzilini hisoblash, indeks nima uchun 0 dan boshlanishi, havolalar, `[]`, `list()`, `range()` va `[0] * n` orqali ro‘yxat yaratish.
@@ -23,15 +23,15 @@ updated: "2026-11-25T05:55:00.000Z"
 
 ---
 
-# 1-bob. Nima uchun bitta o‘zgaruvchi yetmaydi?
+## 1-bob. Nima uchun bitta o‘zgaruvchi yetmaydi?
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda bir nechta qiymatni alohida o‘zgaruvchilarda saqlash qanday muammolarga olib kelishi aniq masala asosida ko‘rib chiqiladi. Muammo xotira nuqtai nazaridan tahlil qilinadi va undan ma’lumotlar tuzilmasi, ketma-ketlik hamda indeks tushunchalari kelib chiqadi.
 
 Bob yakunida talaba nima uchun ma’lumotlar tuzilmalariga ehtiyoj tug‘ilishini tushuntira olishi, ketma-ketlik va indeks tushunchalarini izohlay olishi kerak. Bu bob ro‘yxat va kortejlarni o‘rganishga tayyorgarlik hisoblanadi: ularning sintaksisi va metodlari keyingi boblarda batafsil ko‘riladi.
 
-## 1.1. Masala: talabalar baholarini qayta ishlash
+### 1.1. Masala: talabalar baholarini qayta ishlash
 
 Bizga 5 nafar talabaning baholari berilgan: 85, 72, 90, 68 va 77. Ularning o‘rtacha bahosini hisoblash kerak.
 
@@ -57,7 +57,7 @@ O'rtacha baho: 78.4
 
 Dastur to‘g‘ri ishlaydi. Shunday bo‘lsa, muammo nimada?
 
-## 1.2. Savol: talabalar soni ko‘paysa-chi?
+### 1.2. Savol: talabalar soni ko‘paysa-chi?
 
 Tasavvur qiling, guruhda 5 emas, 30 nafar talaba bor. Yoki 1000 nafar. Yuqoridagi usulda nima o‘zgaradi?
 
@@ -92,7 +92,7 @@ Shunday qilib, alohida o‘zgaruvchilar usuli uchta muammoga olib keladi:
 2. **Sikl ishlatib bo‘lmaydi**, chunki har bir qiymatning nomi alohida.
 3. **Qiymatlar soni oldindan noma’lum** bo‘lsa, dasturni umuman yozib bo‘lmaydi.
 
-## 1.3. Xotira nuqtai nazaridan qaraymiz
+### 1.3. Xotira nuqtai nazaridan qaraymiz
 
 Muammo nima uchun yuzaga kelayotganini tushunish uchun xotirada nima sodir bo‘layotganiga qaraymiz.
 
@@ -120,7 +120,7 @@ Bu yerda har bir qiymat endi nom bilan emas, **tartib raqami** bilan ajratiladi.
 
 **Eslatma.** Yuqoridagi rasm soddalashtirilgan. Python xotirada qiymatlarni aslida qanday saqlashini (ya’ni ro‘yxat ichida qiymatning o‘zi emas, unga havola saqlanishini) 2-bobda ko‘ramiz.
 
-## 1.4. Yechim: bitta nom, ko‘p qiymat
+### 1.4. Yechim: bitta nom, ko‘p qiymat
 
 Yuqoridagi savolga javob quyidagicha: ko‘p qiymatni saqlash uchun **bitta nom** va **tartib raqami (indeks)** yetarli. Endi shu g‘oya asosida masalani qayta yechamiz:
 
@@ -232,7 +232,7 @@ Python tilida ketma-ketlik turlariga quyidagilar kiradi:
 
 Shu jadvaldan keyingi boblar uchun muhim savol kelib chiqadi: qiymatlarni saqlab bo‘lgandan keyin ularni o‘zgartirish kerakmi? Agar kerak bo‘lsa, `list` ishlatiladi. Agar ma’lumot o‘zgarmasligi kerak bo‘lsa, `tuple` ishlatiladi. Bu farq 6- va 7-boblarda batafsil ko‘riladi.
 
-## 1.5. Tipik xatolar
+### 1.5. Tipik xatolar
 
 | Xato                                                                     | Sababi                                                   | To‘g‘ri yo‘li                                                 |
 | ------------------------------------------------------------------------ | -------------------------------------------------------- | ------------------------------------------------------------- |
@@ -267,13 +267,13 @@ Natija:
 ZeroDivisionError: division by zero
 ```
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Ko‘p qiymatni alohida o‘zgaruvchilarda saqlash kod hajmini oshiradi, sikl ishlatishga imkon bermaydi va qiymatlar soni oldindan noma’lum bo‘lganda umuman yaroqsiz bo‘lib qoladi. Yechim — qiymatlarni bitta nom ostida tartib bilan saqlash va har biriga tartib raqami (indeks) orqali murojaat qilish.
 
 Bunday saqlash usuli ma’lumotlar tuzilmasi, uning tartibli turi esa ketma-ketlik deb ataladi. Python’da `str`, `list` va `tuple` ketma-ketliklar hisoblanadi: `list` o‘zgartirilishi mumkin, `tuple` esa mumkin emas.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. 100 ta qiymatni alohida o‘zgaruvchilarda saqlash qanday muammolarga olib keladi?
 2. Nima uchun `"baho" + str(i)` ifodasi `baho1` o‘zgaruvchisining qiymatini bermaydi?
@@ -289,7 +289,7 @@ Bunday saqlash usuli ma’lumotlar tuzilmasi, uning tartibli turi esa ketma-ketl
     print(len(sonlar))
     ```
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** 5 ta kunlik haroratni (masalan, 21, 24, 19, 23, 25) alohida o‘zgaruvchilarda saqlab, o‘rtacha haroratni hisoblang. So‘ng qiymatlar sonini 8 taga oshirib ko‘ring va dasturning nechta joyini o‘zgartirishga to‘g‘ri kelganini sanang.
 
@@ -303,15 +303,15 @@ Bunday saqlash usuli ma’lumotlar tuzilmasi, uning tartibli turi esa ketma-ketl
 
 **6-topshiriq.** Mulohaza yuriting: 5-topshiriqni faqat alohida o‘zgaruvchilar yordamida yechish mumkinmi? Javobingizni asoslang.
 
-# 2-bob. Ro‘yxat (list) xotirada qanday saqlanadi?
+## 2-bob. Ro‘yxat (list) xotirada qanday saqlanadi?
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda ro‘yxat xotirada qanday joylashishi, kompyuter elementni indeks bo‘yicha qanday tez topishi va indeks nima uchun 0 dan boshlanishi o‘rganiladi. Shuningdek, ro‘yxat qiymatlarning o‘zini emas, ularga **havolalarni** saqlashi va ro‘yxat yaratishning asosiy usullari ko‘rib chiqiladi.
 
 Bob yakunida talaba element manzilini hisoblash formulasini tushuntira olishi, ro‘yxatning turli turdagi qiymatlarni saqlash sababini havola tushunchasi orqali izohlay olishi hamda ro‘yxatni `[]`, `list()`, `range()` va `[0] * n` yordamida yarata olishi kerak.
 
-## 2.1. Savol: kompyuter `baholar[3]` ni qanday tez topadi?
+### 2.1. Savol: kompyuter `baholar[3]` ni qanday tez topadi?
 
 1-bobda biz ro‘yxatdan indeks bo‘yicha qiymat olishni ko‘rdik: `baholar[3]`. Endi savol tug‘iladi: ro‘yxatda 5 ta emas, 1 000 000 ta element bo‘lsa ham, kompyuter kerakli elementni qanday qilib bir zumda topadi? U ro‘yxatni boshidan birma-bir ko‘rib chiqmaydi-ku.
 
@@ -343,7 +343,7 @@ Agar sanoq 1 dan boshlansa, formulaga har safar qo‘shimcha `indeks - 1` amali 
 
 Bundan yana bir xulosa chiqadi: 5 elementli ro‘yxatda indekslar 0 dan 4 gacha. Agar 5-indeksni so‘rasak, formula `1000 + 5 × 8 = 1040` manzilini beradi. Bu manzil ro‘yxatga tegishli emas. Python bunday holatni tekshiradi va `IndexError` xatosini chiqaradi.
 
-## 2.2. Savol: turli turdagi qiymatlar qanday joylashadi?
+### 2.2. Savol: turli turdagi qiymatlar qanday joylashadi?
 
 Yuqoridagi formula bitta shartga tayanadi: barcha kataklar **bir xil o‘lchamda** bo‘lishi kerak. Lekin Python ro‘yxatiga turli turdagi qiymatlarni joylash mumkin:
 
@@ -400,7 +400,7 @@ Ro‘yxatning ikkala katagi ham `ism` o‘zgaruvchisi ko‘rsatayotgan **bitta**
 
 **Eslatma.** Havolalar bilan bog‘liq asosiy xavf — ro‘yxatni nusxalash va o‘zgartirishda yuz beradigan kutilmagan holatlar. Ular 5-bobda alohida o‘rganiladi.
 
-## 2.3. Ro‘yxat yaratish usullari
+### 2.3. Ro‘yxat yaratish usullari
 
 Xotirada ro‘yxat qanday tuzilganini bilgach, uni yaratish usullariga o‘tamiz.
 
@@ -514,7 +514,7 @@ Natija:
 85 77
 ```
 
-## 2.4. Tipik xatolar
+### 2.4. Tipik xatolar
 
 | Xato                                           | Sababi                                                                 | To‘g‘ri yo‘li               |
 | ---------------------------------------------- | ---------------------------------------------------------------------- | --------------------------- |
@@ -545,13 +545,13 @@ Natija:
 TypeError: 'int' object is not iterable
 ```
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Ro‘yxat xotirada ketma-ket joylashgan, bir xil o‘lchamdagi kataklardan iborat. Indeks elementning ro‘yxat boshidan necha katak uzoqlikda ekanini bildiradi, shuning uchun u 0 dan boshlanadi va indeks bo‘yicha murojaat bitta hisob bilan, tez bajariladi.
 
 Ro‘yxat kataklarida qiymatlarning o‘zi emas, ularga havolalar saqlanadi. Shu sababli bitta ro‘yxatga turli turdagi qiymatlarni joylash mumkin. Ro‘yxat `[]`, `list()`, `range()` yoki `[0] * n` yordamida yaratiladi.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. Kompyuter ro‘yxat elementining manzilini qanday formula bilan topadi? Formuladagi har bir qismni izohlang.
 2. Indeks nima uchun 0 dan boshlanadi?
@@ -566,7 +566,7 @@ Ro‘yxat kataklarida qiymatlarning o‘zi emas, ularga havolalar saqlanadi. Shu
     print(a[0], a[5])
     ```
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** Uchta ro‘yxat yarating: 5 ta butun sondan iborat ro‘yxat, 3 ta fan nomidan iborat ro‘yxat va `[ism, yosh, o'rtacha ball]` ko‘rinishidagi aralash ro‘yxat. Har birini va uzunligini chiqaring.
 
@@ -580,15 +580,15 @@ Ro‘yxat kataklarida qiymatlarning o‘zi emas, ularga havolalar saqlanadi. Shu
 
 **6-topshiriq.** Indeks 1 dan boshlansa, element manzilini topish formulasi qanday o‘zgarardi? Bu o‘zgarish har bir murojaatda qo‘shimcha qanday amalni talab qilishini izohlang.
 
-# 3-bob. Ro‘yxat elementlari bilan ishlash
+## 3-bob. Ro‘yxat elementlari bilan ishlash
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda ro‘yxat elementlariga murojaat qilishning kengaytirilgan usullari — manfiy indeks va kesim (slice) — hamda ro‘yxat elementini o‘zgartirish xotirada nimani anglatishi o‘rganiladi. Shuningdek, ro‘yxat bo‘ylab siklni `for`, `range()` va `enumerate()` yordamida yuritish ko‘rib chiqiladi.
 
 Bob yakunida talaba elementni ro‘yxat oxiridan olishi, ro‘yxatning kerakli qismini kesim bilan ajrata olishi, elementni indeks bo‘yicha o‘zgartira olishi va ro‘yxatni o‘zgartirish uchun qaysi sikl turi kerakligini asoslay olishi kerak.
 
-## 3.1. Savol: ro‘yxatning oxirgi elementini qanday olamiz?
+### 3.1. Savol: ro‘yxatning oxirgi elementini qanday olamiz?
 
 Bizda baholar ro‘yxati bor va uning **oxirgi** elementi kerak. 2-bobda o‘rganganimizdan foydalansak, oxirgi indeks `len(baholar) - 1` ga teng:
 
@@ -643,7 +643,7 @@ Manfiy indeks ham ro‘yxat chegarasidan chiqmasligi kerak. 5 elementli ro‘yxa
 
 **Manfiy indeks** — elementni ro‘yxat oxiridan sanab olish usuli. `baholar[-k]` yozuvi `baholar[len(baholar) - k]` bilan teng.
 
-## 3.2. Savol: ro‘yxatning faqat bir qismi kerak bo‘lsa-chi?
+### 3.2. Savol: ro‘yxatning faqat bir qismi kerak bo‘lsa-chi?
 
 Masalan, dastlabki uchta bahoni yoki oxirgi ikkitasini ajratib olish kerak. Har bir elementni alohida indeks bilan olib, yangi ro‘yxat yig‘ish qulay emas. Buning uchun **kesim** (slice) ishlatiladi:
 
@@ -725,7 +725,7 @@ Natija:
 
 **Kesim** (slice) — ro‘yxatning bir qismidan yangi ro‘yxat hosil qilish amali. U `ro'yxat[start:stop:step]` ko‘rinishida yoziladi, `stop` kesimga kirmaydi.
 
-## 3.3. Savol: noto‘g‘ri qo‘yilgan bahoni qanday tuzatamiz?
+### 3.3. Savol: noto‘g‘ri qo‘yilgan bahoni qanday tuzatamiz?
 
 Tasavvur qiling, ikkinchi talabaning bahosi 72 emas, 80 bo‘lib chiqdi. Ro‘yxatni qaytadan yaratmasdan, faqat bitta elementni almashtirish mumkinmi? Ha, buning uchun indeks bo‘yicha qiymat beriladi:
 
@@ -765,7 +765,7 @@ Shu farq tufayli keyingi boblarda bu masalaga qaytamiz: agar ma’lumotni o‘zg
 
 **O‘zgaruvchan ob’ekt** (mutable object) — yaratilgandan keyin tarkibini o‘sha ob’ektning o‘zida o‘zgartirish mumkin bo‘lgan ob’ekt. Ro‘yxat o‘zgaruvchan, satr esa o‘zgarmas ob’ektdir.
 
-## 3.4. Savol: har bir bahoga 5 ball qo‘shish uchun ro‘yxat bo‘ylab qanday yuramiz?
+### 3.4. Savol: har bir bahoga 5 ball qo‘shish uchun ro‘yxat bo‘ylab qanday yuramiz?
 
 Birinchi urinish: ro‘yxat elementlarini `for` sikli bilan ketma-ket olamiz.
 
@@ -851,7 +851,7 @@ Natija:
 | `for i in range(len(baholar)):`   | Elementlarni o‘zgartirish yoki indeks kerak bo‘lganda | Ha, `baholar[i] = ...` orqali   |
 | `for i, b in enumerate(baholar):` | Indeks ham, element ham kerak bo‘lganda               | Faqat `baholar[i] = ...` orqali |
 
-## 3.5. Tipik xatolar
+### 3.5. Tipik xatolar
 
 | Xato                                                    | Sababi                                                          | To‘g‘ri yo‘li                                               |
 | ------------------------------------------------------- | --------------------------------------------------------------- | ----------------------------------------------------------- |
@@ -891,13 +891,13 @@ Natija:
 IndexError: list assignment index out of range
 ```
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Manfiy indeks elementni ro‘yxat oxiridan sanab oladi: `baholar[-k]` yozuvi `baholar[len(baholar) - k]` bilan teng. Kesim `[start:stop:step]` ko‘rinishida yoziladi, `stop` kesimga kirmaydi va natijada yangi ro‘yxat hosil bo‘ladi.
 
 Ro‘yxat o‘zgaruvchan ob’ekt bo‘lgani uchun uning elementini indeks bo‘yicha qiymat berib o‘zgartirish mumkin, satr esa o‘zgarmas. `for b in baholar` siklida `b` faqat havolani oladi, shuning uchun ro‘yxatni o‘zgartirish uchun indeks kerak: `range(len(baholar))` yoki `enumerate()`.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. Manfiy indeks qanday ishlaydi? `baholar[-3]` qaysi oddiy indeksga mos keladi?
 2. `baholar[1:4]` kesimiga 4-indeksdagi element kiradimi? Nima uchun?
@@ -915,7 +915,7 @@ Ro‘yxat o‘zgaruvchan ob’ekt bo‘lgani uchun uning elementini indeks bo‘
     print(a[::-1])
     ```
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** `baholar = [85, 72, 90, 68, 77]` ro‘yxatining birinchi, oxirgi va o‘rtadagi elementini chiqaring. Har birini ham oddiy, ham manfiy indeks bilan yozing.
 
@@ -929,15 +929,15 @@ Ro‘yxat o‘zgaruvchan ob’ekt bo‘lgani uchun uning elementini indeks bo‘
 
 **6-topshiriq.** Xotira rasmini chizib, nima uchun `for b in baholar: b = b + 5` ro‘yxatni o‘zgartirmasligini, `baholar[i] = baholar[i] + 5` esa o‘zgartirishini tushuntiring.
 
-# 4-bob. Ro‘yxat metodlari va amallari
+## 4-bob. Ro‘yxat metodlari va amallari
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda ro‘yxatga element qo‘shish (`append`, `insert`, `extend`) va undan o‘chirish (`remove`, `pop`, `del`, `clear`) amallari xotirada qanday bajarilishi o‘rganiladi. Shuningdek, qidirish (`in`, `index`, `count`), saralash (`sort`, `sorted`, `reverse`) vositalari va `len`, `min`, `max`, `sum` funksiyalari ko‘rib chiqiladi.
 
 Bob yakunida talaba ro‘yxat metodlarini to‘g‘ri qo‘llay olishi, ularning tezligini xotira modeli orqali izohlay olishi hamda qaysi amal ro‘yxatni joyida o‘zgartirishini, qaysi biri esa yangi qiymat qaytarishini ajrata olishi kerak.
 
-## 4.1. Savol: ro‘yxatga yangi element qanday qo‘shiladi?
+### 4.1. Savol: ro‘yxatga yangi element qanday qo‘shiladi?
 
 Avval bitta yangi atama bilan tanishamiz. **Metod** — muayyan turdagi ob’ektga tegishli funksiya bo‘lib, u nuqta orqali chaqiriladi: `baholar.append(68)`. Bu yozuvni "`baholar` ro‘yxatiga `append` amalini qo‘lla" deb o‘qish mumkin.
 
@@ -1036,7 +1036,7 @@ Natija:
 [1, 2]
 ```
 
-## 4.2. Savol: elementni qanday o‘chiramiz?
+### 4.2. Savol: elementni qanday o‘chiramiz?
 
 Elementni o‘chirish uchun bir nechta vosita bor. `clear` dan tashqari, ular elementni **nimasi bo‘yicha** topishi bilan farq qiladi.
 
@@ -1118,7 +1118,7 @@ Natija:
 
 Birinchi holatda 2 ta element 3 ta element bilan almashtirildi, ikkinchisida esa kesim bo‘sh ro‘yxat bilan almashtirilib, o‘chirib tashlandi.
 
-## 4.3. Savol: ro‘yxatda qiymat bormi, qayerda va necha marta?
+### 4.3. Savol: ro‘yxatda qiymat bormi, qayerda va necha marta?
 
 2-bobda indeks bo‘yicha murojaat bitta hisob bilan bajarilishini ko‘rdik. Lekin qiymat bo‘yicha qidirishda indeks noma’lum. Python ro‘yxat kataklarini boshidan boshlab birma-bir solishtirib chiqishga majbur. Buning uchun uchta vosita bor:
 
@@ -1144,7 +1144,7 @@ False
 2
 ```
 
-## 4.4. Savol: baholarni tartiblash kerak. Asl ro‘yxat saqlansinmi?
+### 4.4. Savol: baholarni tartiblash kerak. Asl ro‘yxat saqlansinmi?
 
 Bu savolga javobga qarab turlicha vosita ishlatiladi:
 
@@ -1181,7 +1181,7 @@ Natija:
 [68, 72, 77, 85, 90]
 ```
 
-## 4.5. Yordamchi funksiyalar: `len`, `min`, `max`, `sum`
+### 4.5. Yordamchi funksiyalar: `len`, `min`, `max`, `sum`
 
 Bu funksiyalar ro‘yxatni o‘zgartirmaydi, faqat u haqida ma’lumot beradi:
 
@@ -1207,7 +1207,7 @@ O'rtacha: 78.4
 
 1-bobda biz o‘rtacha bahoni sikl bilan hisoblagan edik. Endi bu masala bitta ifodaga sig‘di.
 
-## 4.6. Qaysi amal ro‘yxatni o‘zgartiradi?
+### 4.6. Qaysi amal ro‘yxatni o‘zgartiradi?
 
 Bu bobdagi eng muhim farq: ba’zi amallar ro‘yxatning **o‘zini o‘zgartiradi** (va odatda `None` qaytaradi), boshqalari esa **yangi qiymat** qaytarib, asl ro‘yxatga tegmaydi.
 
@@ -1230,7 +1230,7 @@ Bu bobdagi eng muhim farq: ba’zi amallar ro‘yxatning **o‘zini o‘zgartira
 
 **Yangi ob’ekt qaytaruvchi amal** — asl ob’ektga tegmay, natijani alohida ob’ekt sifatida beradigan amal. Masalan, `sorted()`, `+`, kesim.
 
-## 4.7. Tipik xatolar
+### 4.7. Tipik xatolar
 
 | Xato                                                           | Sababi                                                                    | To‘g‘ri yo‘li                                                        |
 | -------------------------------------------------------------- | ------------------------------------------------------------------------- | -------------------------------------------------------------------- |
@@ -1335,13 +1335,13 @@ bosh.pop()
 IndexError: pop from empty list
 ```
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Ro‘yxatga element `append` (oxiriga), `insert` (istalgan joyga) va `extend` (bir nechta element) yordamida qo‘shiladi, `remove` (qiymat bo‘yicha), `pop` (indeks bo‘yicha, qiymatni qaytaradi), `del` (indeks yoki kesim bo‘yicha) va `clear` (hammasini) yordamida o‘chiriladi. O‘rtadan qo‘shish va o‘chirish kataklarni surishni talab qiladi, shuning uchun oxiridan bajariladigan amallar tezroq.
 
 `in`, `index` va `count` kataklarni birma-bir ko‘rib chiqadi. `sort()` ro‘yxatni joyida tartiblab, `None` qaytaradi, `sorted()` esa yangi ro‘yxat qaytaradi. `len`, `min`, `max` va `sum` ro‘yxatni o‘zgartirmaydi. Har bir amal uchun u ro‘yxatni joyida o‘zgartiradimi yoki yangi ob’ekt qaytaradimi — shuni bilish muhim.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. `append`, `insert` va `extend` metodlari orasidagi farqni tushuntiring.
 2. Nima uchun ro‘yxat oxiriga qo‘shish, uning boshiga qo‘shishdan tezroq? Xotira rasmi yordamida izohlang.
@@ -1360,7 +1360,7 @@ Ro‘yxatga element `append` (oxiriga), `insert` (istalgan joyga) va `extend` (b
     print(a.pop(), a)
     ```
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** Bo‘sh ro‘yxat yarating. Foydalanuvchidan 5 ta bahoni ketma-ket kiritishni so‘rab, ularni `append` bilan ro‘yxatga qo‘shing va ro‘yxatni chiqaring.
 
@@ -1374,15 +1374,15 @@ Ro‘yxatga element `append` (oxiriga), `insert` (istalgan joyga) va `extend` (b
 
 **6-topshiriq.** Xotira rasmi chizib, `pop()` va `pop(0)` ning qaysi biri tezroq ishlashini, nima uchunligini tushuntiring.
 
-# 5-bob. Nusxalash va ichma-ich ro‘yxatlar
+## 5-bob. Nusxalash va ichma-ich ro‘yxatlar
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda `b = a` yozuvi nima uchun ro‘yxatni nusxalamasligi, yuzaki (shallow) va chuqur (deep) nusxa o‘rtasidagi farq hamda ichma-ich ro‘yxatlar (jadval, matritsa) bilan ishlash o‘rganiladi. Shuningdek, `[[0] * 3] * 3` yozuvi nima uchun kutilmagan natija berishi xotira nuqtai nazaridan tahlil qilinadi.
 
 Bob yakunida talaba ikkinchi nom va nusxa tushunchalarini farqlay olishi, vaziyatga mos nusxalash usulini tanlay olishi, jadval elementiga ikki indeks bilan murojaat qila olishi va jadvalni to‘g‘ri usulda yarata olishi kerak.
 
-## 5.1. Savol: `b = a` ro‘yxatni nusxalaydimi?
+### 5.1. Savol: `b = a` ro‘yxatni nusxalaydimi?
 
 Baholar ro‘yxatining qo‘shimcha nusxasi kerak, deylik. Eng tabiiy yo‘l: yangi nomga qiymat berish. Natijani ko‘ramiz:
 
@@ -1487,7 +1487,7 @@ Shunday qilib, ikki xil amal bor:
 
 **`==`** **va** **`is`**: `==` qiymatlar tengligini, `is` esa ikki nom bitta ob’ektni ko‘rsatishini tekshiradi.
 
-## 5.2. Savol: mustaqil nusxani qanday olamiz?
+### 5.2. Savol: mustaqil nusxani qanday olamiz?
 
 Agar `b` va `a` bir-biriga bog‘liq bo‘lmasligi kerak bo‘lsa, **yangi ro‘yxat ob’ekti** yaratish kerak. Buning uchta yo‘li bor, ular bir xil natija beradi:
 
@@ -1535,7 +1535,7 @@ Elementlar son yoki satr bo‘lsa, bu yetarli: ular o‘zgarmas, shuning uchun u
 
 **Yuzaki nusxa** (shallow copy) — yangi tashqi ro‘yxat, lekin ichidagi elementlar eski ob’ektlarning o‘zi. `copy()`, `a[:]`, `list(a)` shunday nusxa beradi.
 
-## 5.3. Savol: ro‘yxat ichida ro‘yxat bo‘lsa-chi?
+### 5.3. Savol: ro‘yxat ichida ro‘yxat bo‘lsa-chi?
 
 Talabalarning ikki fandan baholarini saqlash kerak. Har bir talaba uchun ikkita baho bor. Buning uchun **ichma-ich ro‘yxat** (jadval) ishlatiladi: tashqi ro‘yxatning har bir elementi o‘zi ham ro‘yxat.
 
@@ -1589,7 +1589,7 @@ Natija:
 
 **Ichma-ich ro‘yxat** (nested list) — elementlari o‘zi ham ro‘yxat bo‘lgan ro‘yxat. Ikki o‘lchamli bo‘lsa, jadval yoki matritsa deyiladi.
 
-## 5.4. Muammo: yuzaki nusxa ichma-ich ro‘yxatda
+### 5.4. Muammo: yuzaki nusxa ichma-ich ro‘yxatda
 
 Endi jadvalning yuzaki nusxasini olib ko‘ramiz:
 
@@ -1659,7 +1659,7 @@ Natija:
 
 **Chuqur nusxa** (deep copy) — tashqi ro‘yxat ham, uning ichidagi o‘zgaruvchan ob’ektlar ham yangidan yaratiladigan nusxa. `copy.deepcopy()` shunday nusxa beradi.
 
-## 5.5. Klassik xato: `[[0] * 3] * 3`
+### 5.5. Klassik xato: `[[0] * 3] * 3`
 
 3 qator va 3 ustundan iborat nollar jadvali kerak. `[0] * 3` yordamida bitta qator yasash mumkin edi (2-bob). Shu usulni jadvalga ham qo‘llab ko‘ramiz:
 
@@ -1711,7 +1711,7 @@ Natija:
 
 Sikl har safar yangi `[0] * 3` ro‘yxatini yaratadi, shuning uchun qatorlar mustaqil. Buni qisqaroq yozish usuli (ro‘yxat generatori) 8-bobda ko‘riladi.
 
-## 5.6. Tipik xatolar
+### 5.6. Tipik xatolar
 
 | Xato                                                  | Sababi                                                                                       | To‘g‘ri yo‘li                           |
 | ----------------------------------------------------- | -------------------------------------------------------------------------------------------- | --------------------------------------- |
@@ -1752,13 +1752,13 @@ Natija:
 TypeError: list indices must be integers or slices, not tuple
 ```
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 `b = a` yozuvi ro‘yxatni nusxalamaydi, balki o‘sha ob’ektga ikkinchi nom beradi: ro‘yxat o‘zgartirilsa, o‘zgarish ikkala nomda ham ko‘rinadi. Mustaqil nusxa uchun `a.copy()`, `a[:]` yoki `list(a)` ishlatiladi, lekin bu yuzaki nusxa — elementlarning o‘zi nusxalanmaydi. Elementlar o‘zgaruvchan ob’ekt bo‘lsa (masalan, ichma-ich ro‘yxat), to‘liq mustaqillik uchun `copy.deepcopy()` kerak.
 
 Ichma-ich ro‘yxat elementiga ikki indeks bilan murojaat qilinadi: `jadval[i][j]`. `[[0] * 3] * 3` yozuvi bitta qatorni uch marta takrorlaydi, shuning uchun jadval qatorlarini siklda alohida yaratish kerak.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. `b = a` yozuvi xotirada nima qiladi? Nima uchun `b` o‘zgarganda `a` ham o‘zgaradi?
 2. `==` va `is` operatorlarining farqi nimada? Misol keltiring.
@@ -1778,7 +1778,7 @@ Ichma-ich ro‘yxat elementiga ikki indeks bilan murojaat qilinadi: `jadval[i][j
     print(b)
     ```
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** `a = [1, 2, 3]` va `b = a` yarating. `b[0] = 100` qilib, ikkala ro‘yxatni chiqaring va natijani tushuntiring. So‘ng `b = a.copy()` bilan takrorlang.
 
@@ -1792,15 +1792,15 @@ Ichma-ich ro‘yxat elementiga ikki indeks bilan murojaat qilinadi: `jadval[i][j
 
 **6-topshiriq.** `b += [4]` va `b = b + [4]` nima uchun `a` ga turlicha ta’sir qiladi? Javobingizni xotira rasmi va 4.6-bo‘limdagi jadvalga tayanib bering.
 
-# 6-bob. Kortej (tuple)
+## 6-bob. Kortej (tuple)
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda kortej (tuple) tushunchasi, uning ro‘yxatdan farqi, kortejni yaratish usullari, shu jumladan bir elementli kortej o‘rganiladi. Shuningdek, kortejda qaysi amallar ishlashi va qaysilari ishlamasligi, paketdan chiqarish (unpacking) hamda kortej ichidagi o‘zgaruvchan ob’ektlar ko‘rib chiqiladi.
 
 Bob yakunida talaba kortejni to‘g‘ri yarata olishi, uning elementlarini paketdan chiqarish orqali o‘zgaruvchilarga ola bilishi hamda kortej o‘zgarmas bo‘lsa ham, uning ichidagi ro‘yxat nima uchun o‘zgara olishini xotira rasmi orqali tushuntira olishi kerak.
 
-## 6.1. Savol: ma’lumot o‘zgarmasligi kerak bo‘lsa-chi?
+### 6.1. Savol: ma’lumot o‘zgarmasligi kerak bo‘lsa-chi?
 
 Ba’zi qiymatlar guruhi yaratilgandan keyin o‘zgarmasligi kerak. Masalan, sana (yil, oy, kun), nuqta koordinatalari (x, y), rang (qizil, yashil, ko‘k). Bunday ma’lumotni ro‘yxatda saqlasak nima bo‘ladi?
 
@@ -1824,7 +1824,7 @@ Shu yerdan savol tug‘iladi: **qiymatlar guruhini shunday saqlash mumkinmi, das
 
 **Kortej** (tuple) — tartiblangan va **o‘zgarmas** (immutable) ketma-ketlik. Yaratilgandan keyin uning kataklaridagi havolalarni almashtirib, katak qo‘shib yoki o‘chirib bo‘lmaydi. Kortej qiymatlarni vergul bilan ajratib yozish orqali hosil bo‘ladi, qavs ixtiyoriy.
 
-## 6.2. Kortejni yaratish
+### 6.2. Kortejni yaratish
 
 Kortej qiymatlari **oddiy qavs** ichida, vergul bilan ajratib yoziladi:
 
@@ -1904,7 +1904,7 @@ Natija:
 (0, 1, 2, 3)
 ```
 
-## 6.3. Kortejda qaysi amallar ishlaydi?
+### 6.3. Kortejda qaysi amallar ishlaydi?
 
 Xotirada kortej ham ro‘yxat kabi tuzilgan: ketma-ket joylashgan kataklar, ularda esa qiymatlarga havolalar (2-bob). Asosiy farq: kortej yaratilgandan keyin uning kataklari **qotirib qo‘yiladi**. Havolalarni boshqasiga almashtirib bo‘lmaydi, katak qo‘shib yoki o‘chirib ham bo‘lmaydi.
 
@@ -2019,7 +2019,7 @@ Natija:
 
 Asl kortej o‘zgarmadi, `yangi` esa alohida ob’ekt.
 
-## 6.4. Savol: kortej elementlarini o‘zgaruvchilarga qanday olamiz?
+### 6.4. Savol: kortej elementlarini o‘zgaruvchilarga qanday olamiz?
 
 Nuqta koordinatalarini alohida o‘zgaruvchilarda ishlatmoqchimiz. Indeks bilan yozish mumkin:
 
@@ -2126,7 +2126,7 @@ Funksiya aslida "ikkita qiymat" emas, ikki elementli **bitta kortej** qaytaradi.
 
 **Paketdan chiqarish** (unpacking) — ketma-ketlik elementlarini bir vaqtning o‘zida bir nechta o‘zgaruvchiga berish: `x, y = (3, 4)`. O‘zgaruvchilar soni elementlar soniga teng bo‘lishi kerak.
 
-## 6.5. Savol: kortej o‘zgarmas bo‘lsa, ichidagi hamma narsa ham o‘zgarmasmi?
+### 6.5. Savol: kortej o‘zgarmas bo‘lsa, ichidagi hamma narsa ham o‘zgarmasmi?
 
 Kortejning ichiga ro‘yxatni joylab ko‘ramiz:
 
@@ -2169,7 +2169,7 @@ TypeError: 'tuple' object does not support item assignment
 
 Demak, kortejning o‘zgarmasligi "qaysi ob’ektlarga havola qilishi" o‘zgarmasligini bildiradi. Ob’ektlarning o‘zi o‘zgaruvchan bo‘lsa, ularni o‘zgartirish mumkin. Shu sababli faqat o‘zgarmas elementlardan (sonlar, satrlar, boshqa kortejlar) tuzilgan kortej to‘liq o‘zgarmas hisoblanadi.
 
-## 6.6. Tipik xatolar
+### 6.6. Tipik xatolar
 
 | Xato                                                    | Sababi                                                            | To‘g‘ri yo‘li                                |
 | ------------------------------------------------------- | ----------------------------------------------------------------- | -------------------------------------------- |
@@ -2197,13 +2197,13 @@ Natija:
 <class 'tuple'>
 ```
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Kortej — o‘zgarmas ketma-ketlik: yaratilgandan keyin uning elementlarini almashtirib, qo‘shib yoki o‘chirib bo‘lmaydi. Kortejni qavs emas, vergul belgilaydi, shuning uchun bir elementli kortej `(5,)` ko‘rinishida yoziladi. Kortejda faqat o‘qish amallari ishlaydi: indeks, kesim, `len`, `in`, `count`, `index` va `for`. O‘zgartirish kerak bo‘lsa, kerakli o‘zgarish bilan yangi kortej yaratiladi.
 
 Paketdan chiqarish kortej elementlarini bir vaqtning o‘zida bir nechta o‘zgaruvchiga beradi va ikki qiymatni almashtirishni osonlashtiradi: `a, b = b, a`. Kortej faqat o‘z kataklaridagi havolalarni qotiradi, shuning uchun uning ichidagi o‘zgaruvchan ob’ekt (masalan, ro‘yxat) o‘zgartirilishi mumkin.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. Nima uchun ba’zi ma’lumotlarni (sana, koordinata) ro‘yxatda emas, kortejda saqlagan ma’qul?
 2. `(5)` va `(5,)` orasidagi farq nima? Kortejni nima belgilaydi: qavsmi yoki vergulmi?
@@ -2222,7 +2222,7 @@ Paketdan chiqarish kortej elementlarini bir vaqtning o‘zida bir nechta o‘zga
     print(t)
     ```
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** Nuqta `(3, 4)`, sana `(2026, 10, 16)` va aralash `("Ali", 19, 4.5)` kortejlarini yarating. Har birining turini (`type`) va uzunligini chiqaring. `(5)` va `(5,)` ning turlarini solishtiring.
 
@@ -2236,15 +2236,15 @@ Paketdan chiqarish kortej elementlarini bir vaqtning o‘zida bir nechta o‘zga
 
 **6-topshiriq.** `t = ([1, 2], 3)` kortejida `t[0].append(99)` ishlashini, `t[0] = [0]` esa xato berishini isbotlang. Xotira rasmini chizib tushuntiring.
 
-# 7-bob. Ro‘yxat va kortejni taqqoslash
+## 7-bob. Ro‘yxat va kortejni taqqoslash
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda ro‘yxat va kortej orasidagi asosiy farqlar — o‘zgaruvchanlik, xotira va ma’lumotning ma’nosi — taqqoslanadi hamda ikkalasi ham ketma-ketlik bo‘lsa, nima uchun Python’da ikkita tur borligi tahlil qilinadi. Shuningdek, ro‘yxat va kortejni bir-biriga o‘tkazish usullari ko‘rib chiqiladi.
 
 Bob yakunida talaba aniq vaziyatda ro‘yxat yoki kortejni asosli tanlay olishi, kortejlar ro‘yxati tuzilmasidan foydalana olishi va `list()`, `tuple()` funksiyalari yordamida ularni o‘zaro aylantira olishi kerak.
 
-## 7.1. Savol: ikkalasi ham ketma-ketlik bo‘lsa, nega ikkita tur kerak?
+### 7.1. Savol: ikkalasi ham ketma-ketlik bo‘lsa, nega ikkita tur kerak?
 
 Bir xil ma’lumotni ham ro‘yxatda, ham kortejda saqlab ko‘ramiz. Masalan, talabaning ismi, yoshi va kursi:
 
@@ -2269,7 +2269,7 @@ Ikkalasida ham indeks, manfiy indeks va `len` bir xil ishlaydi. Unda nima uchun 
 
 Javob uchta yo‘nalishda: **nima o‘zgartirilishi mumkin**, **xotirada qanday joylashgani** va **ma’lumot nimani anglatishi**. Ularni ketma-ket ko‘ramiz.
 
-## 7.2. Ro‘yxat va kortej o‘rtasidagi uchta farq
+### 7.2. Ro‘yxat va kortej o‘rtasidagi uchta farq
 
 **Birinchi farq: o‘zgaruvchanlik**
 
@@ -2355,7 +2355,7 @@ Natija:
 [('Ali', 19, 3), ('Vali', 20, 2)]
 ```
 
-## 7.3. Savol: qaysi birini tanlaymiz?
+### 7.3. Savol: qaysi birini tanlaymiz?
 
 Tanlashda o‘zingizga uchta savol bering:
 
@@ -2382,7 +2382,7 @@ Aniq vaziyatlar:
 - Ro‘yxat va kortejni `list()` va `tuple()` orqali bir-biriga aylantirish mumkin. Bunda yangi ob’ekt yaratiladi.
 - Tezlik va xotira bo‘yicha farq kichik. Tanlovning asosiy mezoni: o‘zgaruvchanlik va ma’lumotning ma’nosi.
 
-## 7.4. Ro‘yxat va kortejni o‘zaro o‘tkazish
+### 7.4. Ro‘yxat va kortejni o‘zaro o‘tkazish
 
 Ba’zan o‘zgarmas ma’lumotni biroz o‘zgartirish yoki aksincha, ro‘yxatni qulflab qo‘yish kerak bo‘ladi. Buning uchun `list()` va `tuple()` funksiyalari ishlatiladi. Ular **yangi ob’ekt** yaratadi, asl ob’ekt esa o‘zgarmaydi:
 
@@ -2416,7 +2416,7 @@ Shunday qilib, kortej bilan "o‘zgartirish" quyidagi sxema bo‘yicha bajarilad
 kortej  -->  list(kortej)  -->  o'zgartirish  -->  tuple(ro'yxat)  -->  yangi kortej
 ```
 
-## 7.5. Tipik xatolar
+### 7.5. Tipik xatolar
 
 | Xato                                                              | Sababi                                            | To‘g‘ri yo‘li                                                          |
 | ----------------------------------------------------------------- | ------------------------------------------------- | ---------------------------------------------------------------------- |
@@ -2445,13 +2445,13 @@ Natija:
 
 `tuple(l)` yangi kortej yaratdi, lekin natija hech qayerga saqlanmadi va `l` esa ro‘yxatligicha qoldi.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Ro‘yxat va kortej — ikkalasi ham tartiblangan ketma-ketlik, lekin ro‘yxat o‘zgaruvchan, kortej esa o‘zgarmas. Kortej odatda kamroq xotira egallaydi va tezroq yaratiladi, ammo bu farq kichik, shuning uchun tanlov asosan ma’lumotning ma’nosi bilan belgilanadi: an’anaga ko‘ra ro‘yxat — bir xil ma’noli qiymatlar to‘plami, kortej esa turli ma’noli maydonlardan tuzilgan yozuv.
 
 Ikkala tuzilma ko‘pincha birga ishlatiladi, masalan, kortejlar ro‘yxati ko‘rinishida. Tanlash uchun uchta savol beriladi: ma’lumot o‘zgaradimi, kerakli amallar bormi, ma’lumot yozuvga o‘xshaydimi. `list()` va `tuple()` yangi ob’ekt yaratib, ro‘yxat va kortejni o‘zaro aylantiradi.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. Ro‘yxat va kortej orasidagi asosiy farq nima? Boshqa farqlar undan qanday kelib chiqadi?
 2. Nima uchun kortej odatda ro‘yxatdan kamroq xotira egallaydi?
@@ -2472,7 +2472,7 @@ Ikkala tuzilma ko‘pincha birga ishlatiladi, masalan, kortejlar ro‘yxati ko�
     print(tuple(l))
     ```
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** Bir xil `("Ali", 19, 3)` ma’lumotini ro‘yxatda va kortejda saqlang. Ikkalasining ham birinchi va oxirgi elementini, uzunligini chiqaring. Har biriga `append(...)` qo‘llab ko‘rib, natijani solishtiring.
 
@@ -2486,15 +2486,15 @@ Ikkala tuzilma ko‘pincha birga ishlatiladi, masalan, kortejlar ro‘yxati ko�
 
 **6-topshiriq.** Ro‘yxat ichida ro‘yxat va kortej ichida ro‘yxat holatlarini solishtiring: qaysi birida tashqi qatlamni o‘zgartirish mumkin, qaysi birida ichki qatlamni? Xotira rasmini chizing.
 
-# 8-bob. Ro‘yxat generatorlari (list comprehension)
+## 8-bob. Ro‘yxat generatorlari (list comprehension)
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda oddiy sikl bilan yig‘iladigan ro‘yxatni bitta ifodada yozish imkonini beruvchi ro‘yxat generatorlari (list comprehension) o‘rganiladi. Shartli generatorlar (`if` va `if-else`), ichma-ich ro‘yxatni generator bilan yaratish hamda generator va oddiy sikl o‘rtasidagi tanlov ko‘rib chiqiladi.
 
 Bob yakunida talaba sikl kodini generatorga va aksincha o‘tkaza olishi, `if` va `if-else` ning generatordagi o‘rnini farqlay olishi hamda qachon generator, qachon oddiy sikl qulayroq ekanini asoslay olishi kerak.
 
-## 8.1. Savol: sikl bilan ro‘yxat yig‘ishni qisqaroq yozish mumkinmi?
+### 8.1. Savol: sikl bilan ro‘yxat yig‘ishni qisqaroq yozish mumkinmi?
 
 3-bobda har bir bahoga 5 ball qo‘shgan edik. Natijani **yangi ro‘yxat**da yig‘moqchi bo‘lsak, odatda quyidagicha yoziladi:
 
@@ -2593,7 +2593,7 @@ Natija:
 
 Generator manbani o‘zgartirmaydi va har doim yangi ro‘yxat ob’ekti qaytaradi.
 
-## 8.2. Savol: faqat ba’zi elementlarni tanlash kerak bo‘lsa-chi?
+### 8.2. Savol: faqat ba’zi elementlarni tanlash kerak bo‘lsa-chi?
 
 Masalan, 75 va undan yuqori baholarni ajratib olish kerak. Sikl bilan:
 
@@ -2685,7 +2685,7 @@ Natija:
 | Tanlash (filtr)                         | `[ifoda for x in m if shart]`    | Manbadan qisqa bo‘lishi mumkin |
 | Har bir elementni ikki xil o‘zgartirish | `[a if shart else b for x in m]` | Har doim manba bilan teng      |
 
-## 8.3. Savol: jadvalni generator bilan qanday yaratamiz?
+### 8.3. Savol: jadvalni generator bilan qanday yaratamiz?
 
 5.5-bo‘limda `[[0] * 3] * 3` yozuvi uchala qatorni bitta ob’ektga aylantirishini ko‘rgan edik. To‘g‘ri yo‘l sikl edi. Generator bilan buni bir qatorda yozish mumkin:
 
@@ -2732,7 +2732,7 @@ for qator in jadval:
         yassi.append(x)
 ```
 
-## 8.4. Savol: generator har doim sikldan yaxshimi?
+### 8.4. Savol: generator har doim sikldan yaxshimi?
 
 Yo‘q. Generator qisqa yozuv beradi, lekin qisqalik o‘qilishi qiyin bo‘lsa, foyda yo‘q.
 
@@ -2745,7 +2745,7 @@ Yo‘q. Generator qisqa yozuv beradi, lekin qisqalik o‘qilishi qiyin bo‘lsa,
 
 Umumiy qoida: generator **bir qatorga sig‘sa va bir qarashda tushunarli bo‘lsa**, ishlating. Aks holda oddiy sikl yozing. Generator odatda sikldan biroz tezroq ishlaydi, lekin asosiy sabab tezlik emas, o‘qilishi.
 
-## 8.5. Tipik xatolar
+### 8.5. Tipik xatolar
 
 | Xato                                                       | Sababi                                                                     | To‘g‘ri yo‘li                                             |
 | ---------------------------------------------------------- | -------------------------------------------------------------------------- | --------------------------------------------------------- |
@@ -2793,13 +2793,13 @@ Natija:
 
 Bu yerda `qator` bir marta yaratilgan va generator unga havolani uch marta takrorladi. Bu 5.5-bo‘limdagi xatoning o‘zi.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Ro‘yxat generatori `[ifoda for element in ketma-ketlik]` ko‘rinishida yoziladi va manbani o‘zgartirmasdan **yangi ro‘yxat** yaratadi. Elementlarni tanlash uchun `if` generator oxirida, ikki qiymatdan birini tanlash uchun esa `if-else` ifoda ichida, boshida yoziladi.
 
 Ichma-ich ro‘yxatni `[[0] * 3 for _ in range(3)]` ko‘rinishida yaratish xavfsiz, chunki ifoda har qadamda qaytadan hisoblanadi. Generator bir qatorga sig‘sa va tushunarli bo‘lsa qulay; murakkab holatlarda yoki yon ta’sir kerak bo‘lsa, oddiy sikl afzalroq.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. Sikl bilan ro‘yxat yig‘ish kodidan generatorga o‘tishda qaysi qism qayerga ko‘chadi?
 2. `[x for x in m if shart]` va `[a if shart else b for x in m]` ning farqi nimada? Natija uzunligi qanday bo‘ladi?
@@ -2813,7 +2813,7 @@ Ichma-ich ro‘yxatni `[[0] * 3 for _ in range(3)]` ko‘rinishida yaratish xavf
     print([x if x > 2 else 0 for x in range(5)])
     ```
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** 1 dan 10 gacha sonlarning kvadratlarini avval oddiy sikl bilan, keyin generator bilan hosil qiling. Natijalar bir xil bo‘lishi kerak.
 
@@ -2827,15 +2827,15 @@ Ichma-ich ro‘yxatni `[[0] * 3 for _ in range(3)]` ko‘rinishida yaratish xavf
 
 **6-topshiriq.** 4 × 4 birlik matritsani generator bilan yarating: diagonalda `1`, qolgan joyda `0`. Natija `[[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]` bo‘lishi kerak. Ikki generatordan va `if-else` dan foydalaning.
 
-# 9-bob. Amaliy masalalar yechimi
+## 9-bob. Amaliy masalalar yechimi
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Oldingi boblarda ro‘yxat va kortejning alohida vositalari o‘rganildi. Ushbu bobda ular **birga** qo‘llanadi: to‘liq yechilgan beshta masala ko‘rib chiqiladi. Har bir masalada avval **tahlil** (qaysi vosita nima uchun tanlanadi), keyin **yechim**, **natija** va **izoh** beriladi.
 
 Bob yakunida talaba masalaga qarab ma’lumotni ro‘yxat yoki kortejda ifodalay olishi, o‘rganilgan vositalarni (indeks, kesim, metodlar, generator, paketdan chiqarish) bitta dasturda birlashtira olishi hamda dastur natijasini oldindan taxmin qilib, keyin tekshira olishi kerak.
 
-## 9.1. Masalani yechish tartibi
+### 9.1. Masalani yechish tartibi
 
 Har bir masalani quyidagi to‘rt qadamda yechish tavsiya etiladi:
 
@@ -2844,7 +2844,7 @@ Har bir masalani quyidagi to‘rt qadamda yechish tavsiya etiladi:
 3. **Kodni yozish.** Avval oddiy sikl bilan, keyin kerak bo‘lsa generatorga o‘tkazish.
 4. **Tekshirish.** Natijani qo‘lda hisoblab, dastur chiqargan natija bilan solishtirish.
 
-## 9.2. Bir o‘lchovli ro‘yxatlar bo‘yicha masalalar
+### 9.2. Bir o‘lchovli ro‘yxatlar bo‘yicha masalalar
 
 **1-masala: baholar tahlili**
 
@@ -2947,7 +2947,7 @@ for ball in range(1, 6):
 
 **Izoh.** Bu yerda indeks bo‘yicha murojaat (bitta hisob bilan bajariladi, 2.1-bo‘lim) hisoblagichni darhol topishga imkon berdi. `[0] * 6` yozuvi xavfsiz, chunki `0` o‘zgarmas son (5.5-bo‘lim). Bu usul faqat qiymatlar kichik butun sonlar bo‘lganda qulay. Ixtiyoriy qiymatlarni (masalan, so‘zlarni) sanash uchun lug‘at tuzilmasi mos keladi, u keyingi mavzuda ko‘riladi.
 
-## 9.3. Ichma-ich ro‘yxat va kortejlar ro‘yxati bo‘yicha masalalar
+### 9.3. Ichma-ich ro‘yxat va kortejlar ro‘yxati bo‘yicha masalalar
 
 **4-masala: baholar jadvali (ichma-ich ro‘yxat)**
 
@@ -3027,7 +3027,7 @@ Eng yosh: Zara 18
 
 **Izoh.** Eng yoshni topishda boshlang‘ich qiymat sifatida **birinchi talabaning yoshi** olindi. Agar boshlang‘ich qiymat sifatida `0` olinsa, `yosh < 0` sharti hech qachon bajarilmaydi va natija noto‘g‘ri chiqadi. Generatorlarda ham paketdan chiqarish ishlatilganiga e’tibor bering: `for ism, yosh, kurs in talabalar`.
 
-## 9.4. Tipik xatolar
+### 9.4. Tipik xatolar
 
 | Xato                                                              | Sababi                                                | To‘g‘ri yo‘li                                          |
 | ----------------------------------------------------------------- | ----------------------------------------------------- | ------------------------------------------------------ |
@@ -3052,7 +3052,7 @@ Natija:
 IndexError: list index out of range
 ```
 
-## 9.5. Mustaqil topshiriqlar
+### 9.5. Mustaqil topshiriqlar
 
 **1-topshiriq.** Haftalik harorat ro‘yxati berilgan: `[21, 24, 19, 23, 25, 20, 22]`. O‘rtacha haroratni, eng issiq kun tartib raqamini (1 dan boshlab) va o‘rtachadan issiq kunlar sonini toping. Natija: `22.0`, `5`, `3`.
 
@@ -3066,7 +3066,7 @@ IndexError: list index out of range
 
 **6-topshiriq.** Mini-jurnal tuzing. Talabalar `(ism, [baholar])` ko‘rinishida berilgan: `[("Ali", [85, 90, 95]), ("Vali", [70, 65, 75]), ("Zara", [100, 90, 95])]`. Har bir talabaning o‘rtachasini chiqaring va eng yuqori o‘rtachali talabani toping. Natija: `Ali 90.0`, `Vali 70.0`, `Zara 95.0`, eng yaxshisi `Zara`. E’tibor bering: bu yerda kortej ichida ro‘yxat bor (6.5-bo‘lim).
 
-## 9.6. Yakuniy nazorat savollari
+### 9.6. Yakuniy nazorat savollari
 
 1. Kesim asl ro‘yxatni o‘zgartiradimi? Nima uchun `for b in baholar: b = b + 5` ro‘yxatni o‘zgartirmaydi? (3-bob)
 2. `sort()` va `sorted()`, `append()` va `extend()` orasidagi farqlarni tushuntiring. (4-bob)
@@ -3088,7 +3088,7 @@ IndexError: list index out of range
     print(t)
     ```
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Ushbu bobda ro‘yxat va kortej bo‘yicha avval o‘rganilgan bilimlar beshta to‘liq yechilgan masalada birlashtirildi: baholar tahlili, takrorlanuvchilarni olib tashlash, ballar chastotasi, baholar jadvali va talabalar ro‘yxati. Har bir masalada ma’lumotni ifodalash tuzilmasi tanlandi, mos vosita aniqlandi, kod yozildi va natija qo‘lda tekshirildi.
 

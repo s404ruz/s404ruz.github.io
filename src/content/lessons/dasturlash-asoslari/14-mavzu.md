@@ -8,7 +8,7 @@ notionId: "423bf1d8-d31f-819c-993d-e30af55d5f98"
 updated: "2026-12-01T07:55:00.000Z"
 ---
 
-## Mundarija
+### Mundarija
 
 1. Kutubxona tushunchasi va ma’lumotlar tahlili vositalari — ma’lumotlar tahlili bosqichlari, modul, paket va kutubxona farqi, standart va tashqi kutubxonalar, `pip` orqali o‘rnatish, `statistics` moduli, NumPy massivlari va vektorli hisob-kitoblar, kutubxonalar tezligi, SQL va Python kutubxonalarini birga ishlatish.
 2. pandas asoslari: `Series` va `DataFrame` — pandas nima uchun kerak, `Series` yaratish va u bilan ishlash, `DataFrame` yaratish, jadval bilan tanishish (`head`, `info`, `describe`), ustun va satrlarni tanlash (`loc`, `iloc`), hisoblangan ustunlar, pandas, Excel va SQL qiyosi.
@@ -20,15 +20,15 @@ updated: "2026-12-01T07:55:00.000Z"
 
 ---
 
-# 1-bob. Kutubxona tushunchasi va ma’lumotlar tahlili vositalari
+## 1-bob. Kutubxona tushunchasi va ma’lumotlar tahlili vositalari
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda ma’lumotlarni tahlil qilish uchun yaratilgan Python kutubxonalari bilan tanishuv boshlanadi. 11–13-mavzularda ma’lumotlar bazasini loyihalash, unga ma’lumot yozish va murakkab SQL so‘rovlari yordamida javob olishni o‘rgandik. SQL ma’lumotlarni saqlash, tanlash va jamlashda juda kuchli. Biroq tahlilchining ishi shu bilan tugamaydi: olingan natijani tozalash, statistik ko‘rsatkichlarni hisoblash, dinamikani o‘rganish, grafik chizish va hisobotni Excel faylga tayyorlash ham kerak. Bu ishlarning barchasini “noldan” yozish uzoq va xatoga moyil. Shuning uchun dasturchilar tayyor **kutubxonalardan** foydalanadi.
 
 Bob yakunida talaba ma’lumotlar tahlili qanday bosqichlardan iborat ekanini tushuntira olishi, modul, paket va kutubxona tushunchalarini farqlay olishi, tashqi kutubxonani o‘rnatib, uning versiyasini tekshira olishi, standart `statistics` moduli yordamida oddiy statistik ko‘rsatkichlarni hisoblay olishi, NumPy massivlari ustida vektorli amallarni bajara olishi hamda SQLite bazasidan olingan ma’lumotlarni kutubxona yordamida qayta ishlay olishi kerak.
 
-## 1.1. Ma’lumotlar tahlili nima va unga nima uchun kutubxonalar kerak
+### 1.1. Ma’lumotlar tahlili nima va unga nima uchun kutubxonalar kerak
 
 **Ma’lumotlar tahlili** — bu xom ma’lumotlardan savolga javob beradigan, qaror qabul qilishga yordam beradigan xulosa olish jarayoni. Iqtisodchi tushum qanday o‘zgarayotganini, menejer qaysi xodim yoki xizmat samaraliroq ekanini, yurist esa qaysi shartnomalar bo‘yicha da’vo muddati yaqinlashayotganini bilmoqchi bo‘ladi. Ularning barchasi bir xil yo‘ldan yuradi:
 
@@ -47,7 +47,7 @@ Nima uchun bu ishlar uchun alohida kutubxonalar kerak? Oddiy misolni ko‘raylik
 
 **Muhim:** kutubxona dasturlash tilini o‘rganish zaruratini yo‘qotmaydi. Kutubxona funksiyalari ro‘yxatlar, lug‘atlar, funksiyalar va sikllar asosida qurilgan, ular bilan ishlash ham shu tushunchalarni talab qiladi. Oldingi mavzularda o‘rganilgan bilimlar endi “katta vositalar” bilan ishlash uchun poydevor bo‘ladi.
 
-## 1.2. Modul, paket va kutubxona. Tashqi kutubxonalarni o‘rnatish
+### 1.2. Modul, paket va kutubxona. Tashqi kutubxonalarni o‘rnatish
 
 9-mavzuda ikki tushunchani o‘rgangan edik:
 
@@ -153,7 +153,7 @@ Natija:
 
 `importlib.import_module()` funksiyasi kutubxonani nomi matn ko‘rinishida berilganda yuklaydi. Bu ro‘yxatdagi kutubxonalarni sikl ichida tekshirish imkonini beradi. Bizning kompyuterda seaborn o‘rnatilmagan va dastur to‘xtab qolmasdan, uni qanday o‘rnatishni ko‘rsatdi. Bunday tekshiruv dasturni boshqa kompyuterga ko‘chirishda foydali.
 
-## 1.3. Standart kutubxona yordamida oddiy statistika: `statistics` moduli
+### 1.3. Standart kutubxona yordamida oddiy statistika: `statistics` moduli
 
 Tashqi kutubxonalarga o‘tishdan oldin Python’ning o‘zida mavjud bo‘lgan `statistics` modulini ko‘raylik. U ro‘yxat ko‘rinishidagi sonlar uchun asosiy statistik ko‘rsatkichlarni hisoblaydi.
 
@@ -206,7 +206,7 @@ Bazadan olingan oltita to‘lovning o‘rtachasi 1,57 mln so‘m, medianasi esa 
 
 `{:,}` formatlash belgisi minglarni vergul bilan ajratadi (8-mavzu). O‘zbek tilidagi hujjatlarda minglar bo‘shliq bilan ajratiladi (1 566 667), shuning uchun rasmiy hisobotda `f"{son:,}".replace(",", " ")` ko‘rinishidagi almashtirishdan foydalanish mumkin. Ushbu mavzudagi misollarda qisqalik uchun vergulli ko‘rinish qoldirildi. `statistics` moduli kichik hajmdagi ma’lumotlar uchun qulay, lekin uning imkoniyatlari cheklangan: u faqat bitta ro‘yxat bilan ishlaydi, jadvallarni guruhlay olmaydi va million sonli ro‘yxatda sekin ishlaydi. Shu sababli tahlilchilar NumPy va pandas’dan foydalanadi.
 
-## 1.4. NumPy massivlari va vektorli hisob-kitoblar
+### 1.4. NumPy massivlari va vektorli hisob-kitoblar
 
 **NumPy** (Numerical Python) — Python’da sonli hisob-kitoblar uchun asosiy kutubxona. pandas va matplotlib ham ichkaridan NumPy’ga tayanadi. Uning markaziy tushunchasi — **massiv** (`ndarray`).
 
@@ -333,7 +333,7 @@ O‘tkazmalar   : [2000 4000 1600]
 
 Ikki o‘lchamli massiv jadvalga o‘xshaydi: `shape` `(3, 3)` — 3 satr va 3 ustun. `axis` parametri hisob qaysi yo‘nalishda bajarilishini belgilaydi: `axis=1` har bir **satr** bo‘yicha (oylik jami), `axis=0` har bir **ustun** bo‘yicha (usullar bo‘yicha jami). `tushum[1]` ikkinchi satrni, `tushum[:, 2]` esa barcha satrlarning uchinchi ustunini tanlaydi. Biroq satr va ustunlarning nomi yo‘q: qaysi raqam qaysi oy ekanini dasturchi eslab qolishi kerak. Bu muammoni pandas kutubxonasi hal qiladi (2-bob).
 
-## 1.5. Kutubxonalar nima uchun tez ishlaydi
+### 1.5. Kutubxonalar nima uchun tez ishlaydi
 
 Kutubxonalarning muhim afzalliklaridan biri — tezlik. NumPy’ning ichki qismi C tilida yozilgan va xotirada sonlarni zich, ketma-ket joylashtiradi. Python sikli esa har bir element uchun uning turini tekshiradi va alohida amal bajaradi. Farqni o‘lchab ko‘raylik.
 
@@ -381,7 +381,7 @@ Misolda bir million tasodifiy to‘lov yaratildi va 1 mln so‘mdan katta to‘l
 
 **Amaliy tavsiya:** kutubxona bilan ishlaganda “har bir element uchun sikl” emas, “butun ustun yoki massiv uchun bitta amal” deb fikrlashga odatlaning. Agar pandas yoki NumPy kodida `for` sikli paydo bo‘lsa, odatda uning o‘rniga tayyor vektorli usul mavjud bo‘ladi.
 
-## 1.6. SQL va Python kutubxonalarini birga ishlatish
+### 1.6. SQL va Python kutubxonalarini birga ishlatish
 
 Kutubxonalar SQL’ning o‘rnini bosmaydi, balki uni to‘ldiradi. Odatiy ish jarayoni quyidagicha:
 
@@ -436,13 +436,13 @@ O‘rtacha   : 1,412,500 so‘m
 
 SQL so‘rovi xizmat nomi va har bir qator qiymatini qaytardi, NumPy esa ular ustida hisob-kitob qildi. `np.unique()` takrorlanmaydigan nomlarni alifbo tartibida qaytaradi, har bir nom uchun esa maska yordamida mos qiymatlar tanlandi. Natija to‘g‘ri, lekin kod noqulay: nomlar va qiymatlar ikki alohida massivda saqlanmoqda, guruhlash uchun esa sikl yozishga to‘g‘ri keldi. Jadval ko‘rinishidagi ma’lumotlar bilan ishlash uchun maxsus vosita kerak. Bu vosita — pandas kutubxonasi. Keyingi bobda aynan shu hisobot pandas yordamida bir necha qatorda yoziladi.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Ma’lumotlar tahlili savol qo‘yish, ma’lumot yig‘ish, tozalash, tahlil, vizualizatsiya va xulosa bosqichlaridan iborat. Ma’lumot yig‘ish SQL yordamida bajariladi, qolgan bosqichlar uchun esa Python kutubxonalaridan foydalaniladi. Kutubxona — muayyan sohadagi vazifalarni hal qiluvchi tayyor kodlar to‘plami. Standart kutubxona Python bilan birga keladi, tashqi kutubxonalar esa `pip install` buyrug‘i yordamida PyPI omboridan o‘rnatiladi. Ma’lumotlar tahlilining asosiy kutubxonalari — NumPy, pandas, matplotlib va openpyxl.
 
 Standart `statistics` moduli kichik ro‘yxatlar uchun o‘rtacha, mediana, moda va standart chetlanishni hisoblaydi. NumPy massivi bir xil turdagi sonlardan iborat bo‘lib, uning ustida sikl yozmasdan vektorli amallar bajariladi; mantiqiy maska yordamida elementlar shart bo‘yicha tanlanadi. NumPy katta hajmdagi ma’lumotlarda Python siklidan o‘nlab marta tez ishlaydi. Biroq massivda satr va ustunlarning nomi yo‘q, shuning uchun jadval ko‘rinishidagi ma’lumotlar bilan ishlash uchun pandas kutubxonasi ishlatiladi.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. Ma’lumotlar tahlili qanday bosqichlardan iborat? Ularning qaysilari SQL yordamida, qaysilari Python kutubxonalari yordamida bajariladi?
 2. Modul, paket va kutubxona tushunchalari qanday farqlanadi? Standart va tashqi kutubxonalarga misollar keltiring.
@@ -451,7 +451,7 @@ Standart `statistics` moduli kichik ro‘yxatlar uchun o‘rtacha, mediana, moda
 5. Vektorli hisob-kitob nima va u nima uchun tez ishlaydi?
 6. Mantiqiy maska nima? NumPy’da ikki shart qanday birlashtiriladi va nima uchun `and` ishlatib bo‘lmaydi?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** O‘z kompyuteringizga NumPy, pandas, matplotlib va openpyxl kutubxonalarini o‘rnating. 2-misoldagi dasturni ishga tushirib, versiyalarni daftaringizga yozing. Ro‘yxatga `scipy` kutubxonasini qo‘shib, dastur o‘rnatilmagan kutubxona haqida qanday xabar berishini tekshiring.
 
@@ -465,15 +465,15 @@ Standart `statistics` moduli kichik ro‘yxatlar uchun o‘rtacha, mediana, moda
 
 **6-topshiriq.** 13-mavzudagi `katta_baza.py` yordamida yaratilgan bazadan barcha to‘lov summalarini oling va NumPy massiviga aylantiring. To‘lovlar soni, jami, o‘rtacha, mediana, eng kichik va eng katta to‘lovni hisoblang. 10 mln so‘mdan katta to‘lovlar soni va ularning tushumdagi ulushini toping.
 
-# 2-bob. pandas asoslari: `Series` va `DataFrame`
+## 2-bob. pandas asoslari: `Series` va `DataFrame`
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda ma’lumotlar tahlilining eng mashhur kutubxonasi — pandas bilan tanishamiz. Iqtisodchi, menejer va yuristlar kundalik ishda ko‘pincha Excel jadvallaridan foydalanadi: satrlar — yozuvlar, ustunlar — ularning xususiyatlari. pandas xuddi shunday jadvallar bilan ishlaydi, lekin har bir amal dastur kodi bilan bajariladi. Shu tufayli tahlilni istalgan vaqtda qayta bajarish, yuz minglab satrli ma’lumotlarni qayta ishlash va hisobotni avtomatlashtirish mumkin bo‘ladi.
 
 Bob yakunida talaba pandas’ning ikki asosiy tuzilmasi — `Series` va `DataFrame` ni farqlay olishi, ularni ro‘yxat, lug‘at va ma’lumotlar bazasidan yarata olishi, jadval tuzilishi va tarkibini `head`, `info`, `describe` yordamida o‘rgana olishi, ustun va satrlarni nom va tartib raqami bo‘yicha tanlay olishi, hisoblangan ustunlar qo‘sha olishi hamda pandas amallarini Excel va SQL’dagi mos amallar bilan solishtira olishi kerak.
 
-## 2.1. pandas nima va `Series` tuzilmasi
+### 2.1. pandas nima va `Series` tuzilmasi
 
 **pandas** — jadval ko‘rinishidagi ma’lumotlarni o‘qish, tozalash, o‘zgartirish va tahlil qilish uchun mo‘ljallangan kutubxona. Uning nomi iqtisodiyotdagi “panel data” (panel ma’lumotlar) atamasidan kelib chiqqan: kutubxona dastlab moliyaviy tahlil uchun yaratilgan. Bugungi kunda u banklarda, statistika idoralarida, konsalting kompaniyalarida va ilmiy tadqiqotlarda keng qo‘llaniladi.
 
@@ -580,7 +580,7 @@ dtype: int64
 
 Bu misolda 1-bobda NumPy bilan bajarilgan amallar — ulush hisoblash, saralash, mantiqiy maska bo‘yicha tanlash — `Series` ustida bajarildi. Farqi shundaki, natijada har doim qaysi qiymat qaysi to‘lov usuliga tegishli ekani ko‘rinib turibdi. `sort_values(ascending=False)` kamayish tartibida saralaydi, `round(1)` esa bir xona aniqlikda yaxlitlaydi.
 
-## 2.2. `DataFrame` yaratish
+### 2.2. `DataFrame` yaratish
 
 **`DataFrame`** — satr va ustunlardan iborat ikki o‘lchamli jadval. Uning har bir ustuni alohida `Series` bo‘lib, ustunlar har xil turda bo‘lishi mumkin: biri matn, boshqasi son, uchinchisi sana. Barcha ustunlar umumiy satr indeksiga ega.
 
@@ -694,7 +694,7 @@ Natija:
 
 Bitta qator kod jadvalni ustun nomlari bilan birga yukladi. 12–13-mavzularda natijani chiroyli chiqarish uchun `natijani_chiqar()` yordamchi funksiyasini yozgan edik. pandas bu ishni o‘zi bajaradi: `print()` jadvalni tekislangan ustunlar bilan chiqaradi.
 
-## 2.3. Jadval bilan tanishish: `head`, `info`, `describe`
+### 2.3. Jadval bilan tanishish: `head`, `info`, `describe`
 
 Yangi ma’lumotlar to‘plami bilan ishlashni boshlashdan oldin tahlilchi uning tuzilishini o‘rganadi: nechta satr va ustun bor, ustunlar qaysi turda, bo‘sh qiymatlar bormi, sonlar qanday oraliqda. Buning uchun pandas’da maxsus metodlar bor:
 
@@ -823,7 +823,7 @@ Eng birinchi va oxirgi sana: 2025-01-01 2026-06-30
 
 `describe()` sonli ustun uchun sakkizta ko‘rsatkichni berdi: soni (`count`), o‘rtacha (`mean`), standart chetlanish (`std`), eng kichik (`min`), kvartillar (`25%`, `50%`, `75%`) va eng katta (`max`) qiymat. 50 % kvartil — bu mediana. Eng kichik to‘lov atigi 38 so‘m ekani shubha uyg‘otadi: bunday “g‘alati” qiymatlarni aniqlash 5-bobda o‘rganiladi. Mediana o‘rtachadan sezilarli kichik: bu bir nechta juda katta to‘lov o‘rtachani yuqoriga tortayotganini bildiradi (5-bob). `value_counts()` har bir to‘lov usuli necha marta uchrashini kamayish tartibida sanadi, `normalize=True` parametri esa sonlar o‘rniga ulushlarni qaytardi. To‘lovlarning qariyb 60 foizi o‘tkazma orqali qilingan — `katta_baza.py` dagi `[6, 3, 1]` vaznlariga mos.
 
-## 2.4. Ustun va satrlarni tanlash: `[]`, `loc`, `iloc`
+### 2.4. Ustun va satrlarni tanlash: `[]`, `loc`, `iloc`
 
 Jadvaldan kerakli qismni tanlash — eng ko‘p bajariladigan amal. pandas’da buning uchun uch xil vosita bor:
 
@@ -961,7 +961,7 @@ Indeksni qayta ustunga aylantirish:
 
 **Muhim:** pandas metodlarining aksariyati jadvalni o‘zgartirmaydi, balki **yangi jadval qaytaradi**. Shuning uchun natijani o‘zgaruvchiga qayta yozish kerak: `shartnomalar = shartnomalar.set_index("raqam")`. Agar faqat `shartnomalar.set_index("raqam")` deb yozilsa, asl jadval o‘zgarmay qoladi. Bu xuddi matn metodlariga o‘xshaydi (3-mavzu): `ism.upper()` asl `ism` ni o‘zgartirmaydi.
 
-## 2.5. Hisoblangan ustunlar va jadvalni o‘zgartirish
+### 2.5. Hisoblangan ustunlar va jadvalni o‘zgartirish
 
 Excel’da yangi ustun qo‘shish uchun birinchi katakka formula yozib, uni pastga “cho‘zish” kerak. pandas’da esa butun ustun uchun bitta ifoda yoziladi va u barcha satrlarga birdaniga qo‘llanadi:
 
@@ -1059,7 +1059,7 @@ Oylar: ['2026-03', '2026-04', '2026-05', '2026-06']
 
 **Amaliy tavsiya:** pandas’da `apply()` metodi orqali istalgan Python funksiyasini har bir satrga qo‘llash ham mumkin. Bu usul moslashuvchan, lekin u ichkaridan oddiy sikl kabi ishlaydi va katta jadvallarda sekin. Avval vektorli ifoda (`*`, `+`, `.str`, `.dt`) bilan yechish mumkinligini tekshiring, `apply()` ni esa boshqa iloji bo‘lmaganda ishlating.
 
-## 2.6. pandas, Excel va SQL: amallar qiyosi
+### 2.6. pandas, Excel va SQL: amallar qiyosi
 
 1-bobning 8-misolida shartnomalardagi xizmatlar bo‘yicha sotuv NumPy yordamida, sikl orqali hisoblangan edi. pandas’da xuddi shu hisobot bir necha qatorda yoziladi. Hozircha `groupby` metodining ishlash tamoyilini to‘liq tushunish shart emas: u 4-bobda batafsil o‘rganiladi.
 
@@ -1116,13 +1116,13 @@ Quyidagi jadvalda ushbu mavzuda o‘rganiladigan asosiy pandas amallari va ularn
 
 pandas’ning Excel’dan asosiy afzalligi — **takrorlanuvchanlik**. Excel’da bajarilgan o‘nlab qo‘lda amallarni keyingi oy yangi fayl uchun yana qaytadan bajarish kerak. pandas dasturi esa yangi faylda bir zumda qayta ishga tushiriladi va har safar bir xil, tekshirilgan natija beradi. Bundan tashqari, Excel varag‘i bir million satrdan ortiq ma’lumotni sig‘dira olmaydi, pandas’da esa bunday cheklov yo‘q (faqat kompyuter xotirasi hajmi cheklaydi).
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 pandas — jadval ko‘rinishidagi ma’lumotlarni tahlil qilish kutubxonasi. Uning ikkita asosiy tuzilmasi bor: `Series` — indekslangan qiymatlar ustuni, `DataFrame` — umumiy indeksga ega ustunlardan iborat jadval. `Series` ro‘yxat yoki lug‘atdan, `DataFrame` esa lug‘atlar ro‘yxati, ro‘yxatlar lug‘ati yoki `pd.read_sql()` yordamida bevosita ma’lumotlar bazasidan yaratiladi. Ular ustida NumPy kabi vektorli amallar bajariladi, natijada esa yorliqlar saqlanib qoladi.
 
 Yangi jadval bilan tanishish `shape`, `head()`, `info()`, `describe()` va `value_counts()` yordamida boshlanadi. Ustunlar kvadrat qavs orqali, satr va ustunlar esa `loc` (yorliq bo‘yicha, oxirgi chegara kiradi) va `iloc` (tartib raqami bo‘yicha, oxirgi chegara kirmaydi) orqali tanlanadi. Hisoblangan ustunlar butun ustun uchun bitta ifoda bilan qo‘shiladi, matnli ustunlarga esa `.str` orqali murojaat qilinadi. pandas metodlarining aksariyati yangi jadval qaytaradi, shuning uchun natijani o‘zgaruvchiga qayta yozish kerak.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. `Series` va `DataFrame` qanday farqlanadi? Ularning Excel’dagi o‘xshashi nima?
 2. `Series` va NumPy massivining asosiy farqi nimada? Bu farq tahlilda qanday afzallik beradi?
@@ -1131,7 +1131,7 @@ Yangi jadval bilan tanishish `shape`, `head()`, `info()`, `describe()` va `value
 5. `loc` va `iloc` qanday farqlanadi? `df.loc[2:4]` va `df.iloc[2:4]` nechta satr qaytaradi?
 6. Nima uchun `df.set_index("raqam")` qatori yozilgandan keyin ham `df` jadvalining indeksi o‘zgarmay qolishi mumkin?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** Guruhingizdagi 5 nafar talabaning familiyasi indeks, “Dasturlash asoslari” fanidan bahosi esa qiymat bo‘lgan `Series` yarating. O‘rtacha bahoni, eng yuqori bahoni olgan talabani (`idxmax()`) va bahosi 4 dan past bo‘lgan talabalarni toping.
 
@@ -1145,15 +1145,15 @@ Yangi jadval bilan tanishish `shape`, `head()`, `info()`, `describe()` va `value
 
 **6-topshiriq.** 9-misoldagi `tarkib` jadvaliga quyidagi ustunlarni qo‘shing: a) 10 % chegirmali narx; b) xizmat nomining birinchi so‘zi (`.str.split().str[0]`); c) qiymat 1 mln so‘mdan oshsa `True`, aks holda `False` bo‘lgan ustun. Keraksiz ustunlarni o‘chirib, qolganlarini o‘zbekcha nomlang.
 
-# 3-bob. Ma’lumotlarni yuklash, tozalash va tayyorlash
+## 3-bob. Ma’lumotlarni yuklash, tozalash va tayyorlash
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda tahlilning eng ko‘p vaqt talab qiladigan, lekin ko‘pincha e’tibordan chetda qoladigan bosqichi — ma’lumotlarni tayyorlash o‘rganiladi. Tahlilchilar orasida mashhur ibora bor: “ishning 80 foizi ma’lumotni tozalash, 20 foizi esa tahlil”. Bank ko‘chirmasi, boshqa bo‘limdan kelgan Excel fayl yoki qo‘lda to‘ldirilgan reyestrda sanalar turli formatda yozilgan, summalar matn ko‘rinishida kiritilgan, ayrim kataklar bo‘sh qolgan, bir yozuv esa ikki marta takrorlangan bo‘lishi mumkin. Bunday ma’lumot asosida chiqarilgan xulosa noto‘g‘ri bo‘ladi, shuning uchun tahlil har doim tozalashdan boshlanadi.
 
 Bob yakunida talaba CSV, Excel va SQLite manbalaridan ma’lumotlarni `DataFrame` ga yuklay olishi, ustun turlarini tekshirib, ularni kerakli turga (son, sana) o‘tkaza olishi, bo‘sh qiymatlarni aniqlab, ularni to‘ldirish yoki olib tashlash haqida asosli qaror qabul qila olishi, takroriy va noto‘g‘ri yozuvlarni topa olishi, “iflos” ma’lumotlarni tozalovchi funksiya yoza olishi hamda tozalangan ma’lumotni fayl yoki bazaga saqlay olishi kerak.
 
-## 3.1. Ma’lumot manbalari: CSV, Excel va SQLite
+### 3.1. Ma’lumot manbalari: CSV, Excel va SQLite
 
 pandas o‘nlab formatdagi ma’lumotlarni o‘qiy oladi. Funksiyalar nomi bir xil qolipda tuzilgan: o‘qish uchun `pd.read_<format>()`, yozish uchun `df.to_<format>()`.
 
@@ -1299,7 +1299,7 @@ dtype: object
 
 So‘rov uch jadvalni birlashtirdi va may–iyun oylaridagi to‘lovlarni qaytardi. `params` kortejidagi qiymatlar so‘rovdagi `?` belgilari o‘rniga xavfsiz tarzda qo‘yildi. `parse_dates=["sana"]` parametri `sana` ustunini matndan haqiqiy sana turiga (`datetime64`) o‘tkazdi. Bu turning afzalliklari keyingi bo‘limda ko‘rsatiladi.
 
-## 3.2. Ma’lumot turlari: sonlar, matnlar va sanalar
+### 3.2. Ma’lumot turlari: sonlar, matnlar va sanalar
 
 Har bir ustunning turi u bilan qanday amallar bajarish mumkinligini belgilaydi. Sonlarni qo‘shish va o‘rtachasini topish mumkin, matnlarni esa yo‘q. Sanalar orasidagi kunlar sonini hisoblash mumkin, matn ko‘rinishidagi sanalar orasida esa yo‘q.
 
@@ -1417,7 +1417,7 @@ dtype: float64
 
 **Diqqat:** `errors="coerce"` xatolarni “yashiradi”: noto‘g‘ri qiymatlar jimgina `NaN` ga aylanadi. Shuning uchun o‘tkazishdan keyin har doim nechta `NaN` paydo bo‘lganini tekshiring va ularni asl qiymatlar bilan solishtiring. Aks holda muhim to‘lov hisobotdan sezdirmasdan tushib qolishi mumkin.
 
-## 3.3. Bo‘sh qiymatlar: `NaN`
+### 3.3. Bo‘sh qiymatlar: `NaN`
 
 12-mavzuda ma’lumotlar bazasidagi `NULL` — “qiymat noma’lum” degan ma’noni bildirishini o‘rgandik. pandas’da bunday qiymatlar `NaN` (“Not a Number”), sanalar uchun `NaT`, ba’zan esa `None` ko‘rinishida bo‘ladi. Ularning barchasi bir xil tushunchani — **yo‘q qiymatni** — anglatadi.
 
@@ -1542,7 +1542,7 @@ Bonusi bor xodimlar:
 
 **Muhim:** bo‘sh qiymatlarni “o‘ylamasdan” 0 bilan to‘ldirish yoki olib tashlash tahlildagi eng ko‘p uchraydigan xatolardan biri. Qaror qabul qilinganidan keyin uni hisobotda yozib qo‘ying: “bonus ko‘rsatilmagan 2 nafar xodim hisobga olinmadi”.
 
-## 3.4. Takroriy va noto‘g‘ri yozuvlar
+### 3.4. Takroriy va noto‘g‘ri yozuvlar
 
 Ma’lumotlar bazasida `PRIMARY KEY` va `UNIQUE` cheklovlari (11-mavzu) takroriy yozuvlarga yo‘l qo‘ymaydi. Excel fayl yoki boshqa tizimdan kelgan ma’lumotda esa bunday himoya yo‘q: bitta to‘lov ikki marta kiritilgan bo‘lishi mumkin. Bundan tashqari, matnli qiymatlar bir xil ma’noda, lekin turlicha yozilgan bo‘ladi: `"otkazma"`, `"O‘tkazma"`, `" otkazma "`. Kompyuter uchun bular uch xil qiymat.
 
@@ -1608,7 +1608,7 @@ Name: summa, dtype: int64
 
 Metodlar zanjirini qavs ichida bir nechta qatorga bo‘lib yozish kodni o‘qishni osonlashtiradi: har bir qatorda bitta amal.
 
-## 3.5. “Iflos” reyestrni tozalash: amaliy holat
+### 3.5. “Iflos” reyestrni tozalash: amaliy holat
 
 Endi o‘rganilgan usullarni haqiqiy vaziyatga yaqin masalada qo‘llaymiz. Firma buxgalteriyasi bank va kassadan kelgan to‘lovlarni Excel’da qo‘lda yuritadi va oy oxirida uni CSV faylga saqlab, tahlilchiga yuboradi. Fayl quyidagicha ko‘rinadi:
 
@@ -1770,7 +1770,7 @@ Olib tashlangan yozuvlarni e’tiborsiz qoldirib bo‘lmaydi. Manfiy summa mijoz
 
 **Diqqat:** `str.title()` tirnoq ichidagi kompaniya nomlarini ham o‘zgartiradi: `“baraka savdo” mchj` → `“Baraka Savdo” Mchj`. Qisqartmalar buzildi: `MChJ` o‘rniga `Mchj`, `AJ` o‘rniga `Aj` hosil bo‘ldi. Shuning uchun mijoz nomlarini tahlilda ishlatishdan oldin ularni ma’lumotlar bazasidagi rasmiy nomlar bilan solishtirish (4-bobdagi `merge` yordamida) yoki mijozlarni nomi bo‘yicha emas, identifikatori (shartnoma raqami, STIR) bo‘yicha birlashtirish ishonchliroq.
 
-## 3.6. Tozalangan ma’lumotni saqlash
+### 3.6. Tozalangan ma’lumotni saqlash
 
 Tozalangan ma’lumot keyingi tahlil uchun saqlanadi. Odatda u CSV yoki Excel faylga yoziladi yoki ma’lumotlar bazasidagi alohida jadvalga yuklanadi. `df.to_sql()` metodi `DataFrame` ni bitta buyruq bilan SQL jadvaliga aylantiradi.
 
@@ -1832,13 +1832,13 @@ Natija qiziqarli farqlarni ko‘rsatdi. `SH-2026-003` bo‘yicha reyestrda bazad
 
 **Eslatma:** `to_sql()` yangi jadvalni yaratganda unga birlamchi kalit, tashqi kalit va `CHECK` cheklovlarini qo‘shmaydi (11-mavzu). Shuning uchun u import qilingan ma’lumotni vaqtincha saqlash va tahlil qilish uchun qulay. Asosiy jadvallarga yozish esa 12-mavzudagi kabi, oldindan yaratilgan sxema va `INSERT` so‘rovlari orqali bajarilishi kerak.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 pandas CSV, Excel, SQL va boshqa manbalardan ma’lumotlarni `read_*` funksiyalari yordamida o‘qiydi va `to_*` metodlari yordamida yozadi. CSV fayllar uchun ajratuvchi (`sep`) va kodirovka (`encoding`), Excel uchun varaq nomi (`sheet_name`), SQL uchun so‘rov parametrlari (`params`) ko‘rsatiladi. Fayl o‘qilgandan keyin uning o‘lchami va ustunlar turi albatta tekshiriladi. Sanalar `pd.to_datetime()` yordamida sana turiga o‘tkaziladi va `.dt` vositachisi orqali ularning qismlari ajratiladi, sanalar ayirmasi hisoblanadi. Matn ko‘rinishidagi sonlar `pd.to_numeric(..., errors="coerce")` bilan o‘tkaziladi; noto‘g‘ri qiymatlar `NaN` ga aylanadi va ularni tekshirish kerak.
 
 Bo‘sh qiymatlar `isna()` bilan aniqlanadi, `fillna()` bilan to‘ldiriladi yoki `dropna()` bilan olib tashlanadi. Agregat funksiyalar `NaN` ni hisobga olmaydi, shuning uchun bo‘sh qiymatlar bilan bog‘liq qaror natijaga bevosita ta’sir qiladi va mazmunan asoslangan bo‘lishi kerak. Takroriy yozuvlar `duplicated()` va `drop_duplicates()` bilan, turlicha yozilgan matnli qiymatlar esa `str.strip()`, `str.lower()`, `replace()` va `map()` bilan tozalanadi. Tozalash funksiya ko‘rinishida yoziladi va har bir qadam bo‘yicha hisobot beradi. Tozalangan ma’lumot faylga yoki `to_sql()` orqali bazaga saqlanadi va boshqa manbalar bilan solishtiriladi.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. pandas qaysi manbalardan ma’lumot o‘qiy oladi? CSV faylni o‘qishda `sep` va `encoding` parametrlari nima uchun muhim?
 2. `to_csv()` da `index=False` parametri yozilmasa, nima bo‘ladi?
@@ -1847,7 +1847,7 @@ Bo‘sh qiymatlar `isna()` bilan aniqlanadi, `fillna()` bilan to‘ldiriladi yok
 5. Bo‘sh qiymat `mean()` va `sum()` natijasiga qanday ta’sir qiladi? Bo‘sh qiymatni 0 bilan to‘ldirish qachon to‘g‘ri, qachon xato?
 6. “Iflos” ma’lumotlarda qanday muammolar uchraydi? Tozalash funksiyasi nima uchun hisobot ham qaytarishi kerak?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** Ish bazasidagi `shartnomalar` va `mijozlar` jadvallarini birlashtiruvchi so‘rov natijasini `pd.read_sql()` bilan o‘qing va uni `shartnomalar.xlsx` fayliga, holatlar bo‘yicha alohida varaqlarga (“faol”, “yakunlangan”, “bekor”) yozing. Faylni Excel’da ochib tekshiring.
 
@@ -1861,15 +1861,15 @@ Bo‘sh qiymatlar `isna()` bilan aniqlanadi, `fillna()` bilan to‘ldiriladi yok
 
 **6-topshiriq.** `reyestrni_tozalash()` funksiyasini shunday o‘zgartiringki, u olib tashlangan yozuvlarni ham alohida `DataFrame` sifatida, “sabab” ustuni bilan qaytarsin. Ularni `aniqlashtirish.xlsx` fayliga yozing — bu fayl buxgalteriyaga qaytariladi.
 
-# 4-bob. Filtrlash, saralash, guruhlash va birlashtirish
+## 4-bob. Filtrlash, saralash, guruhlash va birlashtirish
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda tozalangan ma’lumotlardan savollarga javob olish usullari o‘rganiladi. 13-mavzuda bunday savollarga SQL yordamida javob bergan edik: `WHERE` bilan filtrlash, `ORDER BY` bilan saralash, `GROUP BY` bilan guruhlash va `JOIN` bilan jadvallarni birlashtirish. pandas’da ham xuddi shu amallar mavjud, faqat ular Python kodi ko‘rinishida yoziladi va natija darhol keyingi tahlil, grafik yoki hisobot uchun tayyor `DataFrame` bo‘ladi. Bundan tashqari, pandas’da SQL’da yozish noqulay bo‘lgan amallar, masalan, yig‘ma (pivot) jadvallar bitta buyruq bilan bajariladi.
 
 Bob yakunida talaba mantiqiy maskalar va `query()` yordamida ko‘p mezonli filtrlar tuza olishi, jadvalni bir yoki bir nechta ustun bo‘yicha saralay olishi va eng katta qiymatlarni topa olishi, `groupby()` yordamida guruhlar bo‘yicha jamlovchi ko‘rsatkichlarni hisoblay olishi, `pivot_table()` va `crosstab()` bilan yig‘ma jadvallar tuza olishi, `merge()` yordamida jadvallarni birlashtira olishi hamda hisobning qaysi qismini SQL’da, qaysi qismini pandas’da bajarish maqsadga muvofiqligini asoslay olishi kerak.
 
-## 4.1. Mantiqiy filtrlar va `query()`
+### 4.1. Mantiqiy filtrlar va `query()`
 
 1-bobda NumPy massivini mantiqiy maska yordamida filtrlagan edik. pandas’da ham filtrlash xuddi shunday ishlaydi: ustun ustidagi taqqoslash `True`/`False` qiymatlaridan iborat `Series` hosil qiladi, uni kvadrat qavs ichida berish esa faqat `True` ga mos satrlarni qoldiradi.
 
@@ -1976,7 +1976,7 @@ Natija:
 
 **Amaliy tavsiya:** ikkala usul ham bir xil natija beradi. Oddiy filtrlar uchun `query()` qisqaroq va o‘qishga qulay. Maskalar esa murakkabroq hollarda kerak: `.str.contains()`, `.dt` vositachisi yoki bir necha joyda qayta ishlatiladigan maska. Muhimi, bitta loyihada bir xil uslubga amal qilish.
 
-## 4.2. Tahlil uchun ma’lumotlar to‘plami. Saralash va reyting
+### 4.2. Tahlil uchun ma’lumotlar to‘plami. Saralash va reyting
 
 Bobning keyingi misollarida 13-mavzudagi katta bazadan foydalanamiz. Har safar bir nechta jadvalni alohida yuklab, birlashtirmaslik uchun kichik yordamchi modul yozamiz. U 13-mavzuning 5-bobidagi `shartnoma_holati` ko‘rinishiga o‘xshash SQL so‘rovini bajaradi va har bir shartnoma bo‘yicha bitta satrdan iborat **tahliliy jadval** qaytaradi. Og‘ir ish — uch jadvaldagi yuz minglab satrlarni birlashtirish va jamlash — SQL’da bajariladi, pandas esa tayyor natijani oladi.
 
@@ -2164,7 +2164,7 @@ Eng arzon 3 ta shartnoma:
 
 `nlargest(n, ustun)` va `nsmallest(n, ustun)` — “saralab, birinchi n tasini olish” amalining qisqa va tezroq ko‘rinishi. `rank()` har bir qiymatga o‘rin beradi: `method="min"` bo‘lganda teng qiymatlar bir xil, eng kichik o‘rinni oladi, keyingi o‘rin esa o‘tkazib yuboriladi (13-mavzu 5-bobidagi `RANK()` oyna funksiyasi kabi). 3918-mijozning 7,5 mln so‘mlik ikki shartnomasi 6-o‘rinni bo‘lishdi, keyingi shartnoma esa 7-emas, 8-o‘rinni oldi. Eng arzon shartnomalar 300 ming so‘mlik: ularda bittagina “Hujjat tayyorlash” xizmati bor.
 
-## 4.3. Guruhlash: `groupby()`
+### 4.3. Guruhlash: `groupby()`
 
 `groupby()` — pandas’ning eng kuchli vositalaridan biri. U SQL’dagi `GROUP BY` kabi “ajrat — hisobla — birlashtir” (split — apply — combine) tamoyili asosida ishlaydi:
 
@@ -2340,7 +2340,7 @@ Guruhlangan natija ham oddiy `DataFrame`, shuning uchun uni odatdagi maska bilan
 
 `transform("sum")` metodi `agg()` dan farqli ravishda guruhni bitta satrga “siqmaydi”: u har bir satr uchun o‘sha satr tegishli bo‘lgan guruhning yig‘indisini qaytaradi. Natija asl jadval bilan bir xil uzunlikda bo‘lgani uchun uni yangi ustun sifatida qo‘shish mumkin. Shu tariqa har bir shartnomaning o‘z advokati umumiy portfelidagi ulushi hisoblandi. SQL’da bunday hisob uchun 13-mavzudagi oyna funksiyasi (`SUM(...) OVER (PARTITION BY ...)`) kerak bo‘lardi.
 
-## 4.4. Yig‘ma jadvallar: `pivot_table()` va `crosstab()`
+### 4.4. Yig‘ma jadvallar: `pivot_table()` va `crosstab()`
 
 **Yig‘ma jadval** (pivot table) — bir ko‘rsatkichni ikki o‘lchov bo‘yicha jamlaydigan jadval: satrlarda bir o‘lchov (masalan, oylar), ustunlarda ikkinchisi (masalan, to‘lov usullari), kataklarda esa ko‘rsatkich (tushum). Excel foydalanuvchilariga bu vosita “Сводная таблица” / “PivotTable” nomi bilan tanish. SQL’da uni yozish uchun har bir ustun uchun alohida `SUM(CASE WHEN ...)` ifodasi kerak bo‘lardi, pandas’da esa u bitta buyruq.
 
@@ -2407,7 +2407,7 @@ Bitta `pivot_table()` chaqiruvi olti oy va uchta to‘lov usuli bo‘yicha tushu
 
 **Amaliy tavsiya:** yig‘ma jadval rahbariyat hisobotining eng ko‘p so‘raladigan shakli. Uni Excel’ga yozish (6-bob) yoki grafikka aylantirish (6-bob) bir qator kod bilan bajariladi.
 
-## 4.5. Jadvallarni birlashtirish: `merge()`
+### 4.5. Jadvallarni birlashtirish: `merge()`
 
 Ko‘pincha kerakli ma’lumotlar turli jadvallarda bo‘ladi: to‘lovlar bir jadvalda, shartnomalar ikkinchisida, mijozlar uchinchisida. Ularni bazada `JOIN` bilan birlashtirish mumkin (13-mavzu, 4-bob). Lekin ma’lumotlar har doim ham bitta bazada bo‘lmaydi: biri bazada, ikkinchisi Excel faylda, uchinchisi boshqa tizimdan kelgan CSV faylda bo‘lishi mumkin. Bunday hollarda jadvallar pandas’da `pd.merge()` yordamida birlashtiriladi.
 
@@ -2515,7 +2515,7 @@ To‘lovlar jadvalida bir shartnomaga bir nechta to‘lov, xizmatlar tarkibida e
 
 **Muhim:** muhim hisobotlarda `merge()` ni har doim `validate` parametri bilan yozish va birlashtirishdan oldin va keyin satrlar sonini tekshirish yaxshi odat. Bir necha belgilik qo‘shimcha kod soatlab xato qidirishdan qutqaradi.
 
-## 4.6. Hisobni SQL’da yoki pandas’da bajarish
+### 4.6. Hisobni SQL’da yoki pandas’da bajarish
 
 Endi ikki vosita — SQL va pandas — bir xil ishlarni bajara olishini ko‘rdik. Qaysi birini qachon ishlatish kerak? 13-mavzu 6-bobida Python va SQL’dagi hisobni qiyoslagan edik; endi pandas’ni ham qo‘shamiz. Xizmatlar bo‘yicha sotuvni uch usulda hisoblaymiz.
 
@@ -2610,13 +2610,13 @@ Amaliyotda quyidagi qoidaga amal qilinadi:
 
 Boshqacha aytganda, SQL — “ombor”, pandas — “ishxona”: ombordan faqat kerakli xomashyo olinadi, ishlov esa ishxonada beriladi. `malumot.py` moduli aynan shu tamoyil asosida qurilgan.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 pandas’da satrlar mantiqiy maska yoki `query()` yordamida filtrlanadi. Maskadagi shartlar `&`, `|`, `~` bilan birlashtiriladi va har biri qavsga olinadi; `isin()`, `between()`, `isna()`, `str.contains()` SQL’dagi `IN`, `BETWEEN`, `IS NULL`, `LIKE` ga mos keladi. Jadval `sort_values()` bilan bir yoki bir nechta ustun bo‘yicha saralanadi, eng katta va eng kichik qiymatlar `nlargest()`, `nsmallest()` bilan topiladi, `rank()` esa o‘rin beradi.
 
 `groupby()` “ajrat — hisobla — birlashtir” tamoyili asosida ishlaydi. Nomlangan agregatsiya (`agg(nom=("ustun", "funksiya"))`) tushunarli hisobot ustunlarini hosil qiladi, `dt.to_period("M")` sanalarni oylar bo‘yicha guruhlashga imkon beradi, guruhlangan natija esa oddiy maska bilan filtrlanadi. `transform()` guruh ko‘rsatkichini har bir satrga qaytaradi. `pivot_table()` ikki o‘lchov bo‘yicha yig‘ma jadval, `crosstab()` esa yozuvlar soni yoki ulushlari jadvalini tuzadi. `merge()` jadvallarni SQL’dagi `JOIN` kabi birlashtiradi; `how` parametri birlashtirish turini, `indicator` juftsiz yozuvlarni, `validate` esa satrlar ko‘payishi xavfini nazorat qiladi. Kerakli ma’lumotlarni tanlash va katta hajmda jamlash SQL’da, murakkab tahlil, yig‘ma jadvallar va hisobotlar esa pandas’da bajariladi.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. pandas’da ikki shart qanday birlashtiriladi? Nima uchun har bir shart qavsga olinadi? `query()` metodining afzalligi nimada?
 2. `sort_values()`, `nlargest()` va `rank()` qanday farqlanadi? `rank(method="min")` teng qiymatlarga qanday o‘rin beradi?
@@ -2625,7 +2625,7 @@ pandas’da satrlar mantiqiy maska yoki `query()` yordamida filtrlanadi. Maskada
 5. Yig‘ma jadval nima? `pivot_table()` va `crosstab()` ning parametrlari Excel PivotTable’dagi qaysi maydonlarga mos keladi?
 6. `merge()` da satrlar ko‘payishi qachon yuz beradi? `validate` va `indicator` parametrlari qanday yordam beradi?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** Ish bazasidagi to‘lovlar jadvali uchun 13-mavzu 1-bobidagi 1-topshiriq so‘rovlarini pandas’da ikki usulda — mantiqiy maska va `query()` bilan — yozing. Natijalar SQL natijasi bilan bir xil ekanini tekshiring.
 
@@ -2639,15 +2639,15 @@ pandas’da satrlar mantiqiy maska yoki `query()` yordamida filtrlanadi. Maskada
 
 **6-topshiriq.** 12-misolga to‘rtinchi usul qo‘shing: SQL faqat filtrlash va birlashtirishni bajarsin (`GROUP BY` siz), guruhlash esa pandas’da bajarilsin. To‘rt usulning vaqti va bazadan uzatilgan satrlar sonini jadvalga yozing. Xulosa chiqaring.
 
-# 5-bob. Statistik tahlil
+## 5-bob. Statistik tahlil
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda katta hajmdagi ma’lumotlarni statistik jihatdan qayta ishlash usullari o‘rganiladi. 4-bobda ma’lumotlarni guruhlash va jamlashni o‘rgandik: “jami qancha?”, “nechta?”, “o‘rtacha qancha?”. Biroq bitta son ko‘pincha butun manzarani bermaydi. O‘rtacha to‘lov 2,5 mln so‘m ekanidan to‘lovlarning ko‘pchiligi shu atrofda ekani kelib chiqmaydi. Tushum o‘tgan oyga nisbatan 10 % kamaygani esa har doim ham xavotirli signal emas. Statistika ma’lumotlarning “markazi”, tarqalishi, shakli, g‘ayrioddiy qiymatlari, ko‘rsatkichlar orasidagi bog‘liqlik va vaqt bo‘yicha o‘zgarishini o‘lchash vositalarini beradi. Bu vositalar iqtisodchi uchun bozor tahlilida, menejer uchun samaradorlikni baholashda, yurist uchun esa sud amaliyoti va moliyaviy hujjatlarni tekshirishda kerak.
 
 Bob yakunida talaba o‘rtacha, mediana va modaning farqini tushuntirib, har biri qachon o‘rinli ekanini aniqlay olishi, standart chetlanish, kvartillar va variatsiya koeffitsienti yordamida ma’lumotlar tarqoqligini baholay olishi, sonli ma’lumotlarni oraliqlar va segmentlarga ajrata olishi, chetga chiquvchi qiymatlarni topa olishi, ikki ko‘rsatkich orasidagi korrelyatsiyani hisoblab, uni to‘g‘ri talqin qila olishi hamda vaqt qatorlari uchun oylik jamlash, o‘sish sur’ati va sirpanuvchi o‘rtachani hisoblay olishi kerak.
 
-## 5.1. Markaziy tendensiya: o‘rtacha, mediana va moda
+### 5.1. Markaziy tendensiya: o‘rtacha, mediana va moda
 
 **Markaziy tendensiya ko‘rsatkichlari** “odatiy” qiymatni bitta son bilan ifodalaydi. 1-bobda ular bilan qisqacha tanishgan edik:
 
@@ -2742,7 +2742,7 @@ O‘rtacha / mediana nisbati: 1.11 | 1.36
 
 Ikki `describe()` natijasi bitta jadvalga ustun sifatida joylashtirildi va ularni yonma-yon solishtirish imkoni paydo bo‘ldi. Shartnomalar qiymatida o‘rtacha va mediana bir-biriga yaqin (nisbati 1,11). To‘lovlarda esa o‘rtacha medianadan 36 % katta: bir nechta yirik to‘lov o‘rtachani yuqoriga tortadi. Eng ko‘p uchraydigan shartnoma qiymati — 3 mln so‘m, bu “Sudda vakillik” xizmatining bitta narxiga teng: bunday shartnomalar qariyb 1 800 ta.
 
-## 5.2. Tarqoqlik ko‘rsatkichlari
+### 5.2. Tarqoqlik ko‘rsatkichlari
 
 Ikki advokatning o‘rtacha shartnoma qiymati bir xil bo‘lishi mumkin, lekin birida barcha shartnomalar 5–6 mln so‘m atrofida, ikkinchisida esa 0,3 mln dan 20 mln gacha. Bu farqni **tarqoqlik** (dispersiya) ko‘rsatkichlari o‘lchaydi.
 
@@ -2847,7 +2847,7 @@ Ularning qiymatdagi ulushi: 23.4 %
 
 **Kvantil** — qatorni berilgan nisbatda bo‘luvchi qiymat. 0,9-kvantil (90-persentil) shuni bildiradi: shartnomalarning 90 % i undan arzon, 10 % i esa qimmat. Kvartillar — 0,25, 0,5 va 0,75 kvantillar, mediana esa 0,5-kvantil. Natija biznes uchun muhim xulosa beradi: shartnomalarning o‘ndan bir qismi firma portfelining qariyb to‘rtdan bir qismini tashkil qiladi. Menejment nuqtai nazaridan bu mijozlar bilan alohida ishlash kerak.
 
-## 5.3. Taqsimot va toifalash: `value_counts()`, `cut()`, `qcut()`
+### 5.3. Taqsimot va toifalash: `value_counts()`, `cut()`, `qcut()`
 
 **Taqsimot** — qiymatlar qanday oraliqlarda va qanchalik tez-tez uchrashi. Uni o‘rganish uchun sonli qiymatlar odatda **oraliqlarga** (interval) ajratiladi va har bir oraliqdagi yozuvlar sanaladi. Bunday jadval chastotalar jadvali deyiladi, uning grafigi esa gistogramma (6-bob).
 
@@ -2967,7 +2967,7 @@ Name: proportion, dtype: float64
 
 `pd.qcut(..., q=4)` mijozlarni umumiy shartnomalar qiymati bo‘yicha to‘rtta teng guruhga ajratdi: har bir segmentda mijozlarning to‘rtdan bir qismi bor. Chegaralar esa ma’lumotlarning o‘zidan aniqlandi. Natija marketing va mijozlar bilan ishlashda keng qo‘llanadigan **ABC tahlil**ga o‘xshaydi: “A” segmentdagi mijozlar firma portfelining 43 % ini ta’minlaydi va o‘rtacha 7 tacha shartnoma tuzgan, “D” segmentdagilar esa atigi 9 % ini. `"first"` agregati guruhdagi birinchi qiymatni oladi: har bir mijozning toifasi o‘zgarmagani uchun shu yetarli. `segment[[...]] /= 1e6` ikki ustunni bir vaqtda bo‘ldi.
 
-## 5.4. Chetga chiquvchi qiymatlar
+### 5.4. Chetga chiquvchi qiymatlar
 
 **Chetga chiquvchi qiymat** (outlier, anomaliya) — boshqalardan keskin farq qiladigan qiymat. U ikki xil sababga ko‘ra paydo bo‘ladi: yoki bu **xato** (kiritishda ortiqcha nol qo‘yilgan), yoki **haqiqiy, lekin g‘ayrioddiy** hodisa (juda yirik shartnoma, shubhali tranzaksiya). Birinchi holatda uni tuzatish, ikkinchisida esa alohida o‘rganish kerak. Auditorlar va moliyaviy nazorat organlari aynan shunday qiymatlarni qidiradi.
 
@@ -3038,7 +3038,7 @@ Eng qiziqarli natijani biznes qoidasi berdi: 268 ta to‘lov 10 ming so‘mdan k
 
 **Muhim:** chetga chiquvchi qiymatni avtomatik o‘chirib tashlash — xato. Avval uning sababini aniqlang. Statistik usullar faqat “bu yerga qarang” deb ko‘rsatadi, qaror esa soha mutaxassisi tomonidan qabul qilinadi.
 
-## 5.5. Bog‘liqlik: korrelyatsiya
+### 5.5. Bog‘liqlik: korrelyatsiya
 
 Iqtisodchilar va menejerlar ko‘pincha ikki ko‘rsatkich bir-biri bilan bog‘liqmi, degan savolni beradi: reklama xarajati oshsa, sotuv ham oshadimi? Shartnomadagi xizmatlar ko‘p bo‘lsa, uning qiymati ham kattami? Bunday bog‘liqlikning kuchi va yo‘nalishi **korrelyatsiya koeffitsienti** (Pirson koeffitsienti) bilan o‘lchanadi. U −1 dan +1 gacha bo‘lgan son:
 
@@ -3099,7 +3099,7 @@ Natijalarni talqin qilaylik. Xizmatlar soni va qiymat orasida o‘rtacha musbat 
 
 **Diqqat:** korrelyatsiya **sabab-oqibat** bog‘liqligini isbotlamaydi. Yozda muzqaymoq savdosi va suvga cho‘kish hodisalari bir vaqtda ko‘payadi, lekin biri ikkinchisining sababi emas: ikkalasiga ham issiq havo ta’sir qiladi. Huquqshunoslar uchun bu ayniqsa muhim: statistik bog‘liqlik dalil bo‘lishi mumkin, lekin u sababiy bog‘lanishni o‘zi isbotlamaydi. Bundan tashqari, Pirson koeffitsienti faqat **chiziqli** bog‘liqlikni o‘lchaydi va chetga chiquvchi qiymatlarga sezgir.
 
-## 5.6. Vaqt qatorlari: dinamika va o‘sish sur’atlari
+### 5.6. Vaqt qatorlari: dinamika va o‘sish sur’atlari
 
 **Vaqt qatori** — vaqt bo‘yicha tartiblangan kuzatuvlar: kunlik tushum, oylik shartnomalar soni, choraklik foyda. Iqtisodiy tahlilning katta qismi aynan vaqt qatorlari bilan bog‘liq. pandas’da ular uchun maxsus vositalar mavjud:
 
@@ -3230,13 +3230,13 @@ Farq (eng ko‘p / eng kam): 1.025
 
 **Eslatma:** vaqt qatorlari bo‘yicha kelajakni bashorat qilish (masalan, keyingi chorak tushumini) uchun maxsus statistik modellar mavjud. Ular `statsmodels` kabi kutubxonalarda amalga oshirilgan va ekonometrika fanida o‘rganiladi. Ushbu bobda o‘rganilgan sirpanuvchi o‘rtacha va o‘sish sur’atlari esa bunday modellarning asosi hisoblanadi.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Markaziy tendensiya ko‘rsatkichlari — o‘rtacha, mediana va moda — “odatiy” qiymatni ifodalaydi. O‘rtacha juda katta qiymatlarga sezgir, mediana esa ularga chidamli, shuning uchun daromad, narx va to‘lovlar kabi ma’lumotlarda ikkalasini birga keltirish kerak. Tarqoqlik standart chetlanish, kvartillar oralig‘i va variatsiya koeffitsienti bilan o‘lchanadi; kvantillar esa “eng yirik 10 %” kabi chegaralarni aniqlaydi. `pd.cut()` sonli qiymatlarni berilgan chegaralar bo‘yicha, `pd.qcut()` esa teng sondagi guruhlarga ajratadi; ular yordamida toifalash va mijozlar segmentatsiyasi bajariladi.
 
 Chetga chiquvchi qiymatlar IQR qoidasi, z-baho va soha bilimiga asoslangan biznes qoidalari bilan aniqlanadi. Ular avtomatik o‘chirilmaydi, balki sababi o‘rganiladi. Korrelyatsiya koeffitsienti ikki ko‘rsatkich orasidagi chiziqli bog‘liqlikning kuchi va yo‘nalishini ko‘rsatadi, lekin sabab-oqibatni isbotlamaydi. Vaqt qatorlari `resample()` bilan davrlarga jamlanadi, `pct_change()` va `diff()` o‘zgarishni, `rolling()` sirpanuvchi o‘rtachani, `cumsum()` esa jamlanma yig‘indini hisoblaydi. Dinamikani talqin qilishda to‘liq bo‘lmagan davrlar va ma’lumotlarning hosil bo‘lish tartibi albatta hisobga olinadi.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. O‘rtacha arifmetik va mediana qanday farqlanadi? Nima uchun daromadlar haqidagi statistikada ko‘pincha mediana ishlatiladi?
 2. Standart chetlanish nimani o‘lchaydi? Variatsiya koeffitsienti qachon standart chetlanishdan qulayroq?
@@ -3245,7 +3245,7 @@ Chetga chiquvchi qiymatlar IQR qoidasi, z-baho va soha bilimiga asoslangan bizne
 5. Chetga chiquvchi qiymatlarni aniqlashning qanday usullarini bilasiz? Nima uchun ularni avtomatik o‘chirib bo‘lmaydi?
 6. Korrelyatsiya koeffitsienti qanday qiymatlarni qabul qiladi va ular qanday talqin qilinadi? Nima uchun korrelyatsiya sabab-oqibatni isbotlamaydi? Vaqt qatorlarini tahlil qilishda “to‘liq bo‘lmagan davr” qanday xatoga olib keladi?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** O‘zingiz tanlagan sohadan (masalan, Toshkentdagi kvartira narxlari yoki do‘kon savdosi) 15 ta shartli qiymatdan iborat `Series` tuzing, ular orasida 1–2 ta juda katta qiymat bo‘lsin. O‘rtacha, mediana, moda, standart chetlanish va IQR ni hisoblang. Katta qiymatlar olib tashlanganda qaysi ko‘rsatkichlar ko‘proq o‘zgaradi?
 
@@ -3259,15 +3259,15 @@ Chetga chiquvchi qiymatlar IQR qoidasi, z-baho va soha bilimiga asoslangan bizne
 
 **6-topshiriq.** 9-misoldagi jadvalni to‘lov usullari bo‘yicha alohida hisoblang: har bir usul uchun oylik tushum, oyma-oy o‘sish sur’ati va 3 oylik sirpanuvchi o‘rtacha. Naqd to‘lovlar ulushi vaqt o‘tishi bilan o‘zgaryaptimi? 2025-yilning birinchi ikki oyini tahlildan chiqarib, xulosangizni qayta tekshiring.
 
-# 6-bob. Ma’lumotlarni vizualizatsiya qilish va natijalarni taqdim etish
+## 6-bob. Ma’lumotlarni vizualizatsiya qilish va natijalarni taqdim etish
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda tahlil natijalarini grafiklar va hisobot fayllari ko‘rinishida taqdim etish o‘rganiladi. Oldingi boblarda hisoblangan jadvallar to‘g‘ri va aniq, lekin 18 oylik tushum jadvalidan tendensiyani ko‘rish uchun har bir sonni o‘qib, solishtirish kerak. Grafikda esa xuddi shu ma’lumot bir qarashda tushuniladi: tushum o‘syaptimi, qayerda keskin o‘zgarish bo‘lgan, qaysi xizmat boshqalardan ajralib turibdi. Rahbariyat majlisi, ilmiy ish, sud ekspertizasi yoki davlat organi uchun hisobot tayyorlashda to‘g‘ri tanlangan grafik va tartibli Excel fayl ko‘pincha o‘nlab sahifali matndan ko‘ra ta’sirchanroq bo‘ladi.
 
 Bob yakunida talaba matplotlib kutubxonasi yordamida chiziqli, ustunli, doiraviy, gistogramma va nuqtali grafiklar chiza olishi, grafikka sarlavha, o‘q yozuvlari va izohlar qo‘sha olishi, vazifaga mos grafik turini tanlay olishi, pandas’ning `plot()` metodi yordamida tezkor grafik qura olishi, bir rasmda bir nechta grafikni joylashtira olishi, chalg‘ituvchi grafiklarni taniy olishi hamda natijalarni bir necha varaqli, formatlangan Excel faylga eksport qila olishi kerak.
 
-## 6.1. matplotlib asoslari
+### 6.1. matplotlib asoslari
 
 **matplotlib** — Python’dagi eng keng tarqalgan grafik chizish kutubxonasi. pandas ham grafiklarni ichkaridan aynan matplotlib yordamida chizadi. Kutubxonaning asosiy moduli `matplotlib.pyplot` bo‘lib, uni `plt` taxallusi bilan yuklash qabul qilingan.
 
@@ -3355,7 +3355,7 @@ Dastur grafikni chizib, uni PNG faylga saqladi. Koddagi har bir qator grafikning
 
 Grafikdan darhol ko‘rinadi: tushum 2025-yil martidan beri 12–13 mlrd so‘m oralig‘ida barqaror, eng past nuqta — 2026-yil fevrali. 5-bobdagi jadvaldan bu xulosani chiqarish uchun 16 ta sonni solishtirish kerak edi.
 
-## 6.2. Grafik turlari va ularni tanlash
+### 6.2. Grafik turlari va ularni tanlash
 
 Grafik turini tanlash “qaysi biri chiroyli” degan savolga emas, balki “qanday savolga javob beryapman” degan savolga bog‘liq.
 
@@ -3512,7 +3512,7 @@ Nuqtali grafikda har bir nuqta — bitta shartnoma. 14,5 ming faol shartnomaning
 
 Grafik 5-bobdagi 0,78 korrelyatsiya koeffitsientining “orqasida” nima turganini ko‘rsatadi: nuqtalar diagonal bo‘ylab yelpig‘ich shaklida tarqalgan. Ustun shaklidagi vertikal qatorlar esa xizmatlar narxining qat’iy ekani bilan bog‘liq: bir xil qiymatli shartnomalar bitta vertikal chiziqda turadi.
 
-## 6.3. pandas yordamida tezkor grafiklar
+### 6.3. pandas yordamida tezkor grafiklar
 
 pandas’dagi `Series` va `DataFrame` obyektlarining `plot()` metodi bor. U matplotlib’ni chaqiradi va indeksni x o‘qiga, ustunlarni esa alohida chiziq yoki ustunlarga avtomatik joylashtiradi. Bu tahlil jarayonida natijani tezda ko‘rib olish uchun juda qulay.
 
@@ -3606,7 +3606,7 @@ xizmatlar_soni
 
 “Quti” grafigi (boxplot) taqsimotni beshta son bilan ko‘rsatadi. Qutining pastki va yuqori chegaralari — birinchi va uchinchi kvartillar (`25%`, `75%`), ichidagi chiziq — mediana. Qutidan chiqqan “mo‘ylovlar” 5-bobdagi IQR qoidasi chegaralarigacha cho‘ziladi, ulardan tashqaridagi doirachalar esa chetga chiquvchi qiymatlar. Bitta grafikda uch guruh solishtirildi: xizmatlar soni ortgani sari qiymat medianasi va tarqoqligi ham ortadi. `by=` parametri guruhlash ustunini bildiradi. pandas bunday grafikka avtomatik “Boxplot grouped by...” umumiy sarlavhasini qo‘shadi, `plt.suptitle("")` uni olib tashladi.
 
-## 6.4. Bir nechta grafikli rasm: hisobot paneli
+### 6.4. Bir nechta grafikli rasm: hisobot paneli
 
 Rahbariyat uchun hisobotlarda bir nechta grafik bitta sahifada joylashtiriladi. Bunday rasm **dashboard** (boshqaruv paneli) deyiladi. matplotlib’da u `plt.subplots(satrlar, ustunlar)` yordamida yaratiladi: natijada `Axes` obyektlari jadvali (NumPy massivi) qaytadi va har bir grafikka uning satr va ustun raqami orqali murojaat qilinadi.
 
@@ -3683,7 +3683,7 @@ Qarzlar yoshi bo‘yicha: {'0–3 oy': 14.93, '3–6 oy': 6.61, '6–12 oy': 13.
 
 Panel to‘rtta savolga bir vaqtda javob beradi. Yuqori chapdagi grafik 5-bobdagi xulosani tasdiqlaydi: 2025-yilning birinchi ikki oyi to‘liq bo‘lmagani sababli past, martdan boshlab esa ikki yil chiziqlari deyarli ustma-ust. Pastki chapdagi grafik advokatlar portfellari deyarli teng ekanini ko‘rsatadi (sinov bazasida shartnomalar tasodifiy taqsimlangan). Pastki o‘ngdagi grafik esa yurist uchun muhim: qarzlarning qariyb uchdan bir qismi (13,7 mlrd so‘m) bir yildan eski shartnomalarga tegishli. Da’vo muddati (Fuqarolik kodeksi bo‘yicha umumiy muddat — uch yil) yaqinlashib kelayotgan bunday qarzlar bo‘yicha choralarni kechiktirmaslik kerak.
 
-## 6.5. Chalg‘ituvchi grafiklar va to‘g‘ri vizualizatsiya qoidalari
+### 6.5. Chalg‘ituvchi grafiklar va to‘g‘ri vizualizatsiya qoidalari
 
 Grafik — kuchli ta’sir vositasi va u ma’lumotni noto‘g‘ri talqin qilishga ham olib kelishi mumkin. Bu ba’zan bexosdan, ba’zan esa ataylab qilinadi: reklamada, siyosiy chiqishlarda, hatto korporativ hisobotlarda. Eng ko‘p uchraydigan usul — **y o‘qini noldan boshlamaslik**.
 
@@ -3739,7 +3739,7 @@ Sifatli grafikning asosiy qoidalari:
 
 **Eslatma:** matplotlib’dan tashqari boshqa vizualizatsiya kutubxonalari ham bor. **seaborn** statistik grafiklarni (taqsimot, korrelyatsiya “issiqlik xaritasi”) bir qatorda va chiroyli dizaynda chizadi. **plotly** esa brauzerda ochiladigan **interaktiv** grafiklar yaratadi: sichqoncha bilan nuqta ustiga borganda uning qiymati ko‘rinadi, grafikni kattalashtirish mumkin. Ular matplotlib asosidagi bilimlarga tayanadi va ehtiyoj tug‘ilganda mustaqil o‘rganilishi mumkin.
 
-## 6.6. Natijalarni Excel’ga eksport qilish
+### 6.6. Natijalarni Excel’ga eksport qilish
 
 Tahlil natijasi ko‘pincha Excel faylda topshiriladi: rahbar, buxgalter yoki mijoz uni o‘zi ochib, ko‘rib chiqishi va zarur bo‘lsa, o‘z hisob-kitoblarini qo‘shishi mumkin. 3-bobda `to_excel()` yordamida oddiy fayl yozgan edik. Endi uni hisobotga aylantiramiz: bir nechta varaq, tushunarli ustun nomlari, mos ustun kengligi, sonlar formati, qotirilgan sarlavha satri va grafik rasmi.
 
@@ -3842,13 +3842,13 @@ Koddagi muhim jihatlar:
 
 **Amaliy tavsiya:** Excel hisobotdagi sonlarni Python’da matnga aylantirib (`"12 744 803"`) yozmang: Excel ularni son sifatida taniy olmaydi va foydalanuvchi ular ustida hisob-kitob qila olmaydi. Sonlar son bo‘lib qolsin, ko‘rinishi esa `number_format` bilan sozlansin. 13-mavzudagi CSV fayllar ham shu qoida asosida yozilgan edi.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 matplotlib — Python’ning asosiy grafik kutubxonasi. Har bir grafik `Figure` (rasm) va unga joylashgan `Axes` (koordinatalar tizimi) dan iborat; ular `plt.subplots()` bilan yaratiladi. Grafik `plot()`, `bar()`, `barh()`, `pie()`, `hist()`, `scatter()` metodlari bilan chiziladi, `set_title()`, `set_xlabel()`, `set_ylabel()`, `legend()`, `grid()`, `bar_label()` bilan bezatiladi va `savefig()` bilan faylga saqlanadi. Grafik turi savolga qarab tanlanadi: dinamika — chiziqli, solishtirish — ustunli, tarkib — doiraviy yoki to‘plangan ustunli, taqsimot — gistogramma va “quti” grafigi, bog‘liqlik — nuqtali grafik.
 
 pandas’ning `plot()` metodi `DataFrame` va `Series` dan bevosita grafik chizadi va tahlil jarayonida natijani tezda ko‘rish uchun qulay. `plt.subplots(satrlar, ustunlar)` bir rasmda bir nechta grafikdan iborat hisobot panelini yaratadi. Ustunli grafiklarda o‘q noldan boshlanishi, o‘lchov birliklari va manba ko‘rsatilishi shart, aks holda grafik chalg‘itishi mumkin. Natijalar `pd.ExcelWriter` yordamida ko‘p varaqli Excel faylga yoziladi, openpyxl orqali esa ustun kengligi, sonlar formati, qotirilgan sarlavha, filtrlar va rasmlar qo‘shiladi.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. matplotlib’da `Figure` va `Axes` qanday farqlanadi? `fig, ax = plt.subplots()` qatori nima qaytaradi?
 2. Quyidagi savollarga qaysi grafik turi mos keladi va nima uchun: a) yil davomida tushum qanday o‘zgardi; b) qaysi filial ko‘p savdo qildi; c) mijozlar yoshi qanday taqsimlangan; d) narx va sotuv hajmi bog‘liqmi?
@@ -3857,7 +3857,7 @@ pandas’ning `plot()` metodi `DataFrame` va `Series` dan bevosita grafik chizad
 5. Nima uchun ustunli grafikda y o‘qi noldan boshlanishi kerak? Chalg‘ituvchi grafiklarning yana qanday turlarini bilasiz?
 6. Excel hisobotga sonlarni matn sifatida emas, son sifatida yozish nima uchun muhim? openpyxl yordamida Excel varag‘ida qanday sozlamalarni o‘zgartirish mumkin?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** 1-misoldagi grafikka 3 oylik sirpanuvchi o‘rtacha chizig‘ini (5-bob) boshqa rangda qo‘shing. Eng yuqori va eng past tushumli oylarni `ax.annotate()` yordamida strelka bilan belgilang.
 
@@ -3871,15 +3871,15 @@ pandas’ning `plot()` metodi `DataFrame` va `Series` dan bevosita grafik chizad
 
 **6-topshiriq.** 9-misoldagi Excel hisobotga to‘rtinchi varaq — “Xizmatlar” qo‘shing: xizmat nomi, shartnomalar soni, sotuv, ulush (%). Ulush ustuniga foiz formatini (`"0.0%"`; buning uchun ulushni 100 ga ko‘paytirmasdan yozing) qo‘llang va varaqqa 2-misoldagi grafikni joylashtiring.
 
-# 7-bob. Ma’lumotlarni tahlil qilish bo‘yicha kompleks amaliy mashg‘ulot
+## 7-bob. Ma’lumotlarni tahlil qilish bo‘yicha kompleks amaliy mashg‘ulot
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda avvalgi boblarda o‘rganilgan barcha vositalar — ma’lumotlarni SQL orqali yuklash, ularning sifatini tekshirish, guruhlash, yig‘ma jadvallar, `merge`, statistik ko‘rsatkichlar, segmentatsiya, vaqt qatorlari, grafiklar va Excel eksport — yagona amaliy loyihada birlashtiriladi. 13-mavzuning 7-bobida firma rahbariyati uchun SQL asosidagi hisobotlar dasturi yaratilgan edi. U “qancha?” degan savollarga tez javob berardi. Endi esa “nima uchun?”, “qanday o‘zgardi?”, “qayerda xavf bor?” degan savollarga javob beradigan **tahliliy hisobot** tayyorlanadi: u o‘tgan yil bilan solishtiradi, mijozlarni segmentlarga ajratadi, qarzlarni yoshi va xavfi bo‘yicha tasniflaydi, natijani grafiklar paneli va ko‘p varaqli Excel fayl ko‘rinishida taqdim etadi.
 
 Bob yakunida talaba buyurtmachining og‘zaki tavsiflangan tahliliy talablarini aniq vazifalarga ajrata olishi, har bir vazifa uchun mos pandas vositalarini tanlay olishi, tahlilni ma’lumotlar sifatini tekshirishdan boshlay olishi, hisob-kitoblarni alohida funksiyalarga ajratib, ularni bitta dasturda birlashtira olishi, natijalarni grafik va Excel hisobot ko‘rinishida tayyorlay olishi hamda olingan raqamlarni iqtisodiy, boshqaruv va huquqiy nuqtai nazardan to‘g‘ri talqin qila olishi kerak.
 
-## 7.1. Loyiha vazifasi: yarim yillik tahliliy hisobot
+### 7.1. Loyiha vazifasi: yarim yillik tahliliy hisobot
 
 **Buyurtmachi talabi (og‘zaki tavsif)**
 
@@ -3911,7 +3911,7 @@ Bob yakunida talaba buyurtmachining og‘zaki tavsiflangan tahliliy talablarini 
 | Mijozlar segmenti davr ichidagi shartnomalar qiymati bo‘yicha teng to‘rt guruhga bo‘linadi (A — eng yuqori)                                       | ABC tahlilning soddalashtirilgan ko‘rinishi                                      |
 | Sinov bazasidagi ma’lumotlar o‘zgarmaydi, `BUGUN` qat’iy sana                                                                                     | Natijalar qo‘llanmadagi bilan bir xil chiqishi uchun                             |
 
-## 7.2. Loyiha tuzilishi
+### 7.2. Loyiha tuzilishi
 
 **Loyiha kataloglari tuzilishi**
 
@@ -3943,7 +3943,7 @@ hisobot.py
 
 Dastur 13-mavzudagi tamoyilga amal qiladi: har bir tahlil funksiyasi `DataFrame` qabul qiladi va **hech narsa chiqarmasdan** natija `DataFrame` ini qaytaradi. Ekranga chiqarish (`chiroyli()` yordamida), grafik chizish va faylga yozish `main()` va maxsus funksiyalar zimmasida. Shu tufayli bitta tahlil natijasi ham ekranda, ham grafikda, ham Excel varag‘ida ishlatildi. Ma’lumotlar bazadan **bir marta** yuklanadi, barcha tahlillar esa xotiradagi jadvallar ustida bajariladi.
 
-## 7.3. Kompleks loyiha kodi
+### 7.3. Kompleks loyiha kodi
 
 **1-misol. Loyihaning to‘liq dasturiy kodi (****`hisobot.py`****)**
 
@@ -4374,7 +4374,7 @@ Tayyor: 2.9 s. Fayllar: natijalar/yarim_yillik_panel.png, natijalar/yarim_yillik
 
 **Diqqat:** dasturning birinchi variantida eng yirik qarzdorlar `groupby(["mijoz", "toifa"])` bilan, ya’ni mijoz **nomi** bo‘yicha guruhlangan edi. Natijada ro‘yxat boshida “Abdullayev Bekzod — 77 ta shartnoma, 291 mln so‘m qarz” paydo bo‘ldi. Tekshirib ko‘rilganda, bu bitta mijoz emas, bir xil ism-familiyali o‘nlab turli mijozlar ekani ma’lum bo‘ldi: sinov bazasida 16 ta familiya va 14 ta ism bor, mijozlar esa 10 ming. Haqiqiy hayotda ham adashlar uchraydi. Xato `mijoz_id` ni guruhlash kalitiga qo‘shish bilan tuzatildi. Xulosa: guruhlash va birlashtirish har doim **noyob identifikator** (11-mavzudagi birlamchi kalit) bo‘yicha bajariladi, nom esa faqat ko‘rsatish uchun qo‘shiladi. Natija g‘ayrioddiy ko‘rinsa (bitta jismoniy shaxsda 77 ta shartnoma), uni albatta tekshiring.
 
-## 7.4. Natijalarni tahlil qilish
+### 7.4. Natijalarni tahlil qilish
 
 **1-amaliy holat. Ma’lumotlar sifati**
 
@@ -4404,7 +4404,7 @@ Eng yirik qarzdorlar ro‘yxati aniq harakat rejasini beradi: har bir qatorda mi
 
 **Diqqat:** ushbu bobdagi ma’lumotlar sun’iy ravishda yaratilgan. Ulardan chiqarilgan xulosalar tahlil usulini ko‘rsatish uchun berildi. Haqiqiy tahlilda ma’lumotlar manbai, to‘liqligi va to‘g‘riligi har doim alohida tekshiriladi, xulosalar esa soha mutaxassislari bilan muhokama qilinadi.
 
-## 7.5. Mustaqil kompleks topshiriqlar
+### 7.5. Mustaqil kompleks topshiriqlar
 
 Quyidagi topshiriqlarning har birida 7.1–7.3-bo‘limlardagi bosqichlarni bajaring: talablarni vazifalarga ajrating, har bir vazifa uchun pandas vositalarini tanlang, ma’lumotlar sifatini tekshiruvchi funksiya yozing, tahlillarni natija qaytaruvchi funksiyalar sifatida tashkil qiling, kamida bitta grafiklar paneli va ko‘p varaqli Excel hisobot tayyorlang hamda natijalarni yozma ravishda talqin qiling.
 
@@ -4432,7 +4432,7 @@ Xodimlar jadvali (bo‘lim, lavozim, ishga kirgan sana, ish haqi, jinsi, yoshi) 
 
 Dasturni shunday o‘zgartiringki, hisobot davri buyruqlar satridan berilsin: `python hisobot.py 2025-07-01 2025-12-31` (`sys.argv` dan foydalaning, 9-mavzu). Noto‘g‘ri sana kiritilganda tushunarli xabar chiqsin (`try-except`). Fayl nomlari davrga qarab hosil bo‘lsin (`hisobot_2025-07_2025-12.xlsx`). Dasturni ikki yarim yillik uchun ishga tushirib, natijalarni solishtiring.
 
-## 7.6. Yakuniy nazorat savollari
+### 7.6. Yakuniy nazorat savollari
 
 1. Ma’lumotlar tahlili qanday bosqichlardan iborat? Kutubxona nima va ma’lumotlar tahlilida qaysi kutubxonalar ishlatiladi? NumPy massivi va vektorli hisob-kitobning afzalligi nimada?
 2. pandas’dagi `Series` va `DataFrame` qanday tuzilmalar? Ma’lumotlar qanday manbalardan yuklanadi? `loc` va `iloc` qanday farqlanadi?
@@ -4441,7 +4441,7 @@ Dasturni shunday o‘zgartiringki, hisobot davri buyruqlar satridan berilsin: `p
 5. O‘rtacha, mediana, standart chetlanish, kvantillar va korrelyatsiya nimani ko‘rsatadi? Chetga chiquvchi qiymatlar qanday aniqlanadi? Vaqt qatorlarini tahlil qilishda qanday xatolarga yo‘l qo‘yish mumkin?
 6. Grafik turi qanday tanlanadi? Chalg‘ituvchi grafiklarning qanday belgilari bor? Tahlil natijalari rahbariyatga qanday shaklda va qanday ehtiyot choralari bilan taqdim etiladi?
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Ushbu bobda yuridik firma ta’sischilari uchun yarim yillik tahliliy hisobot dasturi buyurtmachining og‘zaki talabidan boshlab to‘liq ishlaydigan holatgacha yaratildi. Ma’lumotlar bazadan bir marta yuklandi va avvalo ularning sifati sakkizta tekshiruv bilan nazorat qilindi. So‘ng har bir talab alohida tahlil funksiyasiga aylantirildi: asosiy ko‘rsatkichlar va o‘tgan yil bilan solishtirish uchun sana oraliqlari va statistik ko‘rsatkichlar, dinamika uchun `resample`, `shift` va `pct_change`, xizmatlar va advokatlar uchun `merge`, nomlangan agregatsiya va `rank`, mijozlar uchun `qcut` segmentatsiyasi, qarzlar uchun `cut` va yig‘ma jadval. Natijalar grafiklar paneli va sakkiz varaqli formatlangan Excel hisobotda taqdim etildi.
 

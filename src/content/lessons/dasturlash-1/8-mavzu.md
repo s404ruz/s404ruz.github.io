@@ -8,7 +8,7 @@ notionId: "413bf1d8-d31f-81a2-8d9b-fa9d60742e74"
 updated: "2026-12-16T12:35:00.000Z"
 ---
 
-## Mundarija
+### Mundarija
 
 1. C++ tilida massivlar va ko‘p o‘lchovli massivlar — massiv tushunchasi va uning xotirada joylashishi, bir o‘lchovli massivlarni takrorlash, ikki o‘lchovli massivni e’lon qilish, indeks orqali murojaat, ichma-ich sikllar yordamida qayta ishlash.
 2. Matritsalar va ular ustida amallar — matritsani ikki o‘lchovli massiv bilan ifodalash, kiritish va chiqarish, qo‘shish va ayirish, songa ko‘paytirish, matritsalarni ko‘paytirish, diagonal elementlar va transponirlash.
@@ -19,15 +19,15 @@ updated: "2026-12-16T12:35:00.000Z"
 
 ---
 
-# 1-bob. C++ tilida massivlar va ko‘p o‘lchovli massivlar
+## 1-bob. C++ tilida massivlar va ko‘p o‘lchovli massivlar
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda C++ dasturlash tilida massiv tushunchasi, massiv elementlarining xotirada joylashishi va ikki o‘lchovli massivlar bilan ishlash asoslari o‘rganiladi. Bir o‘lchovli massivlar haqidagi bilimlar takrorlanib, ikki o‘lchovli massivni e’lon qilish, boshlang‘ich qiymat berish, indekslar orqali elementlarga murojaat qilish hamda ichma-ich sikllar yordamida massivni qayta ishlash ko‘rib chiqiladi.
 
 Bob yakunida talaba ikki o‘lchovli massivni C++ tilida e’lon qila olishi, uning elementlarini kiritish va chiqarish, satr va ustunlar bo‘yicha qayta ishlash hamda oddiy masalalarni mustaqil dasturlash ko‘nikmasiga ega bo‘lishi kerak.
 
-## 1.1. Massiv tushunchasi va uning xotirada joylashishi
+### 1.1. Massiv tushunchasi va uning xotirada joylashishi
 
 **Massiv (array)** — bir xil ma’lumot turiga mansub bir nechta qiymatlarni yagona nom ostida saqlash uchun mo‘ljallangan ma’lumotlar tuzilmasidir. Massivdagi har bir qiymat _element_ deb ataladi. Elementga uning tartib raqamini bildiruvchi _indeks_ orqali murojaat qilinadi.
 
@@ -103,7 +103,7 @@ cin >> n;
 
 O‘lchami bajarilish vaqtida aniqlanadigan massivlar uchun keyingi mavzularda `vector` konteyneridan foydalanish mumkin. Ushbu qo‘llanmaning asosiy misollarida esa o‘lchami oldindan belgilangan oddiy massivlar qo‘llanadi.
 
-## 1.2. Bir o‘lchovli massivlar bilan ishlashni takrorlash
+### 1.2. Bir o‘lchovli massivlar bilan ishlashni takrorlash
 
 Bir o‘lchovli massiv elementlari bitta indeks bilan aniqlanadi. Massiv ustida amallar bajarishda ko‘pincha `for` siklidan foydalaniladi. Sikl hisoblagichi element indekslarini ketma-ket qabul qiladi.
 
@@ -169,7 +169,7 @@ O‘rtacha qiymat: 6
 
 Bir o‘lchovli massivlarni qayta ishlash tajribasi ikki o‘lchovli massivlarni tushunish uchun asos bo‘ladi. Ikki o‘lchovli massivda elementni aniqlash uchun esa ikkita indeks — satr va ustun indeksi ishlatiladi.
 
-## 1.3. Ikki o‘lchovli massivni e’lon qilish va boshlang‘ich qiymat berish
+### 1.3. Ikki o‘lchovli massivni e’lon qilish va boshlang‘ich qiymat berish
 
 **Ikki o‘lchovli massiv** — elementlari satr va ustunlar ko‘rinishida tashkil etilgan, har bir elementi ikkita indeks bilan aniqlanadigan massivdir. U jadval ko‘rinishidagi ma’lumotlarni, masalan, talabalar baholari, matritsalar, o‘yin maydoni yoki o‘lchov natijalarini saqlashda qulay.
 
@@ -228,7 +228,7 @@ int a[2][3] = {
 
 Bu massivda birinchi satrning uchinchi elementi, shuningdek ikkinchi satrning ikkinchi va uchinchi elementlari nolga teng bo‘ladi. Agar massiv global doirada yoki `static` sifatida e’lon qilinsa, boshlang‘ich qiymat berilmagan elementlar ham nol bilan initsializatsiya qilinadi. Oddiy lokal massivni boshlang‘ich qiymatsiz e’lon qilish esa uning elementlariga avtomatik ravishda nol qiymat berilishini anglatmaydi.
 
-## 1.4. Ikki o‘lchovli massiv elementlariga indeks orqali murojaat qilish
+### 1.4. Ikki o‘lchovli massiv elementlariga indeks orqali murojaat qilish
 
 Ikki o‘lchovli massiv elementi quyidagi ko‘rinishda yoziladi:
 
@@ -276,7 +276,7 @@ Bu misolda `a[1][2]` elementi 60 qiymatidan 99 qiymatiga o‘zgartirildi.
 
 **Diqqat:** indekslarning chegarasidan chiqmaslik juda muhim. Masalan, `int a[2][3]` massivida `a[2][0]` yoki `a[0][3]` kabi murojaatlar noto‘g‘ri, chunki indekslar mos ravishda 0–1 va 0–2 oralig‘ida bo‘lishi kerak. Oddiy C++ massivlari indeks chegarasini avtomatik tekshirmaydi; chegaradan tashqariga murojaat qilish aniqlanmagan xatti-harakatga (undefined behavior) olib keladi.
 
-## 1.5. Ichma-ich sikllar yordamida massivlarni qayta ishlash
+### 1.5. Ichma-ich sikllar yordamida massivlarni qayta ishlash
 
 Ikki o‘lchovli massivning barcha elementlarini ko‘rib chiqish uchun odatda ikkita ichma-ich `for` sikli ishlatiladi. Tashqi sikl satr indeksini, ichki sikl esa ustun indeksini boshqaradi.
 
@@ -471,7 +471,7 @@ a[0][0] → a[0][1] → a[0][2] → a[1][0] → a[1][1] → a[1][2]
 
 Shuning uchun barcha elementlarni satrlar bo‘yicha ketma-ket ko‘rib chiqish xotira joylashuviga mos keladi. Bu yondashuv katta massivlarda keshdan foydalanish samaradorligiga ijobiy ta’sir ko‘rsatishi mumkin.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Massiv bir xil turdagi elementlarni yagona nom ostida saqlash imkonini beradi. Bir o‘lchovli massiv elementlari bitta indeks, ikki o‘lchovli massiv elementlari esa satr va ustunni bildiruvchi ikkita indeks bilan aniqlanadi. C++ tilida indekslar 0 dan boshlanadi.
 
@@ -479,7 +479,7 @@ Ikki o‘lchovli massivlar jadval ko‘rinishidagi ma’lumotlarni ifodalash uch
 
 Oddiy ikki o‘lchovli C++ massivlari xotirada satrlar ketma-ketligi bo‘yicha joylashadi. Ushbu bobda olingan bilimlar keyingi bobda matritsalar ustida amallar bajarish uchun asos bo‘ladi.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. Massiv nima va undan qanday maqsadda foydalaniladi?
 2. C++ tilida massiv indekslari qaysi qiymatdan boshlanadi?
@@ -488,7 +488,7 @@ Oddiy ikki o‘lchovli C++ massivlari xotirada satrlar ketma-ketligi bo‘yicha 
 5. Ikki o‘lchovli massiv elementlarini kiritish uchun nima sababdan ichma-ich sikllardan foydalaniladi?
 6. Massiv indeksining chegaradan chiqishi qanday oqibatga olib kelishi mumkin?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** 10 ta butun sondan iborat bir o‘lchovli massiv yarating. Elementlarni foydalanuvchidan qabul qiling va ularni teskari tartibda ekranga chiqaring.
 
@@ -502,15 +502,15 @@ Oddiy ikki o‘lchovli C++ massivlari xotirada satrlar ketma-ketligi bo‘yicha 
 
 **6-topshiriq.** Talabalar baholarini saqlash uchun 5 × 4 o‘lchamli massivdan foydalaning. Har bir talabaning o‘rtacha bahosini hisoblang.
 
-# 2-bob. Matritsalar va ular ustida amallar
+## 2-bob. Matritsalar va ular ustida amallar
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda matritsa tushunchasi, matritsaning ikki o‘lchovli massiv yordamida ifodalanishi va ular ustida bajariladigan asosiy amallar o‘rganiladi. Matritsani kiritish va chiqarish, qo‘shish, ayirish, songa ko‘paytirish, matritsalarni ko‘paytirish hamda transponirlash masalalari C++ dasturlash tilida ko‘rib chiqiladi.
 
 Bob yakunida talaba matritsa o‘lchamlarini to‘g‘ri aniqlashi, amallarni bajarish shartlarini tekshirishi va matritsalar ustida amallarni C++ tilida dasturlay olishi kerak.
 
-## 2.1. Matritsa tushunchasi va uning ikki o‘lchovli massiv bilan ifodalanishi
+### 2.1. Matritsa tushunchasi va uning ikki o‘lchovli massiv bilan ifodalanishi
 
 **Matritsa** — satr va ustunlardan tashkil topgan, elementlari jadval shaklida joylashtirilgan matematik obyekt. Agar matritsada $m$ ta satr va $n$ ta ustun bo‘lsa, uning o‘lchami $m \times n$ ko‘rinishida yoziladi.
 
@@ -544,7 +544,7 @@ Matritsaning ayrim maxsus ko‘rinishlari:
 - **Diagonal matritsa** — bosh diagonalidan tashqaridagi barcha elementlari nol bo‘lgan kvadrat matritsa.
 - **Birlik matritsa** — bosh diagonal elementlari 1, qolgan elementlari 0 bo‘lgan kvadrat matritsa.
 
-## 2.2. Matritsani kiritish va ekranga chiqarish
+### 2.2. Matritsani kiritish va ekranga chiqarish
 
 Matritsa elementlarini foydalanuvchidan qabul qilish uchun ichma-ich sikllardan foydalaniladi. Tashqi sikl satrlar bo‘yicha, ichki sikl ustunlar bo‘yicha harakatlanadi.
 
@@ -626,7 +626,7 @@ int main() {
 
 `setw(5)` keyingi chiqariladigan qiymat uchun 5 ta belgilik maydon ajratadi. Bu jadval ustunlarini bir tekis ko‘rsatishga yordam beradi.
 
-## 2.3. Matritsalar ustida qo‘shish va ayirish amallari
+### 2.3. Matritsalar ustida qo‘shish va ayirish amallari
 
 Bir xil o‘lchamdagi ikki matritsani qo‘shish yoki ayirish mumkin. Natija matritsasining har bir elementi mos pozitsiyadagi elementlar ustida amal bajarish orqali topiladi.
 
@@ -739,7 +739,7 @@ Natija:
 
 Qo‘shish va ayirish amallarida matritsalar o‘lchamlari teng bo‘lishi shart. Agar o‘lchamlar turlicha bo‘lsa, mos elementlar juftligini to‘liq aniqlab bo‘lmaydi va standart matritsa amali bajarilmaydi.
 
-## 2.4. Matritsani songa ko‘paytirish
+### 2.4. Matritsani songa ko‘paytirish
 
 Matritsani songa ko‘paytirishda uning har bir elementi shu songa ko‘paytiriladi. Agar $A$ matritsa $k$ soniga ko‘paytirilsa, natija $C=kA$ bo‘ladi:
 
@@ -792,7 +792,7 @@ Natija:
 
 Bu amal matritsaning o‘lchamini o‘zgartirmaydi. Faqat har bir elementning qiymati berilgan songa ko‘payadi.
 
-## 2.5. Matritsalarni ko‘paytirish
+### 2.5. Matritsalarni ko‘paytirish
 
 Matritsalarni ko‘paytirish qo‘shish va ayirishdan farq qiladi. Birinchi $A$ matritsaning ustunlari soni ikkinchi $B$ matritsaning satrlari soniga teng bo‘lishi kerak.
 
@@ -869,7 +869,7 @@ Uchinchi sikl (`k`) ko‘paytiriladigan elementlar bo‘yicha yuradi.
 
 Matritsalarni ko‘paytirishda uchta ichma-ich sikl ishlatiladi. Agar $A$ o‘lchami $m \times n$, $B$ o‘lchami $n \times p$ bo‘lsa, oddiy algoritmning bajariladigan ko‘paytirish-qo‘shish amallari soni tartib jihatidan $mnp$ ga bog‘liq.
 
-## 2.6. Diagonal elementlar, transponirlash va boshqa sodda amallar
+### 2.6. Diagonal elementlar, transponirlash va boshqa sodda amallar
 
 Kvadrat matritsada satrlar va ustunlar soni teng bo‘ladi. Uning asosiy diagonali `i == j` shartini qanoatlantiruvchi elementlardan tashkil topadi. Ikkinchi diagonal elementlari esa kvadrat matritsa uchun `i + j == N - 1` shartiga mos keladi.
 
@@ -1035,7 +1035,7 @@ Eng katta element: 25
 
 Maksimum qiymatni topishda dastlabki element boshlang‘ich qiymat sifatida olinadi. Bu usul massiv elementlari manfiy bo‘lishi mumkin bo‘lgan holatlarda ham to‘g‘ri ishlaydi.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Matritsa satr va ustunlardan tashkil topgan ma’lumotlar tuzilmasi bo‘lib, C++ tilida uni ikki o‘lchovli massiv orqali ifodalash mumkin. Matritsa ustida amal bajarishdan oldin uning o‘lchamlarini tekshirish zarur.
 
@@ -1043,7 +1043,7 @@ Bir xil o‘lchamli matritsalar qo‘shiladi va ayiriladi. Matritsani songa ko�
 
 Kvadrat matritsada asosiy va ikkinchi diagonal elementlarini indekslar orqali ajratish mumkin. Transponirlashda satr va ustun indekslari o‘rin almashadi. Ushbu amallarni dasturlashda ichma-ich sikllar asosiy vosita hisoblanadi.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. Matritsa nima va uning o‘lchami qanday ifodalanadi?
 2. Ikki matritsani qo‘shish uchun qanday shart bajarilishi kerak?
@@ -1052,7 +1052,7 @@ Kvadrat matritsada asosiy va ikkinchi diagonal elementlarini indekslar orqali aj
 5. Matritsaning asosiy diagonali elementlari qanday indeks sharti bilan aniqlanadi?
 6. Matritsani transponirlash nima?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** Foydalanuvchidan 3 × 3 o‘lchamli matritsa elementlarini qabul qiling va matritsani ekranga chiqaring.
 
@@ -1066,15 +1066,15 @@ Kvadrat matritsada asosiy va ikkinchi diagonal elementlarini indekslar orqali aj
 
 **6-topshiriq.** Matritsani ko‘paytirish dasturini tuzing. Dasturda ko‘paytirishdan oldin mos o‘lcham shartini tekshiring va mos bo‘lmagan holatda amal bajarilmasligini ta’minlang.
 
-# 3-bob. Algoritmlar samaradorligi va O notatsiyasi
+## 3-bob. Algoritmlar samaradorligi va O notatsiyasi
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda algoritm samaradorligi, kirish ma’lumotlari hajmi va algoritm bajarilishiga sarflanadigan resurslar o‘rganiladi. Vaqt murakkabligi va xotira murakkabligi tushunchalari, O notatsiyasining mazmuni, keng tarqalgan murakkablik sinflari hamda eng yaxshi, o‘rtacha va eng yomon holatlarni tahlil qilish ko‘rib chiqiladi.
 
 Bob yakunida talaba algoritm samaradorligini kirish hajmi orqali baholay olishi, sodda C++ kodlaridagi amallar sonini tahlil qilishi va algoritmning vaqt murakkabligini O notatsiyasi yordamida ifodalashi kerak.
 
-## 3.1. Algoritm samaradorligi tushunchasi
+### 3.1. Algoritm samaradorligi tushunchasi
 
 **Algoritm** — muayyan masalani yechish uchun aniq tartibda bajariladigan chekli amallar ketma-ketligi. Bir masalani yechish uchun bir nechta algoritm tuzish mumkin. Ular bir xil natijani bersa ham, bajarilish tezligi va foydalanadigan xotira miqdori jihatidan farq qilishi mumkin.
 
@@ -1087,7 +1087,7 @@ Algoritm samaradorligini faqat kompyuterda sekundomer yordamida o‘lchash bilan
 
 Masalan, massivdagi eng katta elementni topish uchun barcha elementlarni bir marta ko‘rib chiqish kifoya. Massivda elementlar soni ikki baravar oshsa, tekshiriladigan elementlar soni ham taxminan ikki baravar oshadi. Bunday algoritm chiziqli o‘sishga ega.
 
-## 3.2. Kirish ma’lumotlari hajmi va algoritm bajarilish vaqti
+### 3.2. Kirish ma’lumotlari hajmi va algoritm bajarilish vaqti
 
 Algoritmning samaradorligini baholashda **kirish hajmi** muhim ahamiyatga ega. Kirish hajmi masalaga berilgan ma’lumotlar miqdorini ifodalaydi. U ko‘pincha $n$ harfi bilan belgilanadi.
 
@@ -1165,7 +1165,7 @@ Bu yerda ichki amal jami $M\cdot N$ ta element uchun bajariladi. Agar matritsa k
 
 Shuning uchun matritsaning barcha elementlarini ko‘rib chiqish algoritmi $O(MN)$, kvadrat matritsa uchun esa $O(n^2)$ vaqt murakkabligiga ega.
 
-## 3.3. Vaqt murakkabligi va xotira murakkabligi
+### 3.3. Vaqt murakkabligi va xotira murakkabligi
 
 **Vaqt murakkabligi (Time Complexity)** — kirish ma’lumotlari hajmi ortishi bilan algoritm bajaradigan asosiy amallar soni qanday o‘zgarishini ifodalaydi. U algoritmning bajarilish vaqti o‘sishini nazariy baholash uchun ishlatiladi.
 
@@ -1202,7 +1202,7 @@ Bu massiv jami $M\cdot N$ ta element saqlaydi. Shuning uchun uning xotira talabi
 
 Vaqt va xotira murakkabliklari bir-biridan farq qiladi. Algoritm tez ishlashi mumkin, lekin ko‘p qo‘shimcha xotira talab qilishi mumkin. Boshqa algoritm esa kam xotira ishlatadi, lekin ko‘proq amallar bajarishi mumkin. Amaliy masala uchun qaysi mezon muhimligi talab va cheklovlarga bog‘liq.
 
-## 3.4. O notatsiyasining mazmuni va qo‘llanilishi
+### 3.4. O notatsiyasining mazmuni va qo‘llanilishi
 
 **O notatsiyasi (Big O notation)** algoritm samaradorligining kirish hajmi ortishi bilan qanday o‘sishini yuqori chegaraviy baholash uchun ishlatiladi.
 
@@ -1259,7 +1259,7 @@ for (int j = 0; j < n; j++) {
 
 Birinchi sikl $n$, ikkinchisi ham $n$ marta bajariladi. Jami $2n$ ta takrorlanish bo‘ladi. Doimiy ko‘paytuvchi olib tashlanganda murakkablik $O(n)$ bo‘ladi. Bu misol ketma-ket sikllarning murakkabligi avtomatik ravishda $O(n^2)$ bo‘lmasligini ko‘rsatadi.
 
-## 3.5. O(1), O(n), O(n²) va boshqa keng tarqalgan murakkabliklar
+### 3.5. O(1), O(n), O(n²) va boshqa keng tarqalgan murakkabliklar
 
 Algoritmlarda quyidagi murakkablik sinflari ko‘p uchraydi.
 
@@ -1317,7 +1317,7 @@ Bu murakkablik ko‘plab samarali saralash algoritmlarida uchraydi. Ushbu qo‘l
 
 Murakkablik sinflarini solishtirganda, $n$ juda katta bo‘lganda $O(n^2)$ algoritm $O(n\log n)$ algoritmga nisbatan ko‘proq amallar bajarishi mumkin. Shu sababli katta hajmdagi ma’lumotlar uchun algoritm tanlashda murakkablik muhim mezon hisoblanadi.
 
-## 3.6. Eng yaxshi, o‘rtacha va eng yomon holatlarni tahlil qilish
+### 3.6. Eng yaxshi, o‘rtacha va eng yomon holatlarni tahlil qilish
 
 Bir algoritmning bajarilish amallari soni faqat kirish hajmiga emas, balki kirish ma’lumotlarining qanday tartibda berilganiga ham bog‘liq bo‘lishi mumkin. Shu sababli algoritm samaradorligi uch xil holatda o‘rganiladi:
 
@@ -1372,7 +1372,7 @@ Jadvaldan ko‘rinadiki, kirish hajmi 10 dan 100 ga oshganda chiziqli funksiya 1
 
 Shu sababli algoritm tanlashda faqat kichik test ma’lumotlarida ishlash tezligiga qarab xulosa chiqarish to‘g‘ri emas. Algoritmning katta kirish hajmlarida qanday o‘sishi ham baholanishi kerak.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Algoritm samaradorligi uning bajarilishi uchun talab qilinadigan vaqt va xotira resurslari bilan baholanadi. Nazariy tahlilda kirish ma’lumotlari hajmi asosiy omil hisoblanadi. Kirish hajmi massiv uchun elementlar soni, matritsa uchun esa satr va ustunlar soni yoki jami elementlar miqdori bo‘lishi mumkin.
 
@@ -1380,7 +1380,7 @@ Vaqt murakkabligi algoritm bajaradigan amallar sonining, xotira murakkabligi esa
 
 Eng ko‘p uchraydigan murakkabliklar $O(1)$, $O(\log n)$, $O(n)$, $O(n\log n)$, $O(n^2)$ va $O(n^3)$ ko‘rinishlaridir. Algoritmning eng yaxshi, o‘rtacha va eng yomon holatlari esa kirish ma’lumotlarining xususiyatiga bog‘liq bo‘lishi mumkin. Ushbu tushunchalar keyingi boblarda saralash algoritmlarining samaradorligini tahlil qilish uchun asos bo‘ladi.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. Algoritm samaradorligi deganda nima tushuniladi?
 2. Vaqt murakkabligi nimani ifodalaydi?
@@ -1389,7 +1389,7 @@ Eng ko‘p uchraydigan murakkabliklar $O(1)$, $O(\log n)$, $O(n)$, $O(n\log n)$,
 5. Ikkita ichma-ich chiziqli siklning vaqt murakkabligi qanday aniqlanadi?
 6. Eng yaxshi, o‘rtacha va eng yomon holatlar qanday tushuntiriladi?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** Bir o‘lchovli massivdagi barcha elementlar yig‘indisini hisoblaydigan dastur tuzing. Kirish hajmini $n$ deb belgilang va algoritmning vaqt murakkabligini aniqlang.
 
@@ -1421,15 +1421,15 @@ for (int j = 0; j < n; j++) {
 
 **6-topshiriq.** Uchta algoritmning vaqt murakkabligi mos ravishda $O(n)$, $O(n^2)$ va $O(n^3)$. $n=10$ va $n=100$ uchun ularning o‘sish qiymatlarini hisoblab, taqqoslang.
 
-# 4-bob. Saralash algoritmlari va tanlash orqali saralash
+## 4-bob. Saralash algoritmlari va tanlash orqali saralash
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda saralash tushunchasi, saralash algoritmlarini baholash mezonlari va tanlash orqali saralash (Selection Sort) algoritmi o‘rganiladi. Algoritmning ishlash bosqichlari, C++ tilidagi dasturiy realizatsiyasi, taqqoslashlar va o‘rin almashtirishlar soni tahlil qilinadi.
 
 Bob yakunida talaba massivni o‘sish yoki kamayish tartibida saralay olishi, Selection Sort algoritmining ishlash prinsipini tushuntirishi hamda uning vaqt va xotira murakkabligini aniqlashi kerak.
 
-## 4.1. Saralash tushunchasi va uning vazifasi
+### 4.1. Saralash tushunchasi va uning vazifasi
 
 **Saralash (sorting)** — ma’lumotlar elementlarini ma’lum bir tartib bo‘yicha joylashtirish jarayonidir. Odatda sonlar o‘sish yoki kamayish tartibida, matnlar esa alifbo tartibida saralanadi.
 
@@ -1463,7 +1463,7 @@ Saralashda elementlarning qiymati o‘zgarmaydi, faqat ularning massivdagi joyla
 
 Saralash mezoni oldindan belgilanadi. Ushbu bobdagi asosiy misollarda butun sonlar o‘sish tartibida saralanadi. Kamayish tartibiga o‘tish uchun taqqoslash shartini mos ravishda o‘zgartirish kifoya.
 
-## 4.2. Saralash algoritmlarini baholash mezonlari
+### 4.2. Saralash algoritmlarini baholash mezonlari
 
 Saralash algoritmlarini taqqoslashda bir nechta mezon hisobga olinadi.
 
@@ -1481,7 +1481,7 @@ Saralash algoritmlarini taqqoslashda bir nechta mezon hisobga olinadi.
 
 Ushbu mezonlar algoritmning turli sharoitlarda qanchalik qulay ekanini aniqlashga yordam beradi. Faqat vaqt murakkabligiga qarab xulosa chiqarish yetarli emas: xotira talabi, barqarorlik va amaliy maqsad ham muhim bo‘lishi mumkin.
 
-## 4.3. Tanlash orqali saralash (Selection Sort) algoritmi
+### 4.3. Tanlash orqali saralash (Selection Sort) algoritmi
 
 **Selection Sort** — massivning saralanmagan qismidan eng kichik elementni topib, uni shu qismning birinchi elementi bilan almashtirish orqali ishlaydigan saralash algoritmidir.
 
@@ -1547,7 +1547,7 @@ i = 0 dan n - 2 gacha:
 
 Bu algoritmda `minIndex` eng kichik elementning indeksini saqlaydi. Har bir tashqi sikl bosqichida ichki sikl saralanmagan qismni to‘liq tekshiradi.
 
-## 4.4. Selection Sort algoritmining C++ dasturiy realizatsiyasi
+### 4.4. Selection Sort algoritmining C++ dasturiy realizatsiyasi
 
 Quyidagi dastur foydalanuvchidan massiv elementlarini qabul qiladi, Selection Sort yordamida o‘sish tartibida saralaydi va natijani ekranga chiqaradi.
 
@@ -1630,7 +1630,7 @@ if (a[j] > a[maxIndex]) {
 
 Bu holatda `maxIndex` o‘zgaruvchisi eng katta element indeksini saqlaydi. Sikllarning qolgan tuzilishi o‘zgarmaydi.
 
-## 4.5. Taqqoslashlar va o‘rin almashtirishlar sonini hisoblash
+### 4.5. Taqqoslashlar va o‘rin almashtirishlar sonini hisoblash
 
 Selection Sort algoritmining muhim xususiyati — taqqoslashlar soni massiv elementlarining dastlabki tartibiga bog‘liq emas. Har bir bosqichda saralanmagan qism to‘liq tekshiriladi.
 
@@ -1740,7 +1740,7 @@ Algoritmning qo‘shimcha xotira talabi O(1), chunki u massivdan tashqari faqat 
 
 Odatdagi Selection Sort realizatsiyasi barqaror emas. Sababi, uzoqdagi eng kichik elementni joriy element bilan almashtirish teng qiymatli elementlarning dastlabki tartibini o‘zgartirib yuborishi mumkin.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Saralash ma’lumotlarni belgilangan tartibda joylashtirish jarayonidir. Saralash algoritmlari vaqt va xotira murakkabligi, taqqoslashlar soni, o‘rin almashtirishlar soni, barqarorlik va joyida ishlash kabi mezonlar asosida baholanadi.
 
@@ -1748,7 +1748,7 @@ Selection Sort algoritmi har bir bosqichda saralanmagan qismdagi eng kichik elem
 
 Agar massivda `n` ta element bo‘lsa, Selection Sort bajaradigan taqqoslashlar soni `n(n - 1)/2` ga teng. Shu sababli uning vaqt murakkabligi barcha holatlarda O(n²), qo‘shimcha xotira murakkabligi esa O(1) bo‘ladi. Algoritm ko‘pi bilan `n - 1` ta haqiqiy o‘rin almashtirish bajaradi.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. Saralash deganda nima tushuniladi?
 2. Saralash algoritmlarini baholashda qaysi mezonlar hisobga olinadi?
@@ -1757,7 +1757,7 @@ Agar massivda `n` ta element bo‘lsa, Selection Sort bajaradigan taqqoslashlar 
 5. Selection Sort algoritmining eng yaxshi va eng yomon holatlardagi vaqt murakkabligi qanday?
 6. Odatdagi Selection Sort realizatsiyasi nima sababdan barqaror hisoblanmaydi?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** 8 ta butun son qabul qiladigan va ularni Selection Sort yordamida o‘sish tartibida saralaydigan dastur tuzing.
 
@@ -1771,15 +1771,15 @@ Agar massivda `n` ta element bo‘lsa, Selection Sort bajaradigan taqqoslashlar 
 
 **6-topshiriq.** Odatdagi Selection Sort algoritmida teng qiymatli elementlarning dastlabki tartibi o‘zgarishi mumkin bo‘lgan misol tuzing. Bu holat barqarorlik tushunchasi bilan qanday bog‘liqligini izohlang.
 
-# 5-bob. Qo‘yish va pufakcha saralash algoritmlari
+## 5-bob. Qo‘yish va pufakcha saralash algoritmlari
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda qo‘yish orqali saralash (Insertion Sort) va pufakcha saralash (Bubble Sort) algoritmlarining ishlash prinsiplari, C++ tilidagi realizatsiyasi hamda turli boshlang‘ich tartibdagi massivlarda ishlash xususiyatlari o‘rganiladi.
 
 Bob yakunida talaba ikkala algoritmni mustaqil dasturlay olishi, ularning taqqoslash va siljitish amallarini izohlashi, vaqt va qo‘shimcha xotira murakkabligini aniqlashi hamda Selection Sort bilan dastlabki taqqoslashni amalga oshirishi kerak.
 
-## 5.1. Qo‘yish orqali saralash (Insertion Sort) algoritmi
+### 5.1. Qo‘yish orqali saralash (Insertion Sort) algoritmi
 
 **Insertion Sort** — massiv elementlarini bittadan ko‘rib chiqib, har bir yangi elementni undan oldin joylashgan saralangan qismdagi mos o‘rniga joylashtirish orqali ishlaydigan algoritmdir.
 
@@ -1857,7 +1857,7 @@ i = 1 dan n - 1 gacha:
 
 Bu algoritmda elementlar o‘zaro bevosita almashtirilmaydi; katta elementlar o‘ngga siljitiladi va tanlangan qiymat bo‘shagan joyga yoziladi.
 
-## 5.2. Insertion Sort algoritmining C++ dasturiy realizatsiyasi
+### 5.2. Insertion Sort algoritmining C++ dasturiy realizatsiyasi
 
 **1-misol. Insertion Sort yordamida massivni saralash**
 
@@ -1969,7 +1969,7 @@ Eng yomon holat massiv kamayish tartibida bo‘lganda yuz beradi. Har bir yangi 
 
 Insertion Sort barqaror, chunki kodda faqat `a[j] > key` sharti ishlatilgan. Qiymatlar teng bo‘lsa, oldingi element o‘ngga siljitilmaydi va teng qiymatli elementlarning o‘zaro dastlabki tartibi saqlanadi.
 
-## 5.3. Pufakcha saralash (Bubble Sort) algoritmi
+### 5.3. Pufakcha saralash (Bubble Sort) algoritmi
 
 **Bubble Sort** — massivdagi yonma-yon turgan elementlarni taqqoslab, tartib buzilgan bo‘lsa ularning o‘rnini almashtirish orqali ishlaydigan saralash algoritmidir.
 
@@ -2008,7 +2008,7 @@ Birinchi o‘tishdan keyin eng katta element 8 oxirgi pozitsiyada turadi.
 4. Keyingi o‘tishlarda oxirgi saralangan pozitsiyani qayta tekshirmang.
 5. Almashtirish bo‘lmagan o‘tish yuz bersa, algoritmni to‘xtating.
 
-## 5.4. Bubble Sort algoritmining C++ dasturiy realizatsiyasi
+### 5.4. Bubble Sort algoritmining C++ dasturiy realizatsiyasi
 
 **3-misol. Erta to‘xtash imkoniyatiga ega Bubble Sort**
 
@@ -2141,7 +2141,7 @@ Eng yomon holatda, masalan, massiv kamayish tartibida berilganda, ko‘p sonli t
 
 Bubble Sort barqaror hisoblanadi, chunki teng qiymatli elementlar `a[j] > a[j + 1]` sharti bilan almashtirilmaydi. Demak, teng elementlarning dastlabki nisbiy tartibi saqlanadi.
 
-## 5.5. Algoritmlarning turli kirish ma’lumotlaridagi ishlash xususiyatlari
+### 5.5. Algoritmlarning turli kirish ma’lumotlaridagi ishlash xususiyatlari
 
 Saralash algoritmlarining ishlash tezligi massivning boshlang‘ich tartibiga bog‘liq bo‘lishi mumkin. Insertion Sort va erta to‘xtashli Bubble Sort deyarli saralangan massivlarda samarali ishlaydi. Selection Sort esa massivning boshlang‘ich tartibidan qat’i nazar, saralanmagan qismni to‘liq tekshiradi.
 
@@ -2188,7 +2188,7 @@ Har bir massivni uchta algoritm yordamida saralang. Bajarilgan taqqoslashlar, si
 
 Ushbu tajriba algoritmlarning nazariy murakkabligini amaliy kuzatish bilan bog‘lashga yordam beradi. Tajriba natijalari massiv hajmi, dastur realizatsiyasi va hisoblanayotgan amal turiga bog‘liq ekanini unutmang.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Insertion Sort algoritmi elementlarni bittadan tanlab, saralangan qismdagi mos joyiga joylashtiradi. Bunda undan katta elementlar o‘ngga siljitiladi. Algoritm avvaldan saralangan yoki deyarli saralangan massivlarda samarali ishlashi mumkin. Uning eng yaxshi vaqt murakkabligi O(n), o‘rtacha va eng yomon holatdagi murakkabligi O(n²) dir.
 
@@ -2196,7 +2196,7 @@ Bubble Sort algoritmi yonma-yon elementlarni taqqoslaydi va tartib buzilgan bo�
 
 Insertion Sort ham, Bubble Sort ham qo‘shimcha O(1) xotiradan foydalanadi va odatdagi realizatsiyalarida barqaror hisoblanadi. Ularning ishlash xususiyatlarini Selection Sort bilan taqqoslash keyingi bobdagi samaradorlik tahlili uchun asos bo‘ladi.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. Insertion Sort algoritmining asosiy ishlash prinsipi nimadan iborat?
 2. `key` o‘zgaruvchisi qanday vazifani bajaradi?
@@ -2205,7 +2205,7 @@ Insertion Sort ham, Bubble Sort ham qo‘shimcha O(1) xotiradan foydalanadi va o
 5. `swapped` o‘zgaruvchisi nima uchun kerak?
 6. Qaysi algoritm avvaldan saralangan massivda kamroq amal bajaradi: Selection Sort, Insertion Sort yoki erta to‘xtashli Bubble Sort?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** 10 ta butun sonni qabul qilib, Insertion Sort yordamida o‘sish tartibida saralaydigan dastur tuzing.
 
@@ -2219,15 +2219,15 @@ Insertion Sort ham, Bubble Sort ham qo‘shimcha O(1) xotiradan foydalanadi va o
 
 **6-topshiriq.** Uchta massiv tayyorlang: avvaldan saralangan, teskari tartiblangan va tasodifiy tartibdagi massiv. Har birini Insertion Sort va Bubble Sort yordamida saralang. Amal hisoblagichlari natijalarini jadvalda ko‘rsating.
 
-# 6-bob. Saralash algoritmlarining samaradorligini taqqoslash va amaliy mashg‘ulotlar
+## 6-bob. Saralash algoritmlarining samaradorligini taqqoslash va amaliy mashg‘ulotlar
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda Selection Sort, Insertion Sort va Bubble Sort algoritmlarining samaradorligi yagona mezonlar asosida taqqoslanadi. Taqqoslashlar, o‘rin almashtirishlar va siljitishlar soni hisoblanadi. Kirish ma’lumotlari hajmi ortishining algoritm bajaradigan amallar soniga ta’siri o‘rganiladi hamda uchta algoritmni C++ dasturida tajriba orqali tekshirish ko‘rib chiqiladi.
 
 Bob yakunida talaba uchta saralash algoritmini mustaqil dasturlay olishi, ularning amallar sonini hisoblay olishi, natijalarni jadval va xulosa ko‘rinishida tahlil qilishi hamda algoritm tanlashni asoslay olishi kerak.
 
-## 6.1. Uchta saralash algoritmining amallar soni bo‘yicha qiyosiy tahlili
+### 6.1. Uchta saralash algoritmining amallar soni bo‘yicha qiyosiy tahlili
 
 Saralash algoritmlarining samaradorligi ikki asosiy ko‘rsatkich bilan baholanadi: element qiymatlarini taqqoslashlar soni va elementlar joyini o‘zgartirish amallari, ya’ni o‘rin almashtirish yoki siljitishlar soni. 4- va 5-boblarda bu ko‘rsatkichlar har bir algoritm uchun alohida hisoblandi. Quyidagi jadval ularni umumlashtiradi:
 
@@ -2263,7 +2263,7 @@ Oxirgi ustun Selection Sort kabi barcha juftliklarni taqqoslaydigan sikllardagi 
 
 Nazariy murakkablik real bajarilish vaqtining aynan necha soniya bo‘lishini bildirmaydi. Amaliy vaqt protsessor, kompilyator, dastur realizatsiyasi, xotira va sinov ma’lumotlariga ham bog‘liq.
 
-## 6.2. Uchta saralash algoritmini C++ dasturida tajriba orqali taqqoslash
+### 6.2. Uchta saralash algoritmini C++ dasturida tajriba orqali taqqoslash
 
 Algoritmlarni adolatli taqqoslash uchun ularning har biriga bir xil boshlang‘ich massiv nusxasi berilishi kerak. Aks holda birinchi algoritm massivni saralab qo‘yadi va keyingi algoritmlar saralangan massivda sinovdan o‘tadi.
 
@@ -2437,7 +2437,7 @@ Algoritmlarning bajarilish vaqtini ham o‘lchash mumkin. Bunda quyidagi qoidala
 
 C++ da vaqtni o‘lchash uchun `<chrono>` kutubxonasidan foydalanish mumkin. Biroq juda kichik massivlarda sekundomer natijasi algoritmlar orasidagi farqni ishonchli ko‘rsatmasligi mumkin.
 
-## 6.3. Kompleks amaliy topshiriq
+### 6.3. Kompleks amaliy topshiriq
 
 **Masala: Saralash algoritmlarini laboratoriya sharoitida taqqoslash**
 
@@ -2493,7 +2493,7 @@ Quyidagi savollarga natijalar asosida javob bering:
 - Qaysi algoritm deyarli saralangan ma’lumotlar uchun ma’qulroq bo‘ldi?
 - Tajriba natijalari nazariy O notatsiyasi bilan mos keldimi?
 
-## 6.4. Mustaqil kompleks topshiriqlar
+### 6.4. Mustaqil kompleks topshiriqlar
 
 Quyidagi topshiriqlar ushbu mavzuda o‘rganilgan massivlar, matritsalar, saralash algoritmlari va samaradorlik tahlilini birgalikda qo‘llashga mo‘ljallangan.
 
@@ -2547,7 +2547,7 @@ Dastur:
 - natija matritsasini jadval ko‘rinishida chiqarsin;
 - barcha satrlar uchun bajarilgan taqqoslashlar umumiy sonini ko‘rsatsin.
 
-## 6.5. Yakuniy nazorat savollari
+### 6.5. Yakuniy nazorat savollari
 
 1. C++ tilida ikki o‘lchovli massiv xotirada qanday tartibda joylashadi va bu ichma-ich sikllar tartibini tanlashga qanday ta’sir qiladi?
 2. Ikki matritsani ko‘paytirish uchun qanday o‘lcham sharti bajarilishi kerak va natija matritsasining o‘lchami qanday bo‘ladi?
@@ -2556,7 +2556,7 @@ Dastur:
 5. Insertion Sort va erta to‘xtashli Bubble Sort qaysi holatda $O(n)$ vaqtda ishlaydi?
 6. Algoritmlarni tajriba orqali taqqoslashda nima sababdan bir xil boshlang‘ich massiv nusxalaridan foydalanish kerak?
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Ushbu bobda Selection Sort, Insertion Sort va Bubble Sort algoritmlarining samaradorligi taqqoslandi. Selection Sort taqqoslashlar soni kirish tartibiga bog‘liq emas va `n(n - 1)/2` ga teng. Insertion Sort avvaldan saralangan massivda O(n) vaqt bilan ishlaydi, ammo teskari tartibdagi massivda O(n²) amallar bajaradi. Erta to‘xtash mexanizmiga ega Bubble Sort ham avvaldan saralangan massivda O(n) vaqt murakkabligiga ega.
 

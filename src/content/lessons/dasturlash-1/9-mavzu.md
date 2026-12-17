@@ -8,7 +8,7 @@ notionId: "41cbf1d8-d31f-81c2-a1f5-d22fee3e8c8e"
 updated: "2026-12-16T12:35:00.000Z"
 ---
 
-## Mundarija
+### Mundarija
 
 1. Satrlar haqida asosiy tushunchalar — satr va belgi farqi, `string` sinfi, satr e’lon qilish va boshlang‘ich qiymat berish, `cin` va `getline()` orqali kiritish, `length()`, `size()` va `empty()`.
 2. Satr belgilariga murojaat qilish va ularni qayta ishlash — indekslash, `[]`, `at()`, `front()` va `back()`, sikl va iteratorlar bilan ko‘rib chiqish, belgilarni tekshirish, `toupper()` va `tolower()`, satrni teskari o‘girish va palindromni tekshirish.
@@ -23,13 +23,13 @@ updated: "2026-12-16T12:35:00.000Z"
 
 ---
 
-# 1-bob. Satrlar haqida asosiy tushunchalar
+## 1-bob. Satrlar haqida asosiy tushunchalar
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobning maqsadi C++ tilida satr nima ekanini, satrlarni qanday e’lon qilish va boshlang‘ich qiymat berishni, ularni konsolga chiqarish hamda foydalanuvchidan qabul qilishni o‘rgatishdir. Bob yakunida talaba **string** obyektini mustaqil yaratishi, **cin** va **getline()** orqali matn kiritishi, satr uzunligini aniqlashi va bo‘sh satrni tekshirishi kerak.
 
-## 1.1. Satr tushunchasi va dasturlashda uning vazifasi
+### 1.1. Satr tushunchasi va dasturlashda uning vazifasi
 
 Dasturlashda ma’lumotlar turli ko‘rinishlarda uchraydi: butun son, haqiqiy son, mantiqiy qiymat va matn. Matnli ma’lumotlar ism, familiya, manzil, mahsulot nomi, xabar, fayl yo‘li yoki foydalanuvchi kiritadigan boshqa yozuvlardan iborat bo‘lishi mumkin.
 
@@ -48,7 +48,7 @@ Satrlar quyidagi vazifalarda qo‘llanadi:
 - ma’lumotlarni tekshirish va tahlil qilish;
 - dastur buyruqlari va konfiguratsiya qiymatlarini saqlash.
 
-## 1.2. Belgi (char) va satr (string) o‘rtasidagi farq
+### 1.2. Belgi (char) va satr (string) o‘rtasidagi farq
 
 **Belgi** - bitta belgi qiymatini ifodalovchi ma’lumot. C++ tilida odatiy tor belgilar uchun **char** turi ishlatiladi. Bitta belgi bir tirnoq bilan yoziladi:
 
@@ -78,7 +78,7 @@ Farqni quyidagicha umumlashtirish mumkin:
 
 Muhim: **'A'** va **"A"** bir xil yozuv emas. Birinchisi belgi literali, ikkinchisi esa satr literali. Ularni o‘zaro almashtirib ishlatish mumkin deb hisoblamang.
 
-## 1.3. C++ tilida string sinfi
+### 1.3. C++ tilida string sinfi
 
 **string** - C++ standart kutubxonasining satrlar bilan ishlash uchun mo‘ljallangan sinfidir. Undan foydalanish uchun **<string>** sarlavha fayli qo‘shiladi.
 
@@ -109,7 +109,7 @@ Bu yerda:
 
 **string** dan foydalanishda **using namespace std;** yozish mumkin, lekin o‘quv qo‘llanmada nomlar qayerdan kelayotganini aniq ko‘rsatish uchun **string**, **cout** kabi to‘liq nomlardan foydalanamiz.
 
-## 1.4. <string> kutubxonasi, satr e’lon qilish va boshlang‘ich qiymat berish
+### 1.4. <string> kutubxonasi, satr e’lon qilish va boshlang‘ich qiymat berish
 
 Satrni e’lon qilishning bir nechta ko‘rinishi bor.
 
@@ -210,7 +210,7 @@ Boshlang‘ich bosqichda quyidagi shakllarni farqlay olish muhim:
 | s = "Xayr";         | Mavjud satr qiymatini almashtiradi |
 | string t = s;       | s qiymatidan nusxa yaratadi        |
 
-## 1.5. Satrlarni ekranga chiqarish va konsoldan kiritish: cin va getline()
+### 1.5. Satrlarni ekranga chiqarish va konsoldan kiritish: cin va getline()
 
 Satrni ekranga chiqarish uchun odatda **cout** dan foydalaniladi:
 
@@ -327,7 +327,7 @@ cout << name << '\n';
 
 Kiritish usulini vazifaga qarab tanlash kerak: bitta so‘z uchun **cin >>**, bo‘sh joylarni ham o‘z ichiga olgan satr uchun **getline()**.
 
-## 1.6. Satr uzunligini aniqlash: length(), size() va empty()
+### 1.6. Satr uzunligini aniqlash: length(), size() va empty()
 
 Satr bilan ishlashda uning nechta elementdan iborat ekanini bilish zarur bo‘ladi. **string** sinfida buning uchun **length()** va **size()** metodlari mavjud.
 
@@ -441,7 +441,7 @@ Avval **cin >>** ishlatilgan bo‘lsa, keyingi **getline()** bo‘sh satr o‘qi
 
 **empty()** matn qaytarmaydi; u **bool** turidagi **true** yoki **false** qiymatini qaytaradi.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Ushbu bobda C++ tilida satr tushunchasi va uning dasturlashdagi vazifasi o‘rganildi. **char** bitta belgi qiymatini, **string** esa belgilar ketma-ketligini ifodalashi ko‘rib chiqildi. Satr yaratish, unga qiymat berish va undan nusxa olish usullari amaliy misollar bilan mustahkamlandi.
 
@@ -449,7 +449,7 @@ Konsol bilan ishlashda **cin >>** birinchi bo‘sh joygacha o‘qishi, **getline
 
 Keyingi bobda satrning alohida belgilariga indeks, metod va sikllar yordamida murojaat qilish o‘rganiladi.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. Satr nima va u dasturlashda qaysi vazifalarni bajaradi?
 2. char va string o‘rtasidagi asosiy farq nimada?
@@ -458,7 +458,7 @@ Keyingi bobda satrning alohida belgilariga indeks, metod va sikllar yordamida mu
 5. length() va size() metodlarining natijasi qanday farqlanadi?
 6. UTF-8 kodlashida length() qiymati nima sababdan ko‘rinadigan belgilar soniga teng bo‘lmasligi mumkin?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** Foydalanuvchidan bitta so‘z qabul qiling. Uni ekranga chiqaring va uzunligini aniqlang.
 
@@ -474,13 +474,13 @@ Keyingi bobda satrning alohida belgilariga indeks, metod va sikllar yordamida mu
 
 **Topshiriqlarni bajarish talabi:** har bir dastur to‘liq **#include** direktivalari va **main()** funksiyasiga ega bo‘lsin. Natijalarni kamida ikki xil kiritish holatida sinab ko‘ring; ayniqsa bo‘sh satr va bo‘sh joy qatnashgan matn bilan ishlashni tekshiring.
 
-# 2-bob. Satr belgilariga murojaat qilish va ularni qayta ishlash
+## 2-bob. Satr belgilariga murojaat qilish va ularni qayta ishlash
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobning maqsadi C++ tilidagi string obyektida saqlangan alohida belgilarga murojaat qilish, satr bo‘ylab takrorlash va belgilarni tahlil qilish usullarini o‘rgatishdir. Talaba indekslashning noldan boshlanishini tushunishi, [] va at() operatorlari farqini bilishi, bo‘sh satrda front() hamda back() metodlarini ishlatish shartlarini hisobga olishi, sikllar va iteratorlar yordamida satrni qayta ishlashi kerak.
 
-## 2.1. Indeks tushunchasi va indekslash tartibi
+### 2.1. Indeks tushunchasi va indekslash tartibi
 
 **Indeks** — satrdagi belgining joylashuvini ko‘rsatuvchi tartib raqamidir. C++ da satr indekslari 0 dan boshlanadi. Demak, birinchi belgi 0-indeksda, ikkinchi belgi 1-indeksda joylashadi.
 
@@ -503,7 +503,7 @@ Satr uzunligini n deb olsak, odatiy murojaat uchun to‘g‘ri indeks sharti: 0 
 
 Ushbu shart sikllarda ham, foydalanuvchi kiritgan indekslarni tekshirishda ham qo‘llanadi.
 
-## 2.2. [] operatori orqali belgiga murojaat qilish
+### 2.2. [] operatori orqali belgiga murojaat qilish
 
 string obyektining alohida belgisini olish yoki o‘zgartirish uchun kvadrat qavs operatoridan foydalaniladi.
 
@@ -551,7 +551,7 @@ if (index < text.size()) {
 
 Bu yerda indeksning turi sifatida std::string::size_type yoki size_t ishlatilishi mumkin. Ular satr uzunligi va indekslar bilan ishlashga mos, ishorasiz butun son turlaridir.
 
-## 2.3. at(), front() va back() metodlari
+### 2.3. at(), front() va back() metodlari
 
 **at() metodi**
 
@@ -666,9 +666,9 @@ Indeks 3 dagi belgi: t
 Xatolik ushlandi: indeks satr chegarasidan tashqarida.
 ```
 
-**Tahlil:** word[0] satrning birinchi belgisini, [word.at](http://word.at/)(1) ikkinchi belgisini oladi. front() va back() mos ravishda birinchi va oxirgi belgilarni qaytaradi. index qiymati avval word.size() bilan solishtiriladi. So‘ng at(100) chaqiruvida indeks chegaradan chiqadi va out_of_range istisnosi catch blokida ushlanadi. Bu usul xatoni dastur boshqaruvidan chiqarmasdan qayta ishlash imkonini beradi.
+**Tahlil:** word[0] satrning birinchi belgisini, word.at(1) ikkinchi belgisini oladi. front() va back() mos ravishda birinchi va oxirgi belgilarni qaytaradi. index qiymati avval word.size() bilan solishtiriladi. So‘ng at(100) chaqiruvida indeks chegaradan chiqadi va out_of_range istisnosi catch blokida ushlanadi. Bu usul xatoni dastur boshqaruvidan chiqarmasdan qayta ishlash imkonini beradi.
 
-## 2.4. for sikli yordamida satrni ko‘rib chiqish
+### 2.4. for sikli yordamida satrni ko‘rib chiqish
 
 Satrda ko‘p belgilar bo‘lganda har bir belgiga alohida murojaat yozish samarasiz. Bunday vaziyatda sikllar yordam beradi. Eng ko‘p qo‘llanadigan usullardan biri indeksli for siklidir.
 
@@ -722,7 +722,7 @@ Indeksli sikl belgining tartib raqami ham kerak bo‘lganda, muayyan indeksdan b
 
 **Keng tarqalgan xato:** shartda i <= text.size() yozish. Bunda sikl i == text.size() holatida ham bajariladi va haqiqiy belgilar chegarasidan tashqariga chiqadi. Odatda to‘g‘ri shart i < text.size() bo‘ladi.
 
-## 2.5. range-based for va iteratorlar
+### 2.5. range-based for va iteratorlar
 
 **range-based for sikli**
 
@@ -856,7 +856,7 @@ Iterator: C++17
 
 **Tahlil:** uchala yondashuv ham bir xil belgilar ketma-ketligini ko‘rib chiqadi, lekin qo‘llanish qulayligi farq qiladi. Indeksli sikl joylashuv raqami kerak bo‘lganda, range-based for faqat belgilar bilan ishlanganda, iteratorlar esa standart algoritmlar va iteratorga asoslangan amallar bilan ishlanganda qulay.
 
-## 2.6. Belgilarni tekshirish: harf, raqam, bo‘sh joy va tinish belgisi
+### 2.6. Belgilarni tekshirish: harf, raqam, bo‘sh joy va tinish belgisi
 
 C++ standart kutubxonasida belgilarni tekshirish uchun `cctype` sarlavha fayli mavjud. Uning funksiyalari bitta belgi qiymatini tekshiradi.
 
@@ -956,7 +956,7 @@ Boshqa belgilar: 2
 
 **Tahlil:** matndagi C va dasturlash so‘zining 10 ta harfi jami 11 ta harfni tashkil qiladi. 17 — 2 ta raqam. So‘zlar orasida bitta bo‘sh joy bor. Ikkita + belgisi yuqoridagi guruhlarga kirmagani sababli other hisoblagichiga qo‘shiladi.
 
-## 2.7. toupper() va tolower() funksiyalari
+### 2.7. toupper() va tolower() funksiyalari
 
 cctype kutubxonasidagi yana ikki funksiya belgining registrini o‘zgartirish uchun ishlatiladi:
 
@@ -1043,7 +1043,7 @@ Bunday masalalarni yechishda quyidagi umumiy algoritmdan foydalaniladi:
 
 **Masala yechishda tanlov:** indeks kerak bo‘lsa indeksli for; faqat belgilar kerak bo‘lsa range-based for; belgilar ketma-ketligini iteratorga asoslangan algoritm bilan qayta ishlash kerak bo‘lsa iteratorlardan foydalanish maqsadga muvofiq.
 
-## 2.8. Amaliy masalalar: satrni teskari o‘girish va palindromni tekshirish
+### 2.8. Amaliy masalalar: satrni teskari o‘girish va palindromni tekshirish
 
 Satr belgilariga indeks orqali murojaat qilish va satrni sikl yordamida ko‘rib chiqish ko‘plab amaliy masalalarning asosi hisoblanadi. Quyida ikki klassik masala ko‘rib chiqiladi.
 
@@ -1156,7 +1156,7 @@ Top spot - palindrom
 9. **Indeks turini noto‘g‘ri tanlash.** size() qaytaradigan ishorasiz turga mos ravishda size_t yoki std::string::size_type dan foydalanish maqsadga muvofiq.
 10. **Satrni sikl davomida o‘zgartirib, indekslar o‘zgarmaydi deb hisoblash.** Satr uzunligi yoki tarkibi o‘zgartirilsa, keyingi indekslar va iteratorlarning haqiqiyligi qayta ko‘rib chiqilishi kerak.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Ushbu bobda string tarkibidagi alohida belgilarga murojaat qilish va ularni qayta ishlash usullari o‘rganildi. C++ da indekslash 0 dan boshlanishi, [] va at() operatorlari o‘rtasidagi xavfsizlik farqi, front() hamda back() metodlarining bo‘sh bo‘lmagan satr uchun qo‘llanishi tushuntirildi.
 
@@ -1164,7 +1164,7 @@ Satr bo‘ylab yurish uchun indeksli for, range-based for va iteratorlardan foyd
 
 Keyingi bobda satrlarni birlashtirish, taqqoslash va leksikografik tartiblash qoidalari o‘rganiladi.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. Satr indekslari C++ tilida nechadan boshlanadi?
 2. operator[] va at() o‘rtasidagi asosiy farq nimada?
@@ -1173,7 +1173,7 @@ Keyingi bobda satrlarni birlashtirish, taqqoslash va leksikografik tartiblash qo
 5. range-based for siklida char ch va char& ch orasidagi farq nima?
 6. cctype kutubxonasidagi isalpha(), isdigit() va isspace() funksiyalari nima qiladi?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** Foydalanuvchidan satr qabul qiling. Uning birinchi, ikkinchi va oxirgi belgilarini chiqaring. Satr uzunligi yetarli bo‘lmasa, murojaatni bajarmasdan tushunarli xabar chiqaring.
 
@@ -1189,13 +1189,13 @@ Keyingi bobda satrlarni birlashtirish, taqqoslash va leksikografik tartiblash qo
 
 **Topshiriqlarni bajarish talabi:** har bir dastur to‘liq include direktivalari va main() funksiyasiga ega bo‘lsin. Chegaraviy holatlarni ham sinang: bo‘sh satr, bitta belgili satr, indeks 0, oxirgi to‘g‘ri indeks va satr uzunligidan katta indeks. UTF-8 belgilar uchun cctype funksiyalari barcha harflarni to‘g‘ri aniqlaydi deb taxmin qilmang.
 
-# 3-bob. Satrlarni birlashtirish va taqqoslash
+## 3-bob. Satrlarni birlashtirish va taqqoslash
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda C++ tilidagi string obyektlarini birlashtirish, satr qiymatlarini tenglik va tartib bo‘yicha taqqoslash o‘rganiladi. Talaba +, += va append() vositalarini qo‘llay olishi, taqqoslash operatorlari hamda compare() metodining natijasini to‘g‘ri talqin qilishi, leksikografik tartiblashning qanday ishlashini tushunishi kerak.
 
-## 3.1. Satrlarni birlashtirish va + operatori
+### 3.1. Satrlarni birlashtirish va + operatori
 
 **Satrlarni birlashtirish (concatenation)** — ikki yoki undan ortiq satrni ketma-ket ulab, yangi satr hosil qilish amalidir. Masalan, "C++" va " dasturlash" satrlari birlashtirilganda "C++ dasturlash" hosil bo‘ladi.
 
@@ -1254,7 +1254,7 @@ Salom, Aziza!
 
 **Eslatma:** ikkita satr literali orasida + ishlatish odatiy string birlashtirish amali emas. Masalan, "C++" + " dasturlash" ifodasi to‘g‘ri satr birlashtirish usuli hisoblanmaydi. Avval ulardan birini string obyektiga aylantirish yoki string("C++") + " dasturlash" ko‘rinishidan foydalanish kerak.
 
-## 3.2. += operatori va append() metodi
+### 3.2. += operatori va append() metodi
 
 **+= operatori**
 
@@ -1352,7 +1352,7 @@ Yakuniy satr: C++ dasturlash asoslari va amaliyot
 
 **Tahlil:** avval first + second yordamida yangi combined satri yaratiladi. Keyingi += va append() chaqiruvlari shu satrning oxiriga yangi qismlarni qo‘shadi. first va second satrlarining qiymatlari o‘zgarmaydi. second satri boshidagi bo‘sh joy ataylab kiritilgan, chunki birlashtirish operatori o‘zi bo‘sh joy qo‘shmaydi.
 
-## 3.3. Satrlarni taqqoslash operatorlari
+### 3.3. Satrlarni taqqoslash operatorlari
 
 Ikki satrning aynan bir xil qiymatga ega yoki ega emasligini tekshirish uchun quyidagi operatorlar ishlatiladi:
 
@@ -1462,7 +1462,7 @@ Ali < Alisher: true
 
 **Tahlil:** first va third satrlarining barcha belgilari bir xil, shuning uchun ular teng. second satrining birinchi harfi kichik o, first satrining birinchi harfi esa katta O; ular farqli qiymat hisoblanadi. Ushbu ASCII muhitidagi tartibda katta O kichik o dan oldin keladi. Ali va Alisher satrlarining umumiy boshlang‘ich qismi bir xil; qisqaroq satr birinchi farq bo‘lmagan holatda oldin keladi.
 
-## 3.4. compare() metodi
+### 3.4. compare() metodi
 
 string sinfida satrlarni taqqoslash uchun compare() metodi mavjud.
 
@@ -1540,7 +1540,7 @@ first va third: satrlar teng
 
 **Tahlil:** "Kitob" va "Kitobcha" satrlarining boshidagi belgilar bir xil. Birinchi satr qisqaroq bo‘lgani uchun u leksikografik tartibda oldin keladi. Teskari taqqoslashda natijaning ishorasi o‘zgaradi. Bir xil qiymatga ega ikki satr uchun compare() nol qaytaradi.
 
-## 3.5. Leksikografik taqqoslash va harflar registrining ta’siri
+### 3.5. Leksikografik taqqoslash va harflar registrining ta’siri
 
 **Leksikografik taqqoslash** — ikki belgilar ketma-ketligini chapdan o‘ngga qarab, birinchi farqli element topilguncha solishtirish tamoyilidir. Agar mos pozitsiyadagi belgilar farqli bo‘lsa, ularning tartibi butun satrlar tartibini belgilaydi. Agar bir satr ikkinchisining to‘liq boshlang‘ich qismi bo‘lsa, qisqaroq satr oldin keladi.
 
@@ -1565,7 +1565,7 @@ Agar katta-kichik harflarni hisobga olmasdan taqqoslash talab qilinsa, oddiy lot
 
 **Cheklov:** ASCII ga mo‘ljallangan tolower() yoki toupper() yondashuvi o‘z-o‘zidan Unicode registr qoidalarini to‘liq bajarmaydi. UTF-8 matnida o‘zbek, turk, rus va boshqa tillarning maxsus harflari qatnashsa, tegishli Unicode kutubxonasi va lokal sozlamalariga mos yechim zarur bo‘lishi mumkin.
 
-## 3.6. Amaliy masalalar: ism-familiyalarni solishtirish va tartiblash
+### 3.6. Amaliy masalalar: ism-familiyalarni solishtirish va tartiblash
 
 Satrlarni taqqoslash quyidagi amaliy vazifalarda ishlatiladi:
 
@@ -1643,7 +1643,7 @@ ali
 9. **UTF-8 matnni oddiy ASCII registr o‘zgartirish bilan to‘liq qayta ishlash.** Unicode uchun maxsus matn qayta ishlash vositalari talab qilinishi mumkin.
 10. **Saralash natijasini inson uchun tabiiy tartib deb qabul qilish.** sort() standart taqqoslashni qo‘llaydi; kerakli biznes qoidasi bo‘lsa, comparator yozish lozim.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Ushbu bobda satrlarni birlashtirish uchun +, += va append() vositalari o‘rganildi. Mavjud satrga qo‘shimcha matn qo‘shish, kerakli bo‘sh joyni aniq ko‘rsatish va yangi satr hosil qilish amaliy dasturlar bilan mustahkamlandi.
 
@@ -1653,7 +1653,7 @@ Shuningdek, sort() yordamida satrlar ro‘yxatini tartiblash ko‘rsatildi. Stan
 
 Keyingi bobda satr qiymatini yangilash, satr ichiga matn qo‘shish, belgilarni o‘chirish va mavjud qismni almashtirish metodlari o‘rganiladi.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. Satrlarni birlashtirish nima?
 2. `+` operatori yordamida ikkita string obyektidan qanday yangi satr hosil qilinadi?
@@ -1662,7 +1662,7 @@ Keyingi bobda satr qiymatini yangilash, satr ichiga matn qo‘shish, belgilarni 
 5. < va > operatorlari satrlarni qaysi tamoyil asosida taqqoslaydi?
 6. compare() metodi natijasidagi manfiy, nol va musbat qiymatlar nimani anglatadi?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** Foydalanuvchidan ism va familiyasini alohida satr sifatida qabul qiling. Ularni bitta bo‘sh joy bilan birlashtirib, to‘liq ismni chiqaring.
 
@@ -1678,13 +1678,13 @@ Keyingi bobda satr qiymatini yangilash, satr ichiga matn qo‘shish, belgilarni 
 
 **Topshiriqlarni bajarish talabi:** har bir dastur to‘liq include direktivalari va main() funksiyasiga ega bo‘lsin. Taqqoslash dasturlarida teng satrlar, birinchi belgisi farqli satrlar, registri farqli satrlar va biri ikkinchisining prefiksi bo‘lgan satrlar bilan sinov o‘tkazing. Natijalarni kompilyator bajarilishidan olingan chiqish bilan solishtiring.
 
-# 4-bob. Satrlarni o‘zgartirish va tahrirlash
+## 4-bob. Satrlarni o‘zgartirish va tahrirlash
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobning maqsadi C++ tilidagi string obyektining tarkibini o‘zgartirish, satrga yangi belgi yoki matn qo‘shish, belgilarni o‘chirish, mavjud qismni almashtirish va xotira sig‘imini boshqarish usullarini o‘rgatishdir. Talaba assign(), insert(), erase(), replace(), push_back(), pop_back(), clear(), resize(), capacity() va reserve() metodlaridan to‘g‘ri foydalana olishi, pozitsiya chegaralarini tekshirishi hamda satr o‘zgarganidan keyin iterator va havolalar bilan ehtiyotkor ishlashi kerak.
 
-## 4.1. Satr qiymatini yangilash va assign() metodi
+### 4.1. Satr qiymatini yangilash va assign() metodi
 
 Satr qiymatini o‘zgartirishning eng sodda usuli — unga yangi qiymat o‘zlashtirish:
 
@@ -1748,7 +1748,7 @@ Yangi matn
 
 assign() va = operatori ko‘p holatlarda bir xil maqsadda ishlatiladi. Oddiy qiymat o‘zlashtirishda = ko‘proq o‘qiladigan va ixcham yozuv hisoblanadi. assign() esa turli shakllarda qiymat berish imkonini beradi.
 
-## 4.2. insert() orqali satrga yangi qism qo‘shish
+### 4.2. insert() orqali satrga yangi qism qo‘shish
 
 insert() metodi mavjud satrning ko‘rsatilgan pozitsiyasiga yangi belgi yoki matn qismini joylashtiradi. U append() dan farqli ravishda faqat satr oxiriga emas, o‘rtasiga yoki boshiga ham qo‘shish imkonini beradi.
 
@@ -1794,7 +1794,7 @@ Birinchi amalda yangi qismi 4-indeksga, ya’ni C++ dan keyin joylashtiriladi. I
 
 **Muhim:** insert() bajarilgach satr uzunligi o‘zgaradi. Qo‘shilgan qismdan keyin turgan belgilar indekslari siljiydi. Oldin olingan indekslar keyingi amalda avvalgi belgini ko‘rsatmasligi mumkin.
 
-## 4.3. erase() orqali belgilarni o‘chirish
+### 4.3. erase() orqali belgilarni o‘chirish
 
 erase() metodi satrdan belgi yoki belgilar ketma-ketligini olib tashlaydi.
 
@@ -1850,7 +1850,7 @@ text.erase(text.begin(), text.begin() + 2);   // Dastlabki ikki belgini o‘chir
 
 Iterator bilan ishlaganda u tegishli satrga tegishli bo‘lishi va amalda yaroqli diapazonni ko‘rsatishi kerak.
 
-## 4.4. replace() orqali satr qismini almashtirish
+### 4.4. replace() orqali satr qismini almashtirish
 
 replace() metodi satrning ma’lum qismini boshqa belgi yoki matn bilan almashtiradi.
 
@@ -1931,7 +1931,7 @@ replace: C++ matnlar
 
 **Tahlil:** dastlab assign() satrning avvalgi qiymatini yangilaydi. insert(4, "dastur ") yangi qismni C++ dan keyin joylashtiradi. erase(4, 7) aynan qo‘shilgan dastur qismini olib tashlaydi. So‘ng replace(4, 8, "matnlar") shu pozitsiyadagi sakkiz belgini matnlar so‘zi bilan almashtiradi.
 
-## 4.5. push_back(), pop_back(), clear() va resize() metodlari
+### 4.5. push_back(), pop_back(), clear() va resize() metodlari
 
 Bu ikki metod satrning oxirgi qismi bilan ishlaydi:
 
@@ -2042,7 +2042,7 @@ Ko
 
 **Muhim farq:** resize(6) bilan resize(6, '.') bir xil emas. Birinchi shaklda yangi elementlar nol-belgi ('\0') bo‘ladi; ikkinchisida esa nuqta belgisi bilan to‘ldiriladi. Nol-belgi string ichida oddiy element sifatida saqlanishi mumkin, lekin konsolga chiqarish yoki C uslubidagi funksiyalar bilan ishlashda kutilmagan ko‘rinishga olib kelishi mumkin. Ko‘rinadigan to‘ldirish kerak bo‘lsa, ikkinchi shakl qulayroq.
 
-## 4.6. capacity(), reserve() va xotira sig‘imi
+### 4.6. capacity(), reserve() va xotira sig‘imi
 
 string satr mazmunini saqlash bilan birga, unga ajratilgan xotiraning sig‘imini ham boshqaradi.
 
@@ -2129,7 +2129,7 @@ clear, empty=true
 
 **Tahlil:** avval ikkita undov belgisi qo‘shiladi. Keyin oxirgi belgi olib tashlanadi. resize(6, '.') satrni olti elementga yetkazish uchun nuqtalar qo‘shadi; resize(3) esa satrni dastlabki uchta belgigacha qisqartiradi. clear() barcha belgilarni o‘chirib, empty() uchun true natijasini hosil qiladi.
 
-## 4.7. Satr o‘zgarganda indeks va iteratorlar bilan ishlash
+### 4.7. Satr o‘zgarganda indeks va iteratorlar bilan ishlash
 
 Satrga belgilar qo‘shish yoki o‘chirish natijasida uning uzunligi va xotiradagi joylashuvi o‘zgarishi mumkin. Shu sababli oldin olingan indeks, iterator, ko‘rsatkich yoki havolalarni keyingi amallarda ishlatish xavfli bo‘lishi mumkin.
 
@@ -2166,7 +2166,7 @@ insert(), erase(), replace(), append(), push_back(), pop_back(), resize() va bos
 
 Indekslarning o‘zi iterator emas. Biroq insert() oldidan ma’lum belgiga mos bo‘lgan indeks, kiritishdan keyin boshqa belgiga mos kelishi mumkin, chunki belgilar siljiydi. erase() dan keyin ham keyingi belgilar chap tomonga siljiydi.
 
-## 4.8. Matnni tahrirlashga oid amaliy dasturlar
+### 4.8. Matnni tahrirlashga oid amaliy dasturlar
 
 Satrni tahrirlashning umumiy algoritmi quyidagicha:
 
@@ -2274,7 +2274,7 @@ Yangi capacity: 50
 10. **Satr o‘zgarganidan keyin eski iteratorni ishlatish.** Tarkibni o‘zgartiruvchi amaldan so‘ng iterator va havolalarni qayta oling.
 11. **UTF-8 belgilarini bitta char deb qabul qilish.** string baytlar ketma-ketligini saqlaydi; ko‘p baytli belgini erase() yoki replace() bilan noto‘g‘ri bayt oralig‘ida kesish UTF-8 matnni buzishi mumkin.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Ushbu bobda string satrining qiymati va tarkibini tahrirlashning asosiy usullari o‘rganildi. assign() satr qiymatini yangilashi, insert() ko‘rsatilgan pozitsiyaga matn qo‘shishi, erase() belgilarni o‘chirishi va replace() tanlangan qismni almashtirishi amaliy misollar bilan ko‘rsatildi.
 
@@ -2284,7 +2284,7 @@ size() va capacity() farqi, reserve() ning xotira sig‘imini oldindan tayyorlas
 
 Keyingi bobda satr ichidan belgi, so‘z va iboralarni qidirish, qidiruv natijasini tekshirish va satrning ma’lum qismini ajratib olish o‘rganiladi.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. assign() metodi qanday vazifani bajaradi?
 2. insert() metodining birinchi argumenti nimani bildiradi?
@@ -2293,7 +2293,7 @@ Keyingi bobda satr ichidan belgi, so‘z va iboralarni qidirish, qidiruv natijas
 5. push_back() va pop_back() qanday farqlanadi?
 6. size() va capacity() o‘rtasidagi farq nimada?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** Bo‘sh satr yarating va unga assign() orqali fan nomini o‘zlashtiring. Keyin boshqa qiymat bilan yangilang va har ikki natijani chiqaring.
 
@@ -2309,9 +2309,9 @@ Keyingi bobda satr ichidan belgi, so‘z va iboralarni qidirish, qidiruv natijas
 
 **Topshiriqlarni bajarish talabi:** har bir dastur to‘liq include direktivalari va main() funksiyasiga ega bo‘lsin. insert(), erase() va replace() uchun satr boshi, o‘rtasi, oxiri va chegaradan tashqaridagi pozitsiyalarni sinang. pop_back() dan oldin satr bo‘sh emasligini tekshiring. reserve() natijasida size() o‘zgarmasligini alohida ko‘rsating.
 
-# 5-bob. Satr ichidan ma’lumot qidirish va ajratib olish
+## 5-bob. Satr ichidan ma’lumot qidirish va ajratib olish
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobning maqsadi C++ tilida string satri tarkibidan belgi, so‘z yoki iborani qidirish, topilgan joy indeksini aniqlash va kerakli matn qismini ajratib olishni o‘rgatishdir. Talaba qidiruv metodlarining farqini tushunishi, topilmagan natijani xavfsiz tekshirishi, satrning oxiridan qidiruv bajarishi va substr() yordamida yangi satr hosil qilishi kerak.
 
@@ -2326,7 +2326,7 @@ Bob yakunida talaba matn ichidan kerakli so‘zni topadigan, uning uchrashuvlari
 - **Qidiruv natijasi** — topilgan elementning indeksi yoki topilmaganini bildiruvchi std::string::npos qiymati.
 - **Satr bo‘lagi (substring)** — boshlang‘ich satrning ma’lum pozitsiyadan olingan qismi.
 
-## 5.1. Qidirish amallarining mohiyati
+### 5.1. Qidirish amallarining mohiyati
 
 Matn bilan ishlaydigan dasturlarda kerakli so‘zni topish, fayl nomidan kengaytmani ajratish, manzildagi oxirgi katalogni aniqlash yoki matnda ibora necha marta uchrashini hisoblash kabi vazifalar tez-tez uchraydi.
 
@@ -2357,7 +2357,7 @@ Quyidagi metodlarning vazifasi bir-biridan farq qiladi:
 
 Qidiruv metodlari boshlang‘ich satrni o‘zgartirmaydi. Ular indeks yoki npos qiymatini qaytaradi. substr() esa yangi string obyektini hosil qiladi; boshlang‘ich satr saqlanib qoladi.
 
-## 5.2. find() metodi va qidiruv natijasi
+### 5.2. find() metodi va qidiruv natijasi
 
 find() satr ichidan berilgan belgi yoki belgilar ketma-ketligining birinchi uchrashuvini qidiradi.
 
@@ -2482,7 +2482,7 @@ Agar "Python" topilmasa, position npos bo‘ladi. substr() ga satr uzunligidan k
 
 To‘g‘ri yondashuv — avval npos bilan solishtirish, faqat topilgan holatda indeksdan foydalanish.
 
-## 5.3. rfind() orqali oxiridan qidirish
+### 5.3. rfind() orqali oxiridan qidirish
 
 rfind() satr ichidan berilgan belgi yoki ketma-ketlikning oxirgi mosligini qidiradi. Bu metod fayl kengaytmasini, oxirgi ajratkichni yoki satrning eng oxirgi takrorlangan qismini aniqlashda foydali.
 
@@ -2535,7 +2535,7 @@ rfind("ana", 2): 1
 
 **Tahlil:** find() chapdagi birinchi moslikni — 1-indeksni qaytardi. rfind() esa oxirgi moslikni — 3-indeksni qaytardi. Uchinchi chaqiruvda eng katta boshlanish indeksi 2 qilib berilgan. 3-indeksdagi moslik bu chegaradan tashqarida bo‘lgani sababli rfind() 1-indeksdagi moslikni qaytardi.
 
-## 5.4. find_first_of(), find_last_of() va ularning not variantlari
+### 5.4. find_first_of(), find_last_of() va ularning not variantlari
 
 Bu ikki metod bitta aniq iborani emas, balki berilgan belgilar to‘plamini tekshiradi.
 
@@ -2643,7 +2643,7 @@ Oxirgi tinish belgisi indeksi: 18
 
 Bu misolda "bo‘sh joy" deb oddiy probel, tab va yangi qator belgisi nazarda tutilgan. Barcha Unicode yoki UTF-8 bo‘shliq belgilarini bu to‘plam qamrab olmaydi.
 
-## 5.5. substr() orqali satrning bir qismini ajratish
+### 5.5. substr() orqali satrning bir qismini ajratish
 
 substr() satrning ma’lum qismidan yangi string obyektini hosil qiladi. U boshlang‘ich satrni o‘zgartirmaydi.
 
@@ -2733,7 +2733,7 @@ Kengaytma: pdf
 
 Ushbu misol soddalashtirilgan yo‘l formatidan foydalanadi va katalog ajratkichi sifatida '/' belgisini qabul qiladi. Windows yo‘llari uchun '\' belgisini ham hisobga olish kerak bo‘ladi. Haqiqiy fayl tizimida yo‘lni tahlil qilish uchun C++17 dagi filesystem kutubxonasi ham mavjud.
 
-## 5.6. So‘z, belgi va iboralarni qidirish: amaliy masalalar
+### 5.6. So‘z, belgi va iboralarni qidirish: amaliy masalalar
 
 So‘z yoki iborani qidirish uchun find() dan foydalanish mumkin. Bunda quyidagi jihatlar hisobga olinadi:
 
@@ -2864,7 +2864,7 @@ Keyin while sikli yordamida barcha uchrashuvlar sanaladi. Har bir moslikdan so�
 11. **Ustma-ust tushadigan mosliklarni noto‘g‘ri sanash.** Keyingi pozitsiyani query.size() ga oshirish ustma-ust tushmaydigan mosliklarni, 1 ga oshirish esa ustma-ust mosliklarni tekshirishga imkon beradi.
 12. **UTF-8 belgilarini bitta bayt deb hisoblash.** string qidiruv metodlari baytlar ketma-ketligi ustida ishlaydi. UTF-8 dagi ko‘p baytli belgilar bilan indeks va substr() ishlatilganda kodlash chegaralarini hisobga olish kerak.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Ushbu bobda string tarkibidan belgi, so‘z va iboralarni qidirish hamda kerakli matn qismini ajratib olish usullari o‘rganildi. find() birinchi uchrashuvni, rfind() esa oxirgi moslikni topishi misollar orqali ko‘rsatildi.
 
@@ -2876,7 +2876,7 @@ Amaliy dasturlarda qidiruv natijasini tekshirish, qidiruvni takrorlash, uchrashu
 
 Keyingi bobda satrlarni qayta ishlash uchun foydalanuvchi funksiyalarini yaratish, satr parametrlarini qiymat yoki havola orqali uzatish va funksiyadan satr qaytarish o‘rganiladi.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. find() metodi qanday vazifani bajaradi va u qanday qiymat qaytaradi?
 2. find() va rfind() metodlari o‘rtasidagi farq nimada?
@@ -2885,7 +2885,7 @@ Keyingi bobda satrlarni qayta ishlash uchun foydalanuvchi funksiyalarini yaratis
 5. Nima sababdan qidiruv natijasini 0 bilan emas, npos bilan tekshirish kerak?
 6. substr(position, count) metodidagi position va count nimani bildiradi?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** "Dasturlash asoslari" satrida "asoslari" so‘zini find() bilan qidiring. Topilgan indeksni chiqaring. Agar so‘z topilmasa, xabar ko‘rsating.
 
@@ -2901,9 +2901,9 @@ Keyingi bobda satrlarni qayta ishlash uchun foydalanuvchi funksiyalarini yaratis
 
 **Topshiriqlarni bajarish talabi:** har bir dastur to‘liq include direktivalari va main() funksiyasiga ega bo‘lsin. Qidiruvda matn boshidagi, o‘rtasidagi va oxiridagi mosliklarni, topilmagan holatni ham sinang. substr() uchun position va count chegaralarini tekshiring. Takroriy qidiruv siklida bo‘sh ibora kiritilishiga yo‘l qo‘ymang. UTF-8 matnda indekslar baytlar bo‘yicha hisoblanishini yodda tuting.
 
-# 6-bob. Satrlar bilan ishlovchi funksiyalar yaratish
+## 6-bob. Satrlar bilan ishlovchi funksiyalar yaratish
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobning maqsadi C++ tilida satrlarni qabul qiladigan, qayta ishlaydigan va natija sifatida qaytaradigan funksiyalarni loyihalashni o‘rgatishdir. Asosiy e’tibor parametrni qiymat orqali, const havola orqali va o‘zgartiruvchi havola orqali uzatish o‘rtasidagi farqlarga qaratiladi.
 
@@ -2922,7 +2922,7 @@ Bob yakunida talaba satr bilan ishlovchi funksiyalarni mustaqil e’lon qilishi 
 - **Funksiya prototipi (declaration)** — funksiya nomi, qaytarish turi va parametr turlarini oldindan e’lon qilish.
 - **Funksiya tanasi (definition)** — funksiya bajaradigan amallar yozilgan qism.
 
-## 6.1. Funksiya tushunchasi va satrli parametrlar
+### 6.1. Funksiya tushunchasi va satrli parametrlar
 
 Funksiyalar katta dastur kodini kichik va aniq vazifalarga ajratishga yordam beradi. Masalan, matndan so‘zlar sonini topish, bosh va oxiridagi bo‘sh joylarni olib tashlash, ism asosida salomlashuv matni yaratish kabi vazifalarni alohida funksiyalarga joylashtirish mumkin.
 
@@ -2959,7 +2959,7 @@ Ushbu e’lonlarning barchasi satr qabul qiladi, ammo parametrni uzatish usuli v
 
 C++ da funksiya chaqirilganda argument turi parametr turiga mos kelishi kerak. Masalan, string parametriga string obyektini uzatish odatiy holatdir. Satr literali esa kerakli string obyektiga aylantirilishi mumkin, biroq parametr turi va const xususiyatlari e’tiborga olinishi lozim.
 
-## 6.2. string parametrini qiymat orqali uzatish
+### 6.2. string parametrini qiymat orqali uzatish
 
 Qiymat orqali uzatishda funksiya parametri argumentning alohida nusxasini oladi. Funksiya ichida parametr qiymati o‘zgartirilsa, chaqiruvchidagi boshlang‘ich satr o‘zgarmaydi.
 
@@ -3044,7 +3044,7 @@ Funksiyadan keyin: C++
 
 **Tahlil:** addPrefix() chaqirilganda course qiymati text parametriga nusxalanadi. Funksiya ichida qavslar qo‘shilishi faqat text nusxasini o‘zgartiradi. Funksiya tugagach, parametrning amal qilish muddati yakunlanadi va course satri avvalgi qiymatini saqlab qoladi.
 
-## 6.3. const string& orqali uzatish
+### 6.3. const string& orqali uzatish
 
 Agar funksiya satrni faqat o‘qisa va uni o‘zgartirmasa, const string& parametridan foydalanish odatda samarali yechimdir.
 
@@ -3156,7 +3156,7 @@ Asl matn: C++ satrlar bilan ishlash
 
 const havola vaqtinchalik string obyektini ham argument sifatida qabul qilishi mumkin. Masalan, countWords("C++ dasturlash") chaqiruvida vaqtinchalik satr obyekt hosil bo‘ladi va u funksiya chaqiruvi davomida amal qiladi. Biroq bu vaqtinchalik obyektga havolani keyinchalik ishlatish uchun saqlab qo‘yish mumkin degani emas.
 
-## 6.4. Havola orqali satrni o‘zgartirish
+### 6.4. Havola orqali satrni o‘zgartirish
 
 Funksiya chaqiruvchidagi asl satrni bevosita o‘zgartirishi kerak bo‘lsa, string& parametridan foydalaniladi.
 
@@ -3267,7 +3267,7 @@ Keyin: [Salom, C++!]
 
 **Tahlil:** trimEdges() qiymat nusxasi bilan emas, message obyektining o‘zi bilan ishlaydi. Funksiya tugagach ham o‘zgarish saqlanadi. Mazkur funksiya oddiy ASCII bo‘shliq belgilarining kichik to‘plamini — probel, tab, CR va LF ni hisobga oladi; barcha Unicode bo‘shliq belgilarini aniqlash vazifasini bajarmaydi.
 
-## 6.5. Funksiyadan satr qaytarish
+### 6.5. Funksiyadan satr qaytarish
 
 Funksiya natija sifatida string qaytarishi mumkin. Buning uchun funksiya qaytarish turi string qilib belgilanadi va return operatorida satr qiymati beriladi.
 
@@ -3365,7 +3365,7 @@ Assalomu alaykum, Shohruz!
 
 **Tahlil:** funksiya parametrni faqat o‘qiydi, shu sababli const havola ishlatilgan. Natijadagi matn esa qiymat sifatida qaytariladi. Chaqiruvchi qism qaytarilgan satrni greeting obyektida saqlaydi.
 
-## 6.6. Satrlarni qayta ishlash funksiyalarini loyihalash va o‘zaro bog‘lash
+### 6.6. Satrlarni qayta ishlash funksiyalarini loyihalash va o‘zaro bog‘lash
 
 Satr bilan ishlaydigan funksiyani tuzishda avvalo uning vazifasi va natijasini aniq belgilash kerak.
 
@@ -3536,7 +3536,7 @@ Qidiruv natijasi: 1 ta
 
 countOccurrences() da query bo‘shligi tekshiriladi. Bo‘sh ibora uchun nol qaytarish ushbu dasturda tanlangan aniq qoidadir. Keyingi qidiruv oldingi moslikdan keyingi pozitsiyadan boshlanadi, shuning uchun ustma-ust tushmaydigan mosliklar sanaladi.
 
-## 6.7. Parametr va qaytariladigan qiymat bilan bog‘liq xatolar
+### 6.7. Parametr va qaytariladigan qiymat bilan bog‘liq xatolar
 
 Satrli funksiyalar yaratishda quyidagi xatolardan ehtiyot bo‘lish kerak.
 
@@ -3553,7 +3553,7 @@ Satrli funksiyalar yaratishda quyidagi xatolardan ehtiyot bo‘lish kerak.
 11. **Funksiyaning ichida global o‘zgaruvchilardan ortiqcha foydalanish.** Kerakli qiymatlarni parametr orqali uzatish va natijani qaytarish funksiyani mustaqil hamda qayta ishlatiladigan qiladi.
 12. **Bo‘sh satr va bo‘sh qidiruv qiymatini tekshirmaslik.** Algoritmga qarab bu holat noto‘g‘ri indeks, bo‘sh natija yoki cheksiz siklga olib kelishi mumkin.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Ushbu bobda C++ tilida satrlar bilan ishlovchi funksiyalarni yaratish, parametr uzatish va natija qaytarish usullari o‘rganildi.
 
@@ -3565,7 +3565,7 @@ Yakuniy dasturda matnni tozalash, so‘zlarni sanash, iborani qidirish va hisobo
 
 Keyingi bobda C uslubidagi satrlar, char massivlari, nol-belgi, C satr funksiyalari hamda string bilan o‘zaro ishlash masalalari o‘rganiladi.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. Funksiya nima va dasturda qanday vazifani bajaradi?
 2. Qiymat orqali uzatishda parametr qanday hosil bo‘ladi?
@@ -3574,7 +3574,7 @@ Keyingi bobda C uslubidagi satrlar, char massivlari, nol-belgi, C satr funksiyal
 5. Funksiya satrni qaysi qaytarish turi orqali qaytaradi?
 6. Nima sababdan mahalliy string obyektiga havola qaytarish xavfli?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** string parametrini qiymat orqali qabul qiladigan funksiya yarating. Funksiya satr boshiga va oxiriga maxsus belgilar qo‘shsin. Funksiya chaqirilgandan keyin asl satr o‘zgarmasligini tekshiring.
 
@@ -3590,9 +3590,9 @@ Keyingi bobda C uslubidagi satrlar, char massivlari, nol-belgi, C satr funksiyal
 
 **Topshiriqlarni bajarish talabi:** har bir funksiya uchun parametr turi, const xususiyati va qaytarish turini nima sababdan tanlaganingizni izohlang. Qiymat, const havola va non-const havola orqali uzatishning farqini kamida bittadan alohida sinov bilan ko‘rsating. Mahalliy satr obyektiga havola qaytarmang. Har bir dastur to‘liq include direktivalari, kerakli funksiya prototiplari va main() funksiyasiga ega bo‘lsin.
 
-# 7-bob. C uslubidagi satrlar va string bilan ishlash
+## 7-bob. C uslubidagi satrlar va string bilan ishlash
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobning maqsadi C tilidan meros bo‘lib qolgan satrlarni C++ dasturlarida tushunish va ular bilan xavfsiz ishlashni o‘rgatishdir. C uslubidagi satrlar char massivlari va ularning oxiridagi nol-belgi orqali ifodalanadi. C++ dasturlarida esa odatda string qulayroq va xavfsizroq vosita hisoblanadi. Amaliy dasturlashda eski C kutubxonalari yoki tizim interfeyslari bilan ishlaganda ikkala ko‘rinishni o‘zaro uzatish zarur bo‘lishi mumkin.
 
@@ -3611,7 +3611,7 @@ Bob yakunida talaba C satri va oddiy char massivi o‘rtasidagi farqni tushuntir
 - **Ko‘rsatkich (pointer)** — xotiradagi obyekt manzilini saqlovchi qiymat.
 - **Interoperability** — turli kutubxona va interfeyslar o‘rtasida ma’lumot almashish imkoniyati.
 
-## 7.1. C uslubidagi satrlar va char massivlari
+### 7.1. C uslubidagi satrlar va char massivlari
 
 C tilida alohida string sinfi mavjud emas. Matn odatda char massivida saqlanadi. Bunday satrning oxirida nol-belgi bo‘lishi shart. Shu belgi dasturga satr qayerda tugashini bildiradi.
 
@@ -3712,7 +3712,7 @@ standard: C++17
 
 **Tahlil:** greeting massivida beshta ko‘rinadigan belgi va bitta '\0' mavjud. Shu sababli sizeof(greeting) 6, strlen(greeting) esa 5 qiymatini qaytardi. language massivida uchta ko‘rinadigan belgi va bitta terminator bor. standard esa massiv emas, ko‘rsatkich bo‘lgani uchun uning sizeof qiymati ko‘rsatkich o‘lchamiga teng bo‘ladi; bu qiymat platformaga bog‘liq.
 
-## 7.2. Nol-belgi '\0' va satrning xotirada ifodalanishi
+### 7.2. Nol-belgi '\0' va satrning xotirada ifodalanishi
 
 C uslubidagi satrni oddiy char massividan ajratib turadigan eng muhim xususiyat — nol-terminatordir. Nol-belgi **'\0'** qiymati nolga teng bo‘lgan char elementidir. C satrini qayta ishlovchi funksiyalar shu belgiga duch kelganda satr tugaganini tushunadi.
 
@@ -3792,7 +3792,7 @@ Uchinchi bayt: B
 
 Nol-belgi C satrining tugashini bildiradi, lekin string uchun ichki nol-belgi satrni tugatmaydi. Shu farq C va C++ satrlarini o‘zaro uzatishda muhim ahamiyatga ega.
 
-## 7.3. strlen(), strcmp() va boshqa asosiy C funksiyalari
+### 7.3. strlen(), strcmp() va boshqa asosiy C funksiyalari
 
 C uslubidagi satrlar bilan ishlash uchun C++ standart kutubxonasidagi **<cstring>** sarlavha fayli qo‘llanadi.
 
@@ -3909,7 +3909,7 @@ Combined: C++17 strings
 
 **Tahlil:** strlen() "Salom" satrida beshta belgi borligini aniqladi. strcmp() ning natijasi manfiy bo‘lgani uchun taqqoslash true berdi. strncmp() esa dastlabki to‘rtta belgining tengligini aniqladi. strchr() va strstr() qidirilgan belgining hamda kichik satrning birinchi uchrashuv manzilini qaytardi. destination massivida yetarli joy ajratilgani uchun strcpy() va strcat() amallari xavfsiz bajarildi.
 
-## 7.4. c_str() va data() yordamida satrlarni o‘zaro uzatish
+### 7.4. c_str() va data() yordamida satrlarni o‘zaro uzatish
 
 C++ dasturlarida string dan foydalanish qulay, biroq ayrim eski kutubxonalar yoki C interfeyslari C satri — const char* yoki char* — qabul qilishi mumkin. string bu holat uchun c_str() va data() metodlarini taqdim etadi.
 
@@ -4013,7 +4013,7 @@ data() dan keyin: c++ dasturlash
 
 **Tahlil:** c_str() const char* ko‘rsatkichini qaytardi va printCText() funksiyasi matnni o‘qidi. data() esa C++17 da o‘zgartiriladigan char* qaytardi. lowercaseFirstAscii() faqat mavjud birinchi elementni o‘zgartirdi; bufer chegarasidan chiqilmadi va terminatorga tegilmadi. Natijada asl string obyektining birinchi belgisi kichik harfga aylandi.
 
-## 7.5. Xotira xavfsizligi, bufer chegarasi va keng tarqalgan xatolar
+### 7.5. Xotira xavfsizligi, bufer chegarasi va keng tarqalgan xatolar
 
 C uslubidagi satrlar bilan ishlashda dasturchi xotira hajmi, terminator joyi va ko‘rsatkich amal qilish muddatini nazorat qilishi kerak. string ko‘plab xotira boshqaruvi tafsilotlarini yashiradi, lekin C satr funksiyalari bilan almashganda bu mas’uliyatning bir qismi yana dasturchiga qaytadi.
 
@@ -4129,7 +4129,7 @@ Formatlangan satr: ID-42
 16. **char buferga foydalanuvchi kiritishini cheklamaslik.** Bufer o‘lchamini hisobga oling yoki C++ da string va getline() dan foydalaning.
 17. **UTF-8 belgilarini bitta char deb qabul qilish.** char va C satr funksiyalari baytlar bilan ishlaydi; ko‘p baytli UTF-8 belgilarini alohida Unicode belgisi sifatida tahlil qilmaydi.
 
-## 7.6. Zamonaviy C++: string_view haqida qisqacha
+### 7.6. Zamonaviy C++: string_view haqida qisqacha
 
 C++17 standartida satrni nusxalamasdan faqat ko‘rish uchun `std::string_view` turi kiritilgan. U matnga egalik qilmaydi: faqat belgilar ketma-ketligining boshlanish manzili va uzunligini saqlaydi. Shu sababli satrni faqat o‘qiydigan funksiyalarga parametr sifatida uzatishda qulay: `string`, satr literali yoki C satrini bir xil parametr orqali qabul qilish mumkin.
 
@@ -4167,7 +4167,7 @@ Uzunligi: 12
 
 Amaliy qoida oddiy: satrni faqat o‘qish kerak bo‘lsa `const string&` yoki `string_view`, matnni saqlash yoki o‘zgartirish kerak bo‘lsa `string` ishlatiladi.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Ushbu bobda C uslubidagi satrlar char massivida saqlanishi va ularning oxirida '\0' nol-terminator bo‘lishi shartligi o‘rganildi. Char massivi har doim C satri bo‘lavermasligi, satr literaliga ishora qiluvchi ko‘rsatkich esa o‘zgartirilmasligi kerakligi misollar bilan ko‘rsatildi.
 
@@ -4181,7 +4181,7 @@ Yakunida buferdan oshib yozish, terminator yetishmasligi, noto‘g‘ri nusxalas
 
 Keyingi bobda satr va sonli qiymatlar o‘rtasida konvertatsiya bajarish, to_string(), stoi() hamda stringstream o‘rganiladi.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. C uslubidagi satr qanday ma’lumotlar ketma-ketligi hisoblanadi?
 2. "Ali" satri uchun char massivida nechta element kerak bo‘ladi va nima uchun?
@@ -4190,7 +4190,7 @@ Keyingi bobda satr va sonli qiymatlar o‘rtasida konvertatsiya bajarish, to_str
 5. strcmp() natijasining manfiy, nol va musbat bo‘lishi nimani anglatadi?
 6. c_str() qanday ko‘rsatkich qaytaradi va undan qanday foydalanish mumkin?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** "Dasturlash" qiymatiga ega char massivini yarating. Massiv elementlari sonini sizeof() va belgilar sonini strlen() bilan aniqlang. Natijalar farqini izohlang.
 
@@ -4206,9 +4206,9 @@ Keyingi bobda satr va sonli qiymatlar o‘rtasida konvertatsiya bajarish, to_str
 
 **Topshiriqlarni bajarish talabi:** C satr funksiyalariga uzatiladigan har bir massiv nol-terminatorlangan bo‘lsin. strcpy() va strcat() dan oldin qabul qiluvchi bufer sig‘imini tekshiring. strncpy() ni avtomatik xavfsiz vosita deb hisoblamang. c_str() orqali olingan ko‘rsatkichni o‘zgartirmang. C++17 data() orqali faqat mavjud satr elementlarini o‘zgartiring va satrni o‘zgartiradigan amallardan keyin eski ko‘rsatkichni ishlatmaslik qoidasiga rioya qiling.
 
-# 8-bob. Satrlar va sonli qiymatlar bilan ishlash
+## 8-bob. Satrlar va sonli qiymatlar bilan ishlash
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobning maqsadi matn ko‘rinishida saqlangan sonlarni C++ sonli ma’lumot turlariga o‘tkazish va sonli qiymatlarni satr ko‘rinishiga aylantirish usullarini o‘rgatishdir. Dasturlarda foydalanuvchi ma’lumotlari, fayl yozuvlari, konfiguratsiyalar va tarmoq xabarlari ko‘pincha matn ko‘rinishida keladi. Ular ustida hisoblash bajarish uchun sonli turga aylantirish, hisob natijasini chiqarish yoki saqlash uchun esa satrga aylantirish talab qilinadi.
 
@@ -4226,7 +4226,7 @@ Bob yakunida talaba to_string() orqali sonni satrga aylantiradi, stoi() va unga 
 - **String stream** — satrni oqim sifatida ko‘rib, undan qiymatlarni o‘qish yoki unga qiymat yozish mexanizmi.
 - **Locale** — sonlarni yozish va o‘qishdagi ayrim format qoidalarini belgilovchi hududiy sozlama.
 
-## 8.1. Satr va sonli ma’lumot turlari o‘rtasidagi konvertatsiya
+### 8.1. Satr va sonli ma’lumot turlari o‘rtasidagi konvertatsiya
 
 C++ dasturida sonli qiymat va uning matnli ko‘rinishi ikki xil ma’lumotdir.
 
@@ -4255,7 +4255,7 @@ Konvertatsiyada sonning diapazoni ham hisobga olinadi. Masalan, int turiga sig�
 
 Shuni ham farqlang: "12.5" satrini int turiga aylantirish kasr qismini qandaydir avtomatik tarzda saqlaydi degani emas. Butun sonni o‘qiydigan funksiya va haqiqiy sonni o‘qiydigan funksiya turlicha grammatikaga hamda natija turiga ega.
 
-## 8.2. to_string() funksiyasi
+### 8.2. to_string() funksiyasi
 
 to_string() sonli qiymatni string ga aylantiradi. U butun sonlar va haqiqiy sonlar uchun ortiqcha formatlash kodini yozmasdan matn yaratish imkonini beradi.
 
@@ -4317,7 +4317,7 @@ Ikki xonali narx: 12500.50
 
 **Tahlil:** to_string() miqdorni va narxni alohida satrlarga aylantirdi. Keyin operator + yordamida yagona xabar tuzildi. to_string() haqiqiy son uchun olti kasr xonasini hosil qilgani sababli narxning ikkinchi ko‘rinishi iomanip vositalari bilan formatlandi. fixed va setprecision(2) faqat oqimga chiqarish shaklini belgilaydi; sonning o‘z qiymatini o‘zgartirmaydi.
 
-## 8.3. stoi(), stod() va boshqa konvertatsiya funksiyalari
+### 8.3. stoi(), stod() va boshqa konvertatsiya funksiyalari
 
 Butun sonni satrdan o‘qish uchun C++ standart kutubxonasi bir nechta konvertatsiya funksiyalarini taqdim etadi:
 
@@ -4446,7 +4446,7 @@ Bu funksiyalarda ham position yordamida nechta belgi ishlatilganini bilish mumki
 
 Haqiqiy sonning matnli yozuvi va sonning ichki ifodasi bir xil narsa emas. Masalan, 0.1 kabi o‘nlik kasr qiymatlari ikkilik floating-point formatida ko‘pincha aniq ifodalanmaydi. Shu sababli hisoblash natijalarini matn bilan solishtirish yoki aniq pul hisoblarida floating-point aniqligi cheklovlarini hisobga olish kerak.
 
-## 8.4. Noto‘g‘ri kiritilgan qiymatlar va istisno holatlari
+### 8.4. Noto‘g‘ri kiritilgan qiymatlar va istisno holatlari
 
 stoi(), stol(), stoll(), stof(), stod() va stold() noto‘g‘ri yoki diapazondan tashqari qiymatlarda istisno tashlashi mumkin.
 
@@ -4530,7 +4530,7 @@ kg19: sonli prefiks topilmadi.
 
 **Tahlil:** stod() "19.75kg" satridan 19.75 qiymatini ajratdi, qolgan "kg" matni esa used indeksidan keyin qoldi. "kg19" boshida son bo‘lmagani uchun invalid_argument, "1e9999" esa double diapazonidan tashqarida bo‘lgani uchun out_of_range istisnosini keltirib chiqardi. Har ikki holat alohida catch blokida boshqarildi.
 
-## 8.5. stringstream yordamida ma’lumot ajratish
+### 8.5. stringstream yordamida ma’lumot ajratish
 
 stringstream satrni oqim sifatida ko‘rish imkonini beradi. Oqimdan operator >> orqali son, so‘z va boshqa formatlangan qiymatlarni o‘qish yoki operator << orqali satrga qiymat yozish mumkin.
 
@@ -4655,7 +4655,7 @@ Ball: 87.5
 
 **Tahlil:** stringstream yozuvni vergul bo‘yicha uchta maydonga ajratdi. Yosh va ball satrlari tegishli konvertatsiya funksiyalariga uzatildi. position qiymatlari yordamida konvertatsiya qancha belgi o‘qiganini tekshirildi. Qolgan belgilar ichida faqat bo‘sh joy bo‘lishiga ruxsat berildi; kutilmagan qo‘shimcha belgilar bo‘lsa, yozuv xato deb belgilanadi. isspace() ga manfiy char qiymati uzatilmasligi uchun argument unsigned char ga aylantirildi.
 
-## 8.6. Raqamli matnlarni tekshirish va qayta ishlash
+### 8.6. Raqamli matnlarni tekshirish va qayta ishlash
 
 Dasturga kiritilgan matnni son deb qabul qilishdan oldin uning formati va diapazonini tekshirish kerak. Faqat boshidagi raqamni ajratish yetarli emas: maydon to‘liq son bo‘lishi talab qilinishi mumkin.
 
@@ -4703,7 +4703,7 @@ Haqiqiy sonli qiymatlar bilan ishlaganda qo‘shimcha jihatlar bor:
 10. **stringstream dan o‘qishda oqim holatini tekshirmaslik.** Noto‘g‘ri formatda operator >> muvaffaqiyatsiz bo‘lishi mumkin; oqim holatini tekshiring.
 11. **Floating-point qiymatlarni matn sifatida aynan teng deb solishtirish.** Yaxlitlash va ikkilik ifodalanish xatolarini hisobga oling.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Ushbu bobda sonli qiymatlarni satrga va satrlarni sonli turlarga aylantirish usullari o‘rganildi. to_string() yordamida butun va haqiqiy sonlardan matn yaratish, haqiqiy son formatini fixed va setprecision() orqali boshqarish amaliy ko‘rsatildi.
 
@@ -4713,7 +4713,7 @@ invalid_argument va out_of_range istisnolarini try/catch orqali boshqarish misol
 
 Keyingi bobda standart algoritmlar yordamida satrlarni tahlil qilish, belgilarni sanash, shart asosida qidirish, o‘zgartirish va matnni normallashtirish masalalari ko‘rib chiqiladi.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. Satr va sonli qiymat o‘rtasidagi konvertatsiya nima uchun kerak?
 2. to_string() qanday vazifani bajaradi?
@@ -4722,7 +4722,7 @@ Keyingi bobda standart algoritmlar yordamida satrlarni tahlil qilish, belgilarni
 5. invalid_argument qachon yuzaga keladi?
 6. stringstream va istringstream/ostringstream o‘rtasidagi farq nimada?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** Foydalanuvchidan butun son qabul qiling. Uni stoi() yordamida o‘qing va natijani 2, 8, 10 hamda 16 ga ko‘paytirib chiqaring. Noto‘g‘ri matn va diapazondan tashqari qiymatlarni boshqaring.
 
@@ -4738,9 +4738,9 @@ Keyingi bobda standart algoritmlar yordamida satrlarni tahlil qilish, belgilarni
 
 **Topshiriqlarni bajarish talabi:** sonli konvertatsiya bajarilishidan oldin kerakli tur diapazonini hisobga oling. stoi()/stod() ishlatilganda istisnolarni boshqaring va zarur holatda position ni tekshiring. Floating-point qiymatlarning aniqligi va formatlash xususiyatlarini izohlang.
 
-# 9-bob. Satrlar ustida standart algoritmlar va matnni tahlil qilish
+## 9-bob. Satrlar ustida standart algoritmlar va matnni tahlil qilish
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobning maqsadi C++ standart kutubxonasidagi algoritmlar yordamida satr belgilarini sanash, shart asosida qidirish, o‘zgartirish, o‘chirish va matnni normallashtirishni o‘rgatishdir. Standart algoritmlar iteratorlar bilan ishlaydi, shu sababli ular string, massiv va boshqa konteynerlar bilan bir xil tamoyilda qo‘llanadi.
 
@@ -4759,7 +4759,7 @@ Bob yakunida talaba count(), count_if(), find_if(), transform(), remove() va uni
 - **Locale** — harflar, sonlar va boshqa belgilarni hududiy qoidalarga muvofiq tasniflash yoki formatlash sozlamalari.
 - **UTF-8** — Unicode belgilarini bir baytdan to‘rt baytgacha bo‘lgan ketma-ketliklar orqali kodlaydigan kodlash usuli.
 
-## 9.1. <algorithm> kutubxonasi bilan ishlash
+### 9.1. <algorithm> kutubxonasi bilan ishlash
 
 Standart algoritmlarning aksariyati C++ dagi <algorithm> sarlavha faylida e’lon qilingan:
 
@@ -4809,7 +4809,7 @@ Standart algoritmlarning yana bir nechta foydali turlari:
 
 sort(), reverse() kabi algoritmlar ham string belgilariga qo‘llanishi mumkin, biroq tabiiy til matnining harflarini alifbo bo‘yicha tartiblash bilan oddiy char qiymatlarini tartiblash bir xil vazifa emas. Tilga xos tartiblash uchun maxsus locale yoki Unicode kutubxonasi talab qilinishi mumkin.
 
-## 9.2. count() va count_if() algoritmlari
+### 9.2. count() va count_if() algoritmlari
 
 count() berilgan diapazonda aniq qiymatga teng elementlar sonini hisoblaydi.
 
@@ -4900,7 +4900,7 @@ Plus belgilar: 2
 
 **Tahlil:** matnda to‘rtta raqam, o‘n bitta harf va ikkita '+' belgisi bor. count_if() har bir belgini tegishli predikat orqali tekshirdi. count() esa faqat '+' qiymatiga teng elementlarni sanadi.
 
-## 9.3. find_if() va shart asosida qidirish
+### 9.3. find_if() va shart asosida qidirish
 
 find_if() berilgan diapazondan predikat true qaytargan birinchi elementni qidiradi.
 
@@ -4994,7 +4994,7 @@ Birinchi belgi bo'sh joy emas: true
 
 **Tahlil:** find_if() birinchi raqam sifatida '2' ni topdi. U satrning 6-indeksida joylashgan. find_if_not() esa birinchi bo‘sh joy bo‘lmagan belgini qidirdi. Matn boshidayoq 'T' belgisi bo‘lgani uchun natija end() emas.
 
-## 9.4. transform() yordamida belgilarni o‘zgartirish
+### 9.4. transform() yordamida belgilarni o‘zgartirish
 
 transform() diapazondagi elementlarga berilgan funksiyani qo‘llab, natijani boshqa diapazonga yozadi. Natija shu satrning o‘ziga ham yozilishi mumkin.
 
@@ -5065,7 +5065,7 @@ Kichik harflar: c++ standard library
 
 Ushbu misol oddiy lotin harflari va ASCII belgilariga mo‘ljallangan. UTF-8 matnidagi barcha milliy harflarni to‘g‘ri katta-kichik registrga o‘tkazmaydi.
 
-## 9.5. remove() va erase-remove idiomasi
+### 9.5. remove() va erase-remove idiomasi
 
 remove() berilgan qiymatga teng elementlarni diapazonning mantiqiy oxiriga ko‘chirish orqali ularni olib tashlashga tayyorlaydi. Biroq u string obyektining size() qiymatini o‘zgartirmaydi.
 
@@ -5131,7 +5131,7 @@ Bo'shliqlarsiz: C++isfun,really!
 
 **Tahlil:** remove_if() barcha probel va boshqa isspace() tan oladigan bo‘sh joy belgilarini satrning mantiqiy oxiridan chiqarib tashladi. erase() esa newEnd va end() orasidagi ortiqcha qismini olib tashladi. Natijada satrning haqiqiy uzunligi kamaydi, tinish belgilari esa saqlanib qoldi.
 
-## 9.6. Bo‘sh joylarni tozalash va matnni normallashtirish
+### 9.6. Bo‘sh joylarni tozalash va matnni normallashtirish
 
 Matnni qayta ishlashda foydalanuvchi kiritgan ortiqcha bo‘sh joylar ko‘p uchraydi. Masalan:
 
@@ -5215,7 +5215,7 @@ Natija: [C++ matn tahlili]
 
 unique() predikati qo‘shni ikki belgi ham bo‘sh joy bo‘lsa, ularni takroriy deb hisoblaydi. Natijada ichkaridagi bo‘sh joylar bittadan qoldiriladi. Keyin tab belgisi oddiy probelga almashtiriladi. Agar kirish satri faqat bo‘sh joylardan iborat bo‘lsa, funksiya bo‘sh satr qaytaradi.
 
-## 9.7. Harflar registri, lokal sozlamalar va UTF-8 cheklovlari
+### 9.7. Harflar registri, lokal sozlamalar va UTF-8 cheklovlari
 
 Matn tahlilida harflar registri muhim. Masalan, "C++", "c++" va "C++" yozuvlari ko‘rinish jihatidan bir-biridan farq qilishi mumkin. Qidiruv yoki taqqoslashdan oldin matnni bir xil registrga keltirish ayrim vazifalarni osonlashtiradi.
 
@@ -5302,7 +5302,7 @@ Algoritmlar matnni qayta ishlash vazifalarini ixcham ifodalash imkonini beradi. 
 14. **Locale o‘zgartirish Unicode qo‘llab-quvvatlashni to‘liq beradi deb o‘ylash.** Locale va Unicode dekodlash ikki xil masala.
 15. **Matnni normallashtirish qoidalarini aniqlamaslik.** Qaysi bo‘sh joylar yoki belgilar o‘chirilishi kerakligini vazifa talabida belgilash zarur.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Ushbu bobda C++ standart algoritmlari bilan satrlarni qayta ishlash usullari o‘rganildi. <algorithm> kutubxonasi iteratorlar diapazonida ishlashi, begin() va end() orqali satrning yarim ochiq diapazoni ifodalanishi tushuntirildi.
 
@@ -5316,7 +5316,7 @@ Yakunida matnni normallashtirish, locale va UTF-8 bilan bog‘liq cheklovlar ko�
 
 Keyingi bobda o‘rganilgan barcha bilimlar Matn tahlilchisi kompleks amaliy loyihasida birlashtiriladi.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. C++ standart algoritmlari qanday maqsadda ishlatiladi?
 2. count() va count_if() algoritmlari o‘rtasidagi farq nimada?
@@ -5325,7 +5325,7 @@ Keyingi bobda o‘rganilgan barcha bilimlar Matn tahlilchisi kompleks amaliy loy
 5. remove() algoritmi nima sababdan string uzunligini o‘zgartirmaydi?
 6. Erase-remove idiomasi qanday ikki amalni birlashtiradi?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** Foydalanuvchidan matn qabul qiling. count() yordamida foydalanuvchi tanlagan bitta belgining uchrashuvlari sonini hisoblang. Belgi topilmasa, tegishli xabar chiqaring.
 
@@ -5341,9 +5341,9 @@ Keyingi bobda o‘rganilgan barcha bilimlar Matn tahlilchisi kompleks amaliy loy
 
 **Topshiriqlarni bajarish talabi:** har bir dastur to‘liq include direktivalari va main() funksiyasiga ega bo‘lsin. find_if() natijasini ishlatishdan oldin end() bilan tekshiring. cctype funksiyalarida unsigned char qoidasiga rioya qiling. remove()/remove_if() dan keyin erase() chaqirilishini ko‘rsating. unique() faqat ketma-ket takrorlangan elementlarni birlashtirishini tushuntiring. UTF-8 matn uchun baytlar bilan Unicode belgilarini farqlang.
 
-# 10-bob. Kompleks amaliy loyiha: Matn tahlilchisi dasturi
+## 10-bob. Kompleks amaliy loyiha: Matn tahlilchisi dasturi
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda oldingi boblarda o‘rganilgan C++ satr imkoniyatlari yagona amaliy loyiha — **Matn tahlilchisi** dasturiga birlashtiriladi. Dastur foydalanuvchidan matn qabul qiladi, uning asosiy statistik ko‘rsatkichlarini hisoblaydi, so‘z yoki iborani qidiradi, kerakli qismini almashtiradi va yangilangan matnni chiqaradi.
 
@@ -5355,7 +5355,7 @@ Loyiha oddiy konsol dasturi shaklida amalga oshiriladi. Dastur menyu orqali bosh
 g++ -std=c++17 -Wall -Wextra -pedantic main.cpp -o text_analyzer
 ```
 
-## 10.1. Loyiha maqsadi va talablari
+### 10.1. Loyiha maqsadi va talablari
 
 Dastur quyidagi imkoniyatlarga ega bo‘lishi kerak:
 
@@ -5388,7 +5388,7 @@ Matn tahlilchisi dasturini ishlab chiqishdan oldin uning kirish ma’lumotlari, 
 
 Foydalanuvchi menyudan 0 qiymatini tanlaganda dastur yakunlanadi. Noto‘g‘ri menyu tanlovi kiritilsa, xato xabari chiqarilib, menyu yana ko‘rsatiladi.
 
-## 10.2. Dastur arxitekturasi va funksiyalarni rejalashtirish
+### 10.2. Dastur arxitekturasi va funksiyalarni rejalashtirish
 
 Loyiha bitta manba faylida joylashtiriladi, biroq vazifalar alohida funksiyalarga bo‘linadi. Bu yondashuv kodni tushunish, tekshirish va keyinchalik boshqa fayllarga ajratishni osonlashtiradi.
 
@@ -5415,7 +5415,7 @@ Funksiyalar uchun parametr uzatish usuli vazifaga qarab tanlangan:
 
 replaceAll() funksiyasi target va replacement argumentlarini o‘zgartirishdan oldin nusxalaydi. Bu argumentlar tasodifan o‘zgartirilayotgan text satrining o‘ziga bog‘langan holatda ham manba qiymatlarini saqlashga yordam beradi.
 
-## 10.3. Matnni qabul qilish va statistikani hisoblash
+### 10.3. Matnni qabul qilish va statistikani hisoblash
 
 **Foydalanuvchidan matn qabul qilish**
 
@@ -5461,7 +5461,7 @@ cctype funksiyalariga manfiy char uzatish xavfli bo‘lishi mumkin. Shu sababli 
 
 UTF-8 matnidagi milliy harflar bir nechta baytdan iborat bo‘lishi mumkin. Ushbu loyiha ularni Unicode harfi sifatida tasniflamaydi; ASCII toifalariga kirmagan baytlarni boshqa baytlar hisobiga qo‘shadi. Shu sababli hisobotda "harflar" emas, "ASCII harflari" deb yoziladi.
 
-## 10.4. Qidirish, almashtirish va natijalarni chiqarish
+### 10.4. Qidirish, almashtirish va natijalarni chiqarish
 
 **Berilgan so‘z yoki iborani qidirish**
 
@@ -5529,7 +5529,7 @@ Har bir tanlov alohida funksiya yoki aniq kod bloki orqali boshqariladi. Tahlil 
 
 Qidiruvda birinchi uchrashuv indeksi va jami uchrashuvlar soni chiqadi. Almashtirishda nechta moslik o‘zgartirilgani hamda yangilangan matn ko‘rsatiladi.
 
-## 10.5. To‘liq dastur kodi va uning bajarilish natijasi
+### 10.5. To‘liq dastur kodi va uning bajarilish natijasi
 
 Quyidagi kod loyihaning to‘liq ishlaydigan C++17 versiyasidir. Uni main.cpp nomi bilan saqlash va yuqoridagi kompilyatsiya buyrug‘i bilan ishga tushirish mumkin.
 
@@ -5841,7 +5841,7 @@ Dastur yakunlandi.
 
 **Natijani tahlil qilish:** dastlabki matn 67 baytdan iborat. Bo‘sh joy bilan ajratilgan 10 ta token, soddalashtirilgan hisob bo‘yicha 3 ta gap, 46 ta ASCII harfi va 4 ta raqam mavjud. C++ iborasi ikki marta topildi va ikkala joyda string bilan almashtirildi. Almashtirishdan keyin matn 83 baytga uzaydi, so‘zlar soni va gaplar soni esa o‘zgarmadi.
 
-## 10.6. Dasturni sinash, xatolarni aniqlash va takomillashtirish
+### 10.6. Dasturni sinash, xatolarni aniqlash va takomillashtirish
 
 Dastur faqat bitta odatiy matn bilan emas, balki bo‘sh, noto‘g‘ri va chegaraviy holatlar bilan ham tekshirilishi kerak.
 
@@ -5929,7 +5929,7 @@ Loyihaning keyingi versiyalarida quyidagi imkoniyatlarni qo‘shish mumkin:
 11. **Asl matn va vaqtinchalik nusxalarni chalkashtirish.** O‘zgartirish kerak bo‘lgan parametrni havola orqali qabul qiling.
 12. **UTF-8 matnni ASCII algoritmlari bilan to‘liq tahlil qilishga urinish.** Unicode kutubxonasi va dekodlash mexanizmlaridan foydalaning.
 
-## 10.7. Mustaqil kompleks topshiriqlar
+### 10.7. Mustaqil kompleks topshiriqlar
 
 Quyidagi topshiriqlar Matn tahlilchisi loyihasini kengaytirish orqali butun mavzu bo‘yicha olingan bilimlarni birgalikda qo‘llashga mo‘ljallangan.
 
@@ -5959,7 +5959,7 @@ Matnni fayldan o‘qish va natijani boshqa faylga saqlash imkoniyatini yarating.
 
 **Topshiriqlarni bajarish talabi:** har bir funksiya uchun kirish va chiqish shartlarini yozing. Bo‘sh va chegaraviy matnlar bilan sinov o‘tkazing. Qidiruv va almashtirishda npos hamda bo‘sh ibora holatlarini boshqaring. Baytlar sonini Unicode belgilar soni bilan aralashtirmang. Dastur C++17 standartida ogohlantirishlarsiz kompilyatsiya qilinsin.
 
-## 10.8. Yakuniy nazorat savollari
+### 10.8. Yakuniy nazorat savollari
 
 1. Matn tahlilchisi loyihasining asosiy vazifasi nimadan iborat?
 2. Nima sababdan foydalanuvchi matnini qabul qilishda getline() ishlatildi?
@@ -5968,7 +5968,7 @@ Matnni fayldan o‘qish va natijani boshqa faylga saqlash imkoniyatini yarating.
 5. countOccurrences() funksiyasida uchrashuvlar qanday tartibda sanaladi?
 6. Dasturning UTF-8 bo‘yicha qanday cheklovlari bor?
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Ushbu bobda oldingi boblarda o‘rganilgan C++ satr imkoniyatlari yagona amaliy loyiha — Matn tahlilchisi dasturida birlashtirildi. Dastur foydalanuvchidan matn qabul qiladi, statistik ko‘rsatkichlarni hisoblaydi, belgilarni toifalarga ajratadi, qidiruv bajaradi, matn qismlarini almashtiradi va chetki bo‘sh joylarni olib tashlaydi.
 

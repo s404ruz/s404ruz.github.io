@@ -8,15 +8,15 @@ notionId: "320bf1d8-d31f-8044-a2c6-db45e6f77283"
 updated: "2026-03-11T08:46:00.000Z"
 ---
 
-# Python amaliy topshiriqlar
+## Python amaliy topshiriqlar
 
-## Mavzu: Takrorlash operatorlari (Loops)
+### Mavzu: Takrorlash operatorlari (Loops)
 
 Ushbu topshiriqlarda siz **for** va **while** sikllaridan foydalanib dasturlar yozasiz. Dastur foydalanuvchidan ma’lumot qabul qiladi yoki berilgan oraliqdagi sonlar bilan ishlaydi.
 
 ---
 
-# 1-topshiriq. 1 dan N gacha sonlar
+## 1-topshiriq. 1 dan N gacha sonlar
 
 Dasturchilar ko‘pincha ma’lum bir oraliqdagi sonlarni chiqarishlari kerak bo‘ladi.
 
@@ -34,7 +34,7 @@ Output:
 
 ---
 
-# 2-topshiriq. Sonlar yig‘indisi
+## 2-topshiriq. Sonlar yig‘indisi
 
 Ba’zi matematik hisoblarda ketma-ket sonlar yig‘indisini hisoblash kerak bo‘ladi.
 
@@ -52,7 +52,7 @@ Output:
 
 ---
 
-# 3-topshiriq. Juft sonlarni chiqarish
+## 3-topshiriq. Juft sonlarni chiqarish
 
 Ba’zan faqat ma’lum turdagi sonlar kerak bo‘ladi.
 
@@ -70,7 +70,7 @@ Output:
 
 ---
 
-# 4-topshiriq. Toq sonlarni chiqarish
+## 4-topshiriq. Toq sonlarni chiqarish
 
 Oldingi masalaga o‘xshash holda, bu safar faqat **toq sonlar** bilan ishlaysiz.
 
@@ -80,7 +80,7 @@ Dastur **1 dan N gacha bo‘lgan toq sonlarni** chiqarsin.
 
 ---
 
-# 5-topshiriq. Sonning faktoriali
+## 5-topshiriq. Sonning faktoriali
 
 Matematikada **faktorial** tushunchasi mavjud.
 
@@ -104,7 +104,7 @@ Output:
 
 ---
 
-# 6-topshiriq. Ko‘paytirish jadvali
+## 6-topshiriq. Ko‘paytirish jadvali
 
 Ko‘paytirish jadvali matematikani o‘rganishda muhim ahamiyatga ega.
 
@@ -126,7 +126,7 @@ Output:
 
 ---
 
-# 7-topshiriq. Teskari tartibda sonlar
+## 7-topshiriq. Teskari tartibda sonlar
 
 Ba’zan sonlarni teskari tartibda chiqarish talab qilinadi.
 
@@ -144,7 +144,7 @@ Output:
 
 ---
 
-# 8-topshiriq. Sonlar kvadrati
+## 8-topshiriq. Sonlar kvadrati
 
 Matematik hisob-kitoblarda sonlarning kvadratlari ko‘p ishlatiladi.
 
@@ -162,7 +162,7 @@ Output:
 
 ---
 
-# 9-topshiriq. Raqamlar yig‘indisi
+## 9-topshiriq. Raqamlar yig‘indisi
 
 Dastur foydalanuvchi kiritgan sonning **raqamlari yig‘indisini** hisoblasin.
 
@@ -184,7 +184,7 @@ Maslahat: `while` siklidan foydalanish mumkin.
 
 ---
 
-# 10-topshiriq. Parolni topish (takrorlash)
+## 10-topshiriq. Parolni topish (takrorlash)
 
 Dasturda quyidagi **to‘g‘ri parol** berilgan:
 

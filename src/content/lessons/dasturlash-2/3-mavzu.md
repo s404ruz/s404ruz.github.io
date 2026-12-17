@@ -9,7 +9,7 @@ notionId: "304bf1d8-d31f-80a7-ad36-f3757896a648"
 updated: "2026-12-16T12:36:00.000Z"
 ---
 
-## Mundarija
+### Mundarija
 
 1. Konstruktor. Ismi yo‘q ishtirokchi muammosi, konstruktor qoidalari, ta’rifni sinfdan tashqariga chiqarish, obyekt yaratish yozuvlari, xotirani kim ajratishi.
 2. Konstruktor turlari. Argumentsiz konstruktor, bir nechta konstruktor, standart argumentlar, delegatsiya, `explicit`, nusxa konstruktori, obyektlar massivi.
@@ -22,15 +22,15 @@ updated: "2026-12-16T12:36:00.000Z"
 
 ---
 
-# 1-bob. Konstruktor
+## 1-bob. Konstruktor
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 2-darsda yopiq maydonlar va tekshiruvli funksiyalar obyektni umri davomida himoya qilishini ko‘rdik. Lekin obyekt endigina paydo bo‘lgan lahzada uni kim tekshiradi? Hozircha hech kim. Bu bobda shu bo‘shliq qanchalik xavfli ekanini ko‘ramiz va uni yopadigan vosita, konstruktor bilan tanishamiz. Konstruktorni e’lon qilish va ta’riflash qoidalari, obyekt yaratishning turli yozuvlari, so‘ngra obyekt uchun xotira qayerdan kelishi ko‘rib chiqiladi.
 
 Bobni o‘qib bo‘lgach, parametrli konstruktorni sinf ichida ham, tashqarisida ham yoza olasiz. Yana bir narsani tushuntira olishingiz kerak: konstruktor obyekt uchun xotira ajratmaydi, u tayyor joyni to‘ldiradi.
 
-## 1.1. Ismi yo‘q ishtirokchi
+### 1.1. Ismi yo‘q ishtirokchi
 
 2-dars loyihasida ishtirokchini qo‘shish uchun ikki qator yozardik. Agar ikkinchi qatorni yozishni unutsak nima bo‘ladi? Dastur kompilyatsiya qilinadi, ishlaydi ham. Xo‘sh, reestrda turgan bu obyekt kim?
 
@@ -79,7 +79,7 @@ Laboratoriyada ba’zan shunday bo‘ladi: talabaning kompyuterida tasodifan `0.
 
 2-darsda bu muammo sukut bo‘yicha qiymatlar bilan qisman hal qilingan edi (`int kun = 1;`). Lekin «1.1.2000» ham bu odamning tug‘ilgan kuni emas, shunchaki zararsiz qiymat. Aslida bizga boshqa narsa kerak: sanasiz sana obyekti umuman yaratilmasin, yaratilgani esa birinchi lahzadan to‘g‘ri bo‘lsin.
 
-## 1.2. Obyekt bilan birga ishga tushadigan funksiya
+### 1.2. Obyekt bilan birga ishga tushadigan funksiya
 
 Maydonlarni to‘ldirish ishini obyekt yaratilgan lahzaning o‘ziga bog‘lab qo‘yish mumkinmi, shunda uni unutishning iloji bo‘lmasa? C++ da aynan shunday funksiya bor.
 
@@ -139,7 +139,7 @@ E’tibor bering: `Sana tugilgan(28, 2, 2006);` satrida hech qanday funksiya nom
 
 Konstruktor `public` bo‘limda e’lon qilinadi, aks holda sinfdan tashqarida obyekt yaratib bo‘lmaydi: obyekt yaratish ham murojaat darajasi tekshiriladigan chaqiruvdir.
 
-## 1.3. Endi `Sana s;` yozib bo‘lmaydi
+### 1.3. Endi `Sana s;` yozib bo‘lmaydi
 
 Konstruktor yozildi. Lekin kimdir eski odat bilan `Sana s;` yozsa-chi? Kompilyator bu obyektni qanday sana bilan to‘ldiradi?
 
@@ -176,7 +176,7 @@ Xabar «`Sana::Sana()` chaqiruviga mos funksiya topilmadi» deydi. Kompilyator `
 
 2-darsda `Hisob h{"Aziz Karimov", 500000};` yozuvida ham xuddi shu shakldagi xabar chiqqan edi: «`Hisob::Hisob(...)` topilmadi». O‘shanda kompilyator aynan konstruktorni qidirgan edi.
 
-## 1.4. Ta’rifni sinfdan tashqariga chiqarish
+### 1.4. Ta’rifni sinfdan tashqariga chiqarish
 
 Sinf kattalashgan sari uning e’lonini o‘qish qiyinlashadi: kimdir faqat qanday funksiyalar borligini bilmoqchi, lekin uzun tanalar orasida adashadi. Konstruktor tanasini ham boshqa a’zo funksiyalar kabi tashqariga chiqarsa bo‘ladimi?
 
@@ -229,7 +229,7 @@ Bu misolda maydon nomlari pastki chiziq bilan tugaydi (`ism_`). Bu — parametr 
 
 Katta loyihalarda sinf e’loni sarlavha (`.h`) fayliga, a’zo funksiyalar va konstruktor ta’riflari esa `.cpp` fayliga yoziladi. Bu tartib 8-darsda o‘rganiladi.
 
-## 1.5. Qavs, jingalak qavs yoki tenglik belgisi?
+### 1.5. Qavs, jingalak qavs yoki tenglik belgisi?
 
 Internetdagi kodlarda bitta sinf obyekti goh `Nuqta a(1, 2)`, goh `Nuqta b{1, 2}`, goh `Nuqta c = Nuqta(1, 2)` deb yaratiladi. Ular bir-biridan farq qiladimi? Tekshirib ko‘ramiz:
 
@@ -318,7 +318,7 @@ main.cpp:15:7: error: request for member ‘boshlash’ in ‘t’, which is of 
 
 C++ grammatikasi `Taymer t();` ni obyekt emas, «argument olmaydigan va `Taymer` qaytaradigan `t` nomli funksiyaning e’loni» deb o‘qiydi. Shuning uchun xabarda `t` ning turi `Taymer()` (funksiya) deb ko‘rsatilgan. Argumentsiz obyekt `Taymer t;` yoki `Taymer t{};` ko‘rinishida yaratiladi. g++ bu holatda alohida ogohlantirish ham beradi: «empty parentheses were disambiguated as a function declaration».
 
-## 1.6. Konstruktor xotira ajratadimi?
+### 1.6. Konstruktor xotira ajratadimi?
 
 «Konstruktor obyektni yaratadi» degan gapni ko‘p eshitasiz. Shundan ko‘pincha «demak, obyekt uchun xotirani ham konstruktor ajratadi» degan xulosa chiqariladi. Bu noto‘g‘ri, va bu farqni bilish keyingi boblarda, ayniqsa `new` va `delete` bilan ishlaganda kerak bo‘ladi.
 
@@ -381,11 +381,11 @@ Demak, `new Nuqta(5, 6)` ifodasi ikki ishni bajaradi: obyekt uchun xotira oladi 
 
 Ba’zi talabalar «konstruktor dasturni sekinlashtiradimi?» deb so‘raydi. Yo‘q. Konstruktor oddiy funksiya chaqiruvi, uni yozmasak ham maydonlarni baribir qayerdadir to‘ldirishga to‘g‘ri kelardi.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Konstruktor — obyekt yaratilganda avtomatik chaqiriladigan, sinf nomi bilan atalgan va qaytarish turi bo‘lmagan a’zo funksiya. U obyektni birinchi lahzadan boshlab to‘g‘ri holatga keltiradi. Sinfda parametrli konstruktor bo‘lsa, argumentsiz obyekt yaratish kompilyatsiya xatosiga aylanadi va «yarim tayyor» obyekt muammosi yo‘qoladi. Konstruktor sinf ichida yoki tashqarisida `Sinf::Sinf(...)` shaklida ta’riflanadi. Obyekt `()`, `{}` va `=` yozuvlari bilan yaratiladi; `T t();` esa obyekt emas, funksiya e’loni. Obyekt uchun joy konstruktordan oldin ajratiladi (lokal obyekt uchun stekda, dinamik obyekt uchun `new` orqali uyumda), konstruktor esa shu tayyor joyni to‘ldiradi.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. 1-misoldagi dastur nima uchun har safar boshqa natija berishi mumkin? Bu xatoni kompilyator nega to‘xtatmaydi?
 2. Konstruktorni oddiy a’zo funksiyadan ajratib turadigan uchta qoidani ayting.
@@ -394,7 +394,7 @@ Konstruktor — obyekt yaratilganda avtomatik chaqiriladigan, sinf nomi bilan at
 5. `Taymer t();` va `Taymer t{};` yozuvlari orasidagi farq nima?
 6. «Konstruktor obyekt uchun xotira ajratadi» degan gap to‘g‘rimi? `new Nuqta(5, 6)` ifodasi qanday ikki ishni bajaradi?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 1. `Kitob` sinfini yozing: yopiq maydonlar — nomi, muallifi, sahifalar soni. Uch parametrli konstruktor va `chiqarish()` funksiyasini qo‘shing. `main` da uchta kitob yarating.
 2. 1-topshiriqdagi konstruktorni sinfdan tashqarida ta’riflang. So‘ng ta’rifda `Kitob::` ni ataylab olib tashlang va kompilyator xabarini o‘qing. Nima uchun xabar konstruktor haqida emas?
@@ -403,15 +403,15 @@ Konstruktor — obyekt yaratilganda avtomatik chaqiriladigan, sinf nomi bilan at
 5. 7-misolga `Nuqta* r = new Nuqta(1, 1);` qo‘shing, lekin `delete r;` yozmang. So‘ng `Nuqta` lardan uchta ko‘rsatkich e’lon qilib, ulardan faqat bittasiga `new` bilan obyekt bering. Konstruktor necha marta ishlashini oldindan ayting va dastur bilan tekshiring.
 6. `new Nuqta(5, 6)` o‘rniga `new Nuqta[4]` yozish uchun `Nuqta` ga nima yetishmaydi? Kompilyator xabari bilan tekshiring.
 
-# 2-bob. Konstruktor turlari
+## 2-bob. Konstruktor turlari
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Vaqtni kimdir soat va daqiqa bilan beradi, kimdir sutka boshidan o‘tgan soniyalar bilan, kimdir esa umuman bermaydi va «hozircha nol» bo‘lishini kutadi. Bitta konstruktor hammasiga yetadimi? Bu bobda bitta sinfda bir nechta konstruktor yozish, ular orasidan kompilyator qanday tanlashi, takrorlanishni kamaytiruvchi vositalar (standart argumentlar, delegatsiya) va yashirin tur o‘girishlarini to‘xtatuvchi `explicit` o‘rganiladi. So‘ng alohida o‘rinni egallaydigan konstruktor — mavjud obyektdan nusxa yaratuvchi nusxa konstruktori va obyektlar massivi ko‘rib chiqiladi.
 
 Bob oxirida kompilyator standart konstruktorni qachon o‘zi yaratishini, bir nechta konstruktordan qaysi biri chaqirilishini va nusxa konstruktorining parametri nega havola ekanini tushuntira olishingiz kerak.
 
-## 2.1. Argumentsiz konstruktor
+### 2.1. Argumentsiz konstruktor
 
 2-darsda birorta ham konstruktor yozmagan edik, lekin `Hisob h;` bemalol ishlardi. Demak, kimdir obyektni qurib bergan. Kim va qanday?
 
@@ -504,7 +504,7 @@ Malika: 0 ta mahsulot
 
 Agar standart konstruktor hech narsa qo‘shimcha qilmasa (faqat sukut bo‘yicha qiymatlar yetarli bo‘lsa), uni `= default` bilan e’lon qilish mumkin: `Savat() = default;`. Bu kompilyatorga «boshqa konstruktorlar bor bo‘lsa ham, standart konstruktorni o‘zing yaratib ber» degan buyruq.
 
-## 2.2. Bir nechta konstruktor
+### 2.2. Bir nechta konstruktor
 
 Endi bob boshidagi savolga qaytamiz: vaqtni uch xil usulda berish kerak. Uch xil nomli funksiya o‘ylab topish shart emas. Bir sinfda parametrlari soni yoki turlari bilan farq qiladigan bir nechta konstruktor bo‘lishi mumkin. Bu Dasturlash 1 dan ma’lum funksiyalarni qayta yuklash (overloading) qoidasining konstruktorlarga qo‘llanishi. Kompilyator obyekt yaratilgan joydagi argumentlarga qarab mos konstruktorni tanlaydi.
 
@@ -561,7 +561,7 @@ Uchala konstruktor ham bitta ichki tasvirni — sutka boshidan o‘tgan soniyala
 
 `Vaqt c(45296LL);` da `LL` qo‘shimchasi tasodifiy emas. Agar `Vaqt c(45296);` yozilsa, argument `int` turida bo‘ladi va kompilyator uni `long long` ga o‘girib, baribir uchinchi konstruktorni tanlaydi. Lekin turlar yaqin bo‘lgan qayta yuklashlarda tanlov ko‘pincha kutilmagan bo‘ladi, shuning uchun bunday konstruktorlar soni kam bo‘lgani ma’qul.
 
-### Standart argumentlar
+#### Standart argumentlar
 
 Uchta konstruktor yozdingiz va qarasangiz, ulardan ikkitasi faqat «daqiqa berilmasa, nol bo‘lsin» degan narsani bildiradi. Shu uchun alohida konstruktor kerakmi? Kerak emas, ularni standart argumentlar bilan bittaga birlashtirish mumkin:
 
@@ -641,7 +641,7 @@ main.cpp:14:17: error: call of overloaded ‘Hisoblagich()’ is ambiguous
 
 `Hisoblagich h;` ham argumentsiz konstruktorga, ham barcha parametrlari standart qiymatli konstruktorga mos keladi, kompilyator esa ulardan birini tanlash uchun hech qanday asosga ega emas. Ikkinchi konstruktor yolg‘iz o‘zi ikkala vazifani bajaradi, shuning uchun birinchisini olib tashlash kerak.
 
-### Bir konstruktor boshqasini chaqiradi
+#### Bir konstruktor boshqasini chaqiradi
 
 Uch konstruktorning har birida bir xil tekshiruvni ko‘chirib yozish qanday oqibatga olib keladi? Bir kun tekshiruvni bittasida tuzatasiz, qolgan ikkitasini unutasiz. Buning oldini olish uchun konstruktor ishni boshqasiga topshirishi mumkin. Buning uchun konstruktor sarlavhasidan keyin ikki nuqta qo‘yib, shu sinfning boshqa konstruktori chaqiriladi:
 
@@ -695,7 +695,7 @@ Vaqt c:
 
 Tartibga e’tibor bering: avval topshirilgan (asosiy) konstruktor to‘liq ishlaydi, so‘ng chaqirgan konstruktorning tanasi bajariladi. Shunday qilib, hisob-kitob yoki tekshiruv faqat bitta joyda yoziladi. Ikki nuqtadan keyingi yozuv initsializatsiya ro‘yxatining bir ko‘rinishi, uni 3-bobda batafsil ko‘ramiz.
 
-### Sondan hisob yasab bo‘ladimi?
+#### Sondan hisob yasab bo‘ladimi?
 
 Quyidagi kodda funksiya `Hisob` kutadi, unga esa oddiy son berilgan. Bu kompilyatsiya qilinadimi? Ko‘pchilik «yo‘q» deb javob beradi va adashadi. Bitta argument bilan chaqiriladigan konstruktor kompilyator uchun tur o‘girish qoidasi ham hisoblanadi. Masalan, `Vaqt(long long)` konstruktori bor bo‘lsa, kompilyator kerak bo‘lgan joyda sonni jimgina `Vaqt` ga aylantiradi. Ba’zan bu qulay, ba’zan esa xato yashiradi:
 
@@ -778,7 +778,7 @@ main.cpp:24:22: error: could not convert ‘500’ from ‘int’ to ‘Hisob’
 
 Endi `Hisob` obyekti faqat ochiq-oydin yaratiladi: `Hisob h(250000);` yoki `hisobotChiqarish(Hisob(500));`. Amaliy qoida: bir argument bilan chaqiriladigan konstruktorlarni, agar o‘girish tabiiy bo‘lmasa (sondan hisob, sondan massiv), `explicit` qiling.
 
-## 2.3. Nusxa konstruktori
+### 2.3. Nusxa konstruktori
 
 `Hujjat b = a;` yozilganda `b` ni qaysi konstruktor quradi? Biz bunday konstruktor yozmaganmiz, lekin kod ishlaydi.
 
@@ -892,7 +892,7 @@ Kompilyator hatto to‘g‘ri yozuvni ham taklif qildi: `Hujjat(const Hujjat&)`.
 
 Kompilyator yaratgan nusxa konstruktori ko‘p sinflar uchun yetarli. Qachon u yetarli emasligi — sinf dinamik xotiraga ega bo‘lganda — 5-bobning asosiy mavzusi.
 
-## 2.4. Obyektlar massivi
+### 2.4. Obyektlar massivi
 
 1-bobning 4-topshirig‘ini bajargan bo‘lsangiz, `Sana kunlar[3];` kompilyatsiya qilinmaganini ko‘rgansiz. Nima uchun, va massivni baribir qanday yaratish mumkin?
 
@@ -952,11 +952,11 @@ C: Nuqta(5,6)  Nuqta(7,8)
 
 Obyektlar massivi 1-darsdagi strukturalar massividan deyarli farq qilmaydi: elementlar ketma-ket joylashadi. Farq shundaki, har bir element uchun konstruktor chaqiriladi, massiv boshidan oxiriga qarab.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Argumentsiz chaqiriladigan konstruktor — standart konstruktor. Sinfda boshqa konstruktor bo‘lmasa, kompilyator uni o‘zi yaratadi; u sukut bo‘yicha qiymatlarni beradi va sinf turidagi maydonlarni quradi, lekin oddiy turdagi maydonlarni initsializatsiya qilmaydi. Biror konstruktor yozilgach, standart konstruktor kerak bo‘lsa, uni qo‘lda yoki `= default` bilan e’lon qilish kerak. Konstruktorlar qayta yuklanadi; takrorlanishni standart argumentlar va delegatsiya kamaytiradi, ammo ular noaniqlikka olib kelmasligi kerak. Bir argumentli konstruktor yashirin tur o‘girishini ham bildiradi, `explicit` uni o‘chiradi. Nusxa konstruktori `Sinf(const Sinf&)` obyekt boshqa obyektdan initsializatsiya qilinganda va qiymat bo‘yicha uzatilganda chaqiriladi; uning parametri cheksiz rekursiyadan qochish uchun havola bo‘ladi. Obyektlar massivida har bir element uchun alohida konstruktor ishlaydi.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. Kompilyator yaratgan standart konstruktor `std::string`, `int` va sukut bo‘yicha qiymati berilgan `int` maydonlar bilan nima qiladi?
 2. Sinfga parametrli konstruktor qo‘shilganda standart konstruktor nima uchun yo‘qoladi? Uni qanday qaytarish mumkin?
@@ -965,7 +965,7 @@ Argumentsiz chaqiriladigan konstruktor — standart konstruktor. Sinfda boshqa k
 5. 7-misoldagi `hisobotChiqarish(500)` chaqiruvida aslida nima sodir bo‘ladi va `explicit` buni qanday to‘xtatadi?
 6. Nusxa konstruktori qaysi holatlarda chaqiriladi? Uning parametri nima uchun `const Sinf&` ko‘rinishida?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 1. `Kasr` sinfini yozing (surat, maxraj). Konstruktorlar: `Kasr()` → 0/1, `Kasr(int butun)` → butun/1, `Kasr(int s, int m)`. So‘ng ularni bitta konstruktorga standart argumentlar bilan birlashtiring va natija o‘zgarmaganini tekshiring.
 2. 1-topshiriqdagi `Kasr(int butun)` konstruktori bor bo‘lsa, `void chiqar(Kasr k)` funksiyasini `chiqar(3)` bilan chaqirish mumkinmi? Bu yerda yashirin o‘girish tabiiymi yoki xavflimi? Javobingizni `Hisob` misoli bilan solishtiring.
@@ -974,15 +974,15 @@ Argumentsiz chaqiriladigan konstruktor — standart konstruktor. Sinfda boshqa k
 5. Nusxa konstruktori yozilmagan sinfning obyektini nusxalab, so‘ng nusxani o‘zgartiring. Asl obyekt o‘zgardimi? Sinfga `int*` maydon qo‘shib, tajribani takrorlang va farqni yozib qo‘ying (bu 5-bobga tayyorgarlik).
 6. Standart konstruktori yo‘q `Sana` sinfi uchun 5 elementli massivni ikki usulda yarating: barcha elementlarni sanab, va `Sana*` ko‘rsatkichlar massivi hamda `new` yordamida. Ikkinchi usulda xotirani bo‘shatishni unutmang.
 
-# 3-bob. Initsializatsiya ro‘yxati va noto‘g‘ri argumentlar
+## 3-bob. Initsializatsiya ro‘yxati va noto‘g‘ri argumentlar
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Hozirgacha konstruktor tanasida `kun = k;` deb yozdik. Bu satr bajarilayotgan paytda `kun` maydoni qayerdan paydo bo‘lgan? U allaqachon yaratilgan bo‘ladi, demak biz uni yaratmayapmiz, faqat ustiga yozyapmiz. Bu bobda maydonlarni yaratilish paytining o‘zida to‘ldiradigan vosita, initsializatsiya ro‘yxati bilan tanishamiz. U qachon shunchaki qulaylik, qachon esa yagona imkoniyat ekani ko‘rsatiladi. Keyin ikkita savolga javob izlaymiz: maydonlar qaysi tartibda quriladi va `Sana(31, 13, 2026)` kabi mavjud bo‘lmagan sana berilsa, konstruktor nima qilishi kerak.
 
 Bob oxirida initsializatsiya ro‘yxatini yoza olishingiz, u majburiy bo‘lgan holatlarni bilishingiz, `-Wreorder` ogohlantirishini tushunishingiz va noto‘g‘ri argumentni `throw` bilan rad eta olishingiz kerak.
 
-## 3.1. `=` belgisi har doim ham initsializatsiya emas
+### 3.1. `=` belgisi har doim ham initsializatsiya emas
 
 Dasturlash 1 dan ma’lum ikki yozuvni eslaylik. Ular bir xil ishni qiladimi?
 
@@ -1070,7 +1070,7 @@ Birinchi sinfda `belgi` maydoni tana boshlanishidan oldin standart konstruktor b
 
 `int` kabi oddiy turlar uchun ikki usulning tezligi bir xil — kompilyator ikkalasini ham bir xil tez kodga aylantiradi. Internetda «initsializatsiya ro‘yxati har doim tezroq» degan gapni ko‘p uchratasiz, lekin u noaniq. Ro‘yxatning haqiqiy afzalliklari boshqa: sinf turidagi maydonlar ortiqcha ishsiz quriladi va, eng muhimi, ba’zi maydonlarni boshqacha umuman to‘ldirib bo‘lmaydi.
 
-## 3.2. Ro‘yxatsiz ishlamaydigan holatlar
+### 3.2. Ro‘yxatsiz ishlamaydigan holatlar
 
 `Talaba` sinfiga 1-bobdagi `Sana` turidagi tug‘ilgan kun maydonini qo‘shsak, eski odat bilan yozilgan konstruktor kompilyatsiya qilinmay qoladi. Sababi shundaki, maydonni tanada o‘zlashtirish uchun u avval qandaydir yaratilgan bo‘lishi kerak. Agar uni «qandaydir» yaratib bo‘lmasa, ro‘yxat yagona yo‘l.
 
@@ -1169,7 +1169,7 @@ Aziz Rahimov, tug‘ilgan sana: 14.5.2007
 
 Initsializatsiya ro‘yxatida parametr va maydon bir xil nomlanishi ham mumkin: `Talaba(const std::string& ism) : ism(ism) {}`. Qavsdan tashqaridagi `ism` faqat maydon bo‘lishi mumkin, qavs ichidagisi esa oddiy nom qidiruvi qoidasiga ko‘ra parametr. Konstruktor tanasida bunday yozuv xatoga olib keladi — bu 6-bobda ko‘riladi.
 
-## 3.3. Ro‘yxat tartibi aldaydi
+### 3.3. Ro‘yxat tartibi aldaydi
 
 Quyidagi kodga qarang va `uzunlik` nechaga teng bo‘lishini kompyutersiz ayting. Ko‘pchilik «7» deydi, chunki ro‘yxatda u oxirida, `boshi` va `oxiri` hisoblangandan keyin yozilgan:
 
@@ -1223,7 +1223,7 @@ Nima uchun C++ ro‘yxat tartibiga emas, e’lon tartibiga amal qiladi? Sinfning
 
 Amaliy qoida: ro‘yxatni har doim e’lon tartibida yozing va maydonni boshqa maydondan hisoblashdan iloji boricha qoching. Bu yerda `uzunlik(o - b)` deb parametrlardan hisoblash xatoni butunlay yo‘qotadi.
 
-## 3.4. Maydon yonidagi qiymat bilan ro‘yxatdagi qiymat to‘qnashsa
+### 3.4. Maydon yonidagi qiymat bilan ro‘yxatdagi qiymat to‘qnashsa
 
 Maydon e’lonida `int qolganUrinish = 3;` deb yozilgan, konstruktor ro‘yxatida esa `qolganUrinish(u)`. Obyektda qaysi biri bo‘ladi? Qoida oddiy: agar konstruktorning ro‘yxatida maydon tilga olingan bo‘lsa, ro‘yxatdagi qiymat ishlatiladi; tilga olinmagan bo‘lsa, sukut bo‘yicha qiymat ishlatiladi.
 
@@ -1267,7 +1267,7 @@ admin: 5 ta urinish, faol
 
 Bu usul katta sinflarda juda foydali: odatiy qiymat bir marta, maydon yonida yoziladi, konstruktorlar esa faqat farq qiladigan maydonlarni ko‘rsatadi.
 
-## 3.5. 13-oy berilsa nima qilamiz?
+### 3.5. 13-oy berilsa nima qilamiz?
 
 `Sana s(31, 13, 2026);` bemalol kompilyatsiya qilinadi va mavjud bo‘lmagan sana obyekti paydo bo‘ladi. Konstruktor bunga qanday javob berishi kerak?
 
@@ -1415,11 +1415,11 @@ dastur oxiriga yetdi
 
 7-misolda `oydagiKunlar()` konstruktor ichida chaqirildi, lekin oy 1..12 oralig‘ida ekani undan oldin tekshirildi (`||` qisqa hisoblanadi). Aks holda `kunlar[oy - 1]` massiv chegarasidan chiqib ketardi. Tekshiruvning o‘zi ham invariantga tayanadigan kodni himoya qilishi kerak.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Konstruktor tanasi boshlanganda maydonlar allaqachon yaratilgan, shuning uchun tanadagi `=` — o‘zlashtirish. Maydonni yaratilish paytida to‘ldirish uchun initsializatsiya ro‘yxati `: maydon(qiymat), ...` ishlatiladi. U sinf turidagi maydonlarda ortiqcha ishni yo‘qotadi, standart konstruktori yo‘q sinf turidagi, havola va `const` maydonlar uchun esa majburiy. Maydonlar ro‘yxat tartibida emas, sinfdagi e’lon tartibida initsializatsiya qilinadi; buni buzish `-Wreorder` ogohlantirishi va initsializatsiya qilinmagan qiymatlarga olib keladi. Ro‘yxatda berilmagan maydon sukut bo‘yicha qiymatini oladi. Konstruktor sinf invariantini o‘rnatadi; to‘g‘ri obyekt qurib bo‘lmasa, u `throw std::invalid_argument(...)` bilan yaratishni rad etadi va bunday obyekt umuman paydo bo‘lmaydi.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. Konstruktor tanasida `ism = i;` yozish va ro‘yxatda `ism(i)` yozish orasidagi farq nima? 1-misol natijasi asosida tushuntiring.
 2. Initsializatsiya ro‘yxati majburiy bo‘lgan uchta holatni ayting va har biri nima uchun majburiyligini tushuntiring.
@@ -1428,7 +1428,7 @@ Konstruktor tanasi boshlanganda maydonlar allaqachon yaratilgan, shuning uchun t
 5. Konstruktorda noto‘g‘ri argumentni «to‘g‘rilab qo‘yish» nima uchun yomon yechim?
 6. 6-misolda `b` obyekti yaratildimi? «dastur oxiri» nima uchun chiqmadi?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 1. 1-bobdagi `Talaba` va `Kitob` sinflarining konstruktorlarini initsializatsiya ro‘yxatiga o‘tkazing.
 2. `Doira` sinfini yozing: maydonlar `radius` va `yuza`. `yuza` ni ro‘yxatda radiusdan hisoblang. So‘ng maydonlar e’lon tartibini almashtiring va natija hamda ogohlantirishlarni kuzating.
@@ -1437,15 +1437,15 @@ Konstruktor tanasi boshlanganda maydonlar allaqachon yaratilgan, shuning uchun t
 5. 2-darsdagi `Hisob` sinfiga `Hisob(const std::string& egasi, long long boshlangich)` konstruktorini qo‘shing: egasi bo‘sh bo‘lmasin, boshlang‘ich summa manfiy bo‘lmasin. Shundan keyin `Hisob` ning qaysi funksiyalaridagi tekshiruvlar ortiqcha bo‘lib qoldi?
 6. 3.5-bo‘limdagi jadvaldagi «yaroqsiz belgisi» usuli bilan `Sana` ni qayta yozing va `chiqarish`, `keyingiKun` funksiyalarida qancha qo‘shimcha tekshiruv kerak bo‘lishini sanang. Ikki yechimni solishtirib xulosa yozing.
 
-# 4-bob. Destruktor va obyekt umri
+## 4-bob. Destruktor va obyekt umri
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Obyekt konstruktor bilan tug‘iladi. U qachon o‘ladi va o‘lim paytida kimdir ish qilishi kerakmi? Ko‘pincha kerak: olingan xotirani qaytarish, faylni yopish, hisobotni yakunlash. Bu bobda umr oxirida avtomatik chaqiriladigan funksiya, destruktor bilan tanishamiz. Destruktor nima qilishini tushunish oson, qiyini uning qachon chaqirilishini bilish. Shuning uchun bobning katta qismi lokal, global, dinamik va boshqa obyekt ichidagi obyektlarning umrini kuzatishga bag‘ishlangan.
 
 Bob oxirida istalgan dastur uchun «+» va «-» xabarlari qaysi tartibda chiqishini oldindan ayta olishingiz kerak. Bobning birinchi amaliy topshirig‘i aynan shunday.
 
-## 4.1. Destruktor
+### 4.1. Destruktor
 
 **Destruktor** obyekt umri tugaganda avtomatik chaqiriladigan maxsus a’zo funksiya. Uning nomi sinf nomi oldiga to‘lqin belgisi qo‘yib yoziladi: `~Sana()`. Konstruktor kabi qaytarish turi yo‘q va uni dasturchi chaqirmaydi. Farqi shundaki, destruktorning parametrlari ham yo‘q, shuning uchun uni qayta yuklab bo‘lmaydi va sinfda faqat bittasi bo‘ladi. Yozilmasa, kompilyator o‘zi yaratadi; bunday destruktor faqat sinf turidagi maydonlarning destruktorlarini chaqiradi (masalan, `std::string` o‘z xotirasini qaytaradi).
 
@@ -1501,7 +1501,7 @@ blokdan keyin
 
 Talabalar ko‘pincha «obyekt dastur tugaganda yo‘q bo‘ladi» deb javob beradi. Bu faqat global obyektlar uchun to‘g‘ri. Lokal obyekt bloki tugashi bilan, dastur hali ishlab turgan paytda yo‘q bo‘ladi.
 
-## 4.2. Kim birinchi ketadi?
+### 4.2. Kim birinchi ketadi?
 
 Global obyekt, funksiya ichidagi obyekt, `new` bilan yaratilgan obyekt. Ularning umri qanday farq qiladi? Hammasini bitta dasturga yig‘amiz.
 
@@ -1574,7 +1574,7 @@ Birinchi satrga qarang: `global` hali `main` boshlanmasdan yaratildi va eng oxir
 
 Eng qiziq qoida `b` va `c` da ko‘rinadi: ular `b`, `c` tartibida yaratilib, `c`, `b` tartibida yo‘q bo‘ldi. Bir blokdagi obyektlar har doim teskari tartibda ketadi. Sababi oddiy. Keyin yaratilgan obyekt oldin yaratilganidan foydalanishi mumkin (masalan, ikkinchi obyekt birinchisiga havola saqlaydi). Agar avval birinchisi yo‘q qilinsa, ikkinchisining destruktori allaqachon yo‘q obyektga murojaat qilardi. Teskari tartib «har bir obyekt o‘zi tayangan obyektlardan oldin yo‘q bo‘ladi» degan kafolatni beradi. Bu stekning «oxirgi kirgan — birinchi chiqadi» (LIFO) tamoyiliga aynan mos keladi.
 
-## 4.3. Funksiyada uchta `return` bo‘lsa
+### 4.3. Funksiyada uchta `return` bo‘lsa
 
 Funksiya o‘rtasida `return` bo‘lsa yoki sikl ichidan qaytilsa, o‘sha paytgacha yaratilgan obyektlar bilan nima bo‘ladi? Ular «osilib» qolmaydimi?
 
@@ -1669,7 +1669,7 @@ Qiymat bo‘yicha parametr ham funksiyaning lokal obyekti: u nusxa konstruktori 
 
 Bu qanday ishlaydi? Dastur ishlab turganda destruktorlarni hech kim «eslab» turmaydi. Kompilyator dasturni mashina kodiga tarjima qilayotganda har bir chiqish yo‘lini, ya’ni har bir `return` ni, blok oxirini va istisno chiqishi mumkin bo‘lgan joyni ko‘radi va u yerga shu paytgacha yaratilgan obyektlarning destruktor chaqiruvlarini o‘zi qo‘yib chiqadi. Destruktor chaqirilishi xotira qaytarilishi degani ham emas: destruktor obyektning yakuniy ishini bajaradi, lokal obyektlar egallagan stek joyi esa funksiya tugaganda bir yo‘la bo‘shaydi.
 
-## 4.4. Unutilgan `delete`
+### 4.4. Unutilgan `delete`
 
 `new` bilan yaratilgan obyekt uchun kompilyator destruktorni qayerga qo‘yadi? Hech qayerga. U obyekt qachon kerak bo‘lmay qolishini bilmaydi: u obyekt qachon kerak bo‘lmay qolishini bilmaydi. Bu mas’uliyat to‘liq dasturchida. `delete` unutilsa, xotira qaytarilmaydi (Dasturlash 1 dan ma’lum xotira oqishi), destruktor esa umuman ishlamaydi:
 
@@ -1737,7 +1737,7 @@ main tugayapti
 
 Qo‘lda `new`/`delete` juftligini kuzatib borish qiyin va xatoga moyil. 5-bobda bu muammo destruktorning o‘zi yordamida hal qilinadi.
 
-## 4.5. Obyekt ichidagi obyektlar
+### 4.5. Obyekt ichidagi obyektlar
 
 3-bobdagi `Talaba` ichida `Sana` bor edi. Qaysi biri avval quriladi: talabami yoki uning sanasimi? Buzilishda-chi?
 
@@ -1810,7 +1810,7 @@ Tashqi obyektning konstruktori tanasi boshlanganda uning barcha qismlari tayyor,
 
 3-bobda konstruktor istisno bilan to‘xtashi mumkinligi ko‘rildi. Bunday obyekt yaratilmagan hisoblanadi, shuning uchun uning destruktori chaqirilmaydi. Lekin istisnogacha to‘liq yaratilib ulgurgan a’zolarning destruktorlari chaqiriladi — til yarim qurilgan obyektni ham tartib bilan buzadi.
 
-## 4.6. Nomsiz obyekt qancha yashaydi?
+### 4.6. Nomsiz obyekt qancha yashaydi?
 
 `Iz("vaqtinchalik")` kabi nomsiz obyektning bloki ham, `delete` i ham yo‘q. U qachon ketadi? Javob: qaysi ifodada yaratilgan bo‘lsa, o‘sha to‘liq ifoda tugashi bilan, ya’ni nuqta-vergulda.
 
@@ -1862,11 +1862,11 @@ Natija:
 
 Vaqtinchalik obyekt `uzunlik()` natijasi olinishi bilan yo‘q bo‘ldi, «2-satr» chiqishidan oldin. Shuning uchun vaqtinchalik obyekt ichidagi biror narsaga ko‘rsatkich yoki havola saqlab, keyingi satrda ishlatish xato — u allaqachon mavjud emas.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Destruktor `~Sinf()` — parametrsiz, qaytarish turisiz va sinfda yagona bo‘lgan a’zo funksiya; u obyekt umri tugaganda avtomatik chaqiriladi. Lokal obyekt o‘z blokining oxirida, global obyekt `main` tugagandan keyin, dinamik obyekt `delete` da, vaqtinchalik obyekt to‘liq ifoda oxirida yo‘q bo‘ladi. Bir sohadagi obyektlar yaratilish tartibiga teskari tartibda yo‘q bo‘ladi, bu esa keyingi obyektlar oldingilariga tayanishi mumkinligini kafolatlaydi. Destruktor blokdan chiqishning har qanday yo‘lida chaqiriladi. `delete` unutilsa, destruktor umuman ishlamaydi. A’zo obyektlar tashqi obyekt konstruktori tanasidan oldin quriladi va destruktori tanasidan keyin buziladi. Destruktor chaqiruvlarini kompilyator har bir chiqish yo‘liga o‘zi joylashtiradi.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. Destruktorni nima uchun qayta yuklab bo‘lmaydi?
 2. 2-misolda `dinamik` obyekt nima uchun `e` dan oldin yo‘q bo‘ldi, garchi undan oldin yaratilgan bo‘lsa ham?
@@ -1875,7 +1875,7 @@ Destruktor `~Sinf()` — parametrsiz, qaytarish turisiz va sinfda yagona bo‘lg
 5. `Kompyuter` obyekti yaratilganda va yo‘q bo‘lganda uning qismlari va o‘z tanalari qaysi tartibda ishlaydi?
 6. 6-misoldagi vaqtinchalik obyekt qachon yo‘q bo‘ldi? Nima uchun uning ichidagi narsaga havola saqlab, keyingi satrda ishlatish xato?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 1. Quyidagi dastur natijasini kompyutersiz yozing, so‘ng tekshiring: global `Iz g("g")`; `main` da `Iz a("a")`, `for` sikli ichida 2 marta `Iz s("s")`, so‘ng `Iz* p = new Iz("p")`, `Iz b("b")`, `delete p`.
 2. `Taymer` sinfini yozing: konstruktor joriy vaqtni (`std::chrono::steady_clock::now()`) eslab qoladi, destruktor o‘tgan vaqtni millisekundlarda chiqaradi. Uni funksiya boshida yaratib, funksiya qancha ishlaganini o‘lchang. Nega bu usul funksiyaning har bir `return` ida qo‘lda o‘lchashdan qulayroq?
@@ -1884,15 +1884,15 @@ Destruktor `~Sinf()` — parametrsiz, qaytarish turisiz va sinfda yagona bo‘lg
 5. Ikki `Iz` obyektini global qilib, ularni ikki xil tartibda e’lon qiling. Global obyektlar qaysi tartibda yaratiladi va yo‘q bo‘ladi?
 6. 3-misolga istisno qo‘shing: `qiymat == 2` bo‘lganda sikl ichida `throw std::invalid_argument("ikki")`, `main` da esa uni `try/catch` bilan ushlang. Istisno chiqqanda lokal obyektlarning destruktorlari chaqirildimi?
 
-# 5-bob. RAII
+## 5-bob. RAII
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Dasturlash 1 da `new` yozgan har bir joyda `delete` ni eslab qolishga to‘g‘ri kelardi. Funksiyada beshta `return` bo‘lsa, beshtasida ham. Buni dasturchining xotirasiga emas, kompilyatorga topshirib bo‘lmaydimi? 4-bobdan bilamizki, destruktorni kompilyator har bir chiqish yo‘liga o‘zi qo‘yadi. Demak, resursni konstruktorda olib, destruktorda qaytarsak, muammo hal bo‘ladi. Bu usul RAII (Resource Acquisition Is Initialization, «resursni olish bu initsializatsiya») deb ataladi.
 
 Bobning eng muhim qismi esa bundan keyin keladi. Resursga ega sinfni nusxalasak, dastur «double free» xabari bilan qulaydi. Bu xato nima uchun yuz berishini, uni qanday tuzatishni va kiberxavfsizlikda nima uchun jiddiy hisoblanishini ko‘ramiz. Bob oxirida sayoz va chuqur nusxa farqini tushuntira olishingiz va «uchlik qoidasi»ni bilishingiz kerak.
 
-## 5.1. Ikki chiqish yo‘li, bitta `delete`
+### 5.1. Ikki chiqish yo‘li, bitta `delete`
 
 **Resurs** deganda dastur tizimdan vaqtincha oladigan va albatta qaytarishi kerak bo‘lgan har qanday narsani tushunamiz:
 
@@ -1966,7 +1966,7 @@ Qaytarilmagan bloklar: 2
 
 Funksiyada ikkita chiqish yo‘li bor, `blokQaytarish` esa faqat bittasida yozilgan. Ikki chaqiruvda xotira qaytarilmadi. Bu sun’iy misol emas: real funksiyalarda chiqish yo‘llari o‘nlab bo‘ladi, ularga istisnolar ham qo‘shiladi va har biriga `delete` qo‘yishni eslab qolish amalda mumkin emas. Muammoning ildizi shundaki, resursning umri hech narsaga bog‘lanmagan. U faqat dasturchining diqqatiga bog‘liq, diqqat esa topshiriq muddati oldidan tungi soat ikkida birinchi bo‘lib ketadi.
 
-## 5.2. Massivni sinfga topshiramiz
+### 5.2. Massivni sinfga topshiramiz
 
 Endi xuddi shu funksiyani massivni o‘zi bo‘shatadigan sinf bilan yozamiz. G‘oya: konstruktor massivni oladi (ololmasa, obyekt yaratilmaydi), destruktor uni qaytaradi, tashqi kod esa massivga faqat sinf funksiyalari orqali murojaat qiladi.
 
@@ -2060,7 +2060,7 @@ Qaytarilmagan bloklar: 0
 
 RAII nomi biroz chalg‘ituvchi: asosiy g‘oya initsializatsiyada emas, destruktorda. Ko‘pchilik C++ mutaxassislari uni «resurs umrini obyekt umriga bog‘lash» deb tushuntiradi. Shu ma’noda fan dasturidagi ta’rif — «resurs egaligining obyekt umriga bog‘lanishi» — aniqroq.
 
-## 5.3. `Bufer b = a;` va double free
+### 5.3. `Bufer b = a;` va double free
 
 `Bufer` ishlayapti. Endi talaba uning nusxasini olmoqchi: `Bufer b = a;`. Kompilyator indamaydi. Dastur oxirida nima bo‘ladi?
 
@@ -2134,7 +2134,7 @@ E’tibor bering: kompilyator hech narsa demadi, `-Wall -Wextra` bilan ham. Bu x
 
 Bu holat **sayoz nusxa** (shallow copy) deyiladi: obyektning o‘zi nusxalandi, u egalik qilgan resurs esa nusxalanmadi. Ko‘rsatkichni nusxalash — resursni nusxalash emas.
 
-## 5.4. Chuqur nusxa
+### 5.4. Chuqur nusxa
 
 Xo‘sh, nusxa qanday bo‘lishi kerak edi? Nusxa o‘z resursini olishi kerak: yangi xotira ajratiladi va asl massivning qiymatlari unga ko‘chiriladi. Bu **chuqur nusxa** (deep copy) deyiladi va uni faqat o‘zimiz yozgan nusxa konstruktori bera oladi:
 
@@ -2210,7 +2210,7 @@ Endi har bir obyekt o‘z massiviga ega: ikki «ajratildi» va ikki «bo‘shati
 
 Bu sinf uchun «nusxa» so‘zining ma’nosi aniq: nusxa — asl bilan bir xil qiymatlarga ega, lekin undan mustaqil bufer. Ba’zi resurslar uchun nusxaning ma’nosi bo‘lmaydi (masalan, bitta tarmoq ulanishini «nusxalab» ikki ulanish olish mumkin emas). Bunday sinflarda nusxalash taqiqlanadi — 5.5-bo‘limga qarang.
 
-## 5.5. Uchlik qoidasi
+### 5.5. Uchlik qoidasi
 
 Nusxa konstruktorini yozdik, endi xotirjam bo‘lsak bo‘ladimi? Afsuski yo‘q. Nusxalash mavjud obyektga boshqa obyekt o‘zlashtirilganda ham yuz beradi: `b = a;`. Buni ham kompilyator o‘zi yaratgan amal bajaradi va u ham maydonlarni sayoz nusxalaydi. 4-misoldagi to‘g‘ri nusxa konstruktoriga ega `Bufer` bilan:
 
@@ -2306,7 +2306,7 @@ main.cpp:13:17: error: use of deleted function ‘Ulanish::Ulanish(const Ulanish
 
 `= delete` bilan e’lon qilingan funksiya mavjud, lekin uni chaqirish kompilyatsiya xatosi. Shunday qilib, sayoz nusxa xavfi ish vaqtidagi qulashdan kompilyatsiya xatosiga aylanadi — 2-darsdagi `private` va 1-bobdagi konstruktor bilan bir xil g‘oya. O‘zlashtirishni ham shunday taqiqlash mumkin; uning yozuvi 4-darsda ko‘rsatiladi.
 
-## 5.6. Double free nega zaiflik hisoblanadi
+### 5.6. Double free nega zaiflik hisoblanadi
 
 Dastur qulasa, qayta ishga tushiramiz, deyishingiz mumkin. Lekin 3-misoldagi xato «dastur qulab tushdi» bilan cheklanmaydi. Xotirani boshqarishdagi xatolar xalqaro zaifliklar tasnifida (CWE) alohida sinflar sifatida qayd etilgan:
 
@@ -2322,7 +2322,7 @@ Nima uchun ikki marta bo‘shatish xavfli? Xotira ajratuvchisi bo‘shatilgan bl
 
 Eng ishonchli himoya esa — bunday xatolarni yozib bo‘lmaydigan qilish: resursni RAII sinfiga berish, nusxalashni to‘g‘ri yozish yoki taqiqlash. Zamonaviy xavfsiz dasturlash standartlari (masalan, C++ Core Guidelines) xom `new`/`delete` ni sinflardan tashqarida ishlatmaslikni tavsiya qiladi.
 
-## 5.7. `std::string` bilan nega bunday muammo bo‘lmagan?
+### 5.7. `std::string` bilan nega bunday muammo bo‘lmagan?
 
 2-darsdagi `Talaba` sinfida ism `std::string` edi va biz uni bemalol nusxalaganmiz. U ham dinamik xotira ishlatadi-ku? Ishlatadi. Gap shundaki, `std::string` RAII sinfining tayyor namunasi. U matnni saqlash uchun dinamik xotira oladi, destruktorida qaytaradi va nusxalanganda chuqur nusxa yaratadi. 3-misoldagi tajribani `Bufer` o‘rniga `std::string` bilan takrorlab ko‘ramiz.
 
@@ -2357,11 +2357,11 @@ Nusxa o‘zgartirilganda asl o‘zgarmadi. Blok oxirida nusxa o‘z xotirasini q
 
 Bu bobning eng muhim amaliy xulosasi shundan kelib chiqadi: resursni boshqarishni bitta kichik, maxsus sinfga bering (`Bufer`, `std::string`), qolgan sinflar esa shunday sinflardan maydon sifatida foydalansin. Ular uchun hech qanday maxsus funksiya yozish kerak bo‘lmaydi. Standart kutubxonaning `std::vector` (10-dars), fayl oqimlari va qulflari ham aynan shu tamoyil asosida qurilgan.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Resurs — olingandan keyin aniq bir marta qaytarilishi kerak bo‘lgan narsa: xotira, fayl, ulanish, qulf. Qo‘lda boshqarishda resurs umri dasturchining e’tiboriga bog‘liq va har bir chiqish yo‘lida xatoga yo‘l ochiladi. RAII resursni obyektga bog‘laydi: konstruktor oladi, destruktor qaytaradi, kompilyator esa destruktorni har qanday chiqishda chaqiradi. Resursga ko‘rsatkich saqlaydigan sinf uchun kompilyator yaratgan nusxa konstruktori sayoz nusxa beradi: ikki obyekt bitta resursga ega bo‘lib, uni ikki marta bo‘shatadi (CWE-415) yoki bo‘shatilgandan keyin ishlatadi (CWE-416). Bunday sinfga chuqur nusxa konstruktori yoziladi yoki nusxalash `= delete` bilan taqiqlanadi. Uchlik qoidasiga ko‘ra destruktor, nusxa konstruktori va nusxa o‘zlashtirish birga yoziladi; o‘zlashtirish amali 4-darsda o‘rganiladi. `std::string` — tayyor RAII sinfi.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. RAII nima? Uning asosiy g‘oyasi konstruktordami yoki destruktordami?
 2. 1-misolda nechta blok qaytarilmadi va nima uchun? 2-misolda bu muammo qanday yo‘qoldi?
@@ -2370,7 +2370,7 @@ Resurs — olingandan keyin aniq bir marta qaytarilishi kerak bo‘lgan narsa: x
 5. Uchlik qoidasini ayting. 5-misolda nusxa konstruktori bo‘lsa ham dastur nima uchun qulab tushdi?
 6. `Talaba` sinfi (`std::string` va `int` maydonlar) uchun nusxa konstruktori va destruktorini o‘zimiz yozishimiz kerakmi? Nima uchun?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 1. `Matritsa` sinfini yozing: konstruktor `satrlar × ustunlar` elementli `double` massivni dinamik ajratadi, destruktor qaytaradi. `olish(i, j)`, `qoyish(i, j, x)` funksiyalari indeksni tekshirsin. Chuqur nusxa konstruktorini qo‘shing.
 2. 1-topshiriqdagi `Matritsa` ning nusxa konstruktorini vaqtincha o‘chirib, 3-misoldagi tajribani takrorlang. Destruktorga obyekt nomini chiqaradigan xabar qo‘shing va aniqlang: massivni qaysi obyekt birinchi, qaysi biri ikkinchi marta qaytarmoqchi bo‘ldi?
@@ -2379,15 +2379,15 @@ Resurs — olingandan keyin aniq bir marta qaytarilishi kerak bo‘lgan narsa: x
 5. `Bufer` ning nusxa konstruktoriga `ochiqBloklar++` qo‘shishni unutsangiz nima bo‘ladi? Bu xato dastur oxirida qanday ko‘rinadi?
 6. Kiberxavfsizlik: 3-misolga blokdan keyin `std::cout &lt;&lt; a.olish(0);` va undan oldin `Bufer c(4); c.qoyish(0, 12345);` qo‘shing. `a.olish(0)` nima qaytardi? Natijani 5.6-bo‘limdagi tushuntirish asosida izohlang.
 
-# 6-bob. `this` ko‘rsatkichi
+## 6-bob. `this` ko‘rsatkichi
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 2-darsda bitta a’zo funksiya turli obyektlar uchun chaqirilsa, har safar o‘sha obyektning maydonlari bilan ishlashini ko‘rgan edik. Demak, funksiya qaysi obyekt uchun chaqirilganini qandaydir yo‘l bilan biladi. Funksiya ichida shu obyektni qo‘lga olib, masalan, uni qaytarib yuborish mumkinmi? Mumkin, buning uchun C++ da `this` bor.
 
 Bu bobda `this` kerak bo‘ladigan uchta amaliy vaziyatni ko‘ramiz: parametr maydon bilan bir xil nomlanganda, zanjirli chaqiruv qurishda va obyekt o‘zi bilan ishlayotganini aniqlashda. Bob oxirida `this->` qachon majburiy ekanini va zanjirli chaqiruvda nega havola qaytarish kerakligini tushuntira olishingiz kerak.
 
-## 6.1. «Men» kimman?
+### 6.1. «Men» kimman?
 
 `tanishtirish()` funksiyasi bitta, obyektlar esa ikkita: `ali` va `vali`. Funksiya ichida «hozir men qaysi obyektman» degan savolga qanday javob olinadi?
 
@@ -2449,7 +2449,7 @@ Xotirada bu qanday ishlaydi? Funksiyaning kodi xotirada bitta nusxada turadi, ob
 
 A’zo funksiya ichida maydon nomi yolg‘iz yozilganda (`ism`), kompilyator uni `this->ism` deb tushunadi. Shuning uchun 2-darsdan beri maydonlar «nuqtasiz» ishlatib kelindi. `this->` ni yozish odatda shart emas; quyida u majburiy bo‘lgan va foydali bo‘lgan holatlar ko‘riladi.
 
-## 6.2. `this` ni boshqa obyektga yo‘naltirsa bo‘ladimi?
+### 6.2. `this` ni boshqa obyektga yo‘naltirsa bo‘ladimi?
 
 `Talaba` sinfining a’zo funksiyasida `this` ning turi `Talaba*`. Ko‘rsatkichga yangi manzil yozish mumkin. Demak, `this = boshqa;` ham ishlaydimi?
 
@@ -2484,7 +2484,7 @@ Xabar «o‘zlashtirishning chap tomonida lvalue (manzilga ega o‘zgaruvchi) ke
 
 `this` faqat a’zo funksiyalar ichida mavjud. Erkin funksiyada yoki `main` da `this` yozish kompilyatsiya xatosi, chunki u yerda «joriy obyekt» tushunchasi yo‘q. (Bitta istisno — `static` a’zo funksiyalar: ular ham sinf ichida, lekin obyektsiz chaqiriladi, shuning uchun ularda `this` yo‘q. Ular 4-darsda o‘rganiladi.)
 
-## 6.3. `ism = ism;`
+### 6.3. `ism = ism;`
 
 Bu bo‘limdagi xato laboratoriya ishlarida eng ko‘p uchraydiganlardan biri. Talaba setter yozadi, dastur kompilyatsiya qilinadi, ishga tushadi, lekin obyekt o‘zgarmaydi. Nima uchun?
 
@@ -2590,7 +2590,7 @@ Konstruktorda bir xil nomlar bilan `: ism(ism), yosh(yosh)` yozildi va to‘g‘
 
 Amaliyotda uchta uslub uchraydi: (1) parametr va maydon bir xil nomli, maydonga `this->` orqali murojaat; (2) maydon nomiga belgi qo‘shiladi (`ism_`, `m_ism`) — 1-bobning 4-misoli; (3) parametrga boshqa nom beriladi (`yangiIsm`). Qaysi biri tanlanishidan qat’i nazar, bitta loyihada bitta uslubga amal qilish muhim. Ushbu qo‘llanmada ko‘pincha uchinchi uslub ishlatiladi.
 
-## 6.4. Zanjirli chaqiruv
+### 6.4. Zanjirli chaqiruv
 
 `h.sarlavha(...).qator(...).qator(...)` kabi yozuvni ko‘rgansiz. Bunday zanjir qanday ishlaydi va uni o‘zimiz yozgan sinfda qanday qilish mumkin?
 
@@ -2710,7 +2710,7 @@ natija:
 
 Farq xotirada ham ko‘rinadi. Havola qaytarilganda funksiya faqat obyekt manzilini qaytaradi, bu bitta sonni uzatish bilan barobar. Qiymat qaytarilganda esa butun obyekt, ichidagi satrlar bilan birga, yangi joyga nusxalanadi.
 
-## 6.5. O‘z hisobiga pul o‘tkazish
+### 6.5. O‘z hisobiga pul o‘tkazish
 
 Foydalanuvchi pul o‘tkazish oynasida qabul qiluvchi sifatida o‘z hisobini tanlasa nima bo‘ladi? Kodda bu `a.otkazish(a, 100)` ko‘rinishida bo‘ladi: parametr sifatida kelgan «boshqa» obyekt aslida o‘zi. Bunday chaqiruv ko‘pincha mantiqiy xato yoki nozik muammo manbai. `this` bu holatni aniqlash imkonini beradi: `&boshqa == this`.
 
@@ -2769,11 +2769,11 @@ a -> a, 300000: 0
 
 Tekshiruvsiz `a.otkazish(a, 300000)` balansdan 303000 so‘m ayirib, 300000 so‘m qo‘shardi — hisob egasi hech narsa o‘tkazmasdan komissiya to‘lardi. Murakkabroq sinflarda o‘z-o‘zi bilan ishlash bundan ham jiddiyroq oqibatga olib keladi. Masalan, 5-bobdagi `Bufer` ga `boshqasidanKochirish(Bufer& manba)` funksiyasi yozilsa va u avval o‘z massivini `delete[]` qilib, keyin `manba` dan ko‘chirsa, `b.boshqasidanKochirish(b)` chaqiruvi endigina bo‘shatilgan xotiradan o‘qiydi (5.6-bo‘limdagi CWE-416). 4-darsda o‘zlashtirish amali (`operator=`) yozilganda aynan shu «o‘zini o‘ziga o‘zlashtirish» tekshiruvi qo‘llaniladi.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 `this` — a’zo funksiya, konstruktor va destruktor ichida mavjud bo‘lgan, funksiya chaqirilgan obyektning manzilini saqlovchi ko‘rsatkich. Kompilyator bu manzilni a’zo funksiyaga yashirin parametr sifatida uzatadi. Uning turi `Sinf*`, lekin unga qiymat berib bo‘lmaydi. Maydon nomi yolg‘iz yozilsa, `this->` nazarda tutiladi; parametr maydonni yashirganda `this->` majburiy, aks holda jim xato yuzaga keladi (`-Wshadow` yoki clang uni ko‘rsatadi). `*this` — obyektning o‘zi; uni havola sifatida qaytarish zanjirli chaqiruv imkonini beradi, qiymat sifatida qaytarish esa zanjirni nusxalarga yo‘naltirib buzadi. `&boshqa == this` tekshiruvi obyektning o‘zi bilan ishlash holatini aniqlaydi.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. `this` nima? `a.f()` va `b.f()` chaqiruvlarida `f` ichidagi `this` nimaga teng bo‘ladi?
 2. `this = boshqa;` nima uchun kompilyatsiya qilinmaydi?
@@ -2782,7 +2782,7 @@ Tekshiruvsiz `a.otkazish(a, 300000)` balansdan 303000 so‘m ayirib, 300000 so�
 5. Zanjirli chaqiruv uchun funksiya nima uchun `Sinf&` qaytarishi kerak? 6-misolda nechta nusxa yaratildi?
 6. `&boshqa == this` tekshiruvi qaysi holatlarda zarur? Misol keltiring.
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 1. `Nuqta` sinfiga `Nuqta& surish(int dx, int dy)` va `Nuqta& aylantirish90()` funksiyalarini qo‘shing (havola qaytarsin). `p.surish(1, 2).aylantirish90().surish(-3, 0)` natijasini qo‘lda hisoblab, dastur bilan tekshiring.
 2. 1-topshiriqdagi funksiyalar qaytarish turidan `&` ni olib tashlang. Natija qanday o‘zgardi? Nusxa konstruktoriga xabar qo‘shib, nechta nusxa yaratilganini sanang.
@@ -2791,15 +2791,15 @@ Tekshiruvsiz `a.otkazish(a, 300000)` balansdan 303000 so‘m ayirib, 300000 so�
 5. `SorovQuruvchi` sinfini yozing: `manzil(...)`, `port(...)`, `sarlavhaQosh(...)` zanjirli funksiyalari va natijaviy so‘rov satrini qaytaruvchi `qurish()`. Port 1..65535 oralig‘ida bo‘lmasa, `port` funksiyasi `std::invalid_argument` chiqarsin.
 6. 5-bobdagi `Bufer` ga `boshqasidanKochirish(Bufer& manba)` funksiyasini yozing: o‘z massivini qaytarib, manbaning hajmi bilan yangisini ajratsin va qiymatlarni ko‘chirsin. `b.boshqasidanKochirish(b)` chaqirilganda nima bo‘lishini qog‘ozda qadamma-qadam kuzating: massiv qachon qaytarildi va qiymatlar qayerdan ko‘chirildi? So‘ng `this` tekshiruvini qo‘shib xatoni tuzating.
 
-# 7-bob. Getter va setter
+## 7-bob. Getter va setter
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Maydonlar `private`. Tashqi kodga esa talabaning ismini bilish kerak. Uni qanday beramiz? Va ismni o‘zgartirish kerak bo‘lsa-chi? Bunday funksiyalar getter va setter deb ataladi. Ularni yozish oson; qiyini, qachon yozmaslik kerakligini bilish. Har bir maydonga avtomatik getter va setter qo‘shish inkapsulyatsiyani yo‘qotishning eng keng tarqalgan usuli, shuning uchun bobning yarmi aynan shunday xatolarga bag‘ishlangan.
 
 Bob oxirida setter va konstruktor bitta tekshiruvdan qanday foydalanishini, setter o‘rniga qachon soha amali kerakligini va havola qaytaruvchi getter nega xavfli ekanini tushuntira olishingiz kerak.
 
-## 7.1. Inkapsulyatsiya endi to‘liq
+### 7.1. Inkapsulyatsiya endi to‘liq
 
 Avval bir qadam orqaga qaytib, shu paytgacha nimaga erishganimizni ko‘raylik. **Inkapsulyatsiya** deganda ma’lumot va u ustidagi amallarni bitta birlikka (sinfga) birlashtirish hamda ichki holatni yashirib, unga faqat sinf belgilagan yo‘llar bilan murojaat qilish tamoyilini tushunamiz. 2-darsda bu tamoyilning bir qismi — obyekt umri davomidagi himoya — o‘rganildi. Endi konstruktor va destruktor bilan u to‘liq bo‘ldi:
 
@@ -2811,7 +2811,7 @@ Avval bir qadam orqaga qaytib, shu paytgacha nimaga erishganimizni ko‘raylik. 
 
 Shunday qilib, inkapsulyatsiyalangan sinfning foydalanuvchisi uchta narsani bilishi shart emas: obyekt ichida nima saqlanishini, uning qoidalari qanday tekshirilishini va u qanday resurslarni olib, qaytarishini. 2-darsning 4.5-bo‘limi ham shu yerda eslatilishi kerak: `private` dasturchilar orasidagi kelishuv, uni kompilyator tekshiradi; u xotirani o‘qiy oladigan dasturdan himoya qilmaydi va xavfsizlik chegarasi emas.
 
-## 7.2. Yoshni qanday o‘zgartiramiz?
+### 7.2. Yoshni qanday o‘zgartiramiz?
 
 Foydalanuvchi profilida yosh maydoni bor. Kimdir unga −5 yoki 999 kiritishga urinsa nima bo‘lishi kerak?
 
@@ -2875,7 +2875,7 @@ Setter `bool` qaytardi: chaqiruvchi o‘zgarish qabul qilinganini bilishi kerak.
 
 `login_` uchun setter yo‘q. Bu ataylab: login konstruktorda beriladi va keyin o‘zgarmaydi. Har bir maydonga setter kerak emas — ko‘pincha aksincha.
 
-## 7.3. Bir xil tekshiruvni ikki joyda yozmaslik
+### 7.3. Bir xil tekshiruvni ikki joyda yozmaslik
 
 Parol konstruktorda ham beriladi, keyin almashtirish funksiyasida ham. «Kamida 8 belgi» talabi bir kuni «kamida 10 belgi» ga o‘zgarsa, uni nechta joyda tuzatish kerak bo‘ladi? Tekshiruv ikki joyda alohida yozilgan bo‘lsa, bittasini tuzatib, ikkinchisini unutish juda oson. Tekshiruv bitta yopiq funksiyaga chiqariladi va ikkala joyda chaqiriladi. Farq faqat xatoga javobda: konstruktor obyekt yaratishni rad etadi (`throw`), setter esa o‘zgarishni rad etadi (`false`), obyekt esa avvalgi to‘g‘ri holatda qoladi.
 
@@ -2961,7 +2961,7 @@ o‘zgarishlar soni: 1
 
 E’tibor bering: `Parol` sinfida parolni qaytaruvchi getter yo‘q. Tashqi kodga parolning o‘zi emas, faqat «bu kiritilgan qiymat to‘g‘rimi?» degan savolga javob kerak. Ma’lumotni tashqariga bermasdan, u haqidagi savolga javob beradigan funksiya — inkapsulyatsiyaning eng kuchli shakli. (Haqiqiy tizimlarda parol ochiq holda umuman saqlanmaydi, faqat uning kriptografik xeshi saqlanadi — bu kiberxavfsizlik fanlarida o‘rganiladi.)
 
-## 7.4. Har maydonga setter
+### 7.4. Har maydonga setter
 
 Talabalardan sinf yozishni so‘rasangiz, ko‘pincha bir xil narsa chiqadi: barcha maydonlar `private`, har biriga `getX()` va `setX()`. Ba’zi muharrirlar bularni bir tugma bilan yaratib ham beradi. Tashqaridan qaraganda bu inkapsulyatsiyaga o‘xshaydi, lekin amalda maydonlar ochiq bo‘lgandan deyarli farqi yo‘q. Quyidagi bank hisobini ko‘ramiz. Uning invarianti: balans manfiy emas va har bir pul harakati tarixga (`amallar`) yoziladi.
 
@@ -3046,7 +3046,7 @@ Bundan amaliy qoida kelib chiqadi:
 
 Getterlar uchun ham xuddi shunday savol beriladi: tashqi kodga maydonning o‘zi kerakmi yoki u haqidagi biror xulosa (2-misoldagi `tekshirish()`, 2-darsdagi `jamiBall()`)?
 
-## 7.5. Harorat Kelvinda saqlanadi, lekin hech kim buni bilmaydi
+### 7.5. Harorat Kelvinda saqlanadi, lekin hech kim buni bilmaydi
 
 Getter maydon qiymatini aynan qaytarishi shart emas va uning turi maydon turi bilan bir xil bo‘lishi ham shart emas. Aynan shu tufayli sinf ichki tasvirini tashqi kodni o‘zgartirmasdan almashtira oladi (2-darsning 5-bobi).
 
@@ -3109,7 +3109,7 @@ Natija:
 
 Ichki tasvir uchun Kelvin shkalasi tanlandi, chunki unda invariant juda sodda: qiymat manfiy emas. Tashqi kod esa Selsiy va Farengeytda ishlaydi va ichki shkala haqida hech narsa bilmaydi. Ertaga ichki tasvirni, masalan, Selsiy bo‘yicha butun sonli yuzdan birlarga o‘zgartirish mumkin — `main` dagi birorta satr o‘zgarmaydi.
 
-## 7.6. Getter orqali maydonni o‘zgartirish
+### 7.6. Getter orqali maydonni o‘zgartirish
 
 Maydon `private`, setter yo‘q. Shunga qaramay, tashqi kod ismni bo‘sh satrga almashtira oladimi? Afsuski, ha, agar getter noto‘g‘ri yozilgan bo‘lsa. Katta obyektni (masalan, uzun satrni) qaytarishda nusxalashdan qochish uchun havola qaytarish istagi tug‘iladi. Agar bu oddiy (`const` siz) havola bo‘lsa, getter yopiq maydonga to‘g‘ridan-to‘g‘ri kirish eshigini ochib beradi:
 
@@ -3174,7 +3174,7 @@ To‘g‘ri yechimlar:
 
 Umumiy qilib aytganda, sinf o‘z ichki ma’lumotiga o‘zgartirish mumkin bo‘lgan havola yoki ko‘rsatkichni tashqariga bermasligi kerak, agar bu ataylab qilingan dizayn qarori bo‘lmasa. (2-dars loyihasidagi `Reestr::topish` ataylab `Ishtirokchi*` qaytargan edi: tashqi kod ishtirokchi ustida ishlashi kerak, lekin u faqat `Ishtirokchi` ning o‘z ochiq funksiyalari orqali ishlaydi, ularning har biri invariantni saqlaydi.)
 
-## 7.7. `const&` orqali kelgan obyekt
+### 7.7. `const&` orqali kelgan obyekt
 
 1-darsda katta obyektlarni `const&` orqali uzatishni o‘rgangan edik. Talabani shunday uzatib, uning `ismi()` getterini chaqirsak nima bo‘ladi? Getter obyektni o‘zgartirmaydi, demak muammo bo‘lmasligi kerak...
 
@@ -3215,11 +3215,11 @@ main.cpp:17:37: error: passing ‘const Talaba’ as ‘this’ argument discard
 
 Xabarni endi to‘liq o‘qish mumkin: «`const Talaba` ni `this` argumenti sifatida uzatish `const` belgisini yo‘qotadi». `ismi()` ga yashirin argument sifatida `Talaba*` turidagi `this` kerak, bizda esa faqat o‘zgartirib bo‘lmaydigan obyekt bor. Kompilyator ehtiyot bo‘lib, «bu funksiya obyektni o‘zgartirmaydi» degan va’dasiz chaqiruvga ruxsat bermadi. Shu sababli 2-darsda ham, ushbu darsda ham obyektlar oddiy havola (`&`) orqali uzatildi. Bu va’dani berish usuli — `const` a’zo funksiyalar — 4-darsning birinchi mavzusi.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Inkapsulyatsiya obyekt umrining uchala bosqichini qamraydi: konstruktor invariantni o‘rnatadi, yopiq maydonlar va ochiq amallar uni saqlaydi, destruktor resurslarni qaytaradi. Getter yopiq holat haqidagi ma’lumotni beradi, setter holatni tekshiruv bilan o‘zgartiradi; setter `void` qaytarishi shart emas. Konstruktor va setter bitta yopiq tekshiruv funksiyasidan foydalanadi: konstruktor xatoda `throw` qiladi, setter o‘zgarishni rad etadi. Har maydonga avtomatik getter/setter yozish soha qoidalarini aylanib o‘tishga yo‘l ochadi; setter o‘rniga ko‘pincha soha amali kerak, o‘zgarmas maydonlarga esa setter umuman kerak emas. Getter ichki tasvirni yashiradi va boshqa turda qiymat qaytarishi mumkin. Yopiq maydonga oddiy havola yoki ko‘rsatkich qaytaruvchi getter inkapsulyatsiyani buzadi; o‘rniga qiymat yoki `const` havola qaytariladi. `const` havola orqali olingan obyektning getterini chaqirish uchun `const` a’zo funksiyalar kerak (4-dars).
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. Inkapsulyatsiya obyekt umrining qaysi bosqichlarida va qaysi vositalar bilan ta’minlanadi?
 2. Getter va setter nima? «Setter har doim `void` qaytaradi» degan gap to‘g‘rimi?
@@ -3228,7 +3228,7 @@ Inkapsulyatsiya obyekt umrining uchala bosqichini qamraydi: konstruktor invarian
 5. 4-misolda Kelvin shkalasi ichki tasvir sifatida nima uchun qulay?
 6. 5-misoldagi ikki getter qanday qilib `private` himoyani yo‘qqa chiqardi? Ularni qanday tuzatish kerak?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 1. `Kitob` sinfi (1-bob) uchun qaysi maydonlarga getter, qaysilariga setter kerakligini aniqlang va asoslang. ISBN raqami uchun setter kerakmi?
 2. `Telefon` sinfini yozing: raqam `+998` bilan boshlanib, jami 13 belgidan iborat bo‘lishi kerak. Konstruktor va `raqamniOzgartirish` setteri bitta yopiq tekshiruvdan foydalansin.
@@ -3237,15 +3237,15 @@ Inkapsulyatsiya obyekt umrining uchala bosqichini qamraydi: konstruktor invarian
 5. 5-misoldagi getterlarni 7.6-bo‘limdagi uch usulda tuzating va har birida `x.ismi() = "";` qatori bilan nima bo‘lishini tekshiring.
 6. `Sensor` sinfini yozing: o‘lchovlar dinamik massivda (5-bobdagi kabi RAII bilan) saqlanadi. Tashqi kodga massivni emas, faqat `oxirgisi()`, `ortachasi()`, `engKattasi()` kabi xulosalarni bering. Nega bu yechim `double* olchovlar()` getteridan yaxshiroq?
 
-# 8-bob. Kompleks loyiha: olimpiada reestrini qayta qurish
+## 8-bob. Kompleks loyiha: olimpiada reestrini qayta qurish
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 2-dars loyihasini eslang: dasturlash olimpiadasi ishtirokchilari reestri. U ishlardi, lekin oxirida uchta muammo qolgan edi: ishtirokchi «yarim tayyor» holatda yaratilishi mumkin edi, reestr sig‘imi qat’iy 50 ta bilan cheklangan edi va o‘qish funksiyalari tizimli loyihalanmagan edi. Shu dars davomida o‘rganilgan vositalar bilan bu muammolarning har birini yopsa bo‘ladimi? Bu bobda shuni tekshiramiz: `Ishtirokchi` faqat konstruktor orqali yaratiladi, `Reestr` esa dinamik xotirada saqlaydi, kengayadi, o‘z xotirasini o‘zi qaytaradi va chuqur nusxa bera oladi.
 
 Loyihani o‘qiyotganda har bir sinf uchun bitta savolni bering: bu sinf qaysi resursga egalik qiladi va uni kim qaytaradi?
 
-## 8.1. Vazifa
+### 8.1. Vazifa
 
 Talablar 2-darsdagidek: ishtirokchilarni ro‘yxatga olish, musobaqa holatlari (ro‘yxatda → qatnashmoqda → tugatdi, istalgan paytda chetlatish), har bir masala uchun 0..100 ball, jarima daqiqalari va reyting. Yangi talablar:
 
@@ -3254,7 +3254,7 @@ Talablar 2-darsdagidek: ishtirokchilarni ro‘yxatga olish, musobaqa holatlari (
 3. Reestr yo‘q bo‘lganda barcha ishtirokchilar xotirasi qaytarilsin; dasturda `main` da birorta ham `delete` bo‘lmasin.
 4. Musobaqa boshlangan paytdagi holatni saqlab qo‘yish uchun reestrning mustaqil nusxasini olish mumkin bo‘lsin.
 
-## 8.2. 2-dars yechimidan nimalar o‘zgaradi
+### 8.2. 2-dars yechimidan nimalar o‘zgaradi
 
 | 2-dars yechimi                                   | Muammo                                                                           | 3-dars yechimi                                                                                                          |
 | ------------------------------------------------ | -------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
@@ -3280,7 +3280,7 @@ Reestr xotirada shunday ko‘rinadi (sig‘im 4, 4 ishtirokchi):
 
 Reestr destruktori bu rasmni pastdan yuqoriga buzadi: avval to‘rt ishtirokchi (`delete royxat[i]`), keyin ko‘rsatkichlar massivi (`delete[] royxat`). Chuqur nusxa esa butun rasmni — massivni ham, to‘rt obyektni ham — qayta quradi.
 
-## 8.3. Dastur
+### 8.3. Dastur
 
 **1-misol. Olimpiada reestri — to‘liq umr sikli**
 
@@ -3631,7 +3631,7 @@ ishtirokchilar: 4, sig‘im: 4
 [Olimpiada-2026] yopildi: 4 ishtirokchi xotirasi qaytarildi
 ```
 
-## 8.4. Natijada nimalar ko‘rinadi
+### 8.4. Natijada nimalar ko‘rinadi
 
 Oltita qo‘shish urinishidan ikkitasi rad etildi. Takroriy id ni `Reestr` o‘zi aniqladi (reestr invarianti 3), id va ismsiz ishtirokchini esa `Ishtirokchi` konstruktori rad etdi: `qoshish` ichidagi `try` blokida `new Ishtirokchi(0, "")` istisno chiqardi. `new` ifodasida konstruktor istisno bilan to‘xtasa, C++ ajratilgan xotirani o‘zi qaytaradi — oqish yo‘q. Reestrda ham, butun dasturda ham noto‘g‘ri ishtirokchi bir lahzaga ham mavjud bo‘lmadi.
 
@@ -3683,7 +3683,7 @@ sizeof(Ishtirokchi*) = 8 bayt
 
 2-darsdagi saralashda har bir almashtirish uchta butun obyektni, ular ichidagi satrlar bilan birga, nusxalardi. Endi esa faqat uchta manzil ko‘chiriladi (64 bitli kompyuterda har biri 8 bayt), obyektlarning o‘zi esa xotiradagi joyida qoladi. Ishtirokchilar soni minglab bo‘lganda bu farq sezilarli bo‘ladi.
 
-## 8.5. Ismsiz ishtirokchini endi yaratib bo‘lmaydi
+### 8.5. Ismsiz ishtirokchini endi yaratib bo‘lmaydi
 
 2-darsda «ismsiz ishtirokchi» faqat ish vaqtida, `royxatda` belgisi orqali ushlanardi. Hozir-chi? Eski kodni yangi sinf bilan kompilyatsiya qilib ko‘ramiz:
 
@@ -3717,7 +3717,7 @@ main.cpp:14:25: error: no matching function for call to ‘Ishtirokchi::Ishtirok
 
 Ikkala satr ham bir xil sabab bilan rad etildi: argumentsiz `Ishtirokchi` yo‘q. Ish vaqtidagi tekshiruvlar o‘rnini kompilyatsiya vaqtidagi kafolat egalladi. Natijada ish vaqtida faqat haqiqatan ish vaqtiga bog‘liq qiymatlar (foydalanuvchi kiritgan id va ism) tekshiriladi — bu konstruktordagi `throw`.
 
-## 8.6. Hali nima yetishmaydi
+### 8.6. Hali nima yetishmaydi
 
 Loyiha ancha mustahkam bo‘ldi, lekin unda hali uchta zaif joy bor. Birinchisi eng xavflisi: reestrni boshqa reestrga o‘zlashtirib bo‘lmaydi, dastur qulaydi. `Reestr` resursga egalik qiladi, unda destruktor va nusxa konstruktori bor, lekin o‘zlashtirish amali yo‘q (5-bobdagi uchlik qoidasi). `zaxira = r;` yozilsa, kompilyator `-Wextra` bilan `-Wdeprecated-copy` ogohlantirishini beradi va dastur qulaydi: `zaxira` ning destruktori `r` ning ishtirokchilarini o‘chiradi, keyin `r` ning destruktori allaqachon qaytarilgan obyektlarni yana o‘chirmoqchi bo‘ladi (sinovda dastur «Segmentation fault» bilan to‘xtadi), `zaxira` ning o‘z massivi esa oqib ketadi. Shuning uchun loyihada reestrlar faqat nusxa konstruktori bilan nusxalanadi.
 
@@ -3733,7 +3733,7 @@ Uchinchisi kamroq xavfli, lekin noqulay: ishtirokchilarni `a == b`, `a &lt; b` b
 | Sinf darajasidagi hisoblagich va o‘zgarmaslar (`MASALALAR`) | 4-dars: `static` a’zolar                          |
 | Ko‘rsatkichlar massivini qo‘lda kengaytirish                | 10-dars: `std::vector`                            |
 
-## 8.7. Mustaqil kompleks topshiriqlar
+### 8.7. Mustaqil kompleks topshiriqlar
 
 **1-topshiriq.** 2-dars 6.7-bo‘limidagi menyuni yangi reestr uchun yozing: 1 — qo‘shish, 2 — ball, 3 — jarima, 4 — chetlatish, 5 — reyting, 6 — joriy holatning nusxasini saqlash, 7 — saqlangan nusxa reytingini ko‘rsatish, 0 — chiqish. Nusxa faqat bitta saqlansin: yangi nusxa saqlanganda eskisi to‘g‘ri yo‘q qilinsin (o‘zlashtirishsiz — `Reestr*` va `new`/`delete` bilan; bu ko‘rsatkichni ham RAII qoidasiga ko‘ra kim egalik qilishini aniq yozing).
 
@@ -3747,7 +3747,7 @@ Uchinchisi kamroq xavfli, lekin noqulay: ishtirokchilarni `a == b`, `a &lt; b` b
 
 **6-topshiriq.** Reestrga musobaqa jurnalini qo‘shing: har bir amal («101 ga 3-masaladan 60 ball») matn sifatida saqlansin. Jurnal uchun alohida RAII sinfi yozing (dinamik massivda satrlar, kengayadi, chuqur nusxalanadi). `Reestr` o‘zi bu xotira bilan shug‘ullanmasin — u faqat jurnal sinfini maydon sifatida ishlatsin. `Reestr` ning destruktori va nusxa konstruktorida nima o‘zgarishi kerak?
 
-## 8.8. Yakuniy nazorat savollari
+### 8.8. Yakuniy nazorat savollari
 
 1. 2-dars loyihasidagi `royxatda` maydoni nima uchun endi kerak emas? Uning vazifasini qaysi vosita o‘z zimmasiga oldi?
 2. `Reestr` invariantlarini sanang. Ularning har birini qaysi funksiyalar o‘rnatadi va saqlaydi?
@@ -3756,6 +3756,6 @@ Uchinchisi kamroq xavfli, lekin noqulay: ishtirokchilarni `a == b`, `a &lt; b` b
 5. Dastur oxirida destruktorlar qaysi tartibda va nechta obyekt uchun chaqirildi? Natijadagi satrlar bilan tushuntiring.
 6. `zaxira = r;` nima uchun hozircha xavfli? 5-bobdagi qaysi misol aynan shu holatni ko‘rsatadi va to‘g‘ri yechim qaysi darsda o‘rganiladi?
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Loyiha olimpiada reestrini obyekt umrining barcha bosqichlarini boshqaradigan qilib qayta qurdi. `Ishtirokchi` endi faqat konstruktor orqali, to‘g‘ri id va ism bilan paydo bo‘ladi: argumentsiz yaratish kompilyatsiya xatosi, noto‘g‘ri qiymatlar esa `throw` bilan rad etiladi, shuning uchun ichki «ro‘yxatga olinganmi?» tekshiruvlari yo‘qoldi. `Reestr` ishtirokchilarni ko‘rsatkichlar dinamik massivida saqlaydi, kerak bo‘lganda kengayadi, destruktorida barcha xotirani qaytaradi va chuqur nusxa konstruktori orqali mustaqil nusxasini bera oladi; `main` da birorta ham `delete` yo‘q. Resursni boshqarish faqat bitta sinfda to‘plandi, `Ishtirokchi` esa kompilyator yaratgan nusxa konstruktori va destruktori bilan to‘g‘ri ishlaydi. Qolgan vazifalar — o‘zlashtirish amali, `const` a’zo funksiyalar, standart operatorlar va sinf darajasidagi a’zolar — keyingi mavzuda hal qilinadi.

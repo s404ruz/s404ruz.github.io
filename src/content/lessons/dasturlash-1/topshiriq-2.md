@@ -8,7 +8,7 @@ notionId: "278bf1d8-d31f-8019-8b8f-d6098cb6cbcb"
 updated: "2026-11-23T07:30:00.000Z"
 ---
 
-## Topshiriqlar - arifmetik amallar
+### Topshiriqlar - arifmetik amallar
 
 1. Kvadratning tomoni a berilgan. Uning perimetri aniqlansin.
 2. To‘g‘ri to‘rtburchakning tomonlari a va b berilgan. Uning yuzasi va perimetri aniqlansin.
@@ -27,7 +27,7 @@ updated: "2026-11-23T07:30:00.000Z"
 15. Tekislikdagi ikki nuqta (x1, y1) va (x2, y2) orasidagi masofa aniqlansin.
 16. Hafta kunlari berilgan. 1-yanvar yakshanba bo‘lsa, K kuni haftaning qaysi kuniga to‘g‘ri kelishini aniqlansin.
 
-# Topshiriqlar - if/else
+## Topshiriqlar - if/else
 
 Mantiqiy operatorlar bilan ishlash
 
@@ -86,7 +86,7 @@ Shart operatorlari bilan ishlash
     - 'C' -> "55-70 ball"
     - 'D', 'F' -> "55 balldan past" (ikkita `case` uchun bitta natija)
 
-# Topshiriqlar - takrorlanuvchi 
+## Topshiriqlar - takrorlanuvchi 
 
 1. 1 dan 20 gacha bo'lgan sonlarni for sikli yordamida chop eting.
 2. 1 dan 50 gacha bo'lgan barcha juft sonlarning yig'indisini toping.

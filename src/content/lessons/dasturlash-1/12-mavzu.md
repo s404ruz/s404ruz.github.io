@@ -8,7 +8,7 @@ notionId: "3d1bf1d8-d31f-805c-b899-f5a89892e9d7"
 updated: "2026-11-25T16:29:00.000Z"
 ---
 
-## Mundarija
+### Mundarija
 
 1. Vektor — dinamik massiv abstraksiyasi — qo‘lda boshqariladigan dinamik massivdan vektorga o‘tish, `#include <vector>`, e’lon qilish va boshlang‘ich qiymat berish usullari, vektorning ichki tuzilishi, xotiraning avtomatik bo‘shatilishi.
 2. Hajm va sig‘im — `size()` va `capacity()`, sig‘imning avtomatik kengayishi, qayta ajratishda blokning ko‘chishi, `reserve()`, `shrink_to_fit()`, `clear()` va sig‘im, ko‘rsatkichlarning yaroqsizlanishi.
@@ -21,15 +21,15 @@ updated: "2026-11-25T16:29:00.000Z"
 
 ---
 
-# 1-bob. Vektor — dinamik massiv abstraksiyasi
+## 1-bob. Vektor — dinamik massiv abstraksiyasi
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda standart kutubxonadagi `vector` turi bilan tanishamiz. 11-mavzuda biz dinamik massivni qo‘lda boshqardik: `new[]` bilan ajratdik, sig‘im tugaganda yangi blok ochib nusxaladik, oxirida `delete[]` bilan bo‘shatdik. Vektor aynan shu ishlarni o‘zi bajaradi. Bu bobda vektor nima ekanini, uni qanday e’lon qilishni va u xotirada qanday tuzilganini ko‘ramiz.
 
 Bob yakunida talaba vektorni “dinamik massiv + uni boshqaruvchi kod” sifatida tushuntira olishi, vektorni besh xil usulda e’lon qila olishi, vektor obyekti va uning elementlari xotiraning qaysi sohalarida turishini ayta olishi hamda nega vektor bilan `delete[]` yozish kerak emasligini tushuntira olishi kerak.
 
-## 1.1. Qo‘lda boshqaruvdan vektorga
+### 1.1. Qo‘lda boshqaruvdan vektorga
 
 11-mavzuning 5-bobida foydalanuvchi kiritgan sonlarni saqlaydigan, o‘z-o‘zidan kattalashadigan massiv yozgan edik. U uchun bizga to‘rtta narsa kerak bo‘lgan edi:
 
@@ -79,7 +79,7 @@ Kiritilgan 5 ta son: 7 3 9 12 5
 
 **Eslatma:** `size()` ishorasiz `size_t` turidagi qiymat qaytaradi. Shuning uchun sikl o‘zgaruvchisi ham `size_t` qilib olindi. Agar `int i` yozilsa, kompilyator `-Wall` bilan “ishorali va ishorasiz sonlarni taqqoslash” haqida ogohlantiradi. Bu masala 3-bobda batafsil ko‘riladi.
 
-## 1.2. Vektorni e’lon qilish usullari
+### 1.2. Vektorni e’lon qilish usullari
 
 Vektorni e’lon qilishning beshta asosiy usuli bor:
 
@@ -140,7 +140,7 @@ e (size = 5): 100 1 4 1 5
 
 **Eslatma:** `vector<string> s(3);` uchta bo‘sh satr yaratadi. Har qanday tur uchun `vector<T> v(n);` elementlarni shu turning “standart” qiymati bilan to‘ldiradi: sonlar uchun 0, satrlar uchun bo‘sh satr.
 
-## 1.3. Vektor ichida nima bor?
+### 1.3. Vektor ichida nima bor?
 
 Vektor obyektining o‘zi juda kichik. GCC va Clang kutubxonalarida u uchta ko‘rsatkichdan iborat:
 
@@ -200,7 +200,7 @@ kichik ma'lumotlari manzili: 0x55e036e842b0  (uyum)
 
 **Eslatma:** 24 bayt — GCC va Clang uchun. Standart vektorning ichki tuzilishini belgilamaydi, Microsoft Visual C++ da sozlamalarga qarab o‘lcham boshqacha bo‘lishi mumkin. Lekin g‘oya hamma joyda bir xil: kichik “boshqaruvchi” obyekt va uyumdagi uzluksiz blok.
 
-## 1.4. Xotira o‘z-o‘zidan bo‘shatiladi
+### 1.4. Xotira o‘z-o‘zidan bo‘shatiladi
 
 Vektor obyekti yo‘qolganda (masalan, funksiya yoki `{ }` blok tugaganda) u uyumdagi blokni avtomatik bo‘shatadi. Buning uchun C++ da maxsus mexanizm bor: obyekt yo‘q bo‘lish paytida chaqiriladigan funksiya, **destruktor**. Destruktorlar keyingi kurslarda o‘rganiladi. Hozircha bitta qoidani bilish yetarli: **vektor qayerda yaratilgan bo‘lsa, o‘sha blok tugaganda uning xotirasi qaytariladi**.
 
@@ -255,11 +255,11 @@ Blokdan keyin:    3456 KB
 - `sizeof(v)` ni elementlar hajmi deb o‘ylash. U doim 24 (vektor obyekti), elementlar soni `v.size()`.
 - Vektor bilan `delete` yoki `delete[]` ishlatishga urinish. Vektor xotirasini faqat vektorning o‘zi boshqaradi.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Vektor — standart kutubxonadagi dinamik massiv. U 11-mavzuda qo‘lda yozilgan barcha ishni — blok ajratish, sig‘imni kuzatish, kattalashtirish va bo‘shatishni — o‘zi bajaradi. Vektor besh asosiy usulda e’lon qilinadi: bo‘sh, o‘lcham bilan, o‘lcham va qiymat bilan, ro‘yxat bilan va boshqa vektordan nusxa olib. Vektor obyekti kichik (GCC da 24 bayt) bo‘lib, uchta ko‘rsatkich saqlaydi, elementlar esa uyumdagi uzluksiz blokda turadi. Obyekt yo‘qolganda blok avtomatik bo‘shatiladi, shuning uchun vektor bilan xotira sizishi deyarli mumkin emas.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. Vektor 11-mavzudagi qo‘lda boshqariladigan dinamik massivning qaysi ishlarini o‘z zimmasiga oladi?
 2. “Abstraksiya” deganda nima tushuniladi? Vektor misolida tushuntiring.
@@ -268,7 +268,7 @@ Vektor — standart kutubxonadagi dinamik massiv. U 11-mavzuda qo‘lda yozilgan
 5. Vektor obyekti va uning elementlari xotiraning qaysi sohalarida joylashadi?
 6. Nega vektor ishlatganda `delete[]` yozish kerak emas? Vektorning xotirasi qachon bo‘shatiladi?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** Foydalanuvchidan `n` ni so‘rang, `vector<double> v(n);` yarating va klaviaturadan to‘ldiring. Elementlarning o‘rtacha qiymatini chiqaring.
 
@@ -282,15 +282,15 @@ Vektor — standart kutubxonadagi dinamik massiv. U 11-mavzuda qo‘lda yozilgan
 
 **6-topshiriq.** 4-misolni o‘zgartiring: blok ichida vektor o‘rniga `int* p = new int[10000000];` yarating, uni sikl bilan 1 ga to‘ldiring va `delete[]` yozmang. Blokdan keyingi RSS qanday bo‘ldi? Natijani 4-misol bilan solishtirib tushuntiring.
 
-# 2-bob. Hajm va sig‘im
+## 2-bob. Hajm va sig‘im
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda vektorning ikki asosiy o‘lchami — hajm (`size`) va sig‘im (`capacity`) o‘rganiladi. Sig‘im qanday qoida bilan kengayishi real dasturda o‘lchab ko‘riladi, qayta ajratish paytida xotirada nima sodir bo‘lishi va bu nima uchun eski ko‘rsatkichlarni yaroqsiz qilishi tushuntiriladi.
 
 Bob yakunida talaba hajm va sig‘imni farqlay olishi, sig‘imning ikki barobar kengayishini kuzata olishi, `reserve()` qachon foydali ekanini bilishi, `clear()` va `shrink_to_fit()` sig‘imga qanday ta’sir qilishini ayta olishi hamda vektor elementlariga olingan ko‘rsatkich qachon yaroqsiz bo‘lishini tushuntira olishi kerak.
 
-## 2.1. `size()` va `capacity()`
+### 2.1. `size()` va `capacity()`
 
 11-mavzuda ikki xil o‘lchamni ajratgan edik: `soni` va `sigim`. Vektorda ular metodlar orqali olinadi:
 
@@ -302,7 +302,7 @@ Bob yakunida talaba hajm va sig‘imni farqlay olishi, sig‘imning ikki barobar
 
 Har doim `size() <= capacity()`. Elementlarga faqat `0` dan `size() - 1` gacha indekslar bilan murojaat qilinadi. `size()` dan `capacity()` gacha bo‘lgan joy ajratilgan, lekin u yerda hali element yo‘q.
 
-## 2.2. Sig‘imning avtomatik kengayishi
+### 2.2. Sig‘imning avtomatik kengayishi
 
 `push_back` chaqirilganda `size() == capacity()` bo‘lsa, vektor 11-mavzudagi to‘rt qadamni bajaradi: kattaroq yangi blok ajratadi, elementlarni ko‘chiradi, eski blokni bo‘shatadi va ichki ko‘rsatkichlarni yangilaydi. Bu jarayon **qayta ajratish** (reallocation) deyiladi.
 
@@ -353,7 +353,7 @@ Har bir qayta ajratishda `data()` manzili o‘zgardi: elementlar **yangi blokka 
 
 Qayta ajratishda barcha elementlar nusxalanadi. 1 million `int` li vektor 2 millionga kengaysa, 4 MB ma’lumot bir joydan ikkinchi joyga ko‘chiriladi. Zamonaviy kompyuterda bu taxminan 1 ms. Ammo ikki barobar strategiya tufayli bunday qimmat qadamlar juda kam uchraydi: 1 million element qo‘shish davomida jami ~2 million element ko‘chiriladi, ya’ni har bir elementga o‘rtacha 2 ta nusxalash to‘g‘ri keladi.
 
-## 2.3. `reserve()`: oldindan joy so‘rash
+### 2.3. `reserve()`: oldindan joy so‘rash
 
 Agar elementlar soni oldindan taxminan ma’lum bo‘lsa, `reserve(n)` bilan sig‘imni bir marta ajratib qo‘yish mumkin. `reserve` elementlar yaratmaydi, `size()` o‘zgarmaydi, faqat `capacity()` kamida `n` ga yetkaziladi.
 
@@ -398,7 +398,7 @@ reserve bilan: 0 marta qayta ajratildi
 
 **Muhim:** `reserve` faqat tezlikni oshiradi, dastur mantiqiga ta’sir qilmaydi. Kichik va o‘rta vektorlarda uni yozmasangiz ham bo‘ladi. Katta hajmlarda va elementlar soni aniq ma’lum bo‘lganda foydali.
 
-## 2.4. `clear()`, `shrink_to_fit()`, `resize()` va sig‘im
+### 2.4. `clear()`, `shrink_to_fit()`, `resize()` va sig‘im
 
 Bu metodlar `size` va `capacity` ga turlicha ta’sir qiladi.
 
@@ -451,7 +451,7 @@ resize(10):	size = 10, capacity = 50
 
 **Diqqat:** `reserve` va `resize` ni adashtirmang. `reserve(10)` dan keyin `v[5] = 1;` yozish xato: `size()` hali 0, demak 5-element yo‘q. Joy ajratilgan bo‘lsa ham, element yaratilmagan.
 
-## 2.5. Qayta ajratish va ko‘rsatkichlarning yaroqsizlanishi
+### 2.5. Qayta ajratish va ko‘rsatkichlarning yaroqsizlanishi
 
 Qayta ajratishda eski blok bo‘shatiladi. Demak, vektor elementlariga oldin olingan har qanday ko‘rsatkich, havola yoki iterator (5-bob) **osilib qoladi**. Bu 11-mavzuning 6.3-bo‘limidagi xatoning vektordagi ko‘rinishi.
 
@@ -508,11 +508,11 @@ freed by thread T0 here:
 - Vektor elementiga ko‘rsatkich saqlab, keyin vektorga element qo‘shish.
 - Sig‘im aniq 2 barobar o‘sadi deb hisoblab, kodni shunga bog‘lash. Koeffitsiyent kutubxonaga qarab farq qiladi.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Vektorning hajmi (`size`) — undagi elementlar soni, sig‘imi (`capacity`) — qayta ajratmasdan sig‘adigan elementlar soni. Sig‘im tugaganda vektor kattaroq blok ajratadi, elementlarni ko‘chiradi va eski blokni bo‘shatadi. GCC sig‘imni ikki barobar oshiradi, shuning uchun qayta ajratishlar kam uchraydi va `push_back` o‘rtacha o‘zgarmas vaqt oladi. `reserve` sig‘imni oldindan ajratadi, `clear` elementlarni o‘chiradi, lekin sig‘imni saqlaydi, `shrink_to_fit` ortiqcha joyni qaytarishni so‘raydi. Qayta ajratishda blok ko‘chgani uchun elementlarga olingan eski ko‘rsatkichlar yaroqsiz bo‘ladi.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. `size()` va `capacity()` ning farqi nima? Qaysi biri har doim kattaroq yoki teng?
 2. Qayta ajratish nima va u qaysi to‘rt qadamdan iborat?
@@ -521,7 +521,7 @@ Vektorning hajmi (`size`) — undagi elementlar soni, sig‘imi (`capacity`) —
 5. `clear()` dan keyin `capacity()` nimaga teng bo‘ladi? Nega?
 6. Nega vektor elementiga olingan ko‘rsatkich `push_back` dan keyin yaroqsiz bo‘lishi mumkin? Bu xatodan qanday saqlanish mumkin?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** 1-misolni 1000 ta element uchun ishga tushiring va har bir qayta ajratishda ko‘chirilgan elementlar sonini (`size() - 1`) yig‘ib boring. Jami ko‘chirishlar soni 2000 dan kam ekanini tekshiring.
 
@@ -535,15 +535,15 @@ Vektorning hajmi (`size`) — undagi elementlar soni, sig‘imi (`capacity`) —
 
 **6-topshiriq.** 2-misolni `vector<double>` va `vector<string>` uchun takrorlang. Qayta ajratishlar soni element turiga bog‘liqmi? Natijani tushuntiring.
 
-# 3-bob. Elementlarga murojaat va ko‘rib chiqish
+## 3-bob. Elementlarga murojaat va ko‘rib chiqish
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda vektor elementlarini o‘qish va o‘zgartirish usullari o‘rganiladi: `[]` operatori, chegarani tekshiradigan `at()` metodi, `front()`, `back()` va `data()`. Vektorni ko‘rib chiqishning ikki asosiy yo‘li — indeksli sikl va diapazonli `for` sikli ko‘riladi, ulardagi keng tarqalgan tuzoqlar real natijalar bilan ko‘rsatiladi.
 
 Bob yakunida talaba `[]` va `at()` ning farqini va har birining narxini tushuntira olishi, bo‘sh vektorda `size() - 1` nega xavfli ekanini bilishi, diapazonli `for` siklini qiymat, havola va `const` havola bo‘yicha to‘g‘ri tanlay olishi hamda vektorni ko‘rsatkich kutadigan funksiyaga `data()` orqali uzata olishi kerak.
 
-## 3.1. `[]` va `at()`
+### 3.1. `[]` va `at()`
 
 Vektor elementiga ikki usulda murojaat qilish mumkin:
 
@@ -600,7 +600,7 @@ READ of size 4 at 0x502000000024 thread T0
 
 `at(i)` har murojaatda bitta qo‘shimcha taqqoslash (`i < size()`) va shartli o‘tish bajaradi. Zamonaviy protsessor bu shartning natijasini oldindan taxmin qiladi (bu **shartli o‘tishni bashorat qilish**, branch prediction deyiladi). Indeks deyarli har doim to‘g‘ri bo‘lgani uchun taxmin ham deyarli har doim to‘g‘ri chiqadi va tekshiruv amalda bepul bo‘ladi. 7-bobda buni o‘lchab ko‘ramiz. Shuning uchun foydalanuvchi kiritgan yoki tekshirilmagan indekslar bilan ishlaganda `at()` ni tanlang.
 
-## 3.2. `front()`, `back()` va `data()`
+### 3.2. `front()`, `back()` va `data()`
 
 **2-misol. Birinchi va oxirgi element, ichki blok manzili**
 
@@ -644,7 +644,7 @@ Yig'indi: 65
 
 **Diqqat:** bo‘sh vektorda `front()` va `back()` ni chaqirish aniqlanmagan xatti-harakat. Avval `empty()` bilan tekshiring.
 
-## 3.3. Indeksli sikl va `size_t` tuzog‘i
+### 3.3. Indeksli sikl va `size_t` tuzog‘i
 
 `size()` `size_t` turidagi qiymat qaytaradi. Bu **ishorasiz** butun son turi: u manfiy bo‘la olmaydi. 64 bitli tizimda uning qiymatlari 0 dan $2^{64} - 1$ gacha. Ishorasiz sonlarda 0 dan 1 ni ayirsak, natija manfiy emas, eng katta qiymat bo‘ladi.
 
@@ -689,7 +689,7 @@ for (size_t i = v.size(); i > 0; i--)
     cout << v[i - 1] << " ";
 ```
 
-## 3.4. Diapazonli `for` sikli
+### 3.4. Diapazonli `for` sikli
 
 C++11 dan boshlab barcha elementlarni ko‘rib chiqish uchun qisqa yozuv bor:
 
@@ -758,11 +758,11 @@ Diapazonli `for` da indeks yo‘q. Agar element bilan birga uning raqami ham ker
 - Diapazonli `for` da elementlarni `int x` orqali o‘zgartirishga urinish. Havola (`int& x`) kerak.
 - Bo‘sh vektorda `front()` yoki `back()` chaqirish.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Vektor elementiga `[]` yoki `at()` orqali murojaat qilinadi. `[]` chegarani tekshirmaydi va noto‘g‘ri indeksda aniqlanmagan xatti-harakatga olib keladi. `at()` esa indeksni tekshiradi va `out_of_range` istisnosini chiqaradi, uning qo‘shimcha narxi esa amalda juda kichik. `front()` va `back()` chekka elementlarga havola qaytaradi, `data()` ichki blok manzilini beradi. `size()` ishorasiz tur qaytargani uchun bo‘sh vektorda `size() - 1` juda katta songa aylanadi. Shuning uchun sikl sharti `i < v.size()` ko‘rinishida yoziladi. Diapazonli `for` barcha elementlarni qisqa va xavfsiz ko‘rib chiqadi: o‘zgartirish uchun havola, katta turlarni o‘qish uchun `const` havola ishlatiladi.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. `v[i]` va `v.at(i)` noto‘g‘ri indeksda o‘zini qanday tutadi?
 2. Nega `at()` dagi qo‘shimcha tekshiruv amalda dasturni deyarli sekinlashtirmaydi?
@@ -771,7 +771,7 @@ Vektor elementiga `[]` yoki `at()` orqali murojaat qilinadi. `[]` chegarani teks
 5. `for (int x : v)`, `for (int& x : v)` va `for (const int& x : v)` o‘rtasidagi farqni tushuntiring.
 6. Qaysi holatda diapazonli `for` o‘rniga indeksli sikl ishlatish kerak?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** 10 elementli vektor yarating. Foydalanuvchi indeks kiritadi, dastur `at()` orqali elementni chiqaradi. Noto‘g‘ri indeksda dastur to‘xtamasdan “Bunday indeks yo‘q” deb chiqarsin va yana so‘rasin. −1 kiritilganda dastur tugasin.
 
@@ -785,22 +785,22 @@ Vektor elementiga `[]` yoki `at()` orqali murojaat qilinadi. `[]` chegarani teks
 
 **6-topshiriq.** Elementlarni teskari tartibda indeks orqali chiqaruvchi siklni `int i = v.size() - 1; i >= 0; i--` ko‘rinishida va `size_t i = v.size() - 1; i >= 0; i--` ko‘rinishida yozing. Ikkinchi variantda nima bo‘lishini oldindan ayting, keyin tekshiring (siklni 20 qadamda majburan to‘xtating).
 
-# 4-bob. Element qo‘shish va o‘chirish
+## 4-bob. Element qo‘shish va o‘chirish
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda vektorga element qo‘shish va undan o‘chirish amallari o‘rganiladi: oxiriga ishlaydigan `push_back()` va `pop_back()`, istalgan joyga ishlaydigan `insert()` va `erase()`, butun vektorni o‘zgartiruvchi `resize()`, `assign()`, `clear()` va `swap()`. Har bir amalning xotirada qancha ish talab qilishi va sikl ichida elementlarni xavfsiz o‘chirish usuli ko‘riladi.
 
 Bob yakunida talaba vektorning istalgan joyiga element qo‘sha olishi va o‘chira olishi, nega oxiriga qo‘shish tez, boshiga qo‘shish esa sekin ekanini tushuntira olishi, sikl ichida o‘chirishdagi keng tarqalgan xatoni topa olishi hamda `erase()` qaytargan iterator yordamida to‘g‘ri sikl yoza olishi kerak.
 
-## 4.1. Oxiriga qo‘shish va oxiridan olib tashlash
+### 4.1. Oxiriga qo‘shish va oxiridan olib tashlash
 
 - `push_back(x)` — `x` ni oxiriga qo‘shadi. Joy bo‘lsa, faqat bitta yozuv bajariladi. Joy bo‘lmasa, 2-bobdagi qayta ajratish yuz beradi.
 - `pop_back()` — oxirgi elementni olib tashlaydi. Sig‘im o‘zgarmaydi. Bo‘sh vektorda chaqirish aniqlanmagan xatti-harakat.
 
 Bu ikki amal vektorni **stek** (11-mavzuning 3-bobidagi xotira steki g‘oyasi) sifatida ishlatish imkonini beradi: oxirgi qo‘yilgan element birinchi bo‘lib olinadi. Oxirgi element `back()` bilan o‘qiladi.
 
-## 4.2. Istalgan joyga qo‘shish va o‘chirish: `insert()` va `erase()`
+### 4.2. Istalgan joyga qo‘shish va o‘chirish: `insert()` va `erase()`
 
 `insert` va `erase` o‘rinni indeks bilan emas, **iterator** bilan oladi. Iteratorlar 5-bobda batafsil o‘rganiladi. Hozircha quyidagi qoida yetarli: `v.begin()` — 0-element o‘rni, `v.begin() + k` — `k`-element o‘rni, `v.end()` — oxirgi elementdan keyingi joy. Bu 11-mavzuning 2-bobidagi ko‘rsatkich arifmetikasining aynan o‘zi.
 
@@ -863,7 +863,7 @@ Natija:
 
 **Tahlil:** har bir qatorni kod bilan solishtiring. `insert(v.begin() + 1, 15)` 15 ni 10 va 20 orasiga qo‘ydi. `insert(v.begin(), 3, 0)` boshiga uchta 0 qo‘shdi. `erase(v.begin() + 4)` 4-o‘rindagi 15 ni o‘chirdi (indekslar 0 dan sanaladi). Oxirgi `erase` `[0, 3)` oralig‘idagi uchta 0 ni o‘chirdi: o‘ng chegara kirmaydi.
 
-## 4.3. `insert` va `erase` narxi: elementlarni surish
+### 4.3. `insert` va `erase` narxi: elementlarni surish
 
 Vektor elementlari xotirada **uzluksiz** turadi va oralarida bo‘sh joy bo‘lmaydi. Demak, o‘rtaga element qo‘yish uchun undan keyingi barcha elementlar bir pog‘ona o‘ngga surilishi kerak. O‘chirishda esa ular chapga suriladi:
 
@@ -919,7 +919,7 @@ insert(begin()):  494075 mks
 
 **Eslatma:** agar elementlar tartibi muhim bo‘lmasa, `k`-elementni o‘chirishning tez usuli bor: uni oxirgi element bilan almashtirib, `pop_back()` chaqirish. Bunda hech narsa surilmaydi.
 
-## 4.4. Butun vektorni o‘zgartiruvchi amallar
+### 4.4. Butun vektorni o‘zgartiruvchi amallar
 
 | Metod               | Vazifasi                                                                               |
 | ------------------- | -------------------------------------------------------------------------------------- |
@@ -983,7 +983,7 @@ empty() = true
 
 **Apparat darajasida:** **`swap`** **nega bir zumda ishlaydi?** 1.3-bo‘limdagi rasmni eslang: vektor obyekti faqat uchta ko‘rsatkichdan iborat. `swap` elementlarni ko‘chirmaydi, u ikki obyektdagi uchta ko‘rsatkichni almashtiradi xolos. Shuning uchun 3 ta elementli va 1 milliard elementli vektorlarni almashtirish bir xil vaqt oladi: 6 ta 8 baytlik qiymatni ko‘chirish.
 
-## 4.5. Sikl ichida elementlarni o‘chirish
+### 4.5. Sikl ichida elementlarni o‘chirish
 
 Vazifa: vektordagi barcha juft sonlarni o‘chirish. Birinchi bo‘lib xayolga keladigan yechim noto‘g‘ri ishlaydi.
 
@@ -1051,11 +1051,11 @@ To‘g‘ri siklda iteratorni faqat element o‘chirilmaganda oldinga suramiz. `
 - Katta vektorning boshiga ko‘p marta `insert` qilish. Dastur to‘g‘ri, lekin juda sekin ishlaydi.
 - `erase` yoki `insert` dan keyin eski iteratorlar va ko‘rsatkichlardan foydalanish. O‘zgartirilgan joydan keyingi barcha elementlar surilgan.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 `push_back` va `pop_back` vektorning oxirida ishlaydi va tez bajariladi. `insert` va `erase` istalgan joyda ishlaydi, o‘rinni iterator orqali oladi va o‘zgartirilgan joydan keyingi barcha elementlarni suradi. Shuning uchun boshiga yoki o‘rtasiga qo‘shish va o‘chirish $O(n)$ vaqt oladi va katta vektorlarda sezilarli sekin. `resize`, `assign`, `clear` va `swap` butun vektor bilan ishlaydi, `swap` esa faqat ichki ko‘rsatkichlarni almashtirgani uchun bir zumda bajariladi. Sikl ichida o‘chirganda keyingi element joriy o‘ringa suriladi, shuning uchun o‘chirishdan keyin indeks yoki iterator oshirilmaydi: `erase` qaytargan iteratordan davom etiladi.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. `push_back` va `pop_back` sig‘imga qanday ta’sir qiladi?
 2. Nega `insert` va `erase` o‘rinni indeks emas, iterator orqali oladi? `k`-o‘rin qanday yoziladi?
@@ -1064,7 +1064,7 @@ To‘g‘ri siklda iteratorni faqat element o‘chirilmaganda oldinga suramiz. `
 5. Nega `swap` vektor o‘lchamidan qat’i nazar bir xil vaqt oladi?
 6. 4-misoldagi noto‘g‘ri sikl `{2, 4, 6, 7, 8}` uchun nega `{4, 7}` qoldirdi? To‘g‘ri siklda nima o‘zgardi?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** `vector<int>` ni stek sifatida ishlating: foydalanuvchi musbat son kiritsa — `push_back`, 0 kiritsa — oxirgi elementni chiqarib `pop_back`, −1 kiritsa — dastur tugaydi. Bo‘sh stekdan olishga urinishni tekshiring.
 
@@ -1078,15 +1078,15 @@ To‘g‘ri siklda iteratorni faqat element o‘chirilmaganda oldinga suramiz. `
 
 **6-topshiriq.** Ikki vektorni birlashtiring: `a` ning oxiriga `b` ning barcha elementlarini `insert` ning diapazon shakli bilan qo‘shing. Keyin `a` ning o‘rtasiga `{0, 0, 0}` ni qo‘shing. Har bosqichdan keyin vektorni chiqaring.
 
-# 5-bob. Iterator haqida dastlabki tushuncha
+## 5-bob. Iterator haqida dastlabki tushuncha
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda iterator tushunchasi bilan tanishamiz. Oldingi boblarda `v.begin()` va `v.end()` ni `insert` va `erase` uchun ishlatdik. Endi ular nima ekanini, qanday amallarni qo‘llab-quvvatlashini va 11-mavzudagi ko‘rsatkichlar bilan qanday bog‘liqligini ko‘ramiz. Bob oxirida standart kutubxonaning bir nechta oddiy algoritmlari iteratorlar orqali qanday ishlashi ko‘rsatiladi.
 
 Bob yakunida talaba iteratorni “konteyner elementini ko‘rsatuvchi obyekt” sifatida tushuntira olishi, `begin()` / `end()` oralig‘ini 11-mavzudagi `[begin, end)` bilan bog‘lay olishi, `*it`, `++it`, `it - v.begin()` amallaridan foydalana olishi, `auto` kalit so‘zini to‘g‘ri ishlata olishi hamda `find`, `count`, `sort`, `reverse` ni vektorga qo‘llay olishi kerak.
 
-## 5.1. Iterator nima?
+### 5.1. Iterator nima?
 
 **Iterator** — konteyner (vektor, satr va boshqa ma’lumotlar to‘plami) ichidagi elementni ko‘rsatuvchi va keyingi elementga o‘ta oladigan obyekt. Iteratorni “aqlli ko‘rsatkich” deb tasavvur qilish mumkin: u ko‘rsatkich kabi ishlaydi, lekin qaysi konteynerga tegishli ekanini va qanday qilib keyingi elementga o‘tishni “biladi”.
 
@@ -1154,7 +1154,7 @@ Elementlar soni: 4
 
 **Eslatma:** ko‘rsatkich va iterator bir xil emas. `int* p = v.begin();` kompilyatsiya qilinmaydi: iteratorning turi boshqa. Ko‘rsatkich kerak bo‘lsa, `v.data()` yoki `&v[0]` ishlatiladi.
 
-## 5.2. Nima uchun indeks emas, iterator?
+### 5.2. Nima uchun indeks emas, iterator?
 
 Vektorda indeks ham, iterator ham bir xil ishlaydi. Lekin iterator **barcha konteynerlar uchun yagona usul**. Masalan, keyingi kurslarda o‘rganiladigan bog‘langan ro‘yxat (`list`) yoki to‘plam (`set`) da elementlar xotirada ketma-ket turmaydi va ularda `[i]` umuman yo‘q. Iterator esa ularning hammasida bor: `begin()`, `end()`, `*it`, `++it`.
 
@@ -1170,7 +1170,7 @@ for (auto it = v.begin(); it != v.end(); ++it) {
 }
 ```
 
-## 5.3. Teskari va o‘zgarmas iteratorlar
+### 5.3. Teskari va o‘zgarmas iteratorlar
 
 | Funksiya             | Iterator turi    | Vazifasi                      |
 | -------------------- | ---------------- | ----------------------------- |
@@ -1213,7 +1213,7 @@ Yig'indi: 15
 
 **Tahlil:** `rbegin()` oxirgi elementni ko‘rsatadi va `++it` uni **oldingi** elementga suradi. `rend()` birinchi elementdan oldingi “joy”ni bildiradi. 11-mavzuning 2.2-bo‘limida qo‘lda yozgan xavfsiz teskari siklni kutubxona tayyor holda beradi. `const_iterator` 11-mavzudagi `const int*` ning o‘xshashi: u orqali elementni o‘zgartirishga urinish kompilyatsiya xatosi beradi.
 
-## 5.4. Iteratorlarning yaroqsizlanishi
+### 5.4. Iteratorlarning yaroqsizlanishi
 
 Iterator ichida ko‘rsatkich bo‘lgani uchun 2.5-bo‘limdagi qoida iteratorlarga ham tegishli:
 
@@ -1223,7 +1223,7 @@ Iterator ichida ko‘rsatkich bo‘lgani uchun 2.5-bo‘limdagi qoida iteratorla
 
 Oddiy qoida: vektor o‘lchamini o‘zgartiradigan amaldan keyin eski iteratorlarni ishlatmang, ularni qayta oling.
 
-## 5.5. Standart algoritmlar bilan tanishuv
+### 5.5. Standart algoritmlar bilan tanishuv
 
 `<algorithm>` sarlavhasida iteratorlar oralig‘i bilan ishlaydigan ko‘plab tayyor funksiyalar bor. Bu yerda faqat to‘rttasi bilan tanishamiz:
 
@@ -1295,11 +1295,11 @@ o'rtasi: 42 7 7 19 25 3
 - Ikki xil vektorning iteratorlarini aralashtirish: `sort(a.begin(), b.end())`. Bu aniqlanmagan xatti-harakat.
 - Vektor o‘lchami o‘zgargandan keyin eski iteratordan foydalanish.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Iterator — konteyner elementini ko‘rsatuvchi va keyingisiga o‘ta oladigan obyekt. Vektor iteratori ichida oddiy ko‘rsatkich turadi, shuning uchun u ko‘rsatkich arifmetikasining barcha amallarini qo‘llab-quvvatlaydi va qo‘shimcha narx talab qilmaydi. `begin()` va `end()` 11-mavzudagi `[begin, end)` oralig‘ini beradi. Iteratorlar barcha konteynerlar uchun yagona usul bo‘lgani sababli standart algoritmlar (`find`, `count`, `sort`, `reverse`) iteratorlar oralig‘i bilan ishlaydi. `const_iterator` faqat o‘qishga, teskari iterator oxiridan boshiga yurishga xizmat qiladi. Vektor o‘lchamini o‘zgartiradigan amallar iteratorlarni yaroqsiz qilishi mumkin.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. Iterator nima va u ko‘rsatkichga qanday o‘xshaydi? Ular qanday farq qiladi?
 2. `v.end()` nimani ko‘rsatadi? Bo‘sh vektorda `begin()` va `end()` qanday bog‘langan?
@@ -1308,7 +1308,7 @@ Iterator — konteyner elementini ko‘rsatuvchi va keyingisiga o‘ta oladigan 
 5. `const_iterator` va teskari iteratorning vazifasi nima?
 6. Qaysi amallardan keyin vektor iteratorlari yaroqsiz bo‘ladi?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** Vektordagi eng katta elementni faqat iteratorlar yordamida toping va uning indeksini `it - v.begin()` orqali chiqaring.
 
@@ -1322,15 +1322,15 @@ Iterator — konteyner elementini ko‘rsatuvchi va keyingisiga o‘ta oladigan 
 
 **6-topshiriq.** 8-mavzudagi tanlash usulida saralash algoritmini `vector<int>` uchun iteratorlar yordamida yozing (indekssiz). Natijani `sort` natijasi bilan solishtirib tekshiring.
 
-# 6-bob. Vektorni funksiyaga uzatish
+## 6-bob. Vektorni funksiyaga uzatish
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda vektorni funksiyaga uzatishning uchta usuli — qiymat, havola va `const` havola bo‘yicha uzatish o‘rganiladi. Har bir usul nimani anglatishi va qancha turishi real o‘lchov bilan ko‘rsatiladi. Shuningdek, funksiyadan vektor qaytarish va ikki o‘lchovli vektor (`vector<vector<int>>`) ko‘riladi.
 
 Bob yakunida talaba har bir funksiya uchun to‘g‘ri uzatish usulini tanlay olishi, qiymat bo‘yicha uzatishda butun vektor nusxalanishini va bu qimmatligini tushuntira olishi, funksiyadan vektorni xavfsiz qaytara olishi hamda ikki o‘lchovli vektor yaratib, u bilan ishlay olishi kerak.
 
-## 6.1. Uchta uzatish usuli
+### 6.1. Uchta uzatish usuli
 
 Oddiy massiv funksiyaga doim manzil sifatida uzatilar edi (11-mavzu, 1.4-bo‘lim). Vektor esa oddiy o‘zgaruvchi kabi uzatiladi va usul parametr turiga qarab tanlanadi:
 
@@ -1388,7 +1388,7 @@ yigindi(a) = 105
 
 **Tahlil:** `qiymat` funksiyasi nusxa oldi va nusxaga element qo‘shdi: ichkarida `size = 4`, lekin `main` dagi `a` 3 ta elementli bo‘lib qoldi. `havola` asl vektorni oldi va o‘zgarish saqlandi. `yigindi` ham aslini oldi, lekin `const` tufayli uni o‘zgartira olmaydi: izohdagi `push_back` ochilsa, kompilyatsiya xatosi bo‘ladi. Yig‘indi `1 + 2 + 3 + 99 = 105`.
 
-## 6.2. Qiymat bo‘yicha uzatishning narxi
+### 6.2. Qiymat bo‘yicha uzatishning narxi
 
 Qiymat bo‘yicha uzatishda vektorning faqat 24 baytlik obyekti emas, **uyumdagi barcha elementlari** ham nusxalanadi: yangi blok ajratiladi, elementlar ko‘chiriladi, funksiya tugaganda esa blok bo‘shatiladi.
 
@@ -1437,7 +1437,7 @@ const& bo'yicha (1000 chaqiruv): 0 mks
 
 **Muhim:** asosiy qoida: **vektorni funksiyaga sukut bo‘yicha** **`const&`** **bilan uzating**. Funksiya vektorni o‘zgartirishi kerak bo‘lsa, `&` bilan uzating. Qiymat bo‘yicha faqat funksiya ichida mustaqil nusxa haqiqatan kerak bo‘lsagina uzating.
 
-## 6.3. Funksiyadan vektor qaytarish
+### 6.3. Funksiyadan vektor qaytarish
 
 11-mavzuda funksiyadan dinamik massiv qaytarganda egalikni chaqiruvchiga berib, “`delete[]` ni unutmang” deb izoh yozgan edik. Vektor bilan bu muammo yo‘q: vektorni oddiy qiymat kabi qaytarish mumkin.
 
@@ -1478,7 +1478,7 @@ Juft sonlar (5 ta): 8 2 10 4 6
 
 **Apparat darajasida: qaytarish qimmatmi?** Vektorni qaytarish butun mazmunni nusxalaydi deb o‘ylash mumkin. Aslida unday emas. C++17 da kompilyator `natija` obyektini to‘g‘ridan-to‘g‘ri chaqiruvchidagi `j` ning joyida yaratadi (bu **nusxani tashlab ketish**, copy elision deyiladi). Bunday imkon bo‘lmagan holatlarda ham vektor nusxalanmaydi, balki **ko‘chiriladi** (move): yangi obyekt eski obyektning uchta ko‘rsatkichini oladi, eski obyekt esa bo‘sh qoladi. Bu 4.4-bo‘limdagi `swap` kabi bir zumda bajariladi. Ko‘chirish semantikasi keyingi kurslarda batafsil o‘rganiladi.
 
-## 6.4. Ikki o‘lchovli vektor
+### 6.4. Ikki o‘lchovli vektor
 
 Vektorning elementi har qanday tur bo‘lishi mumkin, jumladan boshqa vektor ham. `vector<vector<int>>` — vektorlar vektori, ya’ni matritsa:
 
@@ -1549,11 +1549,11 @@ Natija:
 - `vector<vector<int>> m(q);` deb, keyin `m[i][j]` ga yozish. Qatorlar bo‘sh, ularga avval o‘lcham berish kerak.
 - Diapazonli `for` da ichki vektorni nusxa sifatida olish: `for (vector<int> qator : m)`. Har bir qator nusxalanadi, `const&` kerak.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Vektor funksiyaga uch usulda uzatiladi. Qiymat bo‘yicha uzatishda butun vektor, jumladan uyumdagi barcha elementlar nusxalanadi va bu katta vektorlarda juda qimmat. Havola bo‘yicha uzatishda funksiya asl vektor bilan ishlaydi va uni o‘zgartira oladi. `const` havola bo‘yicha uzatishda asl vektor faqat o‘qiladi va bu eng ko‘p ishlatiladigan usul. Funksiyadan vektorni bemalol qiymat bo‘yicha qaytarish mumkin: kompilyator nusxani tashlab ketadi yoki vektorni arzon ko‘chiradi, egalik va bo‘shatish muammosi esa umuman yo‘qoladi. `vector<vector<int>>` dinamik matritsani xavfsiz tasvirlaydi va qatorlari turli uzunlikda bo‘lishi mumkin.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. Vektorni funksiyaga uzatishning uchta usulini sanang va har biri qachon ishlatilishini ayting.
 2. Qiymat bo‘yicha uzatishda xotirada nima sodir bo‘ladi? Nega bu 2-misolda shunchalik sekin ishladi?
@@ -1562,7 +1562,7 @@ Vektor funksiyaga uch usulda uzatiladi. Qiymat bo‘yicha uzatishda butun vektor
 5. Funksiyadan lokal vektorga havola qaytarish nega xato?
 6. `vector<vector<int>> m(3, vector<int>(4));` qanday tuzilma yaratadi? U xotirada `int**` ga qanday o‘xshaydi?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** `void toldir(vector<int>& v, int n)` va `void chiqar(const vector<int>& v)` funksiyalarini yozing. `toldir` vektorni 1 dan `n` gacha sonlar bilan to‘ldirsin.
 
@@ -1576,15 +1576,15 @@ Vektor funksiyaga uch usulda uzatiladi. Qiymat bo‘yicha uzatishda butun vektor
 
 **6-topshiriq.** Guruh jurnalini `vector<vector<int>>` ko‘rinishida tuzing: har bir talabaning baholari soni har xil bo‘lishi mumkin. Har bir talabaning o‘rtacha bahosini hisoblaydigan funksiya yozing va natijalarni `vector<double>` sifatida qaytaring.
 
-# 7-bob. Vektor va oddiy massivning qiyosi
+## 7-bob. Vektor va oddiy massivning qiyosi
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda uchta usul — statik massiv, `new[]` bilan qo‘lda boshqariladigan dinamik massiv va `vector` — bir joyda taqqoslanadi. Bitta masala uch xil usulda yechiladi, tezlik o‘lchanadi va har bir usul qachon o‘rinli ekani aniqlanadi.
 
 Bob yakunida talaba uchala usulni kamida oltita belgi bo‘yicha taqqoslay olishi, bitta masalani massiv va vektor bilan yechib, ikki yechimni solishtira olishi, “vektor massivdan sekin” degan fikr qanchalik to‘g‘ri ekanini o‘lchov asosida baholay olishi hamda o‘z masalasi uchun to‘g‘ri tanlov qila olishi kerak.
 
-## 7.1. Uch usulni taqqoslash jadvali
+### 7.1. Uch usulni taqqoslash jadvali
 
 | Belgi                     | Statik massiv `int a[N]`                                | `new int[n]`                        | `vector<int>`                     |
 | ------------------------- | ------------------------------------------------------- | ----------------------------------- | --------------------------------- |
@@ -1600,7 +1600,7 @@ Bob yakunida talaba uchala usulni kamida oltita belgi bo‘yicha taqqoslay olish
 | Asosiy xavf               | chegaradan chiqish, stek to‘lishi                       | sizish, osilib qolgan ko‘rsatkich   | yaroqsiz bo‘lgan iterator         |
 | Element murojaati tezligi | bir xil                                                 | bir xil                             | bir xil                           |
 
-## 7.2. Bitta masala — uch yechim
+### 7.2. Bitta masala — uch yechim
 
 Masala: foydalanuvchi 0 kiritguncha sonlarni o‘qing va o‘rtacha qiymatdan katta sonlarni chiqaring. Sonlar soni oldindan noma’lum.
 
@@ -1694,7 +1694,7 @@ vector:   9 7
 
 Barcha uch yechim AddressSanitizer bilan sinovdan xatosiz o‘tdi.
 
-## 7.3. Tezlikni o‘lchash: vektor sekinmi?
+### 7.3. Tezlikni o‘lchash: vektor sekinmi?
 
 Ko‘pincha “vektor massivdan sekin” degan fikrni eshitish mumkin. Buni tekshiramiz: 10 million elementni 10 marta qo‘shib chiqamiz.
 
@@ -1757,7 +1757,7 @@ vector at():  841 ms
 
 **Muhim:** vektor elementiga murojaat oddiy massivdagi kabi tez. Vektorning haqiqiy qo‘shimcha narxi faqat ikki joyda: qayta ajratishlar (2-bob, `reserve` bilan kamaytiriladi) va keraksiz nusxalashlar (6-bob, `const&` bilan yo‘qotiladi).
 
-## 7.4. Qaysi holatda nimani tanlash kerak?
+### 7.4. Qaysi holatda nimani tanlash kerak?
 
 1. **Odatiy holat —** **`vector`****.** O‘lcham ish vaqtida aniqlanadigan yoki o‘zgaradigan har qanday to‘plam uchun.
 2. **Kichik, o‘lchami aniq va o‘zgarmas to‘plam — statik massiv.** Masalan, hafta kunlari nomlari (7 ta) yoki 3 × 3 matritsa. C++11 dagi `std::array` ham shu maqsadga xizmat qiladi (keyingi kurslarda).
@@ -1770,11 +1770,11 @@ vector at():  841 ms
 - O‘lchami oldindan noma’lum ma’lumot uchun “yetarlicha katta” statik massiv olish (`int a[100000];`).
 - Vektor o‘rniga `new[]` ishlatib, “tezroq bo‘ladi” deb hisoblash. Tezlik bir xil, xavf esa ancha katta.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Statik massiv, `new[]` va `vector` elementlarni xotirada bir xil — uzluksiz blokda saqlaydi, shuning uchun elementga murojaat tezligi ham bir xil. Farq boshqaruvda. Statik massivning o‘lchami qat’iy. `new[]` moslashuvchan, lekin sizish va osilib qolgan ko‘rsatkich xavfi bilan keladi. `vector` esa moslashuvchanlik va xavfsizlikni birlashtiradi: o‘lchamini o‘zi biladi, o‘zi kengayadi, o‘zi bo‘shatiladi, nusxalanadi va funksiyadan qaytariladi. Optimallashtirilgan kodda `v[i]` va hatto `v.at(i)` oddiy massiv kabi tez. Shuning uchun C++ da dinamik to‘plam uchun odatiy tanlov — `vector`.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. Statik massiv, `new[]` va `vector` ni o‘lcham, xotira sohasi va bo‘shatish bo‘yicha taqqoslang.
 2. 1-misoldagi uchta yechimning har birida qaysi qatorlar xotira boshqaruviga tegishli?
@@ -1783,7 +1783,7 @@ Statik massiv, `new[]` va `vector` elementlarni xotirada bir xil — uzluksiz bl
 5. Vektorning qo‘shimcha narxi qaysi ikki joyda paydo bo‘ladi va uni qanday kamaytirish mumkin?
 6. Qaysi holatlarda vektor o‘rniga statik massiv tanlash o‘rinli?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** 1-misoldagi masalaga “eng ko‘p uchragan sonni chiqarish” talabini qo‘shing va uchala yechimni yangilang. Har bir yechimga necha qator qo‘shilganini solishtiring.
 
@@ -1797,15 +1797,15 @@ Statik massiv, `new[]` va `vector` elementlarni xotirada bir xil — uzluksiz bl
 
 **6-topshiriq.** Quyidagi vazifalar uchun qaysi usulni tanlaysiz va nega: (a) 12 oyning nomlari; (b) foydalanuvchi kiritgan noma’lum sondagi xaridlar; (c) 1000 × 1000 matritsa; (d) fayldan o‘qiladigan so‘zlar ro‘yxati; (e) shaxmat taxtasi.
 
-# 8-bob. Kompleks amaliy loyiha: “Talabalar reytingi”
+## 8-bob. Kompleks amaliy loyiha: “Talabalar reytingi”
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda mavzuning asosiy g‘oyalari bitta konsol dasturida birlashtiriladi: vektorga element qo‘shish va o‘chirish, vektorni funksiyalarga to‘g‘ri uzatish, iterator orqali qidirish, hajm va sig‘imni kuzatish. Dastur guruh talabalarining reyting ballarini saqlaydi va ular ustida asosiy amallarni bajaradi.
 
 Bob yakunida talaba bir-biriga bog‘liq ikki vektor (parallel vektorlar) bilan ishlay olishi, har bir funksiya uchun parametr turini (`&` yoki `const&`) asoslab tanlay olishi, asl ma’lumotni buzmasdan reyting tuza olishi hamda vektor bilan bog‘liq mantiqiy xatolarni topib tuzata olishi kerak.
 
-## 8.1. Loyiha masalasi va talablar
+### 8.1. Loyiha masalasi va talablar
 
 O‘qituvchi uchun “Talabalar reytingi” dasturini yozish kerak. Menyu orqali quyidagi amallar bajariladi:
 
@@ -1820,7 +1820,7 @@ O‘qituvchi uchun “Talabalar reytingi” dasturini yozish kerak. Menyu orqali
 
 Texnik talablar: talabalar soni cheklanmagan, `new` / `delete` ishlatilmaydi, global o‘zgaruvchilar yo‘q, ma’lumotlar `main` da saqlanadi va funksiyalarga parametr sifatida uzatiladi.
 
-## 8.2. Ma’lumotlarni tashkil qilish: parallel vektorlar
+### 8.2. Ma’lumotlarni tashkil qilish: parallel vektorlar
 
 Har bir talaba uchun ikkita ma’lumot bor: ism (`string`) va ball (`int`). Ularni ikkita vektorda saqlaymiz:
 
@@ -1834,7 +1834,7 @@ Bir xil indeksdagi elementlar bitta talabaga tegishli. Bunday tuzilma **parallel
 
 **Eslatma:** bir-biriga bog‘liq ma’lumotlarni bitta tuzilmaga birlashtirishning qulayroq usuli — `struct` (tuzilma). U keyingi kurslarda o‘rganiladi va 8.8-bo‘limda takomillashtirish yo‘nalishi sifatida ko‘rsatilgan.
 
-## 8.3. Funksiyalarni loyihalash
+### 8.3. Funksiyalarni loyihalash
 
 Har bir funksiya uchun parametr turi uning vazifasidan kelib chiqib tanlandi (6-bob):
 
@@ -1850,7 +1850,7 @@ Har bir funksiya uchun parametr turi uning vazifasidan kelib chiqib tanlandi (6-
 
 Faqat ikkita funksiya ma’lumotni o‘zgartiradi va faqat ular `&` oladi. Qolgan beshtasi `const&` oladi: kompilyator ularning ma’lumotni tasodifan buzishiga yo‘l qo‘ymaydi.
 
-## 8.4. Eng nozik joylar
+### 8.4. Eng nozik joylar
 
 **Reyting: indekslarni saralash.** Talab: asl ro‘yxat tartibi o‘zgarmasin. Shuning uchun ballarning o‘zini emas, ularning **indekslarini** saralaymiz. `tartib` vektori `{0, 1, 2, 3}` bilan boshlanadi va 8-mavzudagi tanlash usulida `ballar[tartib[j]]` qiymati bo‘yicha saralanadi. Natijada `tartib` `{1, 3, 0, 2}` ga aylanadi: avval 1-talaba (Dilnoza, 95), keyin 3-talaba (Madina, 88) va hokazo. `ismlar` va `ballar` esa umuman o‘zgarmaydi, shuning uchun funksiya ularni `const&` bilan oladi.
 
@@ -1858,7 +1858,7 @@ Faqat ikkita funksiya ma’lumotni o‘zgartiradi va faqat ular `&` oladi. Qolga
 
 **O‘chirish: ikkala vektordan bir xil o‘rin.** `talaba_ochir` avval `qidir` bilan indeksni topadi, keyin `erase` ni ikkala vektorga bir xil `begin() + k` bilan qo‘llaydi.
 
-## 8.5. Loyihaning to‘liq kodi
+### 8.5. Loyihaning to‘liq kodi
 
 ```cpp
 #include <iostream>
@@ -1987,7 +1987,7 @@ int main() {
 }
 ```
 
-## 8.6. Dasturni sinash va natijalar
+### 8.6. Dasturni sinash va natijalar
 
 Dastur `-Wall -Wextra -fsanitize=address` bayroqlari bilan kompilyatsiya qilindi va ogohlantirishlarsiz, xatolarsiz ishladi. Sinov ssenariysi: to‘rtta talaba qo‘shildi, noto‘g‘ri balli beshinchi talaba rad etildi, ro‘yxat va reyting chiqarildi, Madina qidirildi, Jasur o‘chirildi, statistika va xotira holati ko‘rildi.
 
@@ -2037,7 +2037,7 @@ Xayr!
 
 **Tahlil:** 120 balli Sardor qabul qilinmadi va ro‘yxatga kirmadi. Reyting to‘g‘ri tartiblandi, asl ro‘yxat esa kiritilgan tartibda qoldi. Jasur o‘chirilgandan keyin statistika uchta talaba bo‘yicha hisoblandi: `(78 + 95 + 88) / 3 = 87`. Xotira hisobotida `size = 3`, `capacity = 4`: to‘rtinchi talaba qo‘shilganda sig‘im 4 ga yetgan edi, `erase` esa sig‘imni kamaytirmadi (2-bob).
 
-## 8.7. Xatolarni qasddan chaqirib ko‘rish va ularni topish
+### 8.7. Xatolarni qasddan chaqirib ko‘rish va ularni topish
 
 Har bir tajribada asl koddan bitta o‘zgartirish qilinadi. Bu safar xatolarning ko‘pchiligi dasturni to‘xtatmaydi, balki **noto‘g‘ri natija** beradi. Vektor xotira xatolarini kamaytiradi, lekin mantiqiy xatolardan himoya qilmaydi.
 
@@ -2090,7 +2090,7 @@ Hammaga 5 ball qo'shildi
 
 **Tahlil:** funksiya “qo‘shildi” deb xabar berdi, lekin ballar o‘zgarmadi. Sikl ichida `int& b` havola to‘g‘ri yozilgan, ammo u **nusxadagi** elementlarga havola. Parametr `vector<int> ballar` qiymat bo‘yicha olingani uchun funksiya `main` dagi vektorning to‘liq nusxasi bilan ishladi va funksiya tugaganda nusxa yo‘qoldi. Tuzatish — bitta belgi: `vector<int>& ballar`. Kompilyator bu xatoni sezmaydi, chunki kod sintaktik jihatdan to‘g‘ri.
 
-## 8.8. Loyihani takomillashtirish yo‘nalishlari
+### 8.8. Loyihani takomillashtirish yo‘nalishlari
 
 - **Bitta tuzilma.** Keyingi kurslarda `struct Talaba { string ism; int ball; };` va `vector<Talaba>` ishlatiladi. Shunda parallel vektorlar sinxronligi muammosi o‘z-o‘zidan yo‘qoladi.
 - **Tez saralash.** Reytingda tanlash usuli o‘rniga `sort` dan foydalanish. Buning uchun taqqoslash funksiyasi kerak bo‘ladi, u ham keyingi kurslarda o‘rganiladi.
@@ -2098,7 +2098,7 @@ Hammaga 5 ball qo'shildi
 - **Faylga saqlash.** 14-mavzudan keyin ro‘yxatni faylga yozib, keyingi ishga tushirishda qayta yuklash.
 - **Istisnolar bilan ishlash.** 13-mavzudan keyin noto‘g‘ri kiritishlarni (masalan, ball o‘rniga harf) istisno orqali qayta ishlash.
 
-## 8.9. Mustaqil kompleks topshiriqlar
+### 8.9. Mustaqil kompleks topshiriqlar
 
 **1-topshiriq. Ballni yangilash**
 
@@ -2124,7 +2124,7 @@ Berilgan balldan past barcha talabalarni o‘chiradigan `int pastlarni_ochir(vec
 
 Loyihani statik massivlar bilan qayta yozing (`string ismlar[50]; int ballar[50]; int soni;`). Ikkala versiyani solishtiring: qaysi funksiyalar murakkablashdi, qanday yangi tekshiruvlar kerak bo‘ldi, 51-talaba qo‘shilsa nima bo‘ladi?
 
-## 8.10. Yakuniy nazorat savollari
+### 8.10. Yakuniy nazorat savollari
 
 1. Nega `reyting` funksiyasi ballarning o‘zini emas, indekslarni saralaydi? Bu funksiya parametrlarining turiga qanday ta’sir qiladi?
 2. Parallel vektorlarning asosiy qoidasi nima? 1-tajribada u qanday buzildi va natijada nima bo‘ldi?
@@ -2133,7 +2133,7 @@ Loyihani statik massivlar bilan qayta yozing (`string ismlar[50]; int ballar[50]
 5. Sinov oxirida nega `capacity()` 4 ga teng bo‘lib qoldi, holbuki talabalar 3 ta?
 6. Loyihada qaysi funksiyalar `&`, qaysilari `const&` oladi? Agar `royxat` funksiyasi parametrlarni qiymat bo‘yicha olsa, natija o‘zgaradimi? Nima o‘zgaradi?
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 “Talabalar reytingi” loyihasida vektor bilan ishlashning barcha asosiy usullari birgalikda qo‘llandi. Talabalar soni cheklanmadi va dasturda birorta ham `new` yoki `delete` bo‘lmadi: xotirani vektorlar o‘zi boshqardi. Ma’lumotni o‘zgartiradigan funksiyalar vektorlarni havola orqali, faqat o‘qiydiganlari esa `const` havola orqali oldi. Reyting asl tartibni buzmaslik uchun indekslar vektorini saraladi, qidirish `find` va iterator arifmetikasi bilan bajarildi, o‘chirish esa ikkala vektorga bir xil o‘rinda qo‘llandi.
 

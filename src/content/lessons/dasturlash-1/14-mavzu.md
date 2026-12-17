@@ -9,7 +9,7 @@ notionId: "277bf1d8-d31f-8088-827a-f4834f862a76"
 updated: "2026-11-26T06:32:00.000Z"
 ---
 
-## Mundarija
+### Mundarija
 
 1. Fayl va oqim tushunchasi — fayl nima, `ifstream`, `ofstream` va `fstream`, ularning `cin`/`cout` bilan bog‘liqligi, disk, operatsion tizim va fayl deskriptori.
 2. Faylga yozish — faylni ochish, `is_open()` bilan tekshirish, `<<` bilan yozish, yopish, bufer va `endl` ning narxi.
@@ -21,15 +21,15 @@ updated: "2026-11-26T06:32:00.000Z"
 
 ---
 
-# 1-bob. Fayl va oqim tushunchasi
+## 1-bob. Fayl va oqim tushunchasi
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Hozirgacha yozgan barcha dasturlarimiz bitta kamchilikka ega edi: dastur tugashi bilan uning barcha ma’lumotlari yo‘qolardi. 13-mavzudagi “Bank hisobi” dasturida ochilgan hisoblar ham faqat operativ xotirada saqlanar va dastur yopilganda yo‘qolardi. Ushbu bobda ma’lumotni dastur tugagandan keyin ham saqlab qolish vositasi — **fayl** bilan tanishamiz, C++ da fayl bilan ishlovchi oqim turlarini ko‘ramiz va fayl bilan ishlaganda kompyuter ichida nima sodir bo‘lishini kuzatamiz.
 
 Bob yakunida talaba fayl va operativ xotiraning farqini tushuntira olishi, `ifstream`, `ofstream` va `fstream` turlarining vazifasini ayta olishi, faylga yozib, uni qayta o‘qiydigan eng oddiy dasturni yoza olishi hamda fayl bilan ishlashda dastur, operatsion tizim va disk o‘rtasidagi bog‘liqlikni tushuntira olishi kerak.
 
-## 1.1. Nega fayl kerak?
+### 1.1. Nega fayl kerak?
 
 Dastur ishlayotganda barcha o‘zgaruvchilar, vektorlar va satrlar **operativ xotirada** (RAM) joylashadi. Operativ xotira tez, lekin ikki xususiyatga ega:
 
@@ -47,7 +47,7 @@ Dastur ishlayotganda barcha o‘zgaruvchilar, vektorlar va satrlar **operativ xo
 
 Fayl — shunchaki baytlar ketma-ketligi. Fayl ichidagi baytlar matnmi, rasmmi yoki sonlar jadvalimi, buni fayl o‘zi bilmaydi: baytlarni qanday tushunishni uni o‘qiydigan dastur hal qiladi. Bu masalaga 6-bobda qaytamiz.
 
-## 1.2. Oqim tushunchasi va fayl oqimlari
+### 1.2. Oqim tushunchasi va fayl oqimlari
 
 2-mavzudan beri ishlatib kelayotgan `cin` va `cout` — **oqimlar** (stream). Oqim — dastur va tashqi qurilma o‘rtasidagi baytlar “quvuri”: `cout` ga yozilgan belgilar terminalga oqib boradi, klaviaturadan kiritilgan belgilar `cin` orqali dasturga oqib keladi. C++ da fayllar bilan ham xuddi shu usulda ishlanadi, faqat quvurning ikkinchi uchida terminal emas, fayl turadi.
 
@@ -92,7 +92,7 @@ O'qildi: 2 + 3 = 5
 
 **Eslatma:** fayl nomida papka ko‘rsatilmasa, fayl **joriy ishchi papkada** yaratiladi. Odatda bu dastur ishga tushirilgan papka. IDE da dastur ishga tushirilganda joriy papka loyiha papkasi yoki `build` papkasi bo‘lishi mumkin: faylni topa olmasangiz, avval shuni tekshiring.
 
-## 1.3. Fayl oqimi ham oqim
+### 1.3. Fayl oqimi ham oqim
 
 Fayl oqimlari va `cin`/`cout` bir oiladan. `ofstream` turi `ostream` (`cout` ning turi) asosida, `ifstream` esa `istream` (`cin` ning turi) asosida qurilgan. Shuning uchun `ostream&` parametrli funksiya ham `cout` ga, ham faylga yoza oladi.
 
@@ -146,7 +146,7 @@ Gulnora - 94
 
 **Muhim:** oqim parametri doim havola (`ostream&`, `istream&`) bilan uzatiladi. Oqimni nusxalab bo‘lmaydi: `void f(ostream out)` deb yozilsa, dastur kompilyatsiya qilinmaydi.
 
-## 1.4. Kompyuter ichida: dastur, operatsion tizim va disk
+### 1.4. Kompyuter ichida: dastur, operatsion tizim va disk
 
 Dastur diskka to‘g‘ridan-to‘g‘ri murojaat qilmaydi. Disk bilan faqat **operatsion tizim yadrosi** ishlaydi, dastur esa undan **tizim chaqiruvlari** (system call) orqali xizmat so‘raydi. Fayl bilan ishlash uchun eng muhim tizim chaqiruvlari to‘rtta:
 
@@ -191,11 +191,11 @@ Operatsion tizim ham yozilgan ma’lumotni darhol diskka yozmaydi: u avval yadro
 - Windows da yo‘l yozishda teskari chiziqni bitta yozish: `"C:\new\a.txt"` ichidagi `\n` yangi qator belgisiga aylanadi. `"C:\\new\\a.txt"` yoki `"C:/new/a.txt"` deb yozing.
 - Bir faylni bir vaqtda ham `ofstream`, ham `ifstream` bilan ochib, yozilgan ma’lumot darhol o‘qiladi deb kutish. Yozilgan ma’lumot hali buferda bo‘lishi mumkin (2-bob).
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Fayl — doimiy xotirada nomi bilan saqlanadigan baytlar ketma-ketligi, u dastur tugagandan keyin ham saqlanadi. C++ da fayl bilan `<fstream>` dagi oqimlar orqali ishlanadi: `ifstream` o‘qish, `ofstream` yozish, `fstream` ikkalasi uchun. Fayl oqimlari `cin` va `cout` bilan bir oiladan, shuning uchun ular bilan bir xil operatorlar ishlatiladi va `ostream&`/`istream&` parametrli funksiyalar ikkala turdagi oqim bilan ishlay oladi. Dastur diskka operatsion tizim orqali, `openat`, `read`, `write`, `close` tizim chaqiruvlari bilan murojaat qiladi. Ochilgan fayl dastur ichida fayl deskriptori bilan belgilanadi. Tizim chaqiruvlari qimmat bo‘lgani uchun oqimlar ma’lumotni buferda yig‘ib, katta bo‘laklarda yuboradi.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. Operativ xotira va fayl o‘rtasidagi asosiy farqlar nimada? Nega dasturning o‘zgaruvchilari dastur tugagach yo‘qoladi?
 2. `ifstream`, `ofstream` va `fstream` qanday farq qiladi?
@@ -204,7 +204,7 @@ Fayl — doimiy xotirada nomi bilan saqlanadigan baytlar ketma-ketligi, u dastur
 5. 1-misolda ikkita `<<` qatori bo‘lsa ham, nega `write` faqat bir marta chaqirildi?
 6. `read` tizim chaqiruvi 0 qaytarsa, bu nimani bildiradi?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** Foydalanuvchidan ism va tug‘ilgan yilni so‘rab, ularni `men.txt` fayliga yozadigan dastur yozing. Faylni matn muharririda ochib tekshiring.
 
@@ -218,15 +218,15 @@ Fayl — doimiy xotirada nomi bilan saqlanadigan baytlar ketma-ketligi, u dastur
 
 **6-topshiriq.** Dasturingizda bitta faylni ikkita `ifstream` bilan bir vaqtda oching va ikkalasidan birinchi qatorni o‘qing. Ikkala oqim bir xil qatorni o‘qidimi? `strace` natijasida ular qanday fayl deskriptorlarini oldi?
 
-# 2-bob. Faylga yozish
+## 2-bob. Faylga yozish
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda faylga yozishning to‘liq tartibi ko‘rib chiqiladi: faylni ochish, ochilganini tekshirish, ma’lumot yozish va faylni yopish. Fayl ochilmaganda oqim o‘zini qanday tutishi, yopilmagan fayldagi ma’lumot nega yo‘qolishi mumkinligi va `endl` bilan `'\n'` o‘rtasidagi farq o‘lchovlar bilan ko‘rsatiladi.
 
 Bob yakunida talaba faylni yozish uchun to‘g‘ri ocha olishi va ochilganini tekshira olishi, `close()` va oqim yo‘q qilinishining ahamiyatini tushuntira olishi, buferlash tufayli ma’lumot qachon va nega yo‘qolishini ayta olishi hamda `endl`, `'\n'` va `flush` dan o‘rinli foydalana olishi kerak.
 
-## 2.1. Yozish tartibi: ochish, tekshirish, yozish, yopish
+### 2.1. Yozish tartibi: ochish, tekshirish, yozish, yopish
 
 Faylga yozish to‘rt qadamdan iborat:
 
@@ -276,7 +276,7 @@ O'rtacha ball: 78.4
 
 **Eslatma:** `close()` ni chaqirish majburiy emas. `ofstream` turidagi o‘zgaruvchi o‘z blokidan chiqqanda u avtomatik yo‘q qilinadi va yo‘q qilinishida faylni o‘zi yopadi. Bu 13-mavzuning 7-bobida ko‘rgan RAII tamoyilining yana bir misoli: fayl resursini oqim obyekti boshqaradi. Shunga qaramay, fayl bilan ish tugashi bilan uni aniq yopish yaxshi odat: fayl ochiq turgan vaqt qisqaradi va yozish xatolarini `close()` dan keyin tekshirish mumkin bo‘ladi (7-bob).
 
-## 2.2. Fayl ochilmasa nima bo‘ladi?
+### 2.2. Fayl ochilmasa nima bo‘ladi?
 
 Fayl turli sabablarga ko‘ra ochilmasligi mumkin: ko‘rsatilgan papka mavjud emas, yozishga ruxsat yo‘q, disk to‘lgan yoki fayl boshqa dastur tomonidan qulflangan. Bunday holatda nima bo‘lishini ko‘ramiz.
 
@@ -310,7 +310,7 @@ Yozishdan keyin ham dastur ishlayapti, xato xabari yo'q
 
 **Muhim:** fayl oqimlari sukut bo‘yicha **istisno otmaydi**. Faylni ochgandan keyin uni tekshirish dasturchining vazifasi. Tekshirilmagan fayl — 13-mavzuning 1-bobidagi “tekshirilmagan qaytarish kodi” muammosining o‘zi.
 
-## 2.3. Bufer: ma’lumot qachon faylga tushadi?
+### 2.3. Bufer: ma’lumot qachon faylga tushadi?
 
 1-bobda `ofstream` yozilgan ma’lumotni avval xotiradagi buferda yig‘ishini ko‘rdik. Bufer ichidagi ma’lumot faylga quyidagi hollarda yuboriladi:
 
@@ -362,7 +362,7 @@ $ ls -l jurnal.txt
 
 3-misolda ma’lumot birinchi bosqichdan chiqmay qoldi. Ikkinchi bosqichdan uchinchisiga o‘tishni dastur odatda boshqarmaydi, buni operatsion tizim bajaradi.
 
-## 2.4. `endl`, `'\n'` va `flush`
+### 2.4. `endl`, `'\n'` va `flush`
 
 Bufer bilan bog‘liq uchta vosita bor:
 
@@ -432,11 +432,11 @@ Qachon nimani ishlatish kerak?
 - Ko‘p qatorli faylga yozishda har qatorga `endl` yozish. Natija to‘g‘ri, lekin dastur bir necha marta sekin ishlaydi.
 - Dastur qulagandan keyin fayl bo‘sh yoki chala bo‘lsa, “fayl buzildi” deb hisoblash. Ko‘pincha ma’lumot shunchaki buferdan chiqmay qolgan bo‘ladi.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Faylga yozish to‘rt qadamdan iborat: ochish, tekshirish, yozish va yopish. Fayl ochilmasa, oqim istisno otmaydi, balki xato holatiga o‘tadi va keyingi yozuvlarni indamay rad etadi, shuning uchun `is_open()` yoki `if (!f)` tekshiruvi shart. Oqim yozilgan ma’lumotni buferda yig‘adi va uni bufer to‘lganda, `flush`/`endl` da, fayl yopilganda yoki dastur normal tugaganda faylga yuboradi. Dastur favqulodda to‘xtasa, buferdagi ma’lumot yo‘qoladi. `endl` har safar buferni bo‘shatadi va ko‘p qatorli yozishda dasturni sezilarli sekinlashtiradi, shuning uchun faylga yozishda odatda `'\n'` ishlatiladi.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. Faylga yozishning to‘rt qadamini ayting. Qaysi qadam ko‘pincha unutiladi?
 2. Fayl ochilmasa, `ofstream` qanday holatga o‘tadi? Keyingi `<<` amallari bilan nima bo‘ladi?
@@ -445,7 +445,7 @@ Faylga yozish to‘rt qadamdan iborat: ochish, tekshirish, yozish va yopish. Fay
 5. Ma’lumot saqlanishining uch bosqichini ayting. Har birida ma’lumot qachon yo‘qolishi mumkin?
 6. `endl` va `'\n'` qanday farq qiladi? 4-misolda nega `endl` varianti sekinroq?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** Foydalanuvchidan 5 ta mahsulot nomi va narxini so‘rab, ularni `narxlar.txt` fayliga “nom — narx so‘m” ko‘rinishida yozadigan dastur yozing. Fayl ochilmasa, xabar berib, 1 qaytaring.
 
@@ -459,15 +459,15 @@ Faylga yozish to‘rt qadamdan iborat: ochish, tekshirish, yozish va yopish. Fay
 
 **6-topshiriq.** 1 dan 100 gacha sonlarni ikkita faylga yozing: juft sonlarni `juft.txt` ga, toqlarini `toq.txt` ga. Ikkala fayl bir vaqtda ochiq bo‘lsin va har biri ochilganini alohida tekshiring.
 
-# 3-bob. Faylni ochish rejimlari
+## 3-bob. Faylni ochish rejimlari
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Faylni ochishda oqimga uni qanday maqsadda ochayotganimizni aytish mumkin: faqat o‘qish uchunmi, yozish uchunmi, mavjud ma’lumot o‘chirilsinmi yoki yangi ma’lumot oxiriga qo‘shilsinmi. Ushbu bobda **ochish rejimlari** va ularning birikmalari ko‘rib chiqiladi hamda sukut bo‘yicha rejim mavjud faylni qanday o‘chirib yuborishi ko‘rsatiladi.
 
 Bob yakunida talaba asosiy ochish rejimlarining vazifasini bilishi, rejimlarni `|` bilan birlashtira olishi, `ofstream`, `ifstream` va `fstream` ning sukut bo‘yicha rejimlarini ayta olishi, ma’lumotni fayl oxiriga qo‘shish uchun `ios::app` dan foydalana olishi hamda mavjud faylni bilmasdan tozalab yuborish xavfini tushuntira olishi kerak.
 
-## 3.1. Asosiy rejimlar
+### 3.1. Asosiy rejimlar
 
 Rejim oqim yaratilganda yoki `open()` chaqirilganda ikkinchi argument sifatida beriladi:
 
@@ -496,7 +496,7 @@ Har bir oqim turining **sukut bo‘yicha rejimi** bor:
 
 `ofstream` ga boshqa rejim berilsa ham, `ios::out` avtomatik qo‘shiladi. Xuddi shunday, `ifstream` ga doim `ios::in` qo‘shiladi.
 
-## 3.2. `ios::out` va `ios::app`: tozalash yoki qo‘shish
+### 3.2. `ios::out` va `ios::app`: tozalash yoki qo‘shish
 
 **1-misol. Bir faylga ikki marta yozish**
 
@@ -562,7 +562,7 @@ openat(AT_FDCWD, "out.txt", O_RDONLY)   = 3
 
 `O_WRONLY` — faqat yozish, `O_CREAT` — fayl bo‘lmasa yaratish, `O_TRUNC` — tarkibini o‘chirish, `O_APPEND` — har yozuvdan oldin fayl oxiriga o‘tish. `O_TRUNC` bajarilganda operatsion tizim fayl uzunligini 0 ga tushiradi va uning disk bloklarini bo‘sh deb belgilaydi: bu amal bir lahzada bajariladi va uni qaytarib bo‘lmaydi. `O_APPEND` esa yadro darajasida ishlaydi: ikkita dastur bir vaqtda bir faylga `app` rejimida yozsa ham, ularning yozuvlari bir-birini ustidan yozmaydi, balki ketma-ket qo‘shiladi.
 
-## 3.3. Rejimlar birikmasi va fayl mavjudligi
+### 3.3. Rejimlar birikmasi va fayl mavjudligi
 
 Fayl mavjud bo‘lmaganda turli rejimlar o‘zini turlicha tutadi.
 
@@ -614,7 +614,7 @@ ofstream (out):         is_open = 1
 
 Bu kursda asosan uchta rejim kerak bo‘ladi: o‘qish uchun `ifstream`, faylni yangidan yozish uchun `ofstream` va oxiriga qo‘shish uchun `ofstream` + `ios::app`. `fstream` bilan bitta faylni ham o‘qib, ham yozish faylda joylashuvni boshqarishni talab qiladi — bu 6.4-bo‘limda ko‘riladi.
 
-## 3.4. Mavjud faylni bilmasdan o‘chirib yuborish
+### 3.4. Mavjud faylni bilmasdan o‘chirib yuborish
 
 `ofstream f("nom.txt");` qatori zararsiz ko‘rinadi, lekin agar `nom.txt` mavjud bo‘lsa, uning tarkibi **shu qator bajarilishi bilan** o‘chiriladi — hali hech narsa yozilmasdan oldin. Bu dasturchilar eng ko‘p ma’lumot yo‘qotadigan xatolardan biri:
 
@@ -637,11 +637,11 @@ Bu xato 7-bobdagi loyihada qasddan chaqirib ko‘riladi (7.7-bo‘lim, 1-tajriba
 - O‘qish uchun ochilgan faylni yozish uchun ham ochish va o‘qish natijasi o‘zgarmaydi deb kutish.
 - Ma’lumotni yo‘qotmaslik uchun har safar `ios::app` ishlatish. Bunda fayl cheksiz o‘sadi va eski, yangilangan yozuvlar ham faylda qoladi.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Ochish rejimi oqimga faylni qanday ochishni aytadi: o‘qish (`in`), yozish (`out`), tozalash (`trunc`), oxiriga qo‘shish (`app`), binar (`binary`). Rejimlar `|` bilan birlashtiriladi va operatsion tizimning `O_RDONLY`, `O_WRONLY`, `O_CREAT`, `O_TRUNC`, `O_APPEND` bayroqlariga aylantiriladi. `ofstream` sukut bo‘yicha mavjud faylni ochilish paytidayoq tozalaydi, `ios::app` rejimida esa yangi ma’lumot oxiriga qo‘shiladi. `in` ishtirok etgan rejimlar mavjud bo‘lmagan faylni yaratmaydi. Faylni yozish uchun ochish — uning tarkibini o‘chirish degani ekanini doim yodda tutish kerak.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. `ofstream`, `ifstream` va `fstream` ning sukut bo‘yicha rejimlari qanday?
 2. `ios::out` va `ios::app` rejimlarida mavjud faylga yozish qanday farq qiladi?
@@ -650,7 +650,7 @@ Ochish rejimi oqimga faylni qanday ochishni aytadi: o‘qish (`in`), yozish (`ou
 5. `ofstream f("a.txt");` qatori bajarilganda, hali hech narsa yozilmasdan, `a.txt` bilan nima sodir bo‘ladi?
 6. Qaysi turdagi fayllar uchun `ios::app` rejimi o‘rinli? Qaysilari uchun o‘rinsiz?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** Har ishga tushirilganda `tashriflar.txt` fayliga “Dastur ishga tushirildi” qatorini qo‘shadigan va keyin fayldagi barcha qatorlarni raqamlab chiqaradigan dastur yozing.
 
@@ -664,15 +664,15 @@ Ochish rejimi oqimga faylni qanday ochishni aytadi: o‘qish (`in`), yozish (`ou
 
 **6-topshiriq.** Har bir kiritilgan haroratni sana bilan `harorat.txt` fayliga qo‘shib boradigan dastur yozing. Dastur ishga tushganda fayldagi yozuvlar sonini ham ko‘rsatsin.
 
-# 4-bob. Matn faylidan o‘qish va fayl oxirini aniqlash
+## 4-bob. Matn faylidan o‘qish va fayl oxirini aniqlash
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Ushbu bobda matn faylidan ma’lumot o‘qishning asosiy usullari ko‘rib chiqiladi: sonlarni `>>` bilan, qatorlarni `getline` bilan va ajratuvchi belgi bilan bo‘lingan maydonlarni o‘qish. Bob oxirida xotiradagi satr bilan ishlaydigan `stringstream` oqimlari ko‘rib chiqiladi. Fayl oxirini to‘g‘ri aniqlash usuli va ko‘p uchraydigan `while (!f.eof())` xatosi alohida, baytlar darajasida tahlil qilinadi.
 
 Bob yakunida talaba fayldan sonlarni va qatorlarni sikl bilan o‘qiy olishi, o‘qish siklini `while (f >> x)` va `while (getline(f, s))` ko‘rinishida to‘g‘ri yoza olishi, nega `eof()` ni o‘qishdan oldin tekshirish xato ekanini tushuntira olishi `;` bilan ajratilgan yozuvlarni o‘qiy olishi hamda `istringstream` yordamida qatorni maydonlarga bo‘lib, satrning son ekanini tekshira olishi kerak.
 
-## 4.1. Sonlarni o‘qish: `while (f >> x)`
+### 4.1. Sonlarni o‘qish: `while (f >> x)`
 
 `ifstream` bilan ishlash `cin` dan farq qilmaydi: `f >> x` bo‘shliq, tabulyatsiya va yangi qator belgilarini o‘tkazib yuborib, keyingi sonni o‘qiydi. Farqi shundaki, fayl qachondir tugaydi va siklni to‘xtatish kerak.
 
@@ -728,7 +728,7 @@ Oqim holati uchta bayroq bilan ifodalanadi:
 | `failbit` | `fail()`   | o‘qish yoki yozish muvaffaqiyatsiz: fayl ochilmadi, son o‘rnida harf, fayl tugadi |
 | `badbit`  | `bad()`    | jiddiy xato: qurilma xatosi, xotira yetishmasligi                                 |
 
-## 4.2. `while (!f.eof())` xatosi
+### 4.2. `while (!f.eof())` xatosi
 
 Ko‘p boshlovchilar fayl oxirigacha o‘qish siklini “fayl tugamaguncha o‘qi” degan mantiq bilan yozadi.
 
@@ -778,7 +778,7 @@ Fayl 9 baytdan iborat (`0000011` sakkizlik sanoq tizimida 9). Oxirgi bayt — `\
 
 **Muhim:** to‘g‘ri qoida — **avval o‘qi, keyin tekshir, keyin ishlat**. Bu `while (f >> x)` va `while (getline(f, s))` sikllarida avtomatik bajariladi.
 
-## 4.3. Qatorlarni o‘qish: `getline`
+### 4.3. Qatorlarni o‘qish: `getline`
 
 Qatorda bo‘shliq bo‘lsa (to‘liq ism, manzil, gap), `>>` uni bo‘laklarga bo‘lib yuboradi. Butun qatorni `getline(f, s)` o‘qiydi (9-mavzu). Fayllarda ko‘pincha ikkala usul aralash ishlatiladi: birinchi qatorda yozuvlar soni, keyin yozuvlarning o‘zi.
 
@@ -826,7 +826,7 @@ Talabalar soni: 3
 
 **Tahlil:** `f >> n` 3 ni o‘qidi va birinchi qatorning oxiridagi `\n` ni buferda qoldirdi. Agar shu holda `getline` chaqirilsa, u shu `\n` gacha bo‘lgan bo‘sh satrni o‘qiydi va birinchi talaba sifatida bo‘sh ism chiqadi. `f.ignore(1000, '\n')` qatorning qolgan qismini, shu jumladan `\n` ni tashlab yuboradi (13-mavzu, 6.2-bo‘lim). Sikl sharti ikki narsani tekshiradi: `n` ta qator o‘qildimi va `getline` muvaffaqiyatli bo‘ldimi. Fayl kutilgandan qisqa bo‘lsa, sikl vaqtida to‘xtaydi.
 
-## 4.4. Ajratuvchili yozuvlar
+### 4.4. Ajratuvchili yozuvlar
 
 Jadval ko‘rinishidagi ma’lumotlarni matn faylida saqlashning keng tarqalgan usuli — har bir yozuvni alohida qatorga, yozuv maydonlarini esa ajratuvchi belgi bilan yozish. Ajratuvchi sifatida ko‘pincha vergul (CSV formati), nuqtali vergul yoki tabulyatsiya ishlatiladi. Biz `;` ni tanlaymiz, chunki ismlar va manzillarda vergul uchrashi mumkin.
 
@@ -878,7 +878,7 @@ Bu kodda tekshiruv yo‘q: agar biror qatorda ball o‘rniga harf yozilgan bo‘
 
 **Eslatma:** fayl qanday tuzilganini — qaysi maydon qaysi tartibda, qanday ajratuvchi bilan yozilishini — **fayl formati** deyiladi. Format yozuvchi va o‘qiydigan dastur o‘rtasidagi kelishuv. Uni dastur bilan birga hujjatlashtirish kerak, aks holda bir necha oydan keyin faylni o‘zingiz ham tushunmay qolasiz.
 
-## 4.5. Satr oqimlari: `stringstream`
+### 4.5. Satr oqimlari: `stringstream`
 
 4-misolda ball avval satr sifatida o‘qilib, keyin `stoi` bilan songa aylantirildi. Buning yana bir usuli bor. `<sstream>` kutubxonasidagi **satr oqimlari** fayl yoki klaviatura bilan emas, xotiradagi oddiy `string` bilan ishlaydi:
 
@@ -958,11 +958,11 @@ Uchinchi qismda `ostringstream` ga ism, son va shahar yozildi va `str()` ulardan
 - Windows da yaratilgan faylni Linux da o‘qishda qator oxiridagi `\r` belgisini hisobga olmaslik. `getline` uni satr ichida qoldiradi va `"Buxoro\r"` bilan `"Buxoro"` teng bo‘lmaydi (6.1-bo‘lim).
 - Satrni songa aylantirishda faqat `ss >> n` ni tekshirish. `"85abc"` ham “son” deb qabul qilinadi.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Matn faylidan o‘qish `cin` dan o‘qishdek bajariladi: sonlar va so‘zlar `>>` bilan, qatorlar `getline` bilan o‘qiladi. Fayl oxirini oldindan bilib bo‘lmaydi, u faqat o‘qishga urinish muvaffaqiyatsiz bo‘lganda aniqlanadi. Shuning uchun o‘qish sikli `while (f >> x)` yoki `while (getline(f, s))` ko‘rinishida yoziladi: avval o‘qish, keyin tekshiruv, keyin qiymatdan foydalanish. `while (!f.eof())` sikli oxirgi qiymatni ikki marta ishlaydi. Jadval ko‘rinishidagi ma’lumotlar har bir yozuv bir qatorda, maydonlar ajratuvchi bilan yoziladi va `getline(f, s, ';')` bilan o‘qiladi. Qatorni avval butunligicha o‘qib, keyin `istringstream` bilan maydonlarga bo‘lish xatoni shu qator ichida ushlab qoladi. Satr oqimlari xotirada ishlaydi va satrni songa aylantirish hamda satr yig‘ish uchun ham qulay. Faylning tuzilishi — fayl formati — yozuvchi va o‘quvchi dastur o‘rtasidagi kelishuvdir.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. `while (f >> x)` shartida nima tekshiriladi va qaysi tartibda?
 2. `eofbit`, `failbit` va `badbit` qachon o‘rnatiladi?
@@ -971,7 +971,7 @@ Matn faylidan o‘qish `cin` dan o‘qishdek bajariladi: sonlar va so‘zlar `>>
 5. `getline(f, s, ';')` oddiy `getline(f, s)` dan qanday farq qiladi? 5-misoldagi `songa` funksiyasida nega `(ss >> ws).eof()` sharti kerak?
 6. Fayl formati nima va uni nega hujjatlashtirish kerak?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** `sonlar.txt` faylidagi butun sonlarning eng kattasi, eng kichigi va o‘rtachasini topadigan dastur yozing. Fayl bo‘sh bo‘lsa, buni alohida xabar qiling.
 
@@ -987,15 +987,15 @@ Matn faylidan o‘qish `cin` dan o‘qishdek bajariladi: sonlar va so‘zlar `>>
 
 **7-topshiriq.** 4-misolni qayta yozing: har bir qatorni `getline(f, qator)` bilan o‘qing, uni `istringstream` yordamida maydonlarga bo‘ling va ballni `songa` funksiyasi bilan tekshiring. Noto‘g‘ri qatorlarni tashlab o‘tib, “3-qator: ball son emas” ko‘rinishida xabar chiqaring.
 
-# 5-bob. Fayl bilan ishlashdagi xatolar va istisnolar
+## 5-bob. Fayl bilan ishlashdagi xatolar va istisnolar
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 Fayl — dastur nazorat qila olmaydigan tashqi resurs: uni foydalanuvchi o‘chirib yuborishi, qo‘lda tahrirlab buzishi yoki boshqa dastur noto‘g‘ri formatda yozishi mumkin. Ushbu bobda fayl ochilmasligining sabablarini aniqlash, buzilgan formatni qator raqami bilan topish va bu xatolarni 13-mavzuda o‘rganilgan istisnolar orqali bildirish ko‘rib chiqiladi.
 
 Bob yakunida talaba fayl ochilmaganda uning sababini `errno` va `strerror` yordamida aniqlay olishi, fayl yuklovchi funksiyada har bir xato uchun fayl nomi va qator raqami ko‘rsatilgan istisno ota olishi, oqimning `exceptions()` rejimini va uning cheklovlarini tushuntira olishi hamda fayl xatolarini qayerda ushlash kerakligini asoslay olishi kerak.
 
-## 5.1. Fayl nega ochilmadi?
+### 5.1. Fayl nega ochilmadi?
 
 2-bobda `is_open()` faqat “ochildi” yoki “ochilmadi” deb javob berishini ko‘rdik. Foydalanuvchiga sababni ham aytish uchun operatsion tizim qaytargan xato kodidan foydalanish mumkin. Tizim chaqiruvi muvaffaqiyatsiz bo‘lganda, xato kodi `errno` nomli global o‘zgaruvchiga (`<cerrno>`) yoziladi. `strerror(errno)` (`<cstring>`) esa shu kodning matnli izohini qaytaradi.
 
@@ -1042,7 +1042,7 @@ baller.txt: ochilmadi - No such file or directory
 
 **Eslatma:** C++ standarti oqim ochilmaganda `errno` ning o‘rnatilishini kafolatlamaydi. Amalda Linux, macOS va Windows dagi kompilyatorlar uni o‘rnatadi, shuning uchun bu usul xabarni tushunarliroq qilish uchun ishlatiladi. `errno` ni oqim ochilgandan keyin darhol, boshqa amallardan oldin o‘qish kerak: keyingi har qanday tizim chaqiruvi uni o‘zgartirib yuborishi mumkin.
 
-## 5.2. Buzilgan formatni aniqlash
+### 5.2. Buzilgan formatni aniqlash
 
 Fayl ochildi, lekin uning ichidagi ma’lumot kutilgan formatda emas. Masalan, `buzuq.txt`:
 
@@ -1136,7 +1136,7 @@ Xato: Faylni ochib bo'lmadi: yoq.txt
 
 **Muhim:** faylni yuklashda xato topilsa, qisman yuklangan ma’lumot bilan nima qilish kerakligini oldindan hal qiling. 2-misolda xato topilishi bilan butun yuklash to‘xtatiladi, lekin `ismlar` va `ballar` da xatodan oldingi yozuvlar qolib ketadi. 7-bobdagi loyihada bu muammo vaqtinchalik vektorlar yordamida hal qilinadi.
 
-## 5.3. Oqimning istisno rejimi: `exceptions()`
+### 5.3. Oqimning istisno rejimi: `exceptions()`
 
 13-mavzuning 6.4-bo‘limida oqimni xato holatida istisno otadigan qilib sozlash mumkinligi aytilgan edi. Buning uchun `exceptions()` metodiga qaysi bayroqlar istisnoga sabab bo‘lishi beriladi. Otiladigan istisno turi — `ios_base::failure`, u `std::exception` avlodi.
 
@@ -1180,7 +1180,7 @@ Fayl oxirida istisno: s = 251
 
 Shuning uchun amalda `exceptions()` kam ishlatiladi, ishlatilganda ham odatda faqat `ios::badbit` bilan. Bu kursda oqim holatini `if (!f)` bilan tekshirib, istisnoni o‘zimiz tushunarli xabar bilan otish usulini qo‘llaymiz (2-misol).
 
-## 5.4. Fayl xatolarini qayerda ushlash kerak?
+### 5.4. Fayl xatolarini qayerda ushlash kerak?
 
 13-mavzudagi qoida fayllarga ham to‘liq tegishli: istisnoni u bilan haqiqatan biror narsa qila oladigan joyda ushlash kerak. Fayl xatolari uchun odatiy qarorlar:
 
@@ -1203,11 +1203,11 @@ Ayniqsa uchinchi qatorga e’tibor bering. Agar dastur buzilgan faylni o‘qiy o
 - Buzilgan faylni o‘qiy olmay, dasturni bo‘sh ma’lumot bilan davom ettirish va keyin uning ustidan yozish.
 - `errno` ni oqim ochilgandan keyin bir necha amal o‘tib o‘qish. U boshqa tizim chaqiruvining natijasi bo‘lib qolgan bo‘lishi mumkin.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Fayl bilan ishlashda ikki guruh xato uchraydi: fayl ochilmaydi yoki uning formati buzilgan. Ochilmaslik sababini operatsion tizim `errno` orqali bildiradi va uni `strerror` bilan matnga aylantirish mumkin. Buzilgan formatni aniqlash uchun fayl qatorma-qator o‘qiladi, har bir qator alohida tekshiriladi va xato topilsa, fayl nomi, qator raqami va muammo tavsifi yozilgan istisno otiladi. Oqimning `exceptions()` rejimi tushunarsiz xabar beradi va fayl oxirini ham xato deb hisoblaydi, shuning uchun u kam qo‘llanadi. Fayl xatolari ma’lumotni yo‘qotmaydigan joyda va usulda qayta ishlanishi kerak: ayniqsa, buzilgan faylning ustidan yozib yubormaslik muhim.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. `errno` va `strerror` nima uchun kerak? Nega `errno` ni darhol o‘qish kerak?
 2. Operatsion tizim darajasida xato qanday bildiriladi? C++ istisnolari bilan qanday farq qiladi?
@@ -1216,7 +1216,7 @@ Fayl bilan ishlashda ikki guruh xato uchraydi: fayl ochilmaydi yoki uning format
 5. `exceptions(ios::failbit)` yoqilganda `while (f >> x)` sikli bilan nima bo‘ladi?
 6. Nega buzilgan ma’lumotlar faylini o‘qiy olmagan dastur bo‘sh ma’lumot bilan davom etmasligi kerak?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** Foydalanuvchidan fayl nomini so‘rab, faylni ochadigan dastur yozing. Fayl ochilmasa, `strerror(errno)` bilan sababini ko‘rsatib, nomni qaytadan so‘rang. Bo‘sh nom kiritilsa, dastur tugasin.
 
@@ -1230,15 +1230,15 @@ Fayl bilan ishlashda ikki guruh xato uchraydi: fayl ochilmaydi yoki uning format
 
 **6-topshiriq.** `sozlamalar.txt` faylidan `kalit=qiymat` ko‘rinishidagi qatorlarni (masalan, `til=uz`, `shrift=14`) o‘qiydigan dastur yozing. Fayl yo‘q bo‘lsa, sukut bo‘yicha qiymatlar ishlatilsin; noma’lum kalit uchun ogohlantirish chiqsin, lekin dastur to‘xtamasin.
 
-# 6-bob. Matn va binar fayllar
+## 6-bob. Matn va binar fayllar
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 1-bobda fayl — shunchaki baytlar ketma-ketligi ekanini aytgan edik. Ushbu bobda bir xil ma’lumotni faylga ikki xil usulda — matn ko‘rinishida va xotiradagi baytlar ko‘rinishida yozish mumkinligi ko‘rsatiladi. Har ikki usulda faylga aynan qanday baytlar tushishi baytma-bayt tekshiriladi, binar fayllar bilan ishlovchi `write` va `read` metodlari, faylda joylashuvni boshqaruvchi `seekg`, `tellg` va `seekp` metodlari o‘rganiladi va binar saqlashning xavfli tomonlari ko‘rib chiqiladi.
 
 Bob yakunida talaba matn va binar fayllarning farqini baytlar darajasida tushuntira olishi, sonni va vektorni binar faylga yoza va o‘qiy olishi, fayl hajmini aniqlay olishi, `seekg` va `seekp` yordamida faylning kerakli joyiga o‘tib o‘qiy va yoza olishi, nega `string` yoki ko‘rsatkich saqlovchi ma’lumotni baytma-bayt yozib bo‘lmasligini tushuntira olishi hamda qaysi holatda qaysi formatni tanlashni asoslay olishi kerak.
 
-## 6.1. Matn fayli nima?
+### 6.1. Matn fayli nima?
 
 **Matn fayli** — barcha baytlari belgilarni ifodalaydigan fayl. Unga son yozilganda `<<` operatori sonni avval o‘nlik raqamlar ketma-ketligiga aylantiradi va shu raqamlarning belgi kodlarini yozadi. 12345 soni faylda besh bayt egallaydi: `'1'`, `'2'`, `'3'`, `'4'`, `'5'`. O‘qishda `>>` teskari ishni bajaradi: raqamlarni o‘qib, ulardan sonni hisoblaydi.
 
@@ -1246,7 +1246,7 @@ Matn faylining afzalliklari: uni har qanday matn muharririda o‘qish va tahrirl
 
 **Eslatma:** qator oxiri turli operatsion tizimlarda turlicha belgilanadi: Linux va macOS da bitta bayt `\n` (kodi 0x0a), Windows da esa ikki bayt `\r\n` (0x0d 0x0a). Windows da matn rejimidagi oqim yozishda har bir `\n` ni `\r\n` ga, o‘qishda `\r\n` ni `\n` ga avtomatik aylantiradi. Linux da bunday aylantirish yo‘q, shuning uchun Windows da yaratilgan fayl Linux da o‘qilsa, har bir qator oxirida `\r` qoladi (4-bob, “Diqqat” bo‘limi). `ios::binary` rejimi har qanday tizimda bunday aylantirishni o‘chiradi.
 
-## 6.2. Bir qiymat — ikki ko‘rinish
+### 6.2. Bir qiymat — ikki ko‘rinish
 
 **Binar fayl** — ma’lumot xotirada qanday baytlar bilan saqlangan bo‘lsa, faylga ham aynan shunday yoziladigan fayl. Buning uchun oqimning ikki metodi ishlatiladi:
 
@@ -1330,7 +1330,7 @@ Matn va binar formatlarni taqqoslaymiz:
 | Boshqa kompyuterda       | bir xil ma’noga ega                                    | bayt tartibi va tur o‘lchamiga bog‘liq        |
 | Bitta bayt buzilsa       | odatda bitta qiymat buziladi                           | keyingi barcha ma’lumot siljib ketishi mumkin |
 
-## 6.3. Vektorni binar faylga saqlash va fayl hajmi
+### 6.3. Vektorni binar faylga saqlash va fayl hajmi
 
 Vektor elementlari xotirada ketma-ket joylashadi (12-mavzu, 1-bob). `v.data()` birinchi elementning manzilini beradi, shuning uchun butun vektorni bitta `write` bilan yozish mumkin. O‘qishda esa elementlar soni oldindan ma’lum bo‘lishi kerak: uni faylning boshida alohida saqlaymiz.
 
@@ -1395,7 +1395,7 @@ Teng: ha
 
 **Diqqat:** binar faylning birinchi 8 bayti buzilgan bo‘lsa (masalan, boshqa formatdagi fayl o‘qilsa), `n` ulkan son bo‘lib chiqishi va `vector<int> v(n)` `bad_alloc` yoki `length_error` otishi mumkin (13-mavzu, 5.3-bo‘lim). Ishonchli dasturda o‘qilgan `n` ni fayl hajmi bilan solishtirib tekshirish kerak (6-topshiriq).
 
-## 6.4. Faylda joylashuv: `seekg`, `tellg`, `seekp`
+### 6.4. Faylda joylashuv: `seekg`, `tellg`, `seekp`
 
 Har bir fayl oqimi faylda **joriy o‘rin**ni — keyingi o‘qish yoki yozish fayl boshidan nechanchi baytdan boshlanishini — eslab turadi. Shu paytgacha bu o‘rin faqat oldinga, ketma-ket siljidi. Uni qo‘lda boshqarish uchun to‘rtta metod bor:
 
@@ -1547,7 +1547,7 @@ Natija:
 
 **Eslatma:** `seekg` ga faqat `tellg()` qaytargan qiymatni yoki binar faylda hisoblab topilgan o‘rinni bering. Windows da matn rejimida `\r\n` aylantirilgani uchun belgilar soni bilan baytlar soni mos kelmasligi mumkin (6.1-bo‘lim).
 
-## 6.5. Nimani baytma-bayt yozib bo‘lmaydi?
+### 6.5. Nimani baytma-bayt yozib bo‘lmaydi?
 
 `int`, `double`, `char` va ularning massivlari o‘z qiymatini to‘liq o‘zida saqlaydi. `string` va `vector` esa boshqacha: ular ma’lumotning o‘zini uyumda saqlaydi, o‘zida esa faqat **ko‘rsatkich** va o‘lchamni ushlaydi (11 va 12-mavzular).
 
@@ -1599,7 +1599,7 @@ Bu faylni boshqa ishga tushirishda o‘qib, `string` o‘zgaruvchiga joylashtirs
 
 **Muhim:** faqat o‘z ichida ko‘rsatkich saqlamaydigan turlarni baytma-bayt yozish mumkin. `string` ni binar faylga yozishning to‘g‘ri usuli — avval uzunligini, keyin belgilarning o‘zini yozish: `size_t n = s.size(); f.write((const char*)&n, sizeof n); f.write(s.data(), n);`. `vector<string>` uchun buni har bir element uchun takrorlash kerak.
 
-## 6.6. Qaysi formatni tanlash kerak?
+### 6.6. Qaysi formatni tanlash kerak?
 
 Bu kurs doirasidagi dasturlar uchun tavsiya oddiy: **matn faylini tanlang**, agar binar formatga aniq sabab bo‘lmasa. Matn faylini ko‘zda tekshirish, qo‘lda tuzatish va boshqa dasturlarda ochish mumkin, xatoni topish oson. Binar format quyidagi hollarda o‘zini oqlaydi:
 
@@ -1617,11 +1617,11 @@ Bu kurs doirasidagi dasturlar uchun tavsiya oddiy: **matn faylini tanlang**, aga
 - `read` dan keyin oqim holatini tekshirmaslik. Fayl qisqa bo‘lsa, qolgan baytlar eski qiymatida qoladi.
 - Fayl oxiriga yetgan oqimda `clear()` chaqirmasdan `seekg` qilish. Oqim xato holatida qoladi va hech narsa o‘qilmaydi.
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 Matn faylida barcha baytlar belgilarni bildiradi: son yozilganda uning o‘nlik raqamlari yoziladi va o‘qilganda qaytadan songa aylantiriladi. Binar faylda esa qiymat xotirada qanday bo‘lsa, shunday baytlar bilan yoziladi: `write` va `read` metodlari `reinterpret_cast<char*>` orqali berilgan manzildan baytlarni nusxalaydi. Binar fayl ixcham va tez, `double` ni aniq saqlaydi, lekin uni inson o‘qiy olmaydi va u bayt tartibi hamda turlar o‘lchamiga bog‘liq. Ichida ko‘rsatkich saqlovchi turlarni (`string`, `vector`) baytma-bayt yozib bo‘lmaydi: faylga ma’lumot o‘rniga manzil tushadi. `seekg`, `seekp` va `tellg` faylning joriy o‘rnini boshqaradi: bir xil o‘lchamli yozuvlardan iborat binar faylda `k`-yozuvga darhol o‘tish va uni joyida o‘zgartirish mumkin, matn faylida esa buning uchun qatorlar o‘rnini oldindan eslab qolish kerak. Kundalik masalalarda matn formati afzal, binar format esa hajm, tezlik yoki aniqlik muhim bo‘lgandagina tanlanadi.
 
-## Nazorat savollari
+### Nazorat savollari
 
 1. 12345 soni matn faylida va binar faylda necha bayt egallaydi? Nega?
 2. 1-misolda nega `son.bin` dagi 12345 `39 30 00 00` ko‘rinishida yozilgan?
@@ -1630,7 +1630,7 @@ Matn faylida barcha baytlar belgilarni bildiradi: son yozilganda uning o‘nlik 
 5. 3-misolda 500-elementni o‘qish uchun o‘rin qanday hisoblandi? Nega matn faylida `k`-qatorning o‘rnini hisoblab bo‘lmaydi? 5-misolda faylga aynan nima yozildi? Nega bu faylni keyinroq o‘qib bo‘lmaydi?
 6. Matn va binar formatlarning har biri qaysi holatlarda afzal?
 
-## Amaliy topshiriqlar
+### Amaliy topshiriqlar
 
 **1-topshiriq.** 1-misolga `short`, `long long`, `char` va manfiy `int` (−1) qo‘shing. Har birining binar ko‘rinishini oldindan qog‘ozda hisoblab, natija bilan solishtiring.
 
@@ -1646,15 +1646,15 @@ Matn faylida barcha baytlar belgilarni bildiradi: son yozilganda uning o‘nlik 
 
 **7-topshiriq.** 3-misoldagi `oqi` va `yoz` funksiyalaridan foydalanib, binar fayldagi barcha elementlarni faylning o‘zida, vektorga yuklamasdan teskari tartibga keltiring: 0-element bilan oxirgisini, 1-element bilan oxiridan ikkinchisini va hokazo almashtiring.
 
-# 7-bob. Kompleks amaliy loyiha: “Bank hisobi” ma’lumotlarini saqlash va qayta yuklash
+## 7-bob. Kompleks amaliy loyiha: “Bank hisobi” ma’lumotlarini saqlash va qayta yuklash
 
-## Bobning maqsadi
+### Bobning maqsadi
 
 13-mavzuning 8-bobidagi “Bank hisobi” dasturi barcha xatolarni to‘g‘ri qayta ishlardi, lekin uning bitta katta kamchiligi bor edi: dastur yopilishi bilan barcha hisoblar yo‘qolardi. Ushbu bobda dasturga fayl bilan ishlash qo‘shiladi: hisoblar har bir o‘zgarishdan keyin matn fayliga saqlanadi va dastur qayta ishga tushganda fayldan yuklanadi. Asosiy e’tibor ma’lumotni hech qanday holatda — buzilgan fayl, saqlash paytidagi xato, dasturchining xatosi — yo‘qotmaslikka qaratiladi.
 
 Bob yakunida talaba ma’lumotlar uchun matn fayli formatini loyihalay olishi, fayl yo‘qligi va fayl buzilganligi holatlarini ajrata olishi, faylni “hammasi yoki hech narsa” tamoyili bilan xavfsiz yuklay va saqlay olishi, vaqtinchalik fayl va `rename` usulining ma’nosini tushuntira olishi hamda fayl bilan bog‘liq tipik xatolarni topib tuzata olishi kerak.
 
-## 7.1. Loyiha masalasi va talablar
+### 7.1. Loyiha masalasi va talablar
 
 13-mavzudagi menyu va bank amallari o‘zgarmaydi: hisob ochish, pul qo‘yish, yechish, o‘tkazma va ro‘yxat. Yangi talablar:
 
@@ -1664,7 +1664,7 @@ Bob yakunida talaba ma’lumotlar uchun matn fayli formatini loyihalay olishi, f
 - fayl buzilgan bo‘lsa, dastur aniq xabar berib to‘xtaydi va faylga **tegmaydi**;
 - saqlash paytida xato yuz bersa, eski fayl buzilmasligi kerak.
 
-## 7.2. Fayl formatini loyihalash
+### 7.2. Fayl formatini loyihalash
 
 Format sifatida 4-bobdagi ajratuvchili matn tanlanadi. Har bir hisob — alohida qator, maydonlari `;` bilan ajratilgan:
 
@@ -1681,7 +1681,7 @@ Tanlovning sabablari:
 
 Ajratuvchi tanlangandan keyin formatning yangi cheklovi paydo bo‘ladi: **ismda** **`;`** **bo‘lishi mumkin emas**, aks holda yozilgan qatorni qaytadan to‘g‘ri bo‘lib bo‘lmaydi. Shuning uchun `hisob_och` funksiyasiga yangi tekshiruv qo‘shiladi. Bu tekshiruv bo‘lmasa nima bo‘lishini 7.7-bo‘limda ko‘ramiz.
 
-## 7.3. Xavfsiz yuklash
+### 7.3. Xavfsiz yuklash
 
 `yukla` funksiyasi uch xil natija berishi mumkin:
 
@@ -1711,7 +1711,7 @@ Funksiya yana ikki muhim qarorga asoslangan:
 1. **Tekshiruvlar qayta ishlatiladi.** Fayldan o‘qilgan har bir qator `hisob_och` orqali qo‘shiladi. Natijada fayldagi ma’lumot foydalanuvchi kiritgan ma’lumot kabi tekshiriladi: bo‘sh ism, takroriy ism, manfiy balans, `;` li ism — barchasi aniqlanadi. Istisno ushlanib, xabariga fayl nomi va qator raqami qo‘shiladi va qayta otiladi.
 2. **Hammasi yoki hech narsa.** Qatorlar avval vaqtinchalik `e` va `b` vektorlariga o‘qiladi. Faqat butun fayl muvaffaqiyatli o‘qilgandan keyin ular asl vektorlarga ko‘chiriladi. Xato bo‘lsa, asl vektorlar o‘zgarmaydi. Bu 13-mavzudagi “avval tekshir, keyin o‘zgartir” qoidasining fayllardagi ko‘rinishi.
 
-## 7.4. Xavfsiz saqlash: vaqtinchalik fayl va `rename`
+### 7.4. Xavfsiz saqlash: vaqtinchalik fayl va `rename`
 
 Saqlashning eng oddiy usuli — `ofstream f("bank.txt");` bilan faylni ochib, barcha hisoblarni yozish. Lekin 3-bobdan bilamizki, bu qator bajarilishi bilan eski fayl tozalanadi. Agar shundan keyin yozish tugamasdan dastur qulasa, disk to‘lsa yoki elektr o‘chsa, eski ma’lumot allaqachon o‘chgan, yangisi esa to‘liq yozilmagan bo‘ladi: barcha hisoblar yo‘qoladi.
 
@@ -1736,7 +1736,7 @@ rename("bank.txt.tmp", "bank.txt")      = 0
 
 **Eslatma:** Windows da `rename` maqsad fayl mavjud bo‘lsa muvaffaqiyatsiz tugaydi va `saqla` istisno otadi. U yerda asl faylni avval `remove` bilan o‘chirish yoki `std::filesystem::rename` ishlatish kerak bo‘ladi. Elektr uzilishidan to‘liq himoyalanish uchun esa ma’lumotni sahifa keshidan diskka majburan yuborish ham kerak (2.3-bo‘lim); bu standart C++ oqimlari doirasidan tashqarida.
 
-## 7.5. Loyihaning to‘liq kodi
+### 7.5. Loyihaning to‘liq kodi
 
 13-mavzudagi koddan farqlar: `songa` funksiyasi `son_sora` dan ajratib olindi (fayldan o‘qilgan matnni ham songa aylantirish uchun), `hisob_och` ga `;` tekshiruvi qo‘shildi, `yukla` va `saqla` funksiyalari yozildi, `main` da yuklash va har bir o‘zgarishdan keyin saqlash qo‘shildi. Yangi qismlar izohlarda “YANGI” deb belgilangan.
 
@@ -1956,7 +1956,7 @@ int main() {
 
 `main` da saqlash xatosi alohida `try`–`catch` bilan ushlanadi. Amal xotirada bajarilgan, lekin faylga yozilmagan: foydalanuvchiga buni aniq aytish kerak. Bu xatoni “Amal bajarilmadi” deb ko‘rsatish noto‘g‘ri bo‘lardi.
 
-## 7.6. Dasturni sinash va natijalar
+### 7.6. Dasturni sinash va natijalar
 
 Dastur `-Wall -Wextra -fsanitize=address` bayroqlari bilan ogohlantirishlarsiz kompilyatsiya qilindi va sinov davomida AddressSanitizer xato topmadi. Sinov uch ishga tushirishdan iborat. Menyu qatori har safar chiqadi, bu yerda tushirib qoldirilgan.
 
@@ -2026,7 +2026,7 @@ Fayl o'zgartirilmadi. Uni tekshirib, dasturni qayta ishga tushiring.
 
 **Tahlil:** birinchi ishga tushirishda fayl yo‘qligi xato deb hisoblanmadi. `;` li ism rad etildi va faylga tushmadi. Ikkinchi ishga tushirishda ikkala hisob o‘z balanslari bilan yuklandi va o‘tkazmadan keyin fayl yangilandi: Ali 650 000 − 300 000 = 350 000, Vali 100 000 + 300 000 = 400 000. Uchinchi ishga tushirishda dastur buzilgan qatorni aniq ko‘rsatdi va ishlashdan bosh tortdi. Fayl tarkibi o‘zgarmadi: foydalanuvchi bo‘shliqni o‘chirib, dasturni qayta ishga tushirsa, hech narsa yo‘qolmaydi.
 
-## 7.7. Xatolarni qasddan chaqirib ko‘rish va ularni topish
+### 7.7. Xatolarni qasddan chaqirib ko‘rish va ularni topish
 
 Har bir tajribada asl koddan bitta o‘zgartirish qilinadi. Tajribalardan oldin `bank.txt` da 2-ishga tushirishdan keyingi ikki hisob bor.
 
@@ -2102,7 +2102,7 @@ Fayl o'zgartirilmadi. Uni tekshirib, dasturni qayta ishga tushiring.
 
 **Tahlil:** hisob muvaffaqiyatli ochildi va saqlandi, chunki saqlashda hech qanday muammo yo‘q: `<<` ismni qanday bo‘lsa shunday yozdi. Muammo keyingi ishga tushirishda paydo bo‘ldi: `yukla` qatorni birinchi `;` dan bo‘ldi, natijada ism `Ali`, balans esa `Vali;1000` bo‘lib chiqdi. Bitta noto‘g‘ri ism tufayli butun bank ishga tushmay qoldi. Xulosa: yozuvchi va o‘quvchi kod bir-biriga mos bo‘lishi kerak — faylga yozilgan har qanday ma’lumot qaytadan aynan shunday o‘qilishi kafolatlanishi lozim. Format cheklovlari ma’lumot faylga yozilishidan oldin, kiritish paytida tekshiriladi.
 
-## 7.8. Loyihani takomillashtirish yo‘nalishlari
+### 7.8. Loyihani takomillashtirish yo‘nalishlari
 
 - **Amallar jurnali.** Har bir amalni sana va natija bilan `ios::app` rejimidagi `jurnal.txt` ga yozib borish (3-bob).
 - **Zaxira nusxa.** Saqlashdan oldin eski `bank.txt` ni `bank.bak` nomi bilan saqlab qo‘yish.
@@ -2110,7 +2110,7 @@ Fayl o'zgartirilmadi. Uni tekshirib, dasturni qayta ishga tushiring.
 - **Buzilgan qatorlarni o‘tkazib yuborish rejimi.** Foydalanuvchi roziligi bilan buzilgan qatorlarni tashlab, qolgan hisoblarni yuklash va buzilgan qatorlarni alohida faylga saqlash.
 - **Bitta tuzilma.** Keyingi kurslarda `struct Hisob` va `vector<Hisob>` ishlatilganda `yukla` va `saqla` bitta hisobni o‘qiydigan va yozadigan funksiyalarga bo‘linadi.
 
-## 7.9. Mustaqil kompleks topshiriqlar
+### 7.9. Mustaqil kompleks topshiriqlar
 
 **1-topshiriq. Amallar jurnali**
 
@@ -2136,7 +2136,7 @@ Dastur ishlab turganda papkani yozishdan himoyalang (Linux da `chmod a-w .`, roo
 
 Menyuga “7-Hisobot” bandini qo‘shing: barcha hisoblar va jami balans foydalanuvchi kiritgan nomdagi faylga 1-bobdagi `ostream&` usulida, `royxat` bilan bir xil ko‘rinishda yozilsin. Agar bunday fayl mavjud bo‘lsa, ustidan yozishdan oldin tasdiq so‘ralsin.
 
-## 7.10. Yakuniy nazorat savollari
+### 7.10. Yakuniy nazorat savollari
 
 1. Nega fayl yo‘qligi istisno bilan emas, `yukla` ning qaytarish qiymati bilan bildirildi, fayl buzilganligi esa istisno bilan?
 2. `yukla` nega fayldan o‘qilgan qatorlarni avval vaqtinchalik vektorlarga yozadi?
@@ -2145,7 +2145,7 @@ Menyuga “7-Hisobot” bandini qo‘shing: barcha hisoblar va jami balans foyda
 5. 1-tajribadagi xato nega hech qanday xabar bermadi? Uni sinov yordamida qanday topish mumkin edi?
 6. 3-tajribadan qanday umumiy qoida kelib chiqadi? U fayl formatini loyihalashga qanday ta’sir qiladi?
 
-## Bob bo‘yicha xulosa
+### Bob bo‘yicha xulosa
 
 “Bank hisobi” dasturiga fayl bilan ishlash qo‘shilib, u dastur yopilgandan keyin ham ma’lumotni saqlaydigan to‘liq ilovaga aylandi. Ma’lumot oddiy, ko‘zda o‘qiladigan matn formatida saqlandi: bir qator — bir hisob, maydonlar `;` bilan ajratilgan. Yuklash “hammasi yoki hech narsa” tamoyiliga amal qiladi: har bir qator foydalanuvchi kiritishi kabi tekshiriladi, xato fayl nomi va qator raqami bilan bildiriladi va dastur xotiradagi ma’lumotni faqat butun fayl to‘g‘ri o‘qilgandagina yangilaydi. Saqlash vaqtinchalik faylga yozish va `rename` bilan almashtirish orqali bajariladi, shuning uchun saqlash paytidagi har qanday xato eski faylni buzmaydi.
 
