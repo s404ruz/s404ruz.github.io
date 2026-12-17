@@ -59,3 +59,8 @@ Notion'ni ulash, test bazasi ustunlari, domen va avtomatik yangilanish haqida ba
 ## Muallif
 
 **Shohruz Turgunaliev** — darsliklar muallifi.
+
+## Litsenziya
+
+- **Dastur kodi** — [MIT](LICENSE).
+- **Darslik matnlari, rasmlar va test savollari** — [CC BY-NC 4.0](LICENSE-CONTENT.md): manbani ko'rsatib, tijoratsiz maqsadda erkin foydalanish mumkin.
