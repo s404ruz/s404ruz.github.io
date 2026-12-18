@@ -5,3 +5,7 @@ dist/
 .env.*
 !.env.example
 .claude/settings.local.json
+
+# Server maxfiy qiymatlari va kompyuterdagi sinov bazasi
+.dev.vars
+.wrangler/

@@ -43,6 +43,7 @@ flowchart LR
 │   ├── scripts/quiz.ts         test yechish mantiqi
 │   └── styles/global.css       ko'rinish
 ├── public/notion/              darslardagi rasmlar
+├── server/                     talabalar hisobi serveri (Cloudflare Workers)
 └── .github/workflows/          kunlik yangilash va joylash
 ```
 
@@ -54,7 +55,7 @@ npm run sync      # Notion'dan yuklash (NOTION_TOKEN kerak)
 npm run dev       # http://localhost:4321
 ```
 
-Notion'ni ulash, test bazasi ustunlari, domen va avtomatik yangilanish haqida batafsil: **[docs/QOLLANMA.md](docs/QOLLANMA.md)**.
+Notion'ni ulash, test bazasi ustunlari, domen va avtomatik yangilanish haqida batafsil: **[docs/QOLLANMA.md](docs/QOLLANMA.md)**. Talabalar hisobi va guruhlar serveri: **[docs/SERVER.md](docs/SERVER.md)**.
 
 ## Muallif
 

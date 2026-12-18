@@ -1,0 +1,17 @@
+{
+  "name": "megabit-server",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler d1 migrations apply megabit --local && wrangler dev --port 8787",
+    "test": "node --test test/api.test.mjs",
+    "check": "tsc --noEmit",
+    "deploy": "wrangler d1 migrations apply megabit --remote && wrangler deploy",
+    "ulash": "node --env-file-if-exists=.env scripts/ulash.mjs"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261217.1",
+    "typescript": "^7.1.2",
+    "wrangler": "^4.176.0"
+  }
+}

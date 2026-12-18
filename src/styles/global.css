@@ -171,3 +171,28 @@ a.card:hover { border-color: var(--action-light); box-shadow: var(--shadow-hover
   .card { padding: 16px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* Hisob va o'qituvchi paneli */
+.stack { display: flex; flex-direction: column; gap: 16px; }
+.row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; }
+.field { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500; color: var(--text-2); }
+.field .input { flex: none; width: 100%; }
+textarea.input { height: auto; min-height: 160px; padding: 12px; line-height: 1.6; resize: vertical; }
+.form-msg { margin: 0; padding: 10px 14px; border-radius: 4px; font-size: 14px; }
+.form-msg.ok { background: var(--success-soft); color: var(--success-ink); }
+.form-msg.bad { background: #fdf3f3; color: #af1d1d; }
+.link-btn { min-height: 44px; padding: 0 8px; border: 0; border-radius: 4px; background: none; font: 500 14px var(--sans); color: var(--action); cursor: pointer; }
+.link-btn:hover { background: var(--blue-soft); }
+.link-btn:disabled { color: var(--muted); cursor: default; }
+.link-btn.danger { color: #af1d1d; }
+.link-btn.danger:hover, .link-btn[data-armed] { background: #fdf3f3; }
+.code-input { font-family: var(--mono); font-size: 20px; letter-spacing: .12em; }
+.join-code { margin: 4px 0 0; font: 600 36px/1.2 var(--mono); letter-spacing: .12em; }
+.steps { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 12px; }
+.plain-list { margin: 0; padding: 0; list-style: none; }
+.plain-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 8px 0; }
+.plain-list li + li { border-top: 1px solid var(--border-subtle); }
+.plain-list .grow { flex: 1 1 200px; min-width: 0; overflow-wrap: anywhere; }
+.state-badge { flex: none; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 4px; background: var(--bg-soft); color: var(--text-2); }
+.state-badge.ok { background: var(--success-soft); color: var(--success-ink); }
+.state-badge.wait { background: var(--notice-soft); color: var(--warning-ink); }

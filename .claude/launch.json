@@ -4,8 +4,26 @@
     {
       "name": "astro-dev",
       "runtimeExecutable": "C:\\Program Files\\nodejs\\node.exe",
-      "runtimeArgs": ["node_modules/astro/bin/astro.mjs", "dev", "--port", "4321"],
+      "runtimeArgs": [
+        "node_modules/astro/bin/astro.mjs",
+        "dev",
+        "--port",
+        "4321"
+      ],
       "port": 4321
+    },
+    {
+      "name": "server-dev",
+      "runtimeExecutable": "C:\\Program Files\\nodejs\\node.exe",
+      "runtimeArgs": [
+        "server/node_modules/wrangler/bin/wrangler.js",
+        "dev",
+        "--port",
+        "8787",
+        "--config",
+        "server/wrangler.toml"
+      ],
+      "port": 8787
     }
   ]
 }

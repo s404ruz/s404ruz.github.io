@@ -1,0 +1,5 @@
+# Kompyuterda sinash uchun. ".dev.vars" nomi bilan nusxalang. Bular haqiqiy maxfiy qiymatlar emas.
+ALLOWED_ORIGINS="http://localhost:4321"
+BOT_USERNAME="test_bot"
+WEBHOOK_SECRET="faqat-kompyuterda"
+TEACHER_IDS="1000"

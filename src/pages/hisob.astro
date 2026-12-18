@@ -1,0 +1,191 @@
+---
+// Talaba hisobi: Telegram orqali kirish va guruhga qo'shilish. Ma'lumotlar Megabit serveridan olinadi (server/).
+import Base from '../layouts/Base.astro';
+---
+<Base nav="hisob" title="Hisobim" description="Megabit.uz saytiga Telegram orqali kirish" noindex>
+  <main class="wrap" style="padding-top:48px;padding-bottom:96px">
+    <div class="stack" style="max-width:640px;margin:0 auto;gap:24px">
+      <h1 class="h1">Hisobim</h1>
+      <p class="form-msg" id="page-msg" role="status" hidden></p>
+      <p class="meta" id="loading">Yuklanmoqda…</p>
+      <button type="button" class="btn btn-secondary" id="retry" style="align-self:flex-start" hidden>Qayta urinish</button>
+
+      <section id="login" class="card stack" hidden>
+        <p style="margin:0">Hisob dars paytidagi testlarda qatnashish uchun kerak. Darslar va mashq testlari hisobsiz ham ochiq.</p>
+        <div><button type="button" class="btn btn-primary" id="start">Telegram orqali kirish</button></div>
+        <p class="meta" style="margin:0">Saytga faqat Telegram ID raqamingiz va Telegram'dagi ismingiz keladi. Telefon raqamingiz kelmaydi.</p>
+      </section>
+
+      <section id="code-step" class="card stack" hidden>
+        <ol class="steps">
+          <li><a id="bot-link" class="btn btn-primary" target="_blank" rel="noopener">Botni ochish</a></li>
+          <li>Botda <b>Start</b> tugmasini bosing. Bot 6 xonali kod beradi.</li>
+          <li>Shu sahifaga qaytib, kodni yozing.</li>
+        </ol>
+        <form id="code-form" class="row">
+          <label class="field" style="flex:0 1 200px">Kod
+            <input class="input code-input" id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="7" required />
+          </label>
+          <button class="btn btn-primary">Kirish</button>
+          <button type="button" class="link-btn" id="restart">Qaytadan boshlash</button>
+        </form>
+      </section>
+
+      <div id="account" class="stack" style="gap:24px" hidden>
+        <div class="row" style="align-items:center;justify-content:space-between">
+          <p style="margin:0" id="hello"></p>
+          <div class="row" style="align-items:center">
+            <a id="to-panel" class="btn btn-secondary" href="/panel/" hidden>O'qituvchi paneli</a>
+            <button type="button" class="link-btn" id="logout">Chiqish</button>
+          </div>
+        </div>
+
+        <section class="card stack" id="groups-card">
+          <h2 class="h5">Guruhlarim</h2>
+          <ul id="memberships" class="plain-list"></ul>
+        </section>
+
+        <section class="card stack">
+          <h2 class="h5">Guruhga qo'shilish</h2>
+          <form id="join-form" class="row">
+            <label class="field" style="flex:0 1 240px">O'qituvchi bergan guruh kodi
+              <input class="input code-input" id="join-code" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="10" required />
+            </label>
+            <button class="btn btn-primary">Davom etish</button>
+          </form>
+          <form id="pick-form" class="stack" hidden>
+            <label class="field"><span id="pick-label"></span>
+              <select class="input" id="pick" required></select>
+            </label>
+            <p class="meta" style="margin:0">O'zingizni tanlang. O'qituvchi tasdiqlagandan keyin bu ism sizning hisobingizga bog'lanadi.</p>
+            <div><button class="btn btn-primary">Bu men</button></div>
+          </form>
+        </section>
+      </div>
+    </div>
+  </main>
+</Base>
+
+<script>
+  import { API, api, byId, el, getToken, HttpError, type Me, run, say, setToken } from '../scripts/api';
+
+  const PENDING = 'megabit:login';
+  interface Pending { id: string; secret: string; link: string; until: number }
+  const msg = byId('page-msg');
+  const show = (id: 'login' | 'code-step' | 'account' | null) => {
+    byId('loading').hidden = true;
+    byId('retry').hidden = true;
+    for (const x of ['login', 'code-step', 'account']) byId(x).hidden = x !== id;
+  };
+
+  // Telefonda Telegram'dan qaytganda sahifa qayta yuklanishi mumkin: boshlangan kirish shu tabda saqlanadi
+  function pending(): Pending | null {
+    try {
+      const p = JSON.parse(sessionStorage.getItem(PENDING) ?? 'null') as Pending | null;
+      return p && p.until > Date.now() ? p : null;
+    } catch { return null; }
+  }
+  function showLogin() {
+    const p = pending();
+    if (!p) return show('login');
+    byId<HTMLAnchorElement>('bot-link').href = p.link;
+    show('code-step');
+  }
+
+  async function load() {
+    if (!API) { show(null); return say(msg, "Hisoblar bo'limi hali ishga tushirilmagan."); }
+    if (!getToken()) return showLogin();
+    try {
+      render(await api<Me>('GET', '/me'));
+    } catch (e) {
+      if (e instanceof HttpError && e.status === 401) showLogin();
+      else { show(null); byId('retry').hidden = false; }
+      say(msg, (e as Error).message, 'bad');
+    }
+  }
+
+  function render(me: Me) {
+    show('account');
+    byId('hello').replaceChildren('Telegram hisobi: ', el('b', {}, me.firstName));
+    byId('to-panel').hidden = !me.teacher;
+    byId('groups-card').hidden = !me.memberships.length;
+    byId('memberships').replaceChildren(...me.memberships.map((m) => el('li', {},
+      el('span', { class: 'grow' }, el('b', {}, m.student), el('br'), el('span', { class: 'meta' }, m.group)),
+      el('span', { class: `state-badge ${m.status === 'approved' ? 'ok' : 'wait'}` }, m.status === 'approved' ? 'Tasdiqlangan' : "O'qituvchi tasdig'i kutilmoqda"),
+      m.status === 'pending' && el('button', {
+        type: 'button',
+        class: 'link-btn',
+        onclick: (e: Event) => run(e.currentTarget as HTMLButtonElement, msg, async () => { await api('DELETE', `/links/${m.id}`); await load(); }),
+      }, 'Bekor qilish'),
+    )));
+  }
+
+  byId('retry').addEventListener('click', () => { say(msg, ''); load(); });
+
+  byId('start').addEventListener('click', (e) => run(e.currentTarget as HTMLButtonElement, msg, async () => {
+    const r = await api<{ id: string; secret: string; link: string; expiresIn: number }>('POST', '/auth/start');
+    sessionStorage.setItem(PENDING, JSON.stringify({ id: r.id, secret: r.secret, link: r.link, until: Date.now() + r.expiresIn * 1000 }));
+    showLogin();
+    byId('bot-link').focus();
+  }));
+
+  const restart = () => { sessionStorage.removeItem(PENDING); byId<HTMLFormElement>('code-form').reset(); showLogin(); };
+  byId('restart').addEventListener('click', () => { say(msg, ''); restart(); });
+
+  byId('code-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    run((e.target as HTMLFormElement).querySelector('button'), msg, async () => {
+      const p = pending();
+      if (!p) { restart(); throw new Error('Kirish vaqti tugagan. Qaytadan boshlang.'); }
+      try {
+        const { token } = await api<{ token: string }>('POST', '/auth/verify', { id: p.id, secret: p.secret, code: byId<HTMLInputElement>('code').value });
+        setToken(token);
+      } catch (err) {
+        if (err instanceof HttpError && err.status === 410) restart();
+        throw err;
+      }
+      sessionStorage.removeItem(PENDING);
+      byId<HTMLFormElement>('code-form').reset();
+      await load();
+    });
+  });
+
+  byId('logout').addEventListener('click', (e) => run(e.currentTarget as HTMLButtonElement, msg, async () => {
+    try {
+      await api('POST', '/auth/logout');
+    } catch (err) {
+      if (!(err instanceof HttpError && err.status === 401)) throw err; // 401: sessiya allaqachon tugagan
+    }
+    setToken(null);
+    byId('pick-form').hidden = true;
+    showLogin();
+  }));
+
+  let joinCode = '';
+  const pickForm = byId<HTMLFormElement>('pick-form');
+  byId('join-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    pickForm.hidden = true;
+    run((e.target as HTMLFormElement).querySelector('button'), msg, async () => {
+      joinCode = byId<HTMLInputElement>('join-code').value;
+      const r = await api<{ group: string; students: { id: number; name: string }[] }>('POST', '/join/lookup', { code: joinCode });
+      if (!r.students.length) throw new Error("Bu guruhda bo'sh ism qolmagan. O'qituvchiga ayting.");
+      byId('pick-label').textContent = `${r.group}: ismingiz`;
+      byId('pick').replaceChildren(el('option', { value: '' }, 'Ismingizni tanlang'), ...r.students.map((s) => el('option', { value: s.id }, s.name)));
+      pickForm.hidden = false;
+      byId('pick').focus();
+    });
+  });
+  pickForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    run(pickForm.querySelector('button'), msg, async () => {
+      await api('POST', '/join/claim', { code: joinCode, studentId: Number(byId<HTMLSelectElement>('pick').value) });
+      pickForm.hidden = true;
+      byId<HTMLFormElement>('join-form').reset();
+      await load();
+      say(msg, "So'rov yuborildi. O'qituvchi tasdiqlashini kuting.");
+    });
+  });
+
+  load();
+</script>

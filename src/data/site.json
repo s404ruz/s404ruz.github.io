@@ -1,6 +1,7 @@
 {
   "name": "Megabit.uz",
   "author": "Shohruz Turgunaliev",
+  "apiUrl": "https://megabit-api.nazorat.workers.dev",
   "courses": [
     {
       "slug": "dasturlash-1",

@@ -1,0 +1,25 @@
+# Megabit.uz serveri: Cloudflare Worker + D1 (bepul tarif).
+# Maxfiy qiymatlar bu yerga YOZILMAYDI: WEBHOOK_SECRET va TEACHER_IDS `wrangler secret` orqali kiritiladi.
+name = "megabit-api"
+main = "src/index.ts"
+compatibility_date = "2026-06-01"
+
+[vars]
+ALLOWED_ORIGINS = "https://megabit.uz"
+BOT_USERNAME = "megabituz_bot"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "megabit"
+database_id = "c1b2ae66-8db8-4425-af3f-5a7b02ebeadd"
+migrations_dir = "migrations"
+
+# Bitta IP dan daqiqasiga. Auditoriyadagi hamma talaba bitta Wi-Fi (bitta IP) dan kirishi mumkin, shuning uchun keng olingan.
+[[ratelimits]]
+name = "LIMITER"
+namespace_id = "1001"
+simple = { limit = 300, period = 60 }
+
+# Eskirgan kirish so'rovlari va sessiyalarni kuniga bir marta tozalash
+[triggers]
+crons = ["0 22 * * *"]

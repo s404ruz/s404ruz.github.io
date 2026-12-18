@@ -1,0 +1,195 @@
+---
+// O'qituvchi paneli: guruhlar, talabalar ro'yxati, Telegram hisoblarini tasdiqlash. Ruxsatni server tekshiradi.
+import Base from '../layouts/Base.astro';
+---
+<Base nav="hisob" title="O'qituvchi paneli" description="Megabit.uz o'qituvchi paneli" noindex>
+  <main class="wrap" style="padding-top:48px;padding-bottom:96px">
+    <div class="stack" style="max-width:960px;margin:0 auto;gap:24px">
+      <a id="back" href="/panel/" hidden>← Barcha guruhlar</a>
+      <h1 class="h1" id="title">Guruhlar</h1>
+      <p class="form-msg" id="page-msg" role="status" hidden></p>
+      <p class="meta" id="loading">Yuklanmoqda…</p>
+
+      <div id="list" class="stack" style="gap:24px" hidden>
+        <section class="card"><ul id="groups" class="plain-list"></ul></section>
+        <form id="new-group" class="card row">
+          <label class="field" style="flex:1 1 240px">Yangi guruh nomi
+            <input class="input" id="group-name" maxlength="60" placeholder="921-22 guruh" required />
+          </label>
+          <button class="btn btn-primary">Guruh qo'shish</button>
+        </form>
+      </div>
+
+      <div id="detail" class="stack" style="gap:24px" hidden>
+        <section class="card row" style="align-items:center;justify-content:space-between">
+          <div>
+            <p class="meta" style="margin:0">Guruh kodi. Talabalar uni megabit.uz/hisob sahifasida yozadi</p>
+            <p id="join-code" class="join-code"></p>
+          </div>
+          <div id="group-actions"></div>
+        </section>
+
+        <section class="card stack" id="pending-card">
+          <div class="row" style="align-items:center;justify-content:space-between">
+            <h2 class="h5" id="pending-title"></h2>
+            <button type="button" class="btn btn-primary" id="approve-all">Hammasini tasdiqlash</button>
+          </div>
+          <p class="meta" style="margin:0">Telegram'dagi ism talabaga mos kelishini tekshiring. Bitta ismni bir necha kishi tanlagan bo'lsa, ular birdan tasdiqlanmaydi.</p>
+          <ul id="pending" class="plain-list"></ul>
+        </section>
+
+        <section class="card stack">
+          <div class="row" style="align-items:center;justify-content:space-between">
+            <h2 class="h5" id="students-title"></h2>
+            <button type="button" class="link-btn" id="refresh">Yangilash</button>
+          </div>
+          <ul id="students" class="plain-list"></ul>
+        </section>
+
+        <form id="add-students" class="card stack">
+          <label class="field">Talabalar qo'shish, har qatorga bitta ism
+            <textarea class="input" id="names" placeholder={"Aliyev Vali\nKarimova Nodira"} required></textarea>
+          </label>
+          <div><button class="btn btn-primary">Ro'yxatga qo'shish</button></div>
+        </form>
+      </div>
+    </div>
+  </main>
+</Base>
+
+<script>
+  import { API, api, byId, confirmButton, el, getToken, HttpError, run, say } from '../scripts/api';
+
+  interface Group { id: number; name: string; code: string; archived: number; students: number; linked: number; pending: number }
+  interface Detail {
+    group: Group;
+    students: { id: number; name: string }[];
+    links: { id: number; studentId: number; status: 'pending' | 'approved'; telegramName: string }[];
+  }
+  const msg = byId('page-msg');
+  const groupId = () => Number(location.hash.match(/^#guruh-(\d+)$/)?.[1]) || null;
+
+  async function load() {
+    const id = groupId();
+    try {
+      if (!API) throw new Error("Hisoblar bo'limi hali ishga tushirilmagan.");
+      if (!getToken()) return location.replace('/hisob/');
+      if (id) {
+        const d = await api<Detail>('GET', `/teacher/groups/${id}`);
+        if (groupId() === id) renderDetail(d);
+      } else {
+        const { groups } = await api<{ groups: Group[] }>('GET', '/teacher/groups');
+        if (!groupId()) renderList(groups);
+      }
+    } catch (e) {
+      if (e instanceof HttpError && e.status === 401) return location.replace('/hisob/');
+      say(msg, (e as Error).message, 'bad');
+    } finally {
+      byId('loading').hidden = true;
+      byId('back').hidden = !groupId();
+    }
+  }
+
+  /** Amalni bajarib, sahifani yangilaydi. `fn` matn qaytarsa, u xabar bo'lib chiqadi. */
+  const act = (btn: HTMLButtonElement | null, fn: () => Promise<unknown>) => run(btn, msg, async () => {
+    const text = await fn();
+    await load();
+    if (typeof text === 'string') say(msg, text);
+  });
+  const button = (label: string, fn: () => Promise<unknown>) =>
+    el('button', { type: 'button', class: 'link-btn', onclick: (e: Event) => act(e.currentTarget as HTMLButtonElement, fn) }, label);
+
+  function renderList(groups: Group[]) {
+    byId('title').textContent = 'Guruhlar';
+    byId('detail').hidden = true;
+    byId('list').hidden = false;
+    byId('groups').replaceChildren(...(groups.length ? groups.map((g) => el('li', {},
+      el('span', { class: 'grow' }, el('a', { href: `#guruh-${g.id}` }, el('b', {}, g.name)), el('br'),
+        el('span', { class: 'meta' }, `${g.students} ta talaba · ${g.linked} tasi hisobga bog'langan`)),
+      g.pending > 0 && !g.archived && el('span', { class: 'state-badge wait' }, `${g.pending} ta so'rov`),
+      !!g.archived && el('span', { class: 'state-badge' }, 'Arxivda'),
+    )) : [el('li', { class: 'meta' }, "Hali guruh yo'q. Pastda birinchi guruhni qo'shing.")]));
+  }
+
+  function renderDetail({ group, students, links }: Detail) {
+    byId('title').textContent = group.name;
+    byId('list').hidden = true;
+    byId('detail').hidden = false;
+    byId('join-code').textContent = group.archived ? 'Arxivda' : group.code;
+    byId('group-actions').replaceChildren(
+      group.archived ? '' : confirmButton('Kodni almashtirish', 'Eski kod bekor qilinsinmi?', (b) => act(b, async () => {
+        await api('PATCH', `/teacher/groups/${group.id}`, { newCode: true });
+        return "Kod almashtirildi. Qo'shilgan talabalarga ta'sir qilmaydi.";
+      })),
+      button(group.archived ? 'Arxivdan chiqarish' : 'Arxivlash', () => api('PATCH', `/teacher/groups/${group.id}`, { archived: !group.archived })),
+    );
+
+    const nameOf = new Map(students.map((s) => [s.id, s.name]));
+    const pending = links.filter((l) => l.status === 'pending');
+    byId('pending-card').hidden = !pending.length;
+    byId('pending-title').textContent = `Tasdiqlash kutilmoqda: ${pending.length}`;
+    byId('pending').replaceChildren(...pending.map((l) => el('li', {},
+      el('span', { class: 'grow' }, el('b', {}, nameOf.get(l.studentId) ?? ''), el('br'), el('span', { class: 'meta' }, `Telegram: ${l.telegramName}`)),
+      pending.filter((x) => x.studentId === l.studentId).length > 1 && el('span', { class: 'state-badge wait' }, 'Bir necha kishi tanlagan'),
+      button('Tasdiqlash', () => api('POST', `/teacher/links/${l.id}/approve`)),
+      confirmButton('Rad etish', 'Rad etilsinmi?', (b) => act(b, () => api('DELETE', `/teacher/links/${l.id}`))),
+    )));
+
+    const approved = new Map(links.filter((l) => l.status === 'approved').map((l) => [l.studentId, l]));
+    byId('students-title').textContent = `Talabalar: ${students.length}`;
+    byId('students').replaceChildren(...(students.length ? students.map((s) => {
+      const link = approved.get(s.id);
+      return el('li', {},
+        el('span', { class: 'grow' }, s.name),
+        el('span', { class: `state-badge ${link ? 'ok' : ''}` }, link ? `Telegram: ${link.telegramName}` : "Bog'lanmagan"),
+        link && confirmButton('Uzish', 'Hisob uzilsinmi?', (b) => act(b, () => api('DELETE', `/teacher/links/${link.id}`))),
+        el('button', { type: 'button', class: 'link-btn', onclick: (e: Event) => edit((e.currentTarget as HTMLElement).closest('li')!, s) }, 'Tahrirlash'),
+        confirmButton("O'chirish", "Butunlay o'chirilsinmi?", (b) => act(b, () => api('DELETE', `/teacher/students/${s.id}`))),
+      );
+    }) : [el('li', { class: 'meta' }, "Ro'yxat bo'sh. Pastda talabalarni qo'shing.")]));
+  }
+
+  function edit(li: HTMLLIElement, s: { id: number; name: string }) {
+    const input = el('input', { class: 'input', maxlength: 100, required: true, 'aria-label': 'Talaba ismi', style: 'flex:1 1 200px' });
+    input.value = s.name;
+    const save = el('button', { class: 'btn btn-primary' }, 'Saqlash');
+    const form = el('form', { class: 'row', style: 'flex:1' }, input, save, el('button', { type: 'button', class: 'link-btn', onclick: () => load() }, 'Bekor qilish'));
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      act(save, () => api('PATCH', `/teacher/students/${s.id}`, { name: input.value }));
+    });
+    li.replaceChildren(form);
+    input.focus();
+  }
+
+  byId('new-group').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const form = e.target as HTMLFormElement;
+    run(form.querySelector('button'), msg, async () => {
+      const g = await api<Group>('POST', '/teacher/groups', { name: byId<HTMLInputElement>('group-name').value });
+      form.reset();
+      location.hash = `guruh-${g.id}`;
+    });
+  });
+  byId('add-students').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const form = e.target as HTMLFormElement;
+    act(form.querySelector('button'), async () => {
+      // Excel yoki Word'dan nusxalanganda qator boshida qoladigan tartib raqami olib tashlanadi
+      const names = byId<HTMLTextAreaElement>('names').value.split('\n').map((n) => n.replace(/^\s*\d+\s*[.)\t]\s*/, '')).filter((n) => n.trim());
+      const r = await api<{ added: number; skipped: number }>('POST', `/teacher/groups/${groupId()}/students`, { names });
+      form.reset();
+      return `${r.added} ta talaba qo'shildi.${r.skipped ? ` ${r.skipped} tasi ro'yxatda bor edi.` : ''}`;
+    });
+  });
+  byId('approve-all').addEventListener('click', (e) => act(e.currentTarget as HTMLButtonElement, async () => {
+    const r = await api<{ approved: number }>('POST', `/teacher/groups/${groupId()}/approve-all`);
+    const left = document.querySelectorAll('#pending li').length - r.approved;
+    return `${r.approved} ta so'rov tasdiqlandi.${left > 0 ? " Bir ismni bir necha kishi tanlagan so'rovlarni alohida tasdiqlang." : ''}`;
+  }));
+  byId('refresh').addEventListener('click', (e) => act(e.currentTarget as HTMLButtonElement, async () => {}));
+  byId('back').addEventListener('click', (e) => { e.preventDefault(); history.pushState(null, '', '/panel/'); say(msg, ''); load(); });
+  addEventListener('popstate', () => { say(msg, ''); load(); });
+
+  load();
+</script>
