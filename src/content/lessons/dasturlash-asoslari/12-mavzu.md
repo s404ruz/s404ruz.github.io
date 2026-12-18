@@ -18,7 +18,7 @@ updated: "2026-12-04T12:34:00.000Z"
 
 ---
 
-![](/notion/42cbf1d8d31f80378c03ec823b3834c3.png)
+![](/notion/42cbf1d8d31f80378c03ec823b3834c3.webp)
 
 ## 1-bob. Python’dan bazaga ulanish: sqlite3 moduli
 

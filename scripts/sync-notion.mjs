@@ -4,11 +4,12 @@
 
 import { Client } from '@notionhq/client';
 import { NotionToMarkdown } from 'notion-to-md';
-import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { demoteHeadings, unlinkFakeAutolinks } from './markdown-fixes.mjs';
+import { compressImage } from './images.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const LESSONS_DIR = path.join(root, 'src', 'content', 'lessons');
@@ -25,6 +26,8 @@ const notion = new Client({ auth: token });
 const n2m = new NotionToMarkdown({ notionClient: notion, config: { parseChildPages: false } });
 
 // Rasmlar: Notion fayl havolalari bir soatda eskiradi, shuning uchun ularni saytga yuklab olamiz.
+// PNG/JPG rasmlar WebP ga siqiladi (bir necha barobar yengil, ko'rinishi deyarli o'zgarmaydi). SVG va GIF o'zgarmaydi.
+const COMPRESS = new Set(['.png', '.jpg', '.jpeg', '.webp']);
 const images = new Map(); // fayl nomi -> URL
 n2m.setCustomTransformer('image', async (block) => {
   const img = block.image;
@@ -32,7 +35,7 @@ n2m.setCustomTransformer('image', async (block) => {
   if (img.type === 'external') return `![${caption}](${img.external.url})`;
   const url = img.file.url;
   const ext = (path.extname(new URL(url).pathname) || '.png').toLowerCase();
-  const name = `${block.id.replace(/-/g, '')}${ext}`;
+  const name = `${block.id.replace(/-/g, '')}${COMPRESS.has(ext) ? '.webp' : ext}`;
   images.set(name, url);
   return `![${caption}](/notion/${name})`;
 });
@@ -108,6 +111,8 @@ const yaml = (obj) =>
 
 const files = []; // { file, content }
 let skipped = 0;
+// GitHub Actions hisobotiga yoziladigan ma'lumotlar
+const report = { skippedPages: [], skippedTests: [], warnings: [] };
 // "npm run sync:testlar" — darslarni qayta yuklamasdan faqat test savollarini yangilaydi.
 const onlyTests = process.argv.includes('--testlar');
 
@@ -135,7 +140,9 @@ n2m.setCustomTransformer('link_to_page', async (block) => {
     console.log(`    ichiga qo'shildi: ${title}`);
     return `## ${title}\n\n${md.trim()}`;
   } catch (err) {
-    console.warn(`  Diqqat: havola qilingan sahifani o'qib bo'lmadi (${id}): ${err.code ?? err.message}. U saytda chiqmaydi.`);
+    const msg = `Havola qilingan Notion sahifasini o'qib bo'lmadi (${id}): ${err.code ?? err.message}. U saytda chiqmaydi.`;
+    console.warn(`  Diqqat: ${msg}`);
+    report.warnings.push(msg);
     return '';
   }
 });
@@ -150,6 +157,7 @@ for (const course of onlyTests ? [] : site.courses) {
     const info = parseTitle(page.child_page.title);
     if (info.skip) {
       console.log(`  o'tkazildi (${info.skip}): ${clean(page.child_page.title)}`);
+      report.skippedPages.push({ course: course.title, title: clean(page.child_page.title), why: info.skip });
       skipped++;
       continue;
     }
@@ -160,7 +168,9 @@ for (const course of onlyTests ? [] : site.courses) {
     // Bir xil raqamli ikki sahifa bo'lsa, sarlavhasi to'liqrog'ini olamiz.
     if (prev) {
       const keepNew = (info.title + (info.subtitle ?? '')).length > (prev.info.title + (prev.info.subtitle ?? '')).length;
-      console.log(`  takror ${slug}: "${clean((keepNew ? prev : { page }).page.child_page.title)}" o'tkazildi`);
+      const dropped = clean((keepNew ? prev : { page }).page.child_page.title);
+      console.log(`  takror ${slug}: "${dropped}" o'tkazildi`);
+      report.skippedPages.push({ course: course.title, title: dropped, why: `${slug} takrorlangan` });
       skipped++;
       if (!keepNew) continue;
     }
@@ -240,6 +250,7 @@ if (site.testsDatabaseId) {
         !answer.length ? "Javob ustunida bo'sh variant yoki javob yo'q" : null;
       if (problem) {
         console.log(`  o'tkazildi (${problem}): ${question || row.url}`);
+        report.skippedTests.push({ question: question || '(savol matni yo\'q)', url: row.url, why: problem });
         continue;
       }
       tests.push({
@@ -271,7 +282,8 @@ for (const [name, url] of images) {
     try {
       const res = await fetch(url);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      downloaded.set(name, Buffer.from(await res.arrayBuffer()));
+      const buf = Buffer.from(await res.arrayBuffer());
+      downloaded.set(name, name.endsWith('.webp') ? await compressImage(buf) : buf);
       lastErr = undefined;
       break;
     } catch (err) {
@@ -289,15 +301,55 @@ for (const { file, content } of files) {
   await writeFile(file, content, 'utf8');
 }
 for (const [name, buf] of downloaded) if (buf) await writeFile(path.join(IMAGES_DIR, name), buf);
+// Darslarda endi ishlatilmaydigan eski rasmlarni o'chiramiz (masalan, WebP ga o'tishdan oldingi PNG lar).
+let removedImages = 0;
+if (!onlyTests) {
+  for (const f of await readdir(IMAGES_DIR)) {
+    if (!images.has(f)) { await rm(path.join(IMAGES_DIR, f)); removedImages++; }
+  }
+}
 if (tests) await writeFile(TESTS_FILE, JSON.stringify(tests, null, 2) + '\n', 'utf8');
 
 console.log(`\nTayyor: ${files.length} ta sahifa, ${downloaded.size} ta rasm, ${tests ? tests.length : 'eski'} ta test savoli. O'tkazildi: ${skipped}.`);
+if (removedImages) console.log(`Ishlatilmaydigan ${removedImages} ta eski rasm o'chirildi.`);
 if (testsProblem) {
   console.warn(`\nDiqqat: ${testsProblem} Saytdagi testlar o'zgarmadi.`);
+  report.warnings.push(`${testsProblem} Saytdagi testlar o'zgarmadi.`);
   process.exitCode = 2;
 }
 if (failed.length) {
   console.warn(`\nDiqqat: ${failed.length} ta rasm yuklanmadi (tarmoq). Keyinroq "npm run sync" ni qayta ishga tushiring:`);
   for (const f of failed) console.warn(`  - ${f}`);
+  report.warnings.push(`${failed.length} ta rasm yuklanmadi: ${failed.join('; ')}`);
   process.exitCode = 2;
+}
+if (report.warnings.length) process.exitCode = 2;
+
+// GitHub Actions'da ishga tushirish sahifasida qisqa hisobot ko'rsatiladi.
+if (process.env.GITHUB_STEP_SUMMARY) {
+  const esc = (s) => String(s).replace(/\|/g, '\\|').replace(/\n/g, ' ');
+  const lines = [
+    '## Notion\'dan yuklash',
+    '',
+    `| Darslar va topshiriqlar | Rasmlar | Test savollari |`,
+    `|---|---|---|`,
+    `| ${files.length} | ${downloaded.size} | ${tests ? tests.length : 'eski nusxa'} |`,
+    '',
+  ];
+  if (report.warnings.length) {
+    lines.push('### ⚠️ Diqqat', '', ...report.warnings.map((w) => `- ${esc(w)}`), '');
+  }
+  if (report.skippedTests.length) {
+    lines.push(`### Saytga chiqmagan test savollari (${report.skippedTests.length})`, '',
+      'Notion\'da tuzating, keyingi yangilanishda chiqadi.', '',
+      '| Savol | Sabab |', '|---|---|',
+      ...report.skippedTests.map((t) => `| [${esc(t.question.slice(0, 80))}](${t.url}) | ${esc(t.why)} |`), '');
+  }
+  if (report.skippedPages.length) {
+    lines.push('<details><summary>O\'tkazib yuborilgan Notion sahifalari (' + report.skippedPages.length + ')</summary>', '',
+      '| Kurs | Sahifa | Sabab |', '|---|---|---|',
+      ...report.skippedPages.map((p) => `| ${esc(p.course)} | ${esc(p.title) || '(nomsiz)'} | ${esc(p.why)} |`),
+      '', '</details>', '');
+  }
+  await writeFile(process.env.GITHUB_STEP_SUMMARY, lines.join('\n') + '\n', { flag: 'a' });
 }

@@ -9,7 +9,7 @@ notionId: "319bf1d8-d31f-815c-a2e9-ed236869c98a"
 updated: "2026-10-20T02:28:00.000Z"
 ---
 
-![](/notion/3dcbf1d8d31f80db9321f9158bc459b8.png)
+![](/notion/3dcbf1d8d31f80db9321f9158bc459b8.webp)
 
 ### **Python dasturlash tili qanday ishlaydi? kompyuter uni qanday qayta ishlaydi?**
 

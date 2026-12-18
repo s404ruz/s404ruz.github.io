@@ -126,8 +126,14 @@ const questions = entry.data.kind === 'topshiriq' ? [] : await getLessonQuestion
     resultEl.hidden = false;
   }
 
-  // Kod bloklariga "Nusxa olish" tugmasi
+  // Kod bloklariga "Nusxa olish" tugmasi.
+  // Tugma va til nomi <pre> ning ustidagi o'ramda turadi: uzun kod yon tomonga surilganda ular joyida qoladi.
   document.querySelectorAll<HTMLPreElement>('.prose pre').forEach((pre) => {
+    const wrap = document.createElement('div');
+    wrap.className = 'code-wrap';
+    if (pre.dataset.language) wrap.dataset.language = pre.dataset.language;
+    pre.before(wrap);
+    wrap.append(pre);
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'copy-btn';
@@ -137,7 +143,7 @@ const questions = entry.data.kind === 'topshiriq' ? [] : await getLessonQuestion
       btn.textContent = 'Nusxalandi';
       setTimeout(() => (btn.textContent = 'Nusxa olish'), 1500);
     });
-    pre.appendChild(btn);
+    wrap.append(btn);
   });
 
   // Tor ekranda mundarija yopiq holda ochiladi, havola bosilganda yana yopiladi

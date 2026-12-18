@@ -22,6 +22,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      sync: ${{ steps.sync.outcome }}
     steps:
       - uses: actions/checkout@v5
 
@@ -33,10 +35,12 @@ jobs:
       - run: npm ci
 
       - name: Notion'dan darslar va testlarni yuklash
+        id: sync
         run: npm run sync
         env:
           NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
-        # Notion ishlamay qolsa, sayt repozitoriydagi oxirgi nusxa bilan quriladi
+        # Notion ishlamay qolsa, sayt repozitoriydagi oxirgi nusxa bilan quriladi,
+        # lekin oxirgi "tekshiruv" bosqichi xato beradi va GitHub sizga xat yuboradi.
         continue-on-error: true
 
       - run: npm run build
@@ -54,3 +58,15 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  # Sayt chiqqandan keyin: Notion'dan yuklashda muammo bo'lgan bo'lsa, ishga tushirish qizil (xato) bo'lib qoladi
+  # va GitHub repozitoriy egasiga xat yuboradi. Tafsilotlar ishga tushirish sahifasidagi hisobotda.
+  tekshiruv:
+    needs: [build, deploy]
+    if: always() && needs.build.outputs.sync != 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Notion'dan yuklash natijasi
+        run: |
+          echo "::error title=Notion'dan yuklashda muammo::Sayt eski darslar yoki testlar bilan chiqdi. Sababi ishga tushirish sahifasidagi hisobotda va build bosqichining 'Notion'dan darslar va testlarni yuklash' qadamida."
+          exit 1

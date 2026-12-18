@@ -18,7 +18,7 @@ Bu usulda CPU asl o'zgaruvchining xotiradagi qiymatini o'qiydi va uning to'liq b
 **Havola orqali uzatish (Pass by Reference -** **`&`****)**
 Agar funksiyaga megabaytlab hajmdagi ma'lumot uzatilishi kerak bo'lsa, uni to'liq nusxalash CPU va RAM uchun o'ta og'ir operatsiya bo'ladi. Havola orqali uzatishda CPU ma'lumotning o'zini emas, balki u joylashgan asl xotira manzilini (64-bitli tizimlarda atigi 8 baytlik ko'rsatkichni) registrga yozib uzatadi. Funksiya ichida parametr ustida amal bajarilganda, CPU shu manzil bo'ylab orqaga qaytadi (dereference) va bevosita dastlabki xotira blokidagi asl baytlarni o'zgartiradi. Bunda hech qanday nusxa o'linmaydi.
 
-![](/notion/3d5bf1d8d31f80649ee8c80a21eecc47.png)
+![](/notion/3d5bf1d8d31f80649ee8c80a21eecc47.webp)
 
 **C++ kodi misoli va uning natijasi:**
 

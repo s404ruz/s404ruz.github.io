@@ -102,7 +102,7 @@ Mexanizm jihatidan, user-defined funksiya chaqirilganda quyidagi jarayonlar yuz 
 3. CPU dasturchi yozgan ko'rsatmalar blokining boshlang'ich xotira manziliga sakraydi va operatsiyalarni bajaradi.
 4. Funksiya o'z ishini tugatib, `return` buyrug'iga kelganda, xotira steki tozalanadi, CPU "Call Stack" dan dastlabki saqlangan manzilni qayta o'qiydi (pop qiladi) va dasturning asosiy oqimiga qaytadi.
 
-![](/notion/3d5bf1d8d31f80a3b146d40e6dc4d860.png)
+![](/notion/3d5bf1d8d31f80a3b146d40e6dc4d860.webp)
 
 ### C++ da funksiya e'loni (declaration / prototype) nima?
 

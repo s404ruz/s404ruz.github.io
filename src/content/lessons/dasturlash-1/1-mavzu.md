@@ -28,11 +28,11 @@ updated: "2026-12-16T12:35:00.000Z"
 
 ---
 
-![](/notion/3debf1d8d31f8022a69ef882ac4b8c11.png)
+![](/notion/3debf1d8d31f8022a69ef882ac4b8c11.webp)
 
-![](/notion/3debf1d8d31f805b8e22c39fb5ff2a47.png)
+![](/notion/3debf1d8d31f805b8e22c39fb5ff2a47.webp)
 
-![](/notion/3debf1d8d31f8025a69af3e4f660b07a.png)
+![](/notion/3debf1d8d31f8025a69af3e4f660b07a.webp)
 
 ---
 
@@ -48,7 +48,7 @@ IDE yangi funksional imkoniyat yaratmaydi; u allaqachon mavjud bo'lgan mustaqil 
 
 IDE kompilyatorni o'zida saqlamaydi, balki unga _murojaat qiladi_. C++ misolida dastur matnining bajariluvchi faylga aylanish zanjiri quyidagicha:
 
-![](/notion/3d1bf1d8d31f80c9acf8f78e2d9f7c79.png)
+![](/notion/3d1bf1d8d31f80c9acf8f78e2d9f7c79.webp)
 
 Foydalanuvchi "**Build**" tugmasini bosganida IDE mana shu bosqichlarni tegishli parametrlar bilan ketma-ket ishga tushiradi, kompilyatorning matnli xabarlarini tahlil qiladi va har bir xatoni manba fayldagi aniq satrga bog'laydi.
 
