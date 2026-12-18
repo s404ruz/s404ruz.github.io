@@ -1,4 +1,4 @@
-// Notion'dagi kurs sahifalaridan darslarni Markdown fayllarga, "Testlar" bazasidan savollarni src/data/tests.json ga ko'chiradi.
+// Notion'dagi kurs sahifalaridan darslarni Markdown fayllarga, har bir kursning "Testlar" bazasidan savollarni src/data/tests.json ga ko'chiradi.
 // Ishlatish:  npm run sync
 // Talab: .env faylida NOTION_TOKEN, kurs sahifalari integration bilan ulashilgan bo'lishi kerak.
 
@@ -205,71 +205,91 @@ for (const { course, chosen } of plan) {
   }
 }
 
-// ---- Testlar bazasi ----
-// Ustunlar: Savol, Kurs, Dars, A, B, C, D, Javob, Izoh, Kod, Holat. Faqat Holat = "Tayyor" savollar olinadi.
+// ---- Testlar bazalari ----
+// Har bir kursning o'z "Testlar" bazasi bor (site.json → courses[].testsDatabaseId), u kurs sahifasining ichida turadi.
+// Ustunlar: Savol, Dars, A, B, C, D, Javob, Izoh, Kod, Holat. Faqat Holat = "Tayyor" savollar olinadi.
 const TESTS_FILE = path.join(root, 'src', 'data', 'tests.json');
 const plain = (arr = []) => arr.map((t) => t.plain_text).join('');
 // Notion'da `kod` ko'rinishida belgilangan so'zlar saytda ham kod bo'lib chiqishi uchun backtick bilan saqlanadi.
 const rich = (arr = []) => clean(arr.map((t) => (t.annotations?.code ? '`' + t.plain_text + '`' : t.plain_text)).join(''));
 
+// Bir kursning bazasi o'qilmasa, o'sha kursning eski savollari saytda qoladi.
+const oldTests = existsSync(TESTS_FILE) ? JSON.parse(await readFile(TESTS_FILE, 'utf8')) : [];
 let tests = null;
 let testsProblem;
-if (site.testsDatabaseId) {
-  console.log('\nTestlar');
-  try {
-    const db = await retry('Testlar bazasi', () => notion.databases.retrieve({ database_id: site.testsDatabaseId }));
-    const dataSourceId = db.data_sources?.[0]?.id;
-    if (!dataSourceId) throw new Error("bazada ma'lumot manbai topilmadi");
-    const rows = [];
-    let cursor;
-    do {
-      const res = await retry('Testlar', () => notion.dataSources.query({
-        data_source_id: dataSourceId,
-        start_cursor: cursor,
-        page_size: 100,
-        filter: { property: 'Holat', select: { equals: 'Tayyor' } },
-        sorts: [{ timestamp: 'created_time', direction: 'ascending' }],
-      }));
-      rows.push(...res.results);
-      cursor = res.has_more ? res.next_cursor : undefined;
-    } while (cursor);
+const testCounts = []; // { course, count, old }
 
-    tests = [];
-    for (const row of rows) {
-      const p = row.properties;
-      const question = rich(p.Savol?.title);
-      const course = site.courses.find((c) => c.testLabel === p.Kurs?.select?.name);
-      const lesson = p.Dars?.number;
-      const options = ['A', 'B', 'C', 'D'].map((key) => ({ key, text: rich(p[key]?.rich_text) })).filter((o) => o.text);
-      const answer = (p.Javob?.multi_select ?? []).map((o) => o.name).filter((k) => options.some((o) => o.key === k));
-      const problem =
-        !question ? "savol matni bo'sh" :
-        !course ? 'Kurs tanlanmagan' :
-        lesson == null ? 'Dars raqami yozilmagan' :
-        options.length < 2 ? 'kamida 2 ta variant kerak' :
-        !answer.length ? "Javob ustunida bo'sh variant yoki javob yo'q" : null;
-      if (problem) {
-        console.log(`  o'tkazildi (${problem}): ${question || row.url}`);
-        report.skippedTests.push({ question: question || '(savol matni yo\'q)', url: row.url, why: problem });
-        continue;
-      }
-      tests.push({
-        id: row.id.replace(/-/g, ''),
-        course: course.slug,
-        lesson,
-        question,
-        code: plain(p.Kod?.rich_text).replace(/\s+$/, '') || undefined,
-        options,
-        answer,
-        explanation: rich(p.Izoh?.rich_text) || undefined,
-      });
+async function loadCourseTests(course) {
+  const db = await retry(`${course.title} testlari`, () => notion.databases.retrieve({ database_id: course.testsDatabaseId }));
+  const dataSourceId = db.data_sources?.[0]?.id;
+  if (!dataSourceId) throw new Error("bazada ma'lumot manbai topilmadi");
+  const rows = [];
+  let cursor;
+  do {
+    const res = await retry(`${course.title} testlari`, () => notion.dataSources.query({
+      data_source_id: dataSourceId,
+      start_cursor: cursor,
+      page_size: 100,
+      filter: { property: 'Holat', select: { equals: 'Tayyor' } },
+      sorts: [{ timestamp: 'created_time', direction: 'ascending' }],
+    }));
+    rows.push(...res.results);
+    cursor = res.has_more ? res.next_cursor : undefined;
+  } while (cursor);
+
+  const list = [];
+  for (const row of rows) {
+    const p = row.properties;
+    const question = rich(p.Savol?.title);
+    const lesson = p.Dars?.number;
+    const options = ['A', 'B', 'C', 'D'].map((key) => ({ key, text: rich(p[key]?.rich_text) })).filter((o) => o.text);
+    const answer = (p.Javob?.multi_select ?? []).map((o) => o.name).filter((k) => options.some((o) => o.key === k));
+    const problem =
+      !question ? "savol matni bo'sh" :
+      lesson == null ? 'Dars raqami yozilmagan' :
+      options.length < 2 ? 'kamida 2 ta variant kerak' :
+      !answer.length ? "Javob ustunida bo'sh variant yoki javob yo'q" : null;
+    if (problem) {
+      console.log(`  o'tkazildi (${problem}): ${question || row.url}`);
+      report.skippedTests.push({ course: course.title, question: question || '(savol matni yo\'q)', url: row.url, why: problem });
+      continue;
     }
-    console.log(`  ${tests.length} ta savol`);
-  } catch (err) {
-    testsProblem = err.code === 'object_not_found'
-      ? "Testlar bazasi topilmadi. Bazani oching: ••• → Connections → integratsiyangizni ulang."
-      : `Testlarni yuklab bo'lmadi: ${err.message}`;
+    list.push({
+      id: row.id.replace(/-/g, ''),
+      course: course.slug,
+      lesson,
+      question,
+      code: plain(p.Kod?.rich_text).replace(/\s+$/, '') || undefined,
+      options,
+      answer,
+      explanation: rich(p.Izoh?.rich_text) || undefined,
+    });
   }
+  return list;
+}
+
+const testCourses = site.courses.filter((c) => c.testsDatabaseId);
+if (testCourses.length) {
+  console.log('\nTestlar');
+  const problems = [];
+  const collected = [];
+  for (const course of testCourses) {
+    try {
+      const list = await loadCourseTests(course);
+      collected.push(...list);
+      testCounts.push({ course: course.title, count: list.length });
+      console.log(`  ${course.title}: ${list.length} ta savol`);
+    } catch (err) {
+      const kept = oldTests.filter((t) => t.course === course.slug);
+      collected.push(...kept);
+      testCounts.push({ course: course.title, count: kept.length, old: true });
+      problems.push(err.code === 'object_not_found'
+        ? `${course.title}: testlar bazasi topilmadi (integratsiya ulanmagan bo'lishi mumkin: bazada ••• → Connections). Eski ${kept.length} ta savol qoldirildi.`
+        : `${course.title}: testlarni yuklab bo'lmadi (${err.message}). Eski ${kept.length} ta savol qoldirildi.`);
+    }
+  }
+  if (problems.length < testCourses.length) tests = collected; // hech bo'lmasa bitta baza o'qildi
+  if (problems.length) testsProblem = problems.join(' ');
 }
 
 // Hammasi muvaffaqiyatli yuklangandan keyingina eski fayllarni almashtiramiz.
@@ -313,8 +333,8 @@ if (tests) await writeFile(TESTS_FILE, JSON.stringify(tests, null, 2) + '\n', 'u
 console.log(`\nTayyor: ${files.length} ta sahifa, ${downloaded.size} ta rasm, ${tests ? tests.length : 'eski'} ta test savoli. O'tkazildi: ${skipped}.`);
 if (removedImages) console.log(`Ishlatilmaydigan ${removedImages} ta eski rasm o'chirildi.`);
 if (testsProblem) {
-  console.warn(`\nDiqqat: ${testsProblem} Saytdagi testlar o'zgarmadi.`);
-  report.warnings.push(`${testsProblem} Saytdagi testlar o'zgarmadi.`);
+  console.warn(`\nDiqqat: ${testsProblem}`);
+  report.warnings.push(testsProblem);
   process.exitCode = 2;
 }
 if (failed.length) {
@@ -336,14 +356,18 @@ if (process.env.GITHUB_STEP_SUMMARY) {
     `| ${files.length} | ${downloaded.size} | ${tests ? tests.length : 'eski nusxa'} |`,
     '',
   ];
+  if (testCounts.length) {
+    lines.push('| Kurs | Test savollari |', '|---|---|',
+      ...testCounts.map((t) => `| ${esc(t.course)} | ${t.count}${t.old ? ' (eski nusxa)' : ''} |`), '');
+  }
   if (report.warnings.length) {
     lines.push('### ⚠️ Diqqat', '', ...report.warnings.map((w) => `- ${esc(w)}`), '');
   }
   if (report.skippedTests.length) {
     lines.push(`### Saytga chiqmagan test savollari (${report.skippedTests.length})`, '',
       'Notion\'da tuzating, keyingi yangilanishda chiqadi.', '',
-      '| Savol | Sabab |', '|---|---|',
-      ...report.skippedTests.map((t) => `| [${esc(t.question.slice(0, 80))}](${t.url}) | ${esc(t.why)} |`), '');
+      '| Kurs | Savol | Sabab |', '|---|---|---|',
+      ...report.skippedTests.map((t) => `| ${esc(t.course)} | [${esc(t.question.slice(0, 80))}](${t.url}) | ${esc(t.why)} |`), '');
   }
   if (report.skippedPages.length) {
     lines.push('<details><summary>O\'tkazib yuborilgan Notion sahifalari (' + report.skippedPages.length + ')</summary>', '',

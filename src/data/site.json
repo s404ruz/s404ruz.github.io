@@ -1,13 +1,12 @@
 {
   "name": "Megabit.uz",
   "author": "Shohruz Turgunaliev",
-  "testsDatabaseId": "438bf1d8d31f81adb495f190958077d6",
   "courses": [
     {
       "slug": "dasturlash-1",
       "title": "Dasturlash 1",
       "notionId": "26abf1d8d31f8003914bcb929cff2301",
-      "testLabel": "Dasturlash-1",
+      "testsDatabaseId": "438bf1d8d31f81adb495f190958077d6",
       "lang": "C++",
       "level": "1-semestr",
       "initials": "D1",
@@ -18,7 +17,7 @@
       "slug": "dasturlash-2",
       "title": "Dasturlash 2",
       "notionId": "2f4bf1d8d31f802aad3ed1f8dac2f2b8",
-      "testLabel": "Dasturlash-2",
+      "testsDatabaseId": "43abf1d8d31f8104948edfc597c6b821",
       "lang": "C++",
       "level": "2-semestr",
       "initials": "D2",
@@ -29,7 +28,7 @@
       "slug": "dasturlash-asoslari",
       "title": "Dasturlash asoslari",
       "notionId": "2f4bf1d8d31f808c8eccc29449b76852",
-      "testLabel": "Dasturlash asoslari",
+      "testsDatabaseId": "43abf1d8d31f813fbd2ac410e675ca4e",
       "lang": "Python",
       "level": "Boshlang'ich",
       "initials": "DA",

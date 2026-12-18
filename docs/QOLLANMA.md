@@ -40,12 +40,19 @@ Kurs nomlari, tavsiflari va muallif ma'lumotlari: `src/data/site.json`.
 
 ## Testlar
 
-Savollar Notion'dagi **Testlar** bazasida turadi (bazani integratsiyaga ulash kerak: ••• → Connections). `npm run sync` ularni `src/data/tests.json` ga yozadi.
+Har bir kursning o'z test bazasi bor. U Notion'da kurs sahifasining ichida turadi, shuning uchun integratsiyaga alohida ulash shart emas:
+
+| Kurs | Notion bazasi |
+|---|---|
+| Dasturlash 1 | Testlar — Dasturlash 1 |
+| Dasturlash 2 | Testlar — Dasturlash 2 |
+| Dasturlash asoslari | Testlar — Dasturlash asoslari |
+
+Bazalar manzili `src/data/site.json` da (`courses[].testsDatabaseId`). `npm run sync` barcha bazalardagi savollarni `src/data/tests.json` ga yozadi. Bitta baza o'qilmay qolsa, o'sha kursning eski savollari saytda qoladi.
 
 | Ustun | Nima yoziladi |
 |---|---|
 | Savol | Savol matni |
-| Kurs | Dasturlash-1, Dasturlash-2 yoki Dasturlash asoslari |
 | Dars | Dars yoki mavzu raqami (masalan 4) |
 | A, B, C, D | Variantlar, kamida ikkitasi |
 | Javob | To'g'ri variant(lar). Bitta harf — bitta javobli, bir nechta — ko'p javobli savol |

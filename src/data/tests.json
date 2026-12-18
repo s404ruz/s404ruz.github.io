@@ -2412,5 +2412,1154 @@
       "A"
     ],
     "explanation": "Sikl tanasida hisoblagich (`i++`) yo'q, `i` doim 1 ga teng va `i < 10` hech qachon yolg'on bo'lmaydi. Shuning uchun dastur `1` ni cheksiz chiqaradi."
+  },
+  {
+    "id": "43abf1d8d31f810ca8eddbf1bb915356",
+    "course": "dasturlash-1",
+    "lesson": 5,
+    "question": "Dasturda `std::sqrt()` chaqirilganda, bu funksiyaning kompilyatsiyadan keyingi tayyor kodi dasturga qaysi bosqichda ulanadi?",
+    "options": [
+      {
+        "key": "A",
+        "text": "`#include` qatorida, tana to'liq nusxalanadi"
+      },
+      {
+        "key": "B",
+        "text": "Dastur ishlayotgan paytda foydalanuvchi uni qo'lda ulaydi"
+      },
+      {
+        "key": "C",
+        "text": "Yakuniy bosqichda Linker (bog'lovchi) tayyor kutubxona manzillarini chaqiruv nuqtalariga bog'laydi"
+      },
+      {
+        "key": "D",
+        "text": "Kompilyator funksiya tanasini `main` ichiga qayta yozadi"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "Kompilyatsiya vaqtida funksiya tanasi noma'lum, faqat sakrash manzili kerakligi ma'lum. Oxirgi bosqichda Linker tayyor kutubxona fayllarini topib, manzillarni chaqiruv joylariga ulaydi."
+  },
+  {
+    "id": "43abf1d8d31f8117ac29de7b7e686147",
+    "course": "dasturlash-1",
+    "lesson": 5,
+    "question": "`main` dan tashqarida aniqlangan `void hello()` funksiyasi qachon bajariladi?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Dastur ishga tushishi bilanoq, `main` dan oldin avtomatik"
+      },
+      {
+        "key": "B",
+        "text": "Faqat uni chaqirganda, masalan `hello();`"
+      },
+      {
+        "key": "C",
+        "text": "Fayldagi tartibi bo'yicha, `main` tugagandan keyin avtomatik"
+      },
+      {
+        "key": "D",
+        "text": "Kompilyatsiya vaqtida, dastur ishga tushmasdan oldin"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "Dastur ishga tushganda faqat `main` bajariladi. Boshqa funksiyalar avtomatik ishlamaydi, ularni chaqirish kerak. Har bir chaqiruvda funksiya bir marta bajariladi."
+  },
+  {
+    "id": "43abf1d8d31f811c93eedc64bc4932fc",
+    "course": "dasturlash-1",
+    "lesson": 5,
+    "question": "Built-in funksiyalar (masalan, `std::max`) nima uchun `std::` prefiksi bilan chaqiriladi?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Prefiks funksiyani user-defined funksiyadan tezroq ishlatadi"
+      },
+      {
+        "key": "B",
+        "text": "U nomlar to'qnashuvining oldini oladi: standart `max` va foydalanuvchining o'z `max` funksiyasi aralashib ketmaydi"
+      },
+      {
+        "key": "C",
+        "text": "Prefiks bo'lmasa `#include` ishlamaydi"
+      },
+      {
+        "key": "D",
+        "text": "U funksiyani `void` turiga aylantiradi"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "`std::` nomlar fazosi standart kutubxona nomlarini alohida o'rab qo'yadi. Shu tufayli o'zingiz yozgan `max` va standart `max` o'rtasida to'qnashuv bo'lmaydi."
+  },
+  {
+    "id": "43abf1d8d31f815aaeb9edc4df8da2a0",
+    "course": "dasturlash-1",
+    "lesson": 5,
+    "question": "Quyidagi dastur ekranga nima chiqaradi?",
+    "code": "#include <iostream>\n\nvoid tekshir(int son) {\nif (son < 0) {\nstd::cout << \"Manfiy\\n\";\nreturn;\n}\nstd::cout << \"Son: \" << son << \"\\n\";\n}\n\nint main() {\ntekshir(-3);\ntekshir(4);\n}",
+    "options": [
+      {
+        "key": "A",
+        "text": "`Manfiy` va `Son: 4` (ikki satr)"
+      },
+      {
+        "key": "B",
+        "text": "Faqat `Son: 4`"
+      },
+      {
+        "key": "C",
+        "text": "`Manfiy`, `Son: -3`, `Son: 4` (uch satr)"
+      },
+      {
+        "key": "D",
+        "text": "Faqat `Manfiy`"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "`tekshir(-3)` da shart rost, `Manfiy` chiqadi va `return;` funksiyani darhol tugatadi, ikkinchi `cout` bajarilmaydi. `tekshir(4)` da shart yolg'on, shuning uchun `Son: 4` chiqadi."
+  },
+  {
+    "id": "43abf1d8d31f815c8db5cde5a49c3539",
+    "course": "dasturlash-1",
+    "lesson": 5,
+    "question": "Built-in funksiyalar (masalan, `std::sqrt`) va `#include` haqida qaysi fikrlar to'g'ri?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Kompilyator funksiyaning tanasini kodingiz ichiga qayta yozadi"
+      },
+      {
+        "key": "B",
+        "text": "Linker tayyor kutubxona binar kodining manzillarini chaqiruv nuqtalariga bog'laydi"
+      },
+      {
+        "key": "C",
+        "text": "`#include` kompilyatorga funksiya qanday parametrlar qabul qilishini tanituvchi \"xarita\" (signature) beradi"
+      },
+      {
+        "key": "D",
+        "text": "`#include` funksiyaning mashina kodini .cpp faylga ko'chirib o'tkazadi"
+      }
+    ],
+    "answer": [
+      "B",
+      "C"
+    ],
+    "explanation": "`#include` faqat funksiya signaturasini tanitadi, tana ko'chirilmaydi. Tayyor binar kodni esa oxirgi bosqichda Linker chaqiruv joylariga ulaydi."
+  },
+  {
+    "id": "43abf1d8d31f815ea244feeaf7ffc03d",
+    "course": "dasturlash-1",
+    "lesson": 5,
+    "question": "User-defined funksiya chaqirilganda CPU darajasida qaysi amallar yuz beradi?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Qaytish manzili (Return Address) Call Stack'ga saqlanadi"
+      },
+      {
+        "key": "B",
+        "text": "Funksiya tanasi chaqiruv joyiga qayta ko'chirib yoziladi"
+      },
+      {
+        "key": "C",
+        "text": "Instruction Pointer funksiya joylashgan xotira manziliga o'zgartiriladi (sakrash)"
+      },
+      {
+        "key": "D",
+        "text": "Dastur boshidan qayta ishga tushadi"
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "explanation": "CPU to'xtagan joy manzilini Call Stack'ga yozadi, so'ng Instruction Pointer ni funksiya manziliga o'tkazadi. `return` da saqlangan manzilga qaytiladi."
+  },
+  {
+    "id": "43abf1d8d31f816bbb94cb00d2a8efb6",
+    "course": "dasturlash-1",
+    "lesson": 5,
+    "question": "Qaysi funksiya sarlavhalari standart argumentlar qoidasiga ko'ra to'g'ri yozilgan?",
+    "options": [
+      {
+        "key": "A",
+        "text": "`void f(int a = 1, int b)`"
+      },
+      {
+        "key": "B",
+        "text": "`void f(int a, int b = 2)`"
+      },
+      {
+        "key": "C",
+        "text": "`void f(int a = 1, int b, int c = 3)`"
+      },
+      {
+        "key": "D",
+        "text": "`void f(int a = 1, int b = 2)`"
+      }
+    ],
+    "answer": [
+      "B",
+      "D"
+    ],
+    "explanation": "Standart qiymatli parametrlar faqat majburiy parametrlardan keyin kelishi kerak. A va C da standart qiymatli parametrdan keyin majburiy parametr yozilgan, shuning uchun xato."
+  },
+  {
+    "id": "43abf1d8d31f8197b827e74b451fd04b",
+    "course": "dasturlash-1",
+    "lesson": 5,
+    "question": "Quyidagi dastur ekranga nima chiqaradi?",
+    "code": "#include <iostream>\n\nint ayir(int a, int b) {\nreturn a - b;\n}\n\nint main() {\nstd::cout << ayir(10, 3) << \" \" << ayir(3, 10);\n}",
+    "options": [
+      {
+        "key": "A",
+        "text": "`7 7`"
+      },
+      {
+        "key": "B",
+        "text": "`7 -7`"
+      },
+      {
+        "key": "C",
+        "text": "`-7 7`"
+      },
+      {
+        "key": "D",
+        "text": "`3 10`"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "Argumentlar parametrlarga tartib bo'yicha uzatiladi. `ayir(10, 3)` da `a` = 10, `b` = 3 va natija 7. `ayir(3, 10)` da `a` = 3, `b` = 10 va natija -7."
+  },
+  {
+    "id": "43abf1d8d31f819c94c3fb2b5b9558ea",
+    "course": "dasturlash-1",
+    "lesson": 5,
+    "question": "Funksiya prototipi (e'loni) va ta'rifi (aniqlanishi) o'rtasidagi asosiy farq nima?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Prototipda faqat qaytish turi, nom va parametr turlari bor, tana `{ }` yo'q; ta'rifda to'liq kod yoziladi"
+      },
+      {
+        "key": "B",
+        "text": "Prototip funksiyani bajaradi, ta'rif esa faqat nomini saqlaydi"
+      },
+      {
+        "key": "C",
+        "text": "Prototip tanani o'z ichiga oladi, ta'rifda esa faqat parametr turlari bo'ladi"
+      },
+      {
+        "key": "D",
+        "text": "Ular bir xil narsa, faqat nomlari boshqacha"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "Prototip kompilyatorga funksiya mavjudligini va uning turlarini oldindan xabar qiladi, tanasi yo'q. Ta'rif esa funksiyaning to'liq kodini beradi."
+  },
+  {
+    "id": "43abf1d8d31f81aba0edda4ab9173f91",
+    "course": "dasturlash-1",
+    "lesson": 5,
+    "question": "Qaysi yozuvlar `double power(double base, int exp)` funksiyasining to'g'ri prototipi hisoblanadi?",
+    "options": [
+      {
+        "key": "A",
+        "text": "`double power(double, int);`"
+      },
+      {
+        "key": "B",
+        "text": "`double power(double base, int exp);`"
+      },
+      {
+        "key": "C",
+        "text": "`double power(double base, int exp) { return 1; }`"
+      },
+      {
+        "key": "D",
+        "text": "`power(double, int);`"
+      }
+    ],
+    "answer": [
+      "A",
+      "B"
+    ],
+    "explanation": "Prototipda qaytish turi, nom va parametr turlari bo'ladi, parametr nomlarini yozish ixtiyoriy, tana esa yo'q. C da tana bor (bu ta'rif), D da qaytish turi yozilmagan."
+  },
+  {
+    "id": "43abf1d8d31f81af9edcf9ec29539f94",
+    "course": "dasturlash-1",
+    "lesson": 5,
+    "question": "Quyidagi dastur ekranga nima chiqaradi?",
+    "code": "#include <iostream>\n#include <string>\n\nvoid print(std::string name, unsigned age = 18) {\nstd::cout << name << \" \" << age << \"\\n\";\n}\n\nint main() {\nprint(\"Ali\");\nprint(\"Vali\", 20);\n}",
+    "options": [
+      {
+        "key": "A",
+        "text": "`Ali 0` va `Vali 20`"
+      },
+      {
+        "key": "B",
+        "text": "`Ali` va `Vali 20`"
+      },
+      {
+        "key": "C",
+        "text": "`Ali 18` va `Vali 20`"
+      },
+      {
+        "key": "D",
+        "text": "`Ali 18` va `Vali 18`"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "Birinchi chaqiruvda ikkinchi argument berilmagan, shuning uchun `age` standart qiymat 18 ni oladi. Ikkinchi chaqiruvda argument 20 berilgan va u standart qiymatni almashtiradi."
+  },
+  {
+    "id": "43abf1d8d31f81b1823cf93ff0b55cc2",
+    "course": "dasturlash-1",
+    "lesson": 5,
+    "question": "Funksiyalardan foydalanishning qaysi afzalliklari to'g'ri?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Barcha funksiyalar `main` ichida avtomatik bajariladi"
+      },
+      {
+        "key": "B",
+        "text": "Kodni bir marta yozib, ko'p marta qayta ishlatish mumkin"
+      },
+      {
+        "key": "C",
+        "text": "Xatolarni topish (debug) qiyinlashadi"
+      },
+      {
+        "key": "D",
+        "text": "Dasturni mantiqiy qismlarga ajratish (modullik) mumkin"
+      }
+    ],
+    "answer": [
+      "B",
+      "D"
+    ],
+    "explanation": "Funksiyalar kodni qayta ishlatish, modullik, oson debug va o'qish qulayligini beradi. Funksiyalar avtomatik bajarilmaydi, ularni chaqirish kerak, debug esa osonlashadi."
+  },
+  {
+    "id": "43abf1d8d31f81c497d3c9c741029075",
+    "course": "dasturlash-1",
+    "lesson": 5,
+    "question": "Bu kod kompilyatsiya vaqtida nima uchun xato beradi?",
+    "code": "#include <iostream>\n\nint main() {\nsalom();\n}\n\nvoid salom() {\nstd::cout << \"salom\";\n}",
+    "options": [
+      {
+        "key": "A",
+        "text": "`salom` funksiyasi `void` bo'lgani uchun uni `main` ichida chaqirib bo'lmaydi"
+      },
+      {
+        "key": "B",
+        "text": "`salom()` chaqiruvida argument yozilmagan"
+      },
+      {
+        "key": "C",
+        "text": "`main` funksiyasi boshqa funksiyadan oldin yozilmasligi kerak"
+      },
+      {
+        "key": "D",
+        "text": "Kompilyator `salom` funksiyasini chaqiruvdan oldin bilmaydi (e'lon yoki ta'rif yo'q)"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": "Kompilyator kodni yuqoridan pastga o'qiydi, shuning uchun funksiya chaqiruvdan oldin e'lon qilingan yoki aniqlangan bo'lishi kerak. Yechim: `main` dan oldin `void salom();` prototipini yozish."
+  },
+  {
+    "id": "43abf1d8d31f81c5ab1bc9f43ecff75f",
+    "course": "dasturlash-1",
+    "lesson": 5,
+    "question": "`print(\"Tom\", 38);` chaqiruvida `\"Tom\"` va `38` nima deb ataladi, funksiya sarlavhasidagi `std::string name` va `unsigned age` esa nima?",
+    "options": [
+      {
+        "key": "A",
+        "text": "`\"Tom\"` va `38` parametrlar, `name` va `age` argumentlar"
+      },
+      {
+        "key": "B",
+        "text": "Hammasi parametr deb ataladi"
+      },
+      {
+        "key": "C",
+        "text": "Hammasi argument deb ataladi"
+      },
+      {
+        "key": "D",
+        "text": "`\"Tom\"` va `38` argumentlar, `name` va `age` parametrlar"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": "Chaqiruvda uzatiladigan qiymatlar argumentlar, funksiya sarlavhasida e'lon qilingan o'zgaruvchilar parametrlar deyiladi. Argumentlar parametrlarga tartib bo'yicha uzatiladi."
+  },
+  {
+    "id": "43abf1d8d31f81cda47cc88294fd05b6",
+    "course": "dasturlash-1",
+    "lesson": 5,
+    "question": "Quyidagi dastur ekranga nima chiqaradi?",
+    "code": "#include <iostream>\n\nvoid b() {\nstd::cout << \"B\";\n}\n\nvoid a() {\nstd::cout << \"A\";\nb();\nstd::cout << \"C\";\n}\n\nint main() {\na();\nstd::cout << \"D\";\n}",
+    "options": [
+      {
+        "key": "A",
+        "text": "`ABCD`"
+      },
+      {
+        "key": "B",
+        "text": "`ACBD`"
+      },
+      {
+        "key": "C",
+        "text": "`ABC`"
+      },
+      {
+        "key": "D",
+        "text": "`BACD`"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "`a()` ichida avval `A` chiqadi, so'ng `b()` chaqirilib `B` chiqadi va `b()` tugagach dastur `a()` ichiga, to'xtagan joyiga qaytadi va `C` chiqadi. Keyin `main` da `D` chiqadi."
+  },
+  {
+    "id": "43abf1d8d31f81d1b12dd8a3e4fde37b",
+    "course": "dasturlash-1",
+    "lesson": 5,
+    "question": "Quyidagi dastur ekranga nima chiqaradi?",
+    "code": "#include <iostream>\n\nint sq(int x) {\nreturn x * x;\n}\n\nint main() {\nstd::cout << sq(sq(2)) << \" \" << sq(2) + sq(3);\n}",
+    "options": [
+      {
+        "key": "A",
+        "text": "`4 9`"
+      },
+      {
+        "key": "B",
+        "text": "`4 13`"
+      },
+      {
+        "key": "C",
+        "text": "`16 5`"
+      },
+      {
+        "key": "D",
+        "text": "`16 13`"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": "Avval ichki `sq(2)` = 4 hisoblanadi va u tashqi `sq` ga argument bo'ladi: `sq(4)` = 16. Ikkinchi ifoda: 4 + 9 = 13."
+  },
+  {
+    "id": "43abf1d8d31f81d89df7cb4adc540755",
+    "course": "dasturlash-1",
+    "lesson": 5,
+    "question": "Funksiya sarlavhasi (birinchi qator) haqida qaysi fikr to'g'ri?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Sarlavha funksiya tanasidagi `return` operatoridan keyin yoziladi"
+      },
+      {
+        "key": "B",
+        "text": "Qaytish turi sarlavhada yozilmaydi, u `return` dan aniqlanadi"
+      },
+      {
+        "key": "C",
+        "text": "Sarlavha qaytish turi, funksiya nomi va qavs ichidagi parametrlar ro'yxatidan iborat; qiymat qaytarmasa `void` yoziladi"
+      },
+      {
+        "key": "D",
+        "text": "Funksiya parametrga ega bo'lmasa, qavslar umuman yozilmaydi"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "Sarlavha: qaytish turi, nom va parametrlar ro'yxati. Parametr bo'lmasa ham bo'sh qavslar yoziladi. Qiymat qaytarmaydigan funksiyaning turi `void` bo'ladi."
+  },
+  {
+    "id": "43abf1d8d31f81e4bc02ca0d1b6c2bcf",
+    "course": "dasturlash-1",
+    "lesson": 5,
+    "question": "x86 arxitekturasida `int` turidagi qiymat qaytaruvchi funksiya `return` ga yetganda natija qayerga yoziladi?",
+    "options": [
+      {
+        "key": "A",
+        "text": "`EAX` (yoki `RAX`) registriga"
+      },
+      {
+        "key": "B",
+        "text": "`XMM0` registriga"
+      },
+      {
+        "key": "C",
+        "text": "Yangi fayl sifatida diskka"
+      },
+      {
+        "key": "D",
+        "text": "Funksiya nomli global o'zgaruvchiga"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "Butun sonlar odatda `EAX` (32-bit) yoki `RAX` (64-bit) registriga yoziladi, chaqiruvchi kod qiymatni shu yerdan oladi. `XMM0` haqiqiy sonlar uchun ishlatiladi."
+  },
+  {
+    "id": "43abf1d8d31f81e595b7e25abbd821a9",
+    "course": "dasturlash-1",
+    "lesson": 5,
+    "question": "Quyidagi dastur ekranga nima chiqaradi?",
+    "code": "#include <iostream>\n\nint kopaytir(int, int = 5);\n\nint main() {\nstd::cout << kopaytir(2) << \" \" << kopaytir(2, 3);\n}\n\nint kopaytir(int a, int b) {\nreturn a * b;\n}",
+    "options": [
+      {
+        "key": "A",
+        "text": "`2 3`"
+      },
+      {
+        "key": "B",
+        "text": "`5 3`"
+      },
+      {
+        "key": "C",
+        "text": "`10 6`"
+      },
+      {
+        "key": "D",
+        "text": "`10 5`"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "Standart qiymat prototipda berilgan, ta'rifda takrorlanmaydi. `kopaytir(2)` da `b` = 5 bo'ladi: 2 * 5 = 10. `kopaytir(2, 3)` da 2 * 3 = 6."
+  },
+  {
+    "id": "43abf1d8d31f81eba34dfbbfdf48bdde",
+    "course": "dasturlash-1",
+    "lesson": 5,
+    "question": "Quyidagi dastur ekranga nima chiqaradi?",
+    "code": "#include <iostream>\n\nint kub(int s) {\nreturn s * s * s;\n}\n\nint main() {\nint a = kub(2);\nstd::cout << a + kub(1);\n}",
+    "options": [
+      {
+        "key": "A",
+        "text": "`8`"
+      },
+      {
+        "key": "B",
+        "text": "`9`"
+      },
+      {
+        "key": "C",
+        "text": "`6`"
+      },
+      {
+        "key": "D",
+        "text": "`7`"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "`kub(2)` 8 qaytaradi va `a` ga yoziladi. `kub(1)` 1 qaytaradi, shuning uchun `a + kub(1)` = 8 + 1 = 9."
+  },
+  {
+    "id": "43abf1d8d31f810aa162d9800ae00fc7",
+    "course": "dasturlash-1",
+    "lesson": 7,
+    "question": "Quyidagi kod massivning eng katta elementini topib, qanday qiymat chiqaradi?",
+    "code": "#include <iostream>\nint main() {\nint a[4] = {3, 9, 5, 7};\nint mx = a[0];\nfor (int i = 1; i < 4; i++)\nif (a[i] > mx) mx = a[i];\nstd::cout << mx;\nreturn 0;\n}",
+    "options": [
+      {
+        "key": "A",
+        "text": "9"
+      },
+      {
+        "key": "B",
+        "text": "7"
+      },
+      {
+        "key": "C",
+        "text": "5"
+      },
+      {
+        "key": "D",
+        "text": "3"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "Dastlab `mx=3` olinadi. Siklda 9 undan katta bo‘lgani uchun `mx` 9 ga yangilanadi; qolgan elementlar bu qiymatdan katta emas."
+  },
+  {
+    "id": "43abf1d8d31f812180faf1257a42f8b2",
+    "course": "dasturlash-1",
+    "lesson": 7,
+    "question": "Quyidagi dastur ekranga nimani chiqaradi?",
+    "code": "#include <iostream>\nint main() {\nint a[] = {5, 7, 9};\nstd::cout << a[0] << \" \" << a[2];\nreturn 0;\n}",
+    "options": [
+      {
+        "key": "A",
+        "text": "7 5"
+      },
+      {
+        "key": "B",
+        "text": "5 7"
+      },
+      {
+        "key": "C",
+        "text": "9 5"
+      },
+      {
+        "key": "D",
+        "text": "5 9"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": "Massiv indekslari 0 dan boshlanadi: `a[0]` qiymati 5, `a[2]` qiymati 9. Shuning uchun ekranga `5 9` chiqadi."
+  },
+  {
+    "id": "43abf1d8d31f813a884bfe2b27c7c3a3",
+    "course": "dasturlash-1",
+    "lesson": 7,
+    "question": "Chiziqli qidiruv haqidagi to‘g‘ri fikrlarni tanlang.",
+    "options": [
+      {
+        "key": "A",
+        "text": "Massiv elementlarini ketma-ket tekshiradi"
+      },
+      {
+        "key": "B",
+        "text": "Faqat tartiblangan massivda ishlaydi"
+      },
+      {
+        "key": "C",
+        "text": "Element topilganda uning indeksini qaytarishi mumkin"
+      },
+      {
+        "key": "D",
+        "text": "Element topilmasa, berilgan namunadagi funksiya `-1` qaytaradi"
+      }
+    ],
+    "answer": [
+      "A",
+      "C",
+      "D"
+    ],
+    "explanation": "Chiziqli qidiruv tartiblanmagan massivda ham ketma-ket tekshiradi. Keltirilgan funksiya mos element indeksini, topilmasa `-1` qiymatini qaytaradi."
+  },
+  {
+    "id": "43abf1d8d31f813d9b36f33ee5b509a7",
+    "course": "dasturlash-1",
+    "lesson": 7,
+    "question": "Quyidagi dastur bajarilganda `a[3]` qiymati nechaga teng bo‘ladi?",
+    "code": "#include <iostream>\nint main() {\nint a[5] = {7, 4};\nstd::cout << a[3];\nreturn 0;\n}",
+    "options": [
+      {
+        "key": "A",
+        "text": "Aniqlanmagan qiymat"
+      },
+      {
+        "key": "B",
+        "text": "0"
+      },
+      {
+        "key": "C",
+        "text": "4"
+      },
+      {
+        "key": "D",
+        "text": "7"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "`a` massiviga faqat dastlabki ikki element qiymati berilgan. Qolgan elementlar, jumladan `a[3]`, avtomatik ravishda 0 bilan to‘ldiriladi."
+  },
+  {
+    "id": "43abf1d8d31f814fb51cc2bb6a3606c2",
+    "course": "dasturlash-1",
+    "lesson": 7,
+    "question": "Statik massiv e’lonida o‘lcham nima sababdan kompilyatsiya vaqtida ma’lum bo‘lishi kerak?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Kompilyator xotiradan qancha joy ajratishni oldindan belgilashi uchun"
+      },
+      {
+        "key": "B",
+        "text": "Massiv elementlarini alifbo tartibida joylashtirish uchun"
+      },
+      {
+        "key": "C",
+        "text": "Har bir elementga alohida funksiya yaratish uchun"
+      },
+      {
+        "key": "D",
+        "text": "Massiv nomini avtomatik o‘zgartirish uchun"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "Statik massiv uchun kompilyator xotiraning kerakli hajmini oldindan bilishi lozim. Shu sababli o‘lcham qat’iy o‘zgarmas yoki son literali bo‘lishi kerak."
+  },
+  {
+    "id": "43abf1d8d31f816db6fddedaf4d84148",
+    "course": "dasturlash-1",
+    "lesson": 7,
+    "question": "Massivni funksiya parametriga uzatish haqidagi to‘g‘ri fikrlarni tanlang.",
+    "options": [
+      {
+        "key": "A",
+        "text": "Massiv parametr sifatida uzatilganda uning uzunligi har doim avtomatik uzatiladi"
+      },
+      {
+        "key": "B",
+        "text": "`int arr[]` parametridan foydalanilganda funksiya massivning birinchi element manzili bilan ishlaydi"
+      },
+      {
+        "key": "C",
+        "text": "Massiv uzunligini alohida parametr qilib berish mumkin"
+      },
+      {
+        "key": "D",
+        "text": "Funksiyaga uzatilgan massiv har doim barcha elementlari bilan to‘liq nusxalanadi"
+      }
+    ],
+    "answer": [
+      "B",
+      "C"
+    ],
+    "explanation": "Array decay natijasida funksiya massivning birinchi elementiga ko‘rsatkich bilan ishlaydi. Uzunlik yo‘qolganligi sababli uni alohida parametr orqali uzatish kerak."
+  },
+  {
+    "id": "43abf1d8d31f816eb306d7d847cd42ae",
+    "course": "dasturlash-1",
+    "lesson": 7,
+    "question": "Quyidagi dastur ekranga qanday qiymat chiqaradi?",
+    "code": "#include <iostream>\nint main() {\nint a[4] = {};\na[2] = 11;\nstd::cout << a[0] + a[2];\nreturn 0;\n}",
+    "options": [
+      {
+        "key": "A",
+        "text": "0"
+      },
+      {
+        "key": "B",
+        "text": "11"
+      },
+      {
+        "key": "C",
+        "text": "22"
+      },
+      {
+        "key": "D",
+        "text": "1"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "`{}` bilan e’lon qilingan massivning barcha elementlari dastlab 0 bo‘ladi. `a[2]` ga 11 yozilgach, `a[0] + a[2]` qiymati 0 + 11 = 11 bo‘ladi."
+  },
+  {
+    "id": "43abf1d8d31f817da593f96a3b77c970",
+    "course": "dasturlash-1",
+    "lesson": 7,
+    "question": "Massivlar ustida bajariladigan amallar haqidagi to‘g‘ri fikrlarni tanlang.",
+    "options": [
+      {
+        "key": "A",
+        "text": "Elementni o‘qish yoki unga yangi qiymat yozish mumkin"
+      },
+      {
+        "key": "B",
+        "text": "Eng katta va eng kichik elementni topishda dastlabki elementdan boshlang‘ich qiymat sifatida foydalanish mumkin"
+      },
+      {
+        "key": "C",
+        "text": "Elementlar yig‘indisini sikl yordamida hisoblash mumkin"
+      },
+      {
+        "key": "D",
+        "text": "Indekslar 1 dan boshlangani uchun massivni chiqarish sikli `i = 1` dan boshlanishi kerak"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "explanation": "Massiv elementlarini indeks orqali o‘qish, yozish, yig‘indisini hisoblash va minimum/maksimumni topish mumkin. C++ massiv indekslari 0 dan boshlanadi, shu sababli D fikr noto‘g‘ri."
+  },
+  {
+    "id": "43abf1d8d31f8190852bc7f7be5e1a80",
+    "course": "dasturlash-1",
+    "lesson": 7,
+    "question": "Massivni initsializatsiya qilish haqidagi qaysi fikrlar to‘g‘ri?",
+    "options": [
+      {
+        "key": "A",
+        "text": "`int a[4] = {1, 2};` yozilganda qolgan elementlar 0 bo‘ladi"
+      },
+      {
+        "key": "B",
+        "text": "`int b[3] = {};` yozilganda barcha elementlar 0 bo‘ladi"
+      },
+      {
+        "key": "C",
+        "text": "`int c[] = {4, 5, 6};` yozilganda o‘lcham 3 deb aniqlanadi"
+      },
+      {
+        "key": "D",
+        "text": "`int d[3];` yozilganda barcha lokal elementlar avtomatik 0 bo‘ladi"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "explanation": "Qisman yoki bo‘sh jingalak qavslar bilan initsializatsiya qilinganda qolgan elementlar 0 bo‘ladi. O‘lcham ko‘rsatilmasa, boshlang‘ich qiymatlar soni o‘lchamni belgilaydi; oddiy lokal `int d[3];` esa avtomatik nolga to‘lmaydi."
+  },
+  {
+    "id": "43abf1d8d31f81a88c10c9dbd70e1ec3",
+    "course": "dasturlash-1",
+    "lesson": 7,
+    "question": "Binar qidiruvda `massiv[orta] < son` sharti rost bo‘lsa, keyingi qadam qanday bo‘ladi?",
+    "options": [
+      {
+        "key": "A",
+        "text": "`chap = orta + 1` qilib, o‘ng yarimda qidiriladi"
+      },
+      {
+        "key": "B",
+        "text": "`ong = orta - 1` qilib, chap yarimda qidiriladi"
+      },
+      {
+        "key": "C",
+        "text": "Qidiruv darhol `-1` qaytaradi"
+      },
+      {
+        "key": "D",
+        "text": "Massiv qaytadan tartiblanadi"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "O‘rtadagi element qidirilayotgan sondan kichik bo‘lsa, kerakli qiymat tartiblangan massivning o‘ng tomonida bo‘ladi. Shuning uchun `chap` chegarasi `orta + 1` ga o‘tkaziladi."
+  },
+  {
+    "id": "43abf1d8d31f81bc874be1c8b408350f",
+    "course": "dasturlash-1",
+    "lesson": 7,
+    "question": "Quyidagi chiziqli qidiruv funksiyasi `2` soni uchun qaysi indeksni qaytaradi?",
+    "code": "#include <iostream>\nint qidir(int a[], int n, int x) {\nfor (int i = 0; i < n; i++)\nif (a[i] == x) return i;\nreturn -1;\n}\nint main() {\nint a[] = {8, 2, 7, 2};\nstd::cout << qidir(a, 4, 2);\nreturn 0;\n}",
+    "options": [
+      {
+        "key": "A",
+        "text": "0"
+      },
+      {
+        "key": "B",
+        "text": "2"
+      },
+      {
+        "key": "C",
+        "text": "3"
+      },
+      {
+        "key": "D",
+        "text": "1"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": "Funksiya massivni boshidan tekshiradi. Birinchi `2` qiymati `a[1]` da joylashgan, shuning uchun 1 indeksi qaytariladi."
+  },
+  {
+    "id": "43abf1d8d31f81bdade7cb7331f292df",
+    "course": "dasturlash-1",
+    "lesson": 7,
+    "question": "C++ massivida mavjud bo‘lmagan indeksga murojaat qilinsa, qanday holat yuzaga keladi?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Kompilyator har doim indeksni oxirgi elementga o‘zgartiradi"
+      },
+      {
+        "key": "B",
+        "text": "Dastur avtomatik ravishda xabar chiqarib to‘xtaydi"
+      },
+      {
+        "key": "C",
+        "text": "Massiv o‘lchami kerakli indeksgacha kengayadi"
+      },
+      {
+        "key": "D",
+        "text": "Aniqlanmagan xulq-atvor (Undefined Behavior) yuzaga kelishi mumkin"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": "C++ massiv indekslari chegarasi avtomatik tekshirilmaydi. Chegaradan tashqaridagi xotiraga murojaat qilish Undefined Behavior hisoblanadi."
+  },
+  {
+    "id": "43abf1d8d31f81c19990c2676e8ae11f",
+    "course": "dasturlash-1",
+    "lesson": 7,
+    "question": "Quyidagi binar qidiruv funksiyasi `8` soni uchun qaysi indeksni qaytaradi?",
+    "code": "#include <iostream>\nint qidir(int a[], int n, int x) {\nint l=0, r=n-1;\nwhile(l<=r) {\nint m=l+(r-l)/2;\nif(a[m]==x) return m;\nif(a[m]<x) l=m+1; else r=m-1;\n}\nreturn -1;\n}\nint main(){int a[]={2,4,6,8,10}; std::cout<<qidir(a,5,8); return 0;}",
+    "options": [
+      {
+        "key": "A",
+        "text": "2"
+      },
+      {
+        "key": "B",
+        "text": "4"
+      },
+      {
+        "key": "C",
+        "text": "1"
+      },
+      {
+        "key": "D",
+        "text": "3"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": "Dastlab `orta=2`, `a[2]=6`; 8 undan katta, shuning uchun chap chegara 3 bo‘ladi. Keyingi o‘rta indeks 3 va `a[3]=8`, demak 3 qaytariladi."
+  },
+  {
+    "id": "43abf1d8d31f81c5a95fcbc3795868a5",
+    "course": "dasturlash-1",
+    "lesson": 7,
+    "question": "Massiv funksiya parametriga `int arr[]` ko‘rinishida uzatilganda qanday holat yuz beradi?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Massivning barcha elementlari alohida nusxalanadi"
+      },
+      {
+        "key": "B",
+        "text": "Massiv avtomatik ravishda `vector` ga aylanadi"
+      },
+      {
+        "key": "C",
+        "text": "Massiv uzunligi parametr ichida saqlanib qoladi"
+      },
+      {
+        "key": "D",
+        "text": "Massiv birinchi element manziliga aylanishi sababli uzunlikni alohida uzatish kerak"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": "C++ da massiv funksiya parametriga uzatilganda array decay sodir bo‘ladi va u birinchi element manziliga aylanadi. Shu sababli uzunlik alohida parametr bilan beriladi."
+  },
+  {
+    "id": "43abf1d8d31f81cc8762f9274c22c138",
+    "course": "dasturlash-1",
+    "lesson": 7,
+    "question": "Nima uchun massivning ixtiyoriy elementiga indeks orqali murojaat qilish O(1) vaqt murakkabligiga ega?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Massiv boshidan kerakli elementgacha barcha elementlar tekshiriladi"
+      },
+      {
+        "key": "B",
+        "text": "Manzil boshlang‘ich manzil va indeks asosida bevosita hisoblanadi"
+      },
+      {
+        "key": "C",
+        "text": "Massiv har bir murojaatdan oldin saralanadi"
+      },
+      {
+        "key": "D",
+        "text": "Indeks faqat oxirgi elementni aniqlaydi"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "Element manzili `boshlang‘ich manzil + indeks × element hajmi` formulasi bilan hisoblanadi. Shu sababli elementga bevosita murojaat qilish doimiy vaqt oladi."
+  },
+  {
+    "id": "43abf1d8d31f81dcb006d50d9389b466",
+    "course": "dasturlash-1",
+    "lesson": 7,
+    "question": "Binar qidiruv algoritmiga oid qaysi fikrlar to‘g‘ri?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Massiv tartiblangan bo‘lishi kerak"
+      },
+      {
+        "key": "B",
+        "text": "Har qadamda qidiruv oralig‘i ikkiga qisqaradi"
+      },
+      {
+        "key": "C",
+        "text": "`chap <= ong` sharti qidiruv siklini davom ettirish uchun ishlatiladi"
+      },
+      {
+        "key": "D",
+        "text": "Massiv tartiblanmagan bo‘lsa ham natija doim to‘g‘ri bo‘ladi"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "explanation": "Binar qidiruv tartiblangan massivga tayanadi va har iteratsiyada qidiruv maydonining bir qismini chiqarib tashlaydi. Tartiblanmagan massivda natija kafolatlanmaydi."
+  },
+  {
+    "id": "43abf1d8d31f81e19e36c9f225f84438",
+    "course": "dasturlash-1",
+    "lesson": 7,
+    "question": "Chiziqli qidiruvdan foydalanish uchun massiv haqida qanday talab mavjud?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Massiv o‘sish tartibida saralangan bo‘lishi shart"
+      },
+      {
+        "key": "B",
+        "text": "Massiv faqat juft sonlardan iborat bo‘lishi kerak"
+      },
+      {
+        "key": "C",
+        "text": "Massiv elementlari oldindan tartiblangan bo‘lishi shart emas"
+      },
+      {
+        "key": "D",
+        "text": "Massivda takroriy qiymatlar bo‘lmasligi kerak"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "Chiziqli qidiruv elementlarni boshidan oxirigacha tekshiradi. Shu sababli tartiblanmagan massivda ham ishlay oladi."
+  },
+  {
+    "id": "43abf1d8d31f81e99fb1ecfe22ce3aed",
+    "course": "dasturlash-1",
+    "lesson": 7,
+    "question": "Quyidagi dastur massiv elementlari yig‘indisini nechaga teng qilib chiqaradi?",
+    "code": "#include <iostream>\nint main() {\nint a[4], sum = 0;\nfor (int i = 0; i < 4; i++) a[i] = i + 1;\nfor (int i = 0; i < 4; i++) sum += a[i];\nstd::cout << sum;\nreturn 0;\n}",
+    "options": [
+      {
+        "key": "A",
+        "text": "6"
+      },
+      {
+        "key": "B",
+        "text": "8"
+      },
+      {
+        "key": "C",
+        "text": "10"
+      },
+      {
+        "key": "D",
+        "text": "4"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "Sikl elementlarga 1, 2, 3 va 4 qiymatlarini yozadi. Yig‘indi `1 + 2 + 3 + 4 = 10` bo‘ladi."
+  },
+  {
+    "id": "43abf1d8d31f81f49a55e3e6a8ac31cf",
+    "course": "dasturlash-1",
+    "lesson": 7,
+    "question": "Binar qidiruv algoritmi to‘g‘ri ishlashi uchun qaysi shart bajarilishi kerak?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Massivda faqat bitta element bo‘lishi kerak"
+      },
+      {
+        "key": "B",
+        "text": "Massiv elementlari tartiblangan bo‘lishi kerak"
+      },
+      {
+        "key": "C",
+        "text": "Massiv faqat kamayish tartibida bo‘lishi shart"
+      },
+      {
+        "key": "D",
+        "text": "Massiv elementlari faqat manfiy bo‘lishi kerak"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "Binar qidiruv har qadamda qidiruv oralig‘ining yarmini chiqarib tashlaydi. Buning uchun massiv tartiblangan bo‘lishi shart."
+  },
+  {
+    "id": "43abf1d8d31f81f89331c331023dac11",
+    "course": "dasturlash-1",
+    "lesson": 7,
+    "question": "`int a[4];` deb e’lon qilingan, lekin qiymat berilmagan lokal massiv elementlari haqida qaysi fikr to‘g‘ri?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Barcha elementlar avtomatik 0 bo‘ladi"
+      },
+      {
+        "key": "B",
+        "text": "Barcha elementlar avtomatik 1 bo‘ladi"
+      },
+      {
+        "key": "C",
+        "text": "Elementlar aniqlanmagan qiymatlarga ega bo‘ladi"
+      },
+      {
+        "key": "D",
+        "text": "Massiv avtomatik ravishda bo‘shatiladi"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "Jingalak qavslar bilan initsializatsiya qilinmagan lokal massiv elementlarida aniqlanmagan qiymatlar bo‘ladi. Ularni oldindan qiymat bermasdan o‘qish to‘g‘ri emas."
   }
 ]
