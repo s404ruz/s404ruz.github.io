@@ -196,3 +196,7 @@ textarea.input { height: auto; min-height: 160px; padding: 12px; line-height: 1.
 .state-badge { flex: none; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 4px; background: var(--bg-soft); color: var(--text-2); }
 .state-badge.ok { background: var(--success-soft); color: var(--success-ink); }
 .state-badge.wait { background: var(--notice-soft); color: var(--warning-ink); }
+main nav[aria-label='Panel'] { gap: 8px; }
+main nav[aria-label='Panel'] a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 4px; font-size: 14px; font-weight: 500; color: var(--text-2); }
+main nav[aria-label='Panel'] a:hover { background: var(--bg-soft); }
+main nav[aria-label='Panel'] a[aria-current] { background: var(--blue-soft); color: var(--action); }

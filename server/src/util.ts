@@ -5,6 +5,8 @@ export interface Env {
   BOT_USERNAME: string;
   WEBHOOK_SECRET: string;
   TEACHER_IDS?: string;
+  NOTION_TOKEN?: string;
+  NOTION_API?: string; // faqat avtomatik testlarda
 }
 
 /** Foydalanuvchiga ko'rsatiladigan xato. */
@@ -33,6 +35,9 @@ export function randomChars(alphabet: string, length: number): string {
   return out;
 }
 
+// O'xshash belgilar (0/O, 1/I/L) yo'q: kod doskadan ko'chiriladi
+export const newCode = (length: number) => randomChars('ABCDEFGHJKMNPQRSTUVWXYZ23456789', length);
+
 export async function sha256(s: string): Promise<string> {
   const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
   return [...new Uint8Array(d)].map((x) => x.toString(16).padStart(2, '0')).join('');
@@ -59,6 +64,8 @@ export function str(v: unknown, what: string, max = 100): string {
   if (s.length > max) throw new ApiError(400, `${what} juda uzun (ko'pi bilan ${max} belgi).`);
   return s;
 }
+
+export const normalizeCode = (v: unknown, what: string) => str(v, what, 20).toUpperCase().replace(/[^A-Z0-9]/g, '');
 
 export function int(v: unknown, what: string): number {
   const n = Number(v);

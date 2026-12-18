@@ -1,6 +1,7 @@
 // Serverni vaqtinchalik bo'sh baza bilan kompyuterda ishga tushirib, to'liq yo'lni tekshiradi: npm test
 import assert from 'node:assert/strict';
 import { execFileSync, spawn } from 'node:child_process';
+import { createServer } from 'node:http';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
@@ -16,12 +17,36 @@ const TEACHER = 1000;
 const db = mkdtempSync(path.join(tmpdir(), 'megabit-test-'));
 const env = { ...process.env, CI: '1', WRANGLER_SEND_METRICS: 'false' };
 let server;
+
+// Soxta Notion: bitta bazada 60 ta savol (ikki bo'lakda keladi), biri nuqsonli
+const text = (s, code = false) => [{ plain_text: s, annotations: { code } }];
+let notionRows = [];
+const makeRow = (i, lesson) => ({
+  id: `aaaa-${i}`,
+  properties: {
+    Savol: { title: [...text(`Savol ${i} `), ...text('cout', true)] }, Dars: { number: lesson },
+    A: { rich_text: text('bir') }, B: { rich_text: text('ikki') }, C: { rich_text: text('uch') }, D: { rich_text: [] },
+    Javob: { multi_select: i % 2 ? [{ name: 'A' }] : [{ name: 'B' }, { name: 'C' }] }, Izoh: { rich_text: text('SIRLI IZOH') }, Kod: { rich_text: text('int x;\n') },
+  },
+});
+const notion = createServer((req, res) => {
+  let raw = '';
+  req.on('data', (d) => (raw += d)).on('end', () => {
+    const send = (status, v) => { res.writeHead(status, { 'Content-Type': 'application/json' }); res.end(JSON.stringify(v)); };
+    if (req.headers.authorization !== 'Bearer test-notion') return send(401, {});
+    if (req.method === 'GET') return req.url.endsWith('/43abf1d8d31f816cbd6cdbffff97bf76') ? send(404, {}) : send(200, { data_sources: [{ id: 'ds' }] });
+    const start = Number(JSON.parse(raw).start_cursor ?? 0);
+    send(200, { results: notionRows.slice(start, start + 50), has_more: start + 50 < notionRows.length, next_cursor: String(start + 50) });
+  });
+});
 let log = '';
 
 before(async () => {
+  await new Promise((r) => notion.listen(0, '127.0.0.1', r));
   execFileSync(process.execPath, [wrangler, 'd1', 'migrations', 'apply', 'megabit', '--local', '--persist-to', db], { cwd, env, stdio: 'pipe' });
   server = spawn(process.execPath, [wrangler, 'dev', '--port', String(PORT), '--persist-to', db,
     '--var', `WEBHOOK_SECRET:${HOOK}`, '--var', `TEACHER_IDS:${TEACHER}`, '--var', 'BOT_USERNAME:test_bot',
+    '--var', 'NOTION_TOKEN:test-notion', '--var', `NOTION_API:http://127.0.0.1:${notion.address().port}`,
     '--var', 'ALLOWED_ORIGINS:https://megabit.uz'], { cwd, env });
   server.stdout.on('data', (d) => (log += d));
   server.stderr.on('data', (d) => (log += d));
@@ -32,6 +57,7 @@ before(async () => {
 });
 
 after(() => {
+  notion.close();
   if (process.platform === 'win32') execFileSync('taskkill', ['/PID', String(server.pid), '/T', '/F'], { stdio: 'ignore' });
   else server.kill();
   try { rmSync(db, { recursive: true, force: true, maxRetries: 5, retryDelay: 300 }); } catch { /* vaqtinchalik papka */ }
@@ -77,7 +103,7 @@ test('kirish: kod faqat boshlagan brauzerda va bir marta ishlaydi', async () => 
   assert.equal((await verify({ code })).status, 410, 'ikkinchi marta ishlamaydi');
 
   const token = ok.data.token;
-  assert.deepEqual((await call('GET', '/me', { token })).data, { firstName: 'TG5', teacher: false, memberships: [] });
+  assert.deepEqual((await call('GET', '/me', { token })).data, { firstName: 'TG5', teacher: false, memberships: [], exams: [] });
   await call('POST', '/auth/logout', { token });
   assert.equal((await call('GET', '/me', { token })).status, 401);
 });
@@ -168,4 +194,128 @@ test('guruh: ro\'yxat, ism tanlash, tasdiqlash, uzish', async () => {
   await T('PATCH', `/groups/${g.id}`, { archived: true });
   const groups = (await T('GET', '/groups')).data.groups;
   assert.deepEqual(groups.map((x) => [x.name, x.archived, x.students, x.linked]), [['Boshqa', 0, 1, 0], ['921-22 guruh', 1, 3, 0]]);
+});
+
+test('savollar banki: bo\'laklab o\'qish, nuqsonlilarni tashlash, o\'chirilganini olib tashlash', async () => {
+  const t = await login(TEACHER, 'Ustoz');
+  const sync = (body) => call('POST', '/teacher/bank/sync', { token: t, body });
+  const full = async () => {
+    const a = (await sync({ source: 'nazorat', course: 'dasturlash-1' })).data;
+    return a.cursor ? [a, (await sync({ source: 'nazorat', course: 'dasturlash-1', cursor: a.cursor, run: a.run })).data] : [a];
+  };
+  notionRows = Array.from({ length: 60 }, (_, i) => makeRow(i, i < 55 ? 1 : 2));
+  notionRows[3].properties.Javob.multi_select = [{ name: 'D' }]; // D varianti bo'sh
+  const [a, b] = await full();
+  assert.deepEqual([a.count, a.skipped.length, b.count, b.cursor], [49, 1, 10, null]);
+  const bank = async () => (await call('GET', '/teacher/bank', { token: t })).data.bank;
+  assert.deepEqual(await bank(), [{ source: 'nazorat', course: 'dasturlash-1', lesson: 1, count: 54 }, { source: 'nazorat', course: 'dasturlash-1', lesson: 2, count: 5 }]);
+  notionRows = notionRows.slice(50);
+  await full();
+  assert.deepEqual((await bank()).map((x) => x.count), [5, 5]);
+  assert.equal((await sync({ source: 'nazorat', course: 'dasturlash-2' })).status, 502, 'ulanmagan baza');
+  assert.equal((await sync({ source: 'boshqa', course: 'dasturlash-1' })).status, 400);
+});
+
+test('dars testi: kirish, javoblar, vaqt, natija', async () => {
+  const t = await login(TEACHER, 'Ustoz');
+  const T = (m, u, body) => call(m, '/teacher' + u, { token: t, body });
+  const g = (await T('POST', '/groups', { name: 'Test guruhi' })).data;
+  await T('POST', `/groups/${g.id}/students`, { names: ['Ali', 'Bek', 'Gul'] });
+  const roster = Object.fromEntries((await T('GET', `/groups/${g.id}`)).data.students.map((s) => [s.name, s.id]));
+  const ali = await login(41, 'Ali');
+  await call('POST', '/join/claim', { token: ali, body: { code: g.code, studentId: roster.Ali } });
+
+  const opts = { title: 'Nazorat 1', groupId: g.id, source: 'nazorat', course: 'dasturlash-1', lessons: [1, 2], count: 6, minutes: 10, showAnswers: true };
+  assert.equal((await T('POST', '/exams', { ...opts, count: 99 })).status, 400, 'savol yetmaydi');
+  assert.equal((await T('POST', '/exams', { ...opts, lessons: [] })).status, 400);
+  const id = (await T('POST', '/exams', opts)).data.id;
+  const monitor = async () => (await T('GET', `/exams/${id}`)).data;
+  const code = (await monitor()).exam.code;
+
+  const join = (token) => call('POST', '/exam/join', { token, body: { code } });
+  assert.equal((await join(ali)).status, 403, 'tasdiqlanmagan');
+  await T('POST', `/groups/${g.id}/approve-all`);
+  assert.equal((await join(await login(42, 'Begona'))).status, 403, 'guruhda emas');
+  assert.deepEqual((await call('GET', '/me', { token: ali })).data.exams, [{ code, title: 'Nazorat 1' }]);
+  let a = (await join(ali)).data.token;
+
+  const view = async (token) => (await call('GET', '/exam', { token })).data;
+  const answer = (token, qid, keys) => call('POST', '/exam/answer', { token, body: { id: qid, keys } });
+  let v = await view(a);
+  assert.deepEqual([v.status, v.questions, v.total, v.student], ['waiting', [], 6, 'Ali'], 'boshlanmasdan savol ko\'rinmaydi');
+  assert.equal((await answer(a, 0, ['A'])).status, 410);
+  assert.equal((await call('POST', '/exam/submit', { token: a })).status, 401, 'boshlanmagan testni topshirib bo\'lmaydi');
+
+  // Telefonsiz talaba: kod bir marta va faqat o'z guruhida ishlaydi
+  const pass = (await T('POST', `/exams/${id}/pass`, { studentId: roster.Bek })).data.pass;
+  const enter = (p) => call('POST', '/exam/enter', { body: { code, pass: p } });
+  assert.equal((await enter('AAAAAA')).status, 403);
+  const b = (await enter(pass.toLowerCase())).data.token;
+  assert.ok(b);
+  assert.equal((await enter(pass)).status, 403, 'ikkinchi marta');
+  assert.equal((await T('POST', `/exams/${id}/pass`, { studentId: 999999 })).status, 409);
+
+  assert.equal((await T('POST', `/exams/${id}/start`)).status, 200);
+  assert.equal((await T('POST', `/exams/${id}/start`)).status, 409);
+  v = await view(a);
+  assert.equal(v.questions.length, 6);
+  assert.ok(!JSON.stringify(v).match(/SIRLI|"answer"/), 'test paytida javob va izoh yuborilmaydi');
+  assert.deepEqual((await view(a)).questions, v.questions, 'tartib doimiy');
+  assert.equal(v.questions[0].question.includes('`cout`'), true);
+
+  // Ali hammasini to'g'ri, bittasini avval xato belgilaydi; Bek bitta savolga yarim javob beradi
+  const right = (q) => (q.multi ? ['C', 'B'] : ['A']);
+  await answer(a, v.questions[0].id, v.questions[0].multi ? ['A'] : ['B']);
+  const saved = await Promise.all(v.questions.map((q) => answer(a, q.id, right(q))));
+  assert.ok(saved.every((r) => r.status === 200), 'parallel javoblar');
+  assert.equal((await answer(a, 0, ['Z'])).status, 400);
+  assert.equal((await answer(a, 1000, ['A'])).status, 400);
+  const multi = v.questions.find((q) => q.multi);
+  if (multi) await answer(b, multi.id, ['B']);
+  else await answer(b, v.questions[0].id, ['B']);
+
+  let m = await monitor();
+  assert.deepEqual(m.students.map((s) => [s.name, s.joined, s.answered, s.correct]), [['Ali', true, 6, null], ['Bek', true, 1, null], ['Gul', false, 0, null]]);
+
+  // Boshqa qurilma: test o'sha yerda davom etadi, eskisi uziladi
+  const a2 = (await join(ali)).data.token;
+  assert.equal((await call('GET', '/exam/state', { token: a })).status, 401);
+  a = a2;
+  assert.equal(Object.keys((await view(a)).answers).length, 6, 'javoblar saqlangan');
+
+  assert.equal((await call('POST', '/exam/submit', { token: a })).status, 200);
+  assert.equal((await answer(a, 0, ['A'])).status, 410, 'topshirgach o\'zgarmaydi');
+  v = await view(a);
+  assert.deepEqual([v.submitted, v.correct, v.questions], [true, null, []]);
+  m = await monitor();
+  assert.equal((await T('POST', `/attempts/${m.students[0].attemptId}/reopen`)).status, 200);
+  assert.equal((await view(a)).submitted, false);
+
+  const before = m.exam.endsAt;
+  await T('POST', `/exams/${id}/extend`, { minutes: 5 });
+  assert.equal((await call('GET', '/exam/state', { token: b })).data.endsAt, before + 300);
+
+  await T('POST', `/exams/${id}/finish`);
+  v = await view(a);
+  assert.deepEqual([v.status, v.correct, v.total], ['finished', 6, 6]);
+  assert.ok(v.questions.every((q) => q.answer.length && q.explanation));
+  m = await monitor();
+  assert.deepEqual(m.students.map((s) => s.correct), [6, 0, null]);
+  assert.equal((await enter(pass)).status, 410);
+  assert.equal((await join(ali)).status, 200, 'qatnashgan talaba natijasini keyin ham ko\'radi');
+  assert.equal((await T('POST', `/exams/${id}/extend`, { minutes: 5 })).status, 409);
+  assert.deepEqual((await call('GET', '/me', { token: ali })).data.exams, []);
+
+  // Javoblar yashirilgan test; tokensiz va talaba tokeni bilan o'qituvchi bo'limi yopiq
+  const id2 = (await T('POST', '/exams', { ...opts, showAnswers: false })).data.id;
+  const code2 = (await T('GET', `/exams/${id2}`)).data.exam.code;
+  const s2 = (await call('POST', '/exam/join', { token: ali, body: { code: code2 } })).data.token;
+  await T('POST', `/exams/${id2}/start`);
+  await T('POST', `/exams/${id2}/finish`);
+  v = await view(s2);
+  assert.deepEqual([v.correct, v.questions], [0, []]);
+  assert.equal((await call('GET', `/teacher/exams/${id}`, { token: ali })).status, 403);
+  assert.equal((await call('GET', `/teacher/exams/${id}`, { token: a })).status, 401);
+  assert.equal((await T('DELETE', `/exams/${id2}`)).status, 200);
+  assert.equal((await T('GET', '/exams')).data.exams.length, 1);
 });

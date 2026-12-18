@@ -28,7 +28,7 @@ function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, text?: 
 }
 
 // `kod` ko'rinishidagi bo'laklarni <code> qilib chiqaradi, qolgani oddiy matn.
-function inline(text: string) {
+export function inline(text: string) {
   const frag = document.createDocumentFragment();
   text.split(/`([^`]+)`/).forEach((part, i) => {
     if (!part) return;

@@ -1,8 +1,6 @@
 // Talaba: o'z guruhlari, guruhga qo'shilish.
 import type { User } from './auth';
-import { ApiError, type Env, int, now, readJson, str } from './util';
-
-const normalizeCode = (v: unknown) => str(v, 'Guruh kodi', 20).toUpperCase().replace(/[^A-Z0-9]/g, '');
+import { ApiError, type Env, int, normalizeCode, now, readJson } from './util';
 
 export async function me(user: User, env: Env) {
   const { results } = await env.DB.prepare(
@@ -10,7 +8,12 @@ export async function me(user: User, env: Env) {
      FROM links l JOIN groups g ON g.id = l.group_id JOIN students s ON s.id = l.student_id
      WHERE l.telegram_id = ? AND g.archived = 0 ORDER BY g.name`,
   ).bind(user.telegramId).all();
-  return { firstName: user.firstName, teacher: user.teacher, memberships: results };
+  // Guruhida hozir ochiq turgan testlar: talaba kodni yozmasdan ham kira oladi
+  const exams = await env.DB.prepare(
+    `SELECT e.code, e.title FROM links l JOIN exams e ON e.group_id = l.group_id
+     WHERE l.telegram_id = ?1 AND l.status = 'approved' AND e.created_at > ?2 - 86400 AND (e.ends_at IS NULL OR e.ends_at > ?2) ORDER BY e.id DESC`,
+  ).bind(user.telegramId, now()).all();
+  return { firstName: user.firstName, teacher: user.teacher, memberships: results, exams: exams.results };
 }
 
 async function groupByCode(env: Env, code: string) {
@@ -22,7 +25,7 @@ async function groupByCode(env: Env, code: string) {
 
 /** Guruh kodi bo'yicha hali band bo'lmagan ismlar. */
 export async function lookupGroup(req: Request, env: Env) {
-  const group = await groupByCode(env, normalizeCode((await readJson(req)).code));
+  const group = await groupByCode(env, normalizeCode((await readJson(req)).code, 'Guruh kodi'));
   const { results } = await env.DB.prepare(
     `SELECT id, full_name AS name FROM students s WHERE group_id = ?
      AND NOT EXISTS (SELECT 1 FROM links l WHERE l.student_id = s.id AND l.status = 'approved') ORDER BY full_name`,
@@ -32,7 +35,7 @@ export async function lookupGroup(req: Request, env: Env) {
 
 export async function claim(req: Request, user: User, env: Env) {
   const body = await readJson(req);
-  const group = await groupByCode(env, normalizeCode(body.code));
+  const group = await groupByCode(env, normalizeCode(body.code, 'Guruh kodi'));
   const studentId = int(body.studentId, 'Talaba');
 
   const mine = await env.DB.prepare('SELECT status FROM links WHERE group_id = ? AND telegram_id = ?')

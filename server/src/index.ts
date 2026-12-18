@@ -1,4 +1,6 @@
 import { cleanup, logout, requireUser, startLogin, telegramWebhook, verifyLogin } from './auth';
+import { bankCounts, syncBank } from './bank';
+import * as exam from './exam';
 import { cancelClaim, claim, lookupGroup, me } from './student';
 import * as teacher from './teacher';
 import { ApiError, type Env } from './util';
@@ -11,12 +13,22 @@ async function route(req: Request, env: Env): Promise<unknown> {
   if (key === 'POST /auth/start') return startLogin(env);
   if (key === 'POST /auth/verify') return verifyLogin(req, env);
 
+  // Test ichida talabani testning o'z tokeni taniydi: telefonsiz kirgan talabada sayt hisobi yo'q
+  switch (key) {
+    case 'POST /exam/enter': return exam.enterExam(req, env);
+    case 'GET /exam': return exam.examFull(req, env);
+    case 'GET /exam/state': return exam.examState(req, env);
+    case 'POST /exam/answer': return exam.saveAnswer(req, env);
+    case 'POST /exam/submit': return exam.submitExam(req, env);
+  }
+
   const user = await requireUser(req, env);
   switch (key) {
     case 'GET /me': return me(user, env);
     case 'POST /auth/logout': return logout(user, env);
     case 'POST /join/lookup': return lookupGroup(req, env);
     case 'POST /join/claim': return claim(req, user, env);
+    case 'POST /exam/join': return exam.joinExam(req, user, env);
     case 'DELETE /links/:id': return cancelClaim(id, user, env);
   }
 
@@ -33,6 +45,17 @@ async function route(req: Request, env: Env): Promise<unknown> {
       case 'DELETE /teacher/students/:id': return teacher.deleteStudent(id, env);
       case 'POST /teacher/links/:id/approve': return teacher.approveLink(id, env);
       case 'DELETE /teacher/links/:id': return teacher.removeLink(id, env);
+      case 'GET /teacher/bank': return bankCounts(env);
+      case 'POST /teacher/bank/sync': return syncBank(req, env);
+      case 'GET /teacher/exams': return exam.listExams(env);
+      case 'POST /teacher/exams': return exam.createExam(req, env);
+      case 'GET /teacher/exams/:id': return exam.getExam(id, env);
+      case 'DELETE /teacher/exams/:id': return exam.deleteExam(id, env);
+      case 'POST /teacher/exams/:id/start': return exam.startExam(id, env);
+      case 'POST /teacher/exams/:id/extend': return exam.extendExam(id, req, env);
+      case 'POST /teacher/exams/:id/finish': return exam.finishExam(id, env);
+      case 'POST /teacher/exams/:id/pass': return exam.issuePass(id, req, env);
+      case 'POST /teacher/attempts/:id/reopen': return exam.reopenAttempt(id, env);
     }
   }
   throw new ApiError(404, "Bunday manzil yo'q.");

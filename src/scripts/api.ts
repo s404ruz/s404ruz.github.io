@@ -13,8 +13,9 @@ export class HttpError extends Error {
   }
 }
 
-export async function api<T = unknown>(method: string, path: string, body?: unknown): Promise<T> {
-  const token = getToken();
+export async function api<T = unknown>(method: string, path: string, body?: unknown, examToken?: string | null): Promise<T> {
+  // Test sahifasi o'z tokeni bilan ishlaydi; uning 401 xatosi sayt hisobidan chiqarmaydi
+  const token = examToken ?? getToken();
   let res: Response;
   try {
     res = await fetch(API + path, {
@@ -27,7 +28,7 @@ export async function api<T = unknown>(method: string, path: string, body?: unkn
   }
   const data = await res.json().catch(() => null);
   if (!res.ok) {
-    if (res.status === 401) setToken(null);
+    if (res.status === 401 && !examToken) setToken(null);
     throw new HttpError(res.status, data?.error ?? "Xatolik yuz berdi. Qayta urinib ko'ring.");
   }
   return data as T;
@@ -37,6 +38,7 @@ export interface Me {
   firstName: string;
   teacher: boolean;
   memberships: { id: number; status: 'pending' | 'approved'; group: string; student: string }[];
+  exams: { code: string; title: string }[];
 }
 
 type Child = Node | string | false | null | undefined;

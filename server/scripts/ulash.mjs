@@ -21,9 +21,9 @@ function fail(t) {
   process.exit(1);
 }
 
-/** Natijasi kerak bo'lsa `capture`, aks holda chiqishi ekranga ko'rinadi. Bot tokeni wrangler'ga berilmaydi. */
+/** Natijasi kerak bo'lsa `capture`, aks holda chiqishi ekranga ko'rinadi. Tokenlar wrangler'ga muhit orqali berilmaydi. */
 function wrangler(args, { capture = false, input, env } = {}) {
-  const { BOT_TOKEN, ...clean } = process.env;
+  const { BOT_TOKEN, NOTION_TOKEN, ...clean } = process.env;
   const r = spawnSync(process.execPath, [wranglerJs, ...args], {
     cwd: server,
     encoding: 'utf8',
@@ -106,8 +106,10 @@ rmSync(tmp, { recursive: true, force: true });
 if (!apiUrl) fail("Server manzili topilmadi. Cloudflare'da workers.dev manzili yoqilganini tekshiring.");
 
 step("Maxfiy qiymatlar Cloudflare'ga yozilmoqda");
+const notionToken = process.env.NOTION_TOKEN?.trim(); // loyiha papkasidagi .env dan
+if (!notionToken) console.log("  Ogohlantirish: .env faylida NOTION_TOKEN yo'q, savollarni Notion'dan yangilab bo'lmaydi.");
 const webhookSecret = randomBytes(32).toString('hex');
-wrangler(['secret', 'bulk'], { input: JSON.stringify({ WEBHOOK_SECRET: webhookSecret, TEACHER_IDS: teacherIds }) });
+wrangler(['secret', 'bulk'], { input: JSON.stringify({ WEBHOOK_SECRET: webhookSecret, TEACHER_IDS: teacherIds, ...(notionToken && { NOTION_TOKEN: notionToken }) }) });
 
 step('Bot serverga ulanmoqda');
 await telegram('setWebhook', { url: `${apiUrl}/telegram/webhook`, secret_token: webhookSecret, allowed_updates: ['message'], drop_pending_updates: true });

@@ -1,0 +1,317 @@
+---
+// Dars paytidagi test, talaba tomoni. Manzil: /test/?kod=ABCDE (QR kod shu yerga olib keladi).
+import Base from '../layouts/Base.astro';
+---
+<Base nav="hisob" title="Dars testi" description="Dars paytidagi testga kirish" noindex>
+  <main class="wrap" style="padding-top:48px;padding-bottom:96px">
+    <div class="stack" style="max-width:760px;margin:0 auto;gap:24px">
+      <h1 class="h1" id="title">Dars testi</h1>
+      <p class="form-msg" id="page-msg" role="status" hidden></p>
+      <p class="meta" id="loading">Yuklanmoqda…</p>
+
+      <div id="entry" class="stack" style="gap:24px" hidden>
+        <form id="code-form" class="card row">
+          <label class="field" style="flex:0 1 220px">Test kodi
+            <input class="input code-input" id="code" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="8" required />
+          </label>
+          <button class="btn btn-primary">Testga kirish</button>
+        </form>
+        <details class="card" id="pass-box">
+          <summary>Telefonim yoki Telegram'im yo'q</summary>
+          <form id="pass-form" class="row" style="margin-top:16px">
+            <label class="field" style="flex:0 1 220px">O'qituvchi bergan shaxsiy kod
+              <input class="input code-input" id="pass" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="8" required />
+            </label>
+            <button class="btn btn-secondary">Shaxsiy kod bilan kirish</button>
+          </form>
+        </details>
+      </div>
+
+      <section id="waiting" class="card stack" hidden>
+        <h2 class="h5">O'qituvchi testni boshlashini kuting</h2>
+        <p style="margin:0" id="waiting-info"></p>
+        <p class="meta" style="margin:0">Savollar boshlanganda shu yerda o'zi ochiladi. Sahifani yopmang.</p>
+      </section>
+
+      <section id="done" class="card stack" hidden>
+        <h2 class="h5">Javoblaringiz qabul qilindi</h2>
+        <p style="margin:0">Natija o'qituvchi testni yakunlagach yoki vaqt tugagach shu yerda chiqadi.</p>
+      </section>
+
+      <section id="result" class="quiz-summary" style="margin:0" hidden>
+        <div class="quiz-score"><span class="quiz-score-label">Natija</span><strong id="score"></strong></div>
+        <p id="result-note"></p>
+      </section>
+
+      <div id="quiz" hidden>
+        <ol class="quiz-list" id="questions"></ol>
+        <div class="exam-bar">
+          <span class="quiz-progress" id="progress" aria-live="polite"></span>
+          <span class="meta" id="save-state"></span>
+          <strong id="timer" class="exam-timer" role="timer"></strong>
+        </div>
+        <div id="submit-row" class="stack" style="margin-top:24px">
+          <p class="meta" style="margin:0">Javoblar o'zi saqlanib boradi. Topshirganingizdan keyin ularni o'zgartirib bo'lmaydi.</p>
+          <div><button type="button" class="btn btn-primary" id="submit">Testni topshirish</button></div>
+        </div>
+      </div>
+    </div>
+  </main>
+</Base>
+
+<style is:global>
+  .exam-bar { position: sticky; bottom: 0; z-index: 3; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin-top: 24px; padding: 12px 16px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
+  .exam-bar .quiz-progress { flex: 1 1 auto; }
+  .exam-timer { font-size: 20px; font-variant-numeric: tabular-nums; }
+  .exam-timer.low { color: #af1d1d; }
+  #pass-box summary { cursor: pointer; font-weight: 500; }
+</style>
+
+<script>
+  import { API, api, byId, el, getToken, HttpError, run, say } from '../scripts/api';
+  import { inline } from '../scripts/quiz';
+
+  interface Question { id: number; question: string; code?: string; multi: boolean; options: { key: string; text: string }[]; answer?: string[]; explanation?: string }
+  interface State { status: 'waiting' | 'running' | 'finished'; endsAt: number | null; now: number; submitted: boolean }
+  interface Exam extends State { title: string; student: string; total: number; duration: number; answers: Record<string, string[]>; correct: number | null; questions: Question[] }
+
+  const msg = byId('page-msg');
+  const VIEWS = ['entry', 'waiting', 'done', 'result', 'quiz'];
+  const show = (...ids: string[]) => {
+    byId('loading').hidden = true;
+    for (const v of VIEWS) byId(v).hidden = !ids.includes(v);
+  };
+  const clean = (s: string) => s.toUpperCase().replace(/[^A-Z0-9]/g, '');
+
+  let code = clean(new URLSearchParams(location.search).get('kod') ?? '');
+  let token: string | null = null;
+  let exam: Exam | null = null;
+  let offset = 0; // server soati bilan farq: talaba soati noto'g'ri bo'lsa ham vaqt to'g'ri ko'rinadi
+  let shown = ''; // ekrandagi holat: bir xil bo'lsa savollar qayta chizilmaydi
+  const key = () => `megabit:test:${code}`;
+  const call = <T,>(method: string, path: string, body?: unknown) => api<T>(method, path, body, token);
+
+  function setExamToken(t: string | null) {
+    token = t;
+    if (t) localStorage.setItem(key(), t);
+    else localStorage.removeItem(key());
+  }
+
+  // ---- Kirish ----
+  function showEntry(text = '', kind: 'ok' | 'bad' = 'bad') {
+    exam = null;
+    shown = '';
+    byId<HTMLInputElement>('code').value = code;
+    show('entry');
+    say(msg, text, kind);
+  }
+
+  async function join() {
+    if (!getToken()) {
+      // Kirgandan keyin shu testga qaytish uchun
+      sessionStorage.setItem('megabit:test-code', code);
+      location.href = '/hisob/';
+      return;
+    }
+    setExamToken((await api<{ token: string }>('POST', '/exam/join', { code })).token);
+    await load();
+  }
+  function setCode() {
+    code = clean(byId<HTMLInputElement>('code').value);
+    if (!code) throw new Error('Test kodini yozing.');
+    history.replaceState(null, '', `/test/?kod=${code}`);
+    token = localStorage.getItem(key());
+  }
+  byId('code-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    run((e.target as HTMLFormElement).querySelector('button'), msg, async () => { setCode(); await join(); });
+  });
+  byId('pass-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    run((e.target as HTMLFormElement).querySelector('button'), msg, async () => {
+      setCode();
+      setExamToken((await api<{ token: string }>('POST', '/exam/enter', { code, pass: byId<HTMLInputElement>('pass').value })).token);
+      await load();
+    });
+  });
+
+  // ---- Holat ----
+  function lost(e: unknown) {
+    if (!(e instanceof HttpError) || e.status !== 401) return false;
+    setExamToken(null);
+    showEntry(`${e.message} Shu yerda davom ettirish uchun qaytadan kiring.`);
+    return true;
+  }
+
+  async function load() {
+    const sent = Date.now();
+    exam = await call<Exam>('GET', '/exam');
+    offset = exam.now * 1000 - (sent + Date.now()) / 2;
+    const view = `${exam.status}:${exam.submitted}`;
+    byId('title').textContent = exam.title;
+    if (view === shown) return;
+    shown = view;
+    say(msg, '');
+    if (exam.status === 'waiting') {
+      byId('waiting-info').textContent = `${exam.student}, siz testga kirdingiz. ${exam.total} ta savol, ${exam.duration / 60} daqiqa.`;
+      show('waiting');
+    } else if (exam.status === 'finished') {
+      renderResult(exam);
+    } else if (exam.submitted) {
+      show('done');
+    } else {
+      renderQuestions(exam);
+      show('quiz');
+    }
+  }
+
+  async function poll() {
+    if (!exam || !token || exam.status === 'finished') return;
+    try {
+      const s = await call<State>('GET', '/exam/state');
+      if (!exam) return;
+      exam.endsAt = s.endsAt;
+      if (`${s.status}:${s.submitted}` !== shown) await load();
+    } catch (e) {
+      lost(e); // internet uzilishi vaqtincha: keyingi so'rovda tiklanadi
+    }
+  }
+  // Kutayotganda tez-tez, test paytida kamroq so'raladi. Tasodifiy qo'shimcha butun guruh bir lahzada so'ramasligi uchun
+  (async function loop() {
+    for (;;) {
+      await new Promise((r) => setTimeout(r, (exam?.status === 'running' && !exam.submitted ? 15000 : 4000) + Math.random() * 1500));
+      if (!document.hidden) await poll();
+    }
+  })();
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) poll(); });
+
+  // ---- Savollar ----
+  function renderQuestions(x: Exam) {
+    byId('submit-row').hidden = false;
+    document.querySelector<HTMLElement>('.exam-bar')!.hidden = false;
+    byId('questions').replaceChildren(...x.questions.map((q, i) => questionNode(q, i, x.answers[q.id] ?? [], false)));
+    refresh();
+  }
+
+  function questionNode(q: Question, index: number, chosen: string[], review: boolean) {
+    const set = el('fieldset', { class: 'q-opts', disabled: review }, el('legend', { class: 'sr-only' }, `${index + 1}-savol variantlari`));
+    q.options.forEach((o, oi) => {
+      const input = el('input', { type: q.multi ? 'checkbox' : 'radio', name: `q-${q.id}`, value: o.key });
+      input.checked = chosen.includes(o.key);
+      const label = el('label', { class: 'opt' }, input, el('span', { class: 'opt-letter' }, 'ABCD'[oi]), el('span', { class: 'opt-text' }, inline(o.text)));
+      if (review && q.answer!.includes(o.key)) label.classList.add(input.checked ? 'is-correct' : 'is-missed');
+      else if (review && input.checked) label.classList.add('is-wrong');
+      set.append(label);
+    });
+    const ok = review && chosen.length === q.answer!.length && chosen.every((k) => q.answer!.includes(k));
+    const node = el('li', { class: `q ${review ? (ok ? 'q-ok' : 'q-bad') : ''}` },
+      el('div', { class: 'q-head' }, el('span', { class: 'q-num' }, `${index + 1}-savol`), el('span', { class: 'badge' }, q.multi ? 'Bir nechta javob' : 'Bitta javob')),
+      el('p', { class: 'q-text' }, inline(q.question)),
+      q.code && el('div', { class: 'q-code' }, el('pre', { 'data-language': 'Kod', tabindex: 0 }, el('code', {}, q.code))),
+      set,
+      !review && q.multi && el('p', { class: 'q-hint' }, "Barcha to'g'ri variantlarni belgilang"),
+      review && el('div', { class: `q-fb ${ok ? 'ok' : 'bad'}` }, el('strong', {}, ok ? "To'g'ri!" : chosen.length ? "Noto'g'ri." : 'Javob berilmagan.'),
+        q.explanation && el('p', {}, inline(q.explanation))),
+    );
+    if (!review) {
+      set.addEventListener('change', () => {
+        const keys = [...set.querySelectorAll<HTMLInputElement>('input:checked')].map((i) => i.value);
+        exam!.answers[q.id] = keys;
+        pending.set(q.id, keys);
+        refresh();
+        flush();
+      });
+    }
+    return node;
+  }
+
+  function refresh() {
+    if (!exam) return;
+    const done = exam.questions.filter((q) => exam!.answers[q.id]?.length).length;
+    byId('progress').textContent = `Javob berildi: ${done} / ${exam.total}`;
+    [...byId('questions').children].forEach((li, i) => li.classList.toggle('q-answered', !!exam!.answers[exam!.questions[i]?.id]?.length));
+  }
+
+  // Javoblar navbat bilan yuboriladi; internet uzilsa, tiklanguncha qayta uriniladi
+  const pending = new Map<number, string[]>();
+  let sending: Promise<void> | null = null;
+  const saveState = (t: string) => { byId('save-state').textContent = t; };
+  function flush(): Promise<void> {
+    sending ??= (async () => {
+      while (pending.size && exam) {
+        const [id, keys] = pending.entries().next().value!;
+        saveState('Saqlanmoqda…');
+        try {
+          await call('POST', '/exam/answer', { id, keys });
+          if (pending.get(id) === keys) pending.delete(id); // shu orada o'zgargan bo'lsa, yangisi ham ketadi
+        } catch (e) {
+          if (lost(e)) pending.clear();
+          else if (e instanceof HttpError && e.status === 410) { pending.clear(); await poll(); }
+          else {
+            saveState("Internet yo'q, qayta urinilmoqda…");
+            await new Promise((r) => setTimeout(r, 3000));
+          }
+        }
+      }
+      if (exam) saveState('Saqlandi');
+    })().finally(() => { sending = null; });
+    return sending;
+  }
+  addEventListener('beforeunload', (e) => { if (pending.size) e.preventDefault(); });
+
+  const submit = byId<HTMLButtonElement>('submit');
+  let armed: number | undefined;
+  submit.addEventListener('click', () => {
+    if (!exam) return;
+    const left = exam.questions.filter((q) => !exam!.answers[q.id]?.length).length;
+    if (!armed) {
+      submit.textContent = left ? `${left} ta savol javobsiz. Baribir topshirilsinmi?` : 'Ha, topshiraman';
+      armed = window.setTimeout(() => { armed = undefined; submit.textContent = 'Testni topshirish'; }, 5000);
+      return;
+    }
+    clearTimeout(armed);
+    armed = undefined;
+    submit.textContent = 'Testni topshirish';
+    run(submit, msg, async () => {
+      await flush();
+      try { await call('POST', '/exam/submit'); } catch (e) { if (lost(e)) return; throw e; }
+      await load();
+      scrollTo({ top: 0 });
+    });
+  });
+
+  let asked = 0;
+  setInterval(() => {
+    if (exam?.status !== 'running' || exam.submitted || !exam.endsAt) return;
+    const left = Math.max(0, Math.ceil((exam.endsAt * 1000 - Date.now() - offset) / 1000));
+    byId('timer').textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`;
+    byId('timer').classList.toggle('low', left <= 60);
+    if (left === 0 && Date.now() - asked > 3000) { asked = Date.now(); poll(); }
+  }, 500);
+
+  // ---- Natija ----
+  function renderResult(x: Exam) {
+    byId('score').textContent = `${x.correct} / ${x.total}`;
+    byId('result-note').textContent = x.questions.length
+      ? `${x.student}, test yakunlandi. To'g'ri javoblar va izohlar pastda.`
+      : `${x.student}, test yakunlandi. Savollar tahlilini o'qituvchidan so'rang.`;
+    byId('submit-row').hidden = true;
+    document.querySelector<HTMLElement>('.exam-bar')!.hidden = true;
+    byId('questions').replaceChildren(...x.questions.map((q, i) => questionNode(q, i, x.answers[q.id] ?? [], true)));
+    show('result', ...(x.questions.length ? ['quiz'] : []));
+    scrollTo({ top: 0 });
+  }
+
+  (async () => {
+    if (!API) { show(); return say(msg, "Dars testlari hali ishga tushirilmagan."); }
+    if (!code) return showEntry();
+    token = localStorage.getItem(key());
+    try {
+      if (token) await load();
+      else if (getToken()) await join();
+      else showEntry("Testga kirish uchun tugmani bosing. Telegram orqali kirish so'raladi.", 'ok');
+    } catch (e) {
+      if (!lost(e)) showEntry((e as Error).message);
+    }
+  })();
+</script>

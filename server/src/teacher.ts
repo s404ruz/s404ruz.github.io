@@ -1,9 +1,5 @@
 // O'qituvchi paneli: guruhlar, talabalar ro'yxati, Telegram hisoblarini tasdiqlash.
-import { ApiError, type Env, now, randomChars, readJson, str } from './util';
-
-// O'xshash belgilar (0/O, 1/I/L) yo'q: kod doskadan ko'chiriladi
-const CODE_ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
-const newCode = () => randomChars(CODE_ALPHABET, 6);
+import { ApiError, type Env, newCode, now, readJson, str } from './util';
 
 export async function listGroups(env: Env) {
   const { results } = await env.DB.prepare(
@@ -19,7 +15,7 @@ export async function listGroups(env: Env) {
 export async function createGroup(req: Request, env: Env) {
   const name = str((await readJson(req)).name, 'Guruh nomi', 60);
   return env.DB.prepare('INSERT INTO groups (name, join_code, created_at) VALUES (?, ?, ?) RETURNING id, name, join_code AS code')
-    .bind(name, newCode(), now()).first();
+    .bind(name, newCode(6), now()).first();
 }
 
 export async function getGroup(id: number, env: Env) {
@@ -39,7 +35,7 @@ export async function updateGroup(id: number, req: Request, env: Env) {
   const body = await readJson(req);
   const name = body.name === undefined ? null : str(body.name, 'Guruh nomi', 60);
   const archived = typeof body.archived === 'boolean' ? Number(body.archived) : null;
-  const code = body.newCode === true ? newCode() : null;
+  const code = body.newCode === true ? newCode(6) : null;
   const row = await env.DB.prepare(
     `UPDATE groups SET name = COALESCE(?, name), archived = COALESCE(?, archived), join_code = COALESCE(?, join_code)
      WHERE id = ? RETURNING id`,

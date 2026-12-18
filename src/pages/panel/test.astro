@@ -1,0 +1,327 @@
+---
+// O'qituvchi: dars testini ochish va jonli kuzatish. Manzil: /panel/test/ va /panel/test/#test-12
+import Base from '../../layouts/Base.astro';
+import { courses, getCourseItems, kindLabel } from '../../lib/lessons';
+
+const catalog = await Promise.all(courses.map(async (c) => ({
+  slug: c.slug,
+  title: c.title,
+  lessons: (await getCourseItems(c.slug)).lessons.map((l) => ({ number: l.data.number, label: `${kindLabel(l)}: ${l.data.title}` })),
+})));
+---
+<Base nav="hisob" title="Dars testlari" description="O'qituvchi paneli: dars testlari" noindex>
+  <main class="wrap" style="padding-top:48px;padding-bottom:96px">
+    <div class="stack" style="max-width:960px;margin:0 auto;gap:24px">
+      <nav class="row" aria-label="Panel">
+        <a href="/panel/">Guruhlar</a>
+        <a href="/panel/test/" id="all" aria-current="page">Dars testlari</a>
+      </nav>
+      <h1 class="h1" id="title">Dars testlari</h1>
+      <p class="form-msg" id="page-msg" role="status" hidden></p>
+      <p class="meta" id="loading">Yuklanmoqda…</p>
+
+      <div id="list" class="stack" style="gap:24px" hidden>
+        <section class="card"><ul id="exams" class="plain-list"></ul></section>
+
+        <form id="new-exam" class="card stack">
+          <h2 class="h5">Yangi test</h2>
+          <div class="row">
+            <label class="field" style="flex:1 1 220px">Guruh<select class="input" id="group" required></select></label>
+            <label class="field" style="flex:1 1 220px">Kurs
+              <select class="input" id="course">{catalog.map((c) => <option value={c.slug}>{c.title}</option>)}</select>
+            </label>
+            <label class="field" style="flex:1 1 220px">Savollar
+              <select class="input" id="source">
+                <option value="mashq">Mashq (saytda ochiq)</option>
+                <option value="nazorat">Nazorat (yopiq)</option>
+              </select>
+            </label>
+          </div>
+          <fieldset class="lessons">
+            <legend>Mavzular</legend>
+            <div id="lessons"></div>
+          </fieldset>
+          <div class="row" style="align-items:center">
+            <button type="button" class="btn btn-secondary" id="sync">Savollarni Notion'dan yangilash</button>
+            <span class="meta" id="sync-state"></span>
+          </div>
+          <div class="row">
+            <label class="field" style="flex:2 1 240px">Test nomi<input class="input" id="name" maxlength="120" required /></label>
+            <label class="field" style="flex:1 1 120px">Savollar soni<input class="input" id="count" type="number" min="1" max="100" value="10" required /></label>
+            <label class="field" style="flex:1 1 120px">Vaqt, daqiqa<input class="input" id="minutes" type="number" min="1" max="180" value="15" required /></label>
+          </div>
+          <label class="check"><input type="checkbox" id="show-answers" checked /> Test yakunlangach talabaga to'g'ri javob va izohlarni ko'rsatish</label>
+          <div><button class="btn btn-primary">Testni ochish</button></div>
+        </form>
+      </div>
+
+      <div id="detail" class="stack" style="gap:24px" hidden>
+        <section class="card exam-head">
+          <div id="join-info" class="stack" style="flex:1 1 300px">
+            <p style="margin:0">Kamerani QR kodga tuting yoki <b>megabit.uz/test</b> sahifasida kodni yozing:</p>
+            <p class="join-code" style="font-size:56px;margin:0" id="exam-code"></p>
+          </div>
+          <div id="qr" class="qr" role="img" aria-label="Testga kirish QR kodi"></div>
+          <div class="exam-control">
+            <p class="meta" style="margin:0" id="exam-info"></p>
+            <p id="clock" class="exam-clock" role="timer"></p>
+            <div class="row" id="controls" style="align-items:center"></div>
+          </div>
+        </section>
+        <section class="card stack">
+          <h2 class="h5" id="students-title"></h2>
+          <ul id="students" class="plain-list"></ul>
+        </section>
+        <div id="danger"></div>
+      </div>
+    </div>
+  </main>
+  <script type="application/json" id="catalog" set:html={JSON.stringify(catalog).replace(/</g, '\\u003c')}></script>
+</Base>
+
+<style is:global>
+  .lessons { margin: 0; padding: 0; border: 0; min-width: 0; }
+  .lessons legend { padding: 0 0 8px; font-size: 14px; font-weight: 500; color: var(--text-2); }
+  #lessons { max-height: 280px; overflow-y: auto; border: 1px solid var(--border); border-radius: 4px; }
+  .check { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 14px; cursor: pointer; }
+  .check input { flex: none; width: 18px; height: 18px; accent-color: var(--action); }
+  #lessons .check { padding: 0 12px; }
+  #lessons .check + .check { border-top: 1px solid var(--border-subtle); }
+  #lessons .check span:first-of-type { flex: 1; min-width: 0; }
+  #lessons .check:has(input:disabled) { color: var(--muted); cursor: default; }
+  .exam-head { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; }
+  .qr { flex: none; width: 200px; }
+  .qr svg { display: block; width: 100%; height: auto; }
+  .exam-control { flex: 1 1 100%; padding-top: 16px; border-top: 1px solid var(--border-subtle); }
+  .exam-head:has(#qr[hidden]) .exam-control { padding-top: 0; border-top: 0; }
+  .exam-clock { margin: 4px 0 8px; font-family: var(--heading); font-size: 40px; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }
+  .progress { flex: 0 1 160px; height: 8px; border-radius: 4px; background: var(--bg-soft); overflow: hidden; }
+  .progress i { display: block; height: 100%; background: var(--action); }
+  .count { flex: none; min-width: 64px; text-align: right; font-size: 14px; font-variant-numeric: tabular-nums; }
+  .pass { font: 600 18px var(--mono); letter-spacing: .1em; }
+</style>
+
+<script>
+  import { renderSVG } from 'uqr';
+  import { API, api, byId, confirmButton, el, getToken, HttpError, run, say } from '../../scripts/api';
+
+  type Status = 'waiting' | 'running' | 'finished';
+  interface Row { id: number; code: string; title: string; group: string; joined: number; createdAt: number; status: Status }
+  interface Student { id: number; name: string; attemptId: number | null; joined: boolean; submitted: boolean; hasPass: boolean; answered: number; correct: number | null }
+  interface Detail {
+    exam: { id: number; code: string; title: string; group: string; source: string; status: Status; total: number; duration: number; showAnswers: boolean; endsAt: number | null; now: number };
+    students: Student[];
+  }
+  interface Bank { bank: { source: string; course: string; lesson: number; count: number }[]; notion: boolean }
+
+  const catalog = JSON.parse(byId('catalog').textContent!) as { slug: string; title: string; lessons: { number: number; label: string }[] }[];
+  const STATUS: Record<Status, [string, string]> = { waiting: ['Kutilmoqda', 'wait'], running: ['Davom etmoqda', 'ok'], finished: ['Yakunlangan', ''] };
+  const msg = byId('page-msg');
+  const val = (id: string) => byId<HTMLInputElement>(id).value;
+  const examId = () => Number(location.hash.match(/^#test-(\d+)$/)?.[1]) || null;
+  const badge = (s: Status) => el('span', { class: `state-badge ${STATUS[s][1]}` }, STATUS[s][0]);
+
+  let bank: Bank = { bank: [], notion: true };
+  let current: Detail | null = null;
+  let offset = 0;
+  const passes = new Map<number, string>(); // shu sahifada berilgan shaxsiy kodlar (server ularni qayta ko'rsata olmaydi)
+
+  async function load() {
+    const id = examId();
+    try {
+      if (!API) throw new Error("Server hali ulanmagan.");
+      if (!getToken()) return location.replace('/hisob/');
+      if (id) {
+        const d = await api<Detail>('GET', `/teacher/exams/${id}`);
+        if (examId() === id) renderDetail(d);
+      } else {
+        const [e, g, b] = await Promise.all([
+          api<{ exams: Row[] }>('GET', '/teacher/exams'),
+          api<{ groups: { id: number; name: string; archived: number }[] }>('GET', '/teacher/groups'),
+          api<Bank>('GET', '/teacher/bank'),
+        ]);
+        if (examId()) return;
+        bank = b;
+        renderList(e.exams, g.groups.filter((x) => !x.archived));
+      }
+    } catch (e) {
+      if (e instanceof HttpError && e.status === 401) return location.replace('/hisob/');
+      say(msg, (e as Error).message, 'bad');
+    } finally {
+      byId('loading').hidden = true;
+    }
+  }
+  const act = (btn: HTMLButtonElement | null, fn: () => Promise<unknown>) => run(btn, msg, async () => { await fn(); await load(); });
+
+  // ---- Ro'yxat va yangi test ----
+  function renderList(exams: Row[], groups: { id: number; name: string }[]) {
+    current = null;
+    byId('title').textContent = 'Dars testlari';
+    byId('detail').hidden = true;
+    byId('list').hidden = false;
+    byId('exams').replaceChildren(...(exams.length ? exams.map((x) => el('li', {},
+      el('span', { class: 'grow' }, el('a', { href: `#test-${x.id}` }, el('b', {}, x.title)), el('br'),
+        el('span', { class: 'meta' }, `${x.group} · ${new Date(x.createdAt * 1000).toLocaleDateString('ru-RU')} · ${x.joined} ta qatnashchi`)),
+      badge(x.status),
+    )) : [el('li', { class: 'meta' }, "Hali test o'tkazilmagan. Pastda birinchisini oching.")]));
+    const keep = val('group');
+    byId('group').replaceChildren(...(groups.length ? groups.map((g) => el('option', { value: g.id }, g.name)) : [el('option', { value: '' }, 'Avval guruh yarating')]));
+    if (groups.some((g) => String(g.id) === keep)) byId<HTMLSelectElement>('group').value = keep;
+    renderLessons();
+  }
+
+  const checked = () => [...document.querySelectorAll<HTMLInputElement>('#lessons input:checked')].map((i) => Number(i.value));
+  function renderLessons(selected: number[] = []) {
+    const course = catalog.find((c) => c.slug === val('course'))!;
+    const counts = new Map(bank.bank.filter((b) => b.source === val('source') && b.course === course.slug).map((b) => [b.lesson, b.count]));
+    byId('lessons').replaceChildren(...course.lessons.map((l) => {
+      const n = counts.get(l.number) ?? 0;
+      const input = el('input', { type: 'checkbox', value: l.number, disabled: n === 0 });
+      input.checked = n > 0 && selected.includes(l.number);
+      return el('label', { class: 'check' }, input, el('span', {}, l.label), el('span', { class: 'meta', 'data-n': n }, n ? `${n} ta savol` : "savol yo'q"));
+    }));
+    const total = [...counts.values()].reduce((a, b) => a + b, 0);
+    byId('sync-state').textContent = !bank.notion ? 'Serverga Notion tokeni hali kiritilmagan.' : total ? `Serverda ${total} ta savol bor.` : "Serverda bu kurs savollari yo'q. Avval yangilang.";
+  }
+  let autoName = '';
+  byId('lessons').addEventListener('change', () => {
+    const picked = checked();
+    const name = byId<HTMLInputElement>('name');
+    const available = [...document.querySelectorAll<HTMLInputElement>('#lessons input:checked')]
+      .reduce((s, i) => s + Number(i.parentElement!.querySelector<HTMLElement>('[data-n]')!.dataset.n), 0);
+    byId<HTMLInputElement>('count').max = String(Math.min(100, available || 100));
+    if (name.value && name.value !== autoName) return; // o'qituvchi yozgan nomga tegilmaydi
+    autoName = picked.length ? `${catalog.find((c) => c.slug === val('course'))!.title}: ${picked.join(', ')}-mavzu` : '';
+    name.value = autoName;
+  });
+  byId('course').addEventListener('change', () => renderLessons());
+  byId('source').addEventListener('change', () => {
+    // Nazorat savollari boshqa guruhda ham ishlatilishi mumkin, shuning uchun javoblar odatda yashirin
+    byId<HTMLInputElement>('show-answers').checked = val('source') === 'mashq';
+    renderLessons(checked());
+  });
+
+  byId('sync').addEventListener('click', (e) => run(e.currentTarget as HTMLButtonElement, msg, async () => {
+    const body = { source: val('source'), course: val('course') };
+    let count = 0;
+    const skipped: string[] = [];
+    let step: { cursor?: string | null; run?: number } = {};
+    do {
+      byId('sync-state').textContent = `Yangilanmoqda… ${count || ''}`;
+      const r = await api<{ count: number; skipped: string[]; cursor: string | null; run: number }>('POST', '/teacher/bank/sync', { ...body, ...step });
+      count += r.count;
+      skipped.push(...r.skipped);
+      step = { cursor: r.cursor, run: r.run };
+    } while (step.cursor);
+    bank = await api<Bank>('GET', '/teacher/bank');
+    renderLessons(checked());
+    say(msg, `${count} ta savol yangilandi.${skipped.length ? ` ${skipped.length} tasi to'liq to'ldirilmagani uchun o'tkazib yuborildi: ${skipped.slice(0, 3).join('; ')}` : ''}`, skipped.length ? 'bad' : 'ok');
+  }).finally(() => { if (byId('sync-state').textContent!.startsWith('Yangilanmoqda')) renderLessons(checked()); }));
+
+  byId('new-exam').addEventListener('submit', (e) => {
+    e.preventDefault();
+    run((e.target as HTMLFormElement).querySelector('button:not([type])'), msg, async () => {
+      const r = await api<{ id: number }>('POST', '/teacher/exams', {
+        title: val('name'), groupId: Number(val('group')), source: val('source'), course: val('course'), lessons: checked(),
+        count: Number(val('count')), minutes: Number(val('minutes')), showAnswers: byId<HTMLInputElement>('show-answers').checked,
+      });
+      byId<HTMLInputElement>('name').value = '';
+      location.hash = `test-${r.id}`;
+      scrollTo({ top: 0 });
+    });
+  });
+
+  // ---- Jonli kuzatuv ----
+  function renderDetail(d: Detail) {
+    const first = current?.exam.id !== d.exam.id;
+    const changed = first || current!.exam.status !== d.exam.status;
+    if (first) passes.clear();
+    current = d;
+    const { exam, students } = d;
+    offset = exam.now * 1000 - Date.now();
+    byId('list').hidden = true;
+    byId('detail').hidden = false;
+    byId('title').textContent = exam.title;
+    const post = (path: string, body: unknown = {}) => api('POST', `/teacher/exams/${exam.id}/${path}`, body);
+
+    if (changed) {
+      const finished = exam.status === 'finished';
+      byId('join-info').hidden = byId('qr').hidden = finished;
+      byId('exam-code').textContent = exam.code;
+      if (first) byId('qr').innerHTML = renderSVG(`https://megabit.uz/test/?kod=${exam.code}`, { border: 1 });
+      byId('exam-info').textContent = `${exam.group} · ${exam.source === 'nazorat' ? 'Nazorat' : 'Mashq'} · ${exam.total} ta savol · ${exam.duration / 60} daqiqa · javoblar ${exam.showAnswers ? "ko'rsatiladi" : 'yashirin'}`;
+      const start = el('button', { type: 'button', class: 'btn btn-primary' }, 'Testni boshlash');
+      start.addEventListener('click', () => act(start, () => post('start')));
+      const more = el('button', { type: 'button', class: 'btn btn-secondary' }, '+5 daqiqa');
+      more.addEventListener('click', () => act(more, () => post('extend', { minutes: 5 })));
+      byId('controls').replaceChildren(...(finished ? [] : [
+        exam.status === 'waiting' ? start : more,
+        confirmButton(exam.status === 'waiting' ? 'Bekor qilish' : 'Hozir yakunlash', exam.status === 'waiting' ? 'Test bekor qilinsinmi?' : 'Hamma uchun yakunlansinmi?', (b) => act(b, () => post('finish'))),
+      ]));
+      byId('danger').replaceChildren(...(finished ? [confirmButton("Testni natijalari bilan o'chirish", "Qaytarib bo'lmaydi. O'chirilsinmi?", (b) => run(b, msg, async () => {
+        await api('DELETE', `/teacher/exams/${exam.id}`);
+        location.hash = '';
+      }))] : []));
+    }
+    tick();
+
+    const joined = students.filter((s) => s.joined);
+    byId('students-title').textContent = exam.status === 'finished'
+      ? `Natijalar: ${joined.length} ta qatnashchi${joined.length ? `, o'rtacha ${(joined.reduce((a, s) => a + s.correct!, 0) / joined.length).toFixed(1)} / ${exam.total}` : ''}`
+      : `Kirdi: ${joined.length} / ${students.length}${exam.status === 'running' ? ` · topshirdi: ${students.filter((s) => s.submitted).length}` : ''}`;
+    byId('students').replaceChildren(...(students.length ? students.map((s) => studentRow(d, s, post)) : [el('li', { class: 'meta' }, "Guruhda talabalar yo'q.")]));
+  }
+
+  function studentRow({ exam }: Detail, s: Student, post: (path: string, body?: unknown) => Promise<unknown>) {
+    if (s.joined) passes.delete(s.id);
+    const li = el('li', {}, el('span', { class: 'grow' }, s.name));
+    if (exam.status === 'finished') {
+      li.append(s.joined ? el('b', { class: 'count' }, `${s.correct} / ${exam.total}`) : el('span', { class: 'state-badge' }, 'Qatnashmadi'));
+      return li;
+    }
+    if (s.joined) {
+      const bar = el('i');
+      bar.style.width = `${(s.answered / exam.total) * 100}%`;
+      if (exam.status === 'running') li.append(el('span', { class: 'progress', 'aria-hidden': 'true' }, bar), el('span', { class: 'count' }, `${s.answered} / ${exam.total}`));
+      li.append(el('span', { class: 'state-badge ok' }, s.submitted ? 'Topshirdi' : exam.status === 'running' ? 'Yechyapti' : 'Kirdi'));
+      if (s.submitted) li.append(confirmButton('Davom ettirish', 'Qayta ochilsinmi?', (b) => act(b, () => api('POST', `/teacher/attempts/${s.attemptId}/reopen`))));
+    } else {
+      li.append(el('span', { class: 'state-badge' }, 'Kirmagan'));
+    }
+    if (passes.has(s.id)) li.append(el('span', { class: 'pass' }, passes.get(s.id)!));
+    else if (!s.submitted) {
+      const b = el('button', { type: 'button', class: 'link-btn' }, s.joined ? 'Qayta kirish kodi' : 'Shaxsiy kod');
+      b.title = "Telefoni yoki Telegram'i yo'q talaba uchun bir martalik kod";
+      b.addEventListener('click', () => act(b, async () => { passes.set(s.id, (await post('pass', { studentId: s.id }) as { pass: string }).pass); }));
+      li.append(b);
+    }
+    return li;
+  }
+
+  function tick() {
+    if (!current) return;
+    const { exam } = current;
+    const left = exam.status === 'running' ? Math.max(0, Math.ceil((exam.endsAt! * 1000 - Date.now() - offset) / 1000)) : exam.duration;
+    byId('clock').textContent = exam.status === 'finished' ? 'Yakunlandi' : `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`;
+    if (exam.status === 'running' && left === 0) refreshLive();
+  }
+  setInterval(tick, 500);
+
+  // O'qituvchi tugmani bosib turganda (tasdiqlash so'ralgan payt) ro'yxat almashib qolmasin
+  let busy = false;
+  async function refreshLive() {
+    if (busy || document.hidden || !current || current.exam.status === 'finished' || document.querySelector('#detail [data-armed], #detail button:disabled')) return;
+    busy = true;
+    try {
+      const d = await api<Detail>('GET', `/teacher/exams/${current.exam.id}`);
+      if (current?.exam.id === d.exam.id && examId() === d.exam.id) renderDetail(d);
+    } catch { /* keyingi urinishda yangilanadi */ } finally {
+      setTimeout(() => { busy = false; }, 1000);
+    }
+  }
+  setInterval(refreshLive, 4000);
+
+  byId('all').addEventListener('click', (e) => { e.preventDefault(); history.pushState(null, '', '/panel/test/'); say(msg, ''); load(); });
+  addEventListener('popstate', () => { say(msg, ''); load(); });
+  load();
+</script>

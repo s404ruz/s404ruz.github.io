@@ -5,6 +5,10 @@ import Base from '../layouts/Base.astro';
 <Base nav="hisob" title="O'qituvchi paneli" description="Megabit.uz o'qituvchi paneli" noindex>
   <main class="wrap" style="padding-top:48px;padding-bottom:96px">
     <div class="stack" style="max-width:960px;margin:0 auto;gap:24px">
+      <nav class="row" aria-label="Panel">
+        <a href="/panel/" aria-current="page">Guruhlar</a>
+        <a href="/panel/test/">Dars testlari</a>
+      </nav>
       <a id="back" href="/panel/" hidden>← Barcha guruhlar</a>
       <h1 class="h1" id="title">Guruhlar</h1>
       <p class="form-msg" id="page-msg" role="status" hidden></p>
@@ -144,7 +148,7 @@ import Base from '../layouts/Base.astro';
         el('span', { class: `state-badge ${link ? 'ok' : ''}` }, link ? `Telegram: ${link.telegramName}` : "Bog'lanmagan"),
         link && confirmButton('Uzish', 'Hisob uzilsinmi?', (b) => act(b, () => api('DELETE', `/teacher/links/${link.id}`))),
         el('button', { type: 'button', class: 'link-btn', onclick: (e: Event) => edit((e.currentTarget as HTMLElement).closest('li')!, s) }, 'Tahrirlash'),
-        confirmButton("O'chirish", "Butunlay o'chirilsinmi?", (b) => act(b, () => api('DELETE', `/teacher/students/${s.id}`))),
+        confirmButton("O'chirish", "Natijalari bilan o'chirilsinmi?", (b) => act(b, () => api('DELETE', `/teacher/students/${s.id}`))),
       );
     }) : [el('li', { class: 'meta' }, "Ro'yxat bo'sh. Pastda talabalarni qo'shing.")]));
   }

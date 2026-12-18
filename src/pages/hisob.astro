@@ -40,6 +40,11 @@ import Base from '../layouts/Base.astro';
           </div>
         </div>
 
+        <section class="card stack" id="exams-card" hidden>
+          <h2 class="h5">Ochiq testlar</h2>
+          <ul id="exams" class="plain-list"></ul>
+        </section>
+
         <section class="card stack" id="groups-card">
           <h2 class="h5">Guruhlarim</h2>
           <ul id="memberships" class="plain-list"></ul>
@@ -106,6 +111,8 @@ import Base from '../layouts/Base.astro';
 
   function render(me: Me) {
     show('account');
+    byId('exams-card').hidden = !me.exams.length;
+    byId('exams').replaceChildren(...me.exams.map((x) => el('li', {}, el('b', { class: 'grow' }, x.title), el('a', { class: 'btn btn-primary', href: `/test/?kod=${x.code}` }, 'Testga kirish'))));
     byId('hello').replaceChildren('Telegram hisobi: ', el('b', {}, me.firstName));
     byId('to-panel').hidden = !me.teacher;
     byId('groups-card').hidden = !me.memberships.length;
@@ -146,6 +153,10 @@ import Base from '../layouts/Base.astro';
       }
       sessionStorage.removeItem(PENDING);
       byId<HTMLFormElement>('code-form').reset();
+      // Test havolasidan kelgan talaba kirgach o'sha testga qaytadi
+      const test = sessionStorage.getItem('megabit:test-code');
+      sessionStorage.removeItem('megabit:test-code');
+      if (test && /^[A-Z0-9]+$/.test(test)) { location.href = `/test/?kod=${test}`; return; }
       await load();
     });
   });
