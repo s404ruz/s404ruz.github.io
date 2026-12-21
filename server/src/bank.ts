@@ -8,6 +8,8 @@ const NAZORAT: Record<string, string> = {
   'dasturlash-1': '43abf1d8d31f81f6b39fffcf441e92ac',
   'dasturlash-2': '43abf1d8d31f816cbd6cdbffff97bf76',
   'dasturlash-asoslari': '43abf1d8d31f81bdaf67def806e7227f',
+  'malumotlar-bazasi': '43dbf1d8d31f81e499c3e28449730403',
+  'ic-design': '43dbf1d8d31f81a3928cfea9e0b7a7e0',
 };
 
 export const SOURCES = ['mashq', 'nazorat'];

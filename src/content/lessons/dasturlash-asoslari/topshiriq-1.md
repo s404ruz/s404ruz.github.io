@@ -5,7 +5,7 @@ kind: "topshiriq"
 number: 1
 slug: "topshiriq-1"
 notionId: "320bf1d8-d31f-8011-acb4-d4ab4d812646"
-updated: "2026-03-11T08:37:00.000Z"
+updated: "2026-12-18T10:15:00.000Z"
 ---
 
 ## Python amaliy topshiriqlar
@@ -23,7 +23,7 @@ Har bir topshiriqda foydalanuvchidan ma’lumot olish va natijani ekranga chiqar
 
 ---
 
-## 1-topshiriq. Oddiy kalkulyator
+1-topshiriq. Oddiy kalkulyator
 
 Siz oddiy kalkulyator dasturini yozmoqchisiz. Foydalanuvchi ikkita son kiritadi. Dastur ushbu sonlar ustida asosiy arifmetik amallarni bajarishi kerak.
 
@@ -48,7 +48,7 @@ Bolim: 2
 
 ---
 
-## 2-topshiriq. Sonning darajalari
+2-topshiriq. Sonning darajalari
 
 Matematik hisob-kitoblarda sonning darajalari ko‘p ishlatiladi.
 
@@ -61,7 +61,7 @@ hisoblab chiqarsin.
 
 ---
 
-## 3-topshiriq. Juft yoki toq son
+3-topshiriq. Juft yoki toq son
 
 Ba’zi algoritmlar sonning **juft yoki toq** ekanligiga qarab ishlaydi.
 
@@ -74,7 +74,7 @@ Maslahat: `%` operatoridan foydalaning.
 
 ---
 
-## 4-topshiriq. Eng katta sonni aniqlash
+4-topshiriq. Eng katta sonni aniqlash
 
 Ba’zan bir nechta qiymatlar ichidan eng kattasini aniqlash kerak bo‘ladi.
 
@@ -84,7 +84,7 @@ Dastur ushbu sonlar ichidan **eng kattasini** aniqlasin va ekranga chiqarsin.
 
 ---
 
-## 5-topshiriq. Eng kichik sonni topish
+5-topshiriq. Eng kichik sonni topish
 
 Dastur foydalanuvchidan **3 ta son** qabul qiladi.
 
@@ -92,7 +92,7 @@ Vazifa — ushbu sonlar ichidan **eng kichik sonni** aniqlash va natijani chiqar
 
 ---
 
-## 6-topshiriq. Yosh toifasini aniqlash
+6-topshiriq. Yosh toifasini aniqlash
 
 Dastur foydalanuvchining yoshiga qarab uning qaysi toifaga kirishini aniqlashi kerak.
 
@@ -107,7 +107,7 @@ Foydalanuvchi yoshini kiritsin. Dastur quyidagi natijalardan birini chiqarsin:
 
 ---
 
-## 7-topshiriq. Sonlarni solishtirish
+7-topshiriq. Sonlarni solishtirish
 
 Dastur foydalanuvchidan **ikkita son** qabul qiladi.
 
@@ -119,7 +119,7 @@ Natijada dastur quyidagilardan birini chiqarishi kerak:
 
 ---
 
-## 8-topshiriq. Sonning turini aniqlash
+8-topshiriq. Sonning turini aniqlash
 
 Matematikada sonlar uch turga bo‘linadi:
 
@@ -131,7 +131,7 @@ Foydalanuvchi son kiritsin. Dastur son qaysi turga tegishli ekanligini aniqlasin
 
 ---
 
-## 9-topshiriq. Uchburchak mavjudligini tekshirish
+9-topshiriq. Uchburchak mavjudligini tekshirish
 
 Uchta kesma har doim ham uchburchak hosil qila olmaydi.
 
@@ -149,7 +149,7 @@ Dastur ushbu sonlardan **uchburchak hosil bo‘lish yoki bo‘lmasligini** aniql
 
 ---
 
-## 10-topshiriq. Talaba bahosini aniqlash
+10-topshiriq. Talaba bahosini aniqlash
 
 Talabaning yakuniy balliga qarab baho qo‘yiladi.
 
@@ -167,7 +167,7 @@ Dastur quyidagi tizim asosida bahoni chiqarsin:
 
 ---
 
-## 11-topshiriq. Bo‘linish tekshiruvi
+11-topshiriq. Bo‘linish tekshiruvi
 
 Ba’zi matematik masalalarda sonning ma’lum songa bo‘linishini tekshirish kerak bo‘ladi.
 
@@ -181,7 +181,7 @@ Dastur aniqlasin:
 
 ---
 
-## 12-topshiriq. Amallarni tanlash
+12-topshiriq. Amallarni tanlash
 
 Siz foydalanuvchi tanlaydigan kalkulyator yaratmoqchisiz.
 
@@ -195,7 +195,7 @@ Dastur tanlangan amalni bajarib natijani chiqarsin.
 
 ---
 
-## 13-topshiriq. Parol tekshirish
+13-topshiriq. Parol tekshirish
 
 Ba’zi dasturlarga kirish uchun parol talab qilinadi.
 
@@ -221,7 +221,7 @@ Access denied
 
 ---
 
-## 14-topshiriq. Stipendiya aniqlash
+14-topshiriq. Stipendiya aniqlash
 
 Talabalarga stipendiya ularning o‘qish natijasi va intizomiga qarab beriladi.
 
@@ -240,7 +240,7 @@ aks holda -> Stipendiya yo'q
 
 ---
 
-## 15-topshiriq. Eng katta va eng kichik son
+15-topshiriq. Eng katta va eng kichik son
 
 Foydalanuvchi **4 ta son** kiritsin.
 
@@ -251,9 +251,7 @@ Dastur quyidagilarni aniqlasin:
 
 ---
 
-## Bonus topshiriq
-
-### 16-topshiriq. Sonlarni tartiblash
+#### Bonus topshiriq: Sonlarni tartiblash
 
 Foydalanuvchi **3 ta son kiritsin**.
 

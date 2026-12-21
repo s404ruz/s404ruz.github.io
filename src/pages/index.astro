@@ -4,7 +4,8 @@ import site from '../data/site.json';
 import { courses, getCourseItems, lessonUrl } from '../lib/lessons';
 
 const data = await Promise.all(courses.map(async (c) => ({ course: c, ...(await getCourseItems(c.slug)) })));
-const langs = [...new Set(courses.map((c) => c.lang))];
+const langList = [...new Set(courses.map((c) => c.lang))];
+const langs = langList.length > 1 ? `${langList.slice(0, -1).join(', ')} va ${langList.at(-1)}` : langList[0];
 const first = data.find((d) => d.lessons.length)?.lessons[0];
 ---
 <Base title={site.name}>
@@ -12,7 +13,7 @@ const first = data.find((d) => d.lessons.length)?.lessons[0];
     <section style="display:flex;flex-direction:column;gap:16px;max-width:760px">
       <span class="eyebrow">O'quv qo'llanmalar</span>
       <h1 class="h1">Dasturlashni bosqichma-bosqich o'rganing.</h1>
-      <p class="lead">{langs.join(' va ')} bo'yicha darslar: nazariya, kod misollari, dastur natijalari va mustaqil topshiriqlar bir joyda.</p>
+      <p class="lead">{langs} bo'yicha darslar: nazariya, kod misollari, dastur natijalari va mustaqil topshiriqlar bir joyda.</p>
       <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:8px">
         {first && <a class="btn btn-primary" href={lessonUrl(first)}>Darslarni boshlash →</a>}
         <a class="btn btn-secondary" href="#kurslar">Kurslarni ko'rish</a>

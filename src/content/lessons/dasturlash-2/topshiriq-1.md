@@ -5,44 +5,44 @@ kind: "topshiriq"
 number: 1
 slug: "topshiriq-1"
 notionId: "318bf1d8-d31f-80de-8c21-d89427b6f16d"
-updated: "2026-03-03T06:53:00.000Z"
+updated: "2026-12-18T10:13:00.000Z"
 ---
 
 Jadvaldagi o’rningizga mos o’rindagi masalani yeching. Dastur kodini va natijani screenshot ko’rinishida hisobot fayliga joylang.
 
 ## Satrlar bilan ishlash
 
-### **1.** “abcde” matnini yarating. Har bir harfni push_back() bilan yangi satrga qo‘shib, keyin teskari tartibda pop_back() bilan chiqaring (har bir qadamni ko‘rsating).
+**1.** “abcde” matnini yarating. Har bir harfni push_back() bilan yangi satrga qo‘shib, keyin teskari tartibda pop_back() bilan chiqaring (har bir qadamni ko‘rsating).
 
-### **2.** Foydalanuvchi matn kiritadi. Agar matn “C++” bilan boshlansa, “Dasturlash tili!” deb chiqaring, aks holda matnni katta harflarga aylantirmasdan (faqat toupper emas, oddiy usul) chiqaring.
+**2.** Foydalanuvchi matn kiritadi. Agar matn “C++” bilan boshlansa, “Dasturlash tili!” deb chiqaring, aks holda matnni katta harflarga aylantirmasdan (faqat toupper emas, oddiy usul) chiqaring.
 
-### **3.** “Geeks” va “ForGeeks” satrlarini yarating. Birinchisini ikkinchisiga insert(0, ...) bilan qo‘shib, “GeeksForGeeks” hosil qiling.
+**3.** “Geeks” va “ForGeeks” satrlarini yarating. Birinchisini ikkinchisiga insert(0, ...) bilan qo‘shib, “GeeksForGeeks” hosil qiling.
 
-### **4.** Foydalanuvchi ism kiritadi. Ismning har bir harfini alohida qatorga chiqaring (range-based for) va ism uzunligini size() bilan qavs ichida ko‘rsating.
+**4.** Foydalanuvchi ism kiritadi. Ismning har bir harfini alohida qatorga chiqaring (range-based for) va ism uzunligini size() bilan qavs ichida ko‘rsating.
 
-### **5.** “I love C++” matnida “love” so‘zini erase() bilan o‘chirib, o‘rniga “like” qo‘ying (insert()). Natijani chiqaring.
+**5.** “I love C++” matnida “love” so‘zini erase() bilan o‘chirib, o‘rniga “like” qo‘ying (insert()). Natijani chiqaring.
 
-### **6.** Foydalanuvchi 2 ta so‘z kiritadi. Ikkalasini + bilan birlashtirib, orasiga bo‘sh joy qo‘shing. Keyin birlashtirilgan matnni clear() bilan tozalab, “Tozalandi!” deb xabar bering.
+**6.** Foydalanuvchi 2 ta so‘z kiritadi. Ikkalasini + bilan birlashtirib, orasiga bo‘sh joy qo‘shing. Keyin birlashtirilgan matnni clear() bilan tozalab, “Tozalandi!” deb xabar bering.
 
-### **7.** “Programming” so‘zini yarating. 5-indeksdan boshlab 4 ta belgini erase() bilan o‘chiring. Natijani chiqaring (qaysi so‘z qolishi kerak? – mantiqiy tekshirish).
+**7.** “Programming” so‘zini yarating. 5-indeksdan boshlab 4 ta belgini erase() bilan o‘chiring. Natijani chiqaring (qaysi so‘z qolishi kerak? – mantiqiy tekshirish).
 
-### **8.** Foydalanuvchi biror jumla kiritadi. Dastur jumladagi birinchi 5 ta belgini substr(0,5) bilan, oxirgi 5 ta belgini esa substr(jumla.length()-5) bilan alohida o‘qib chiqarsin.
+**8.** Foydalanuvchi biror jumla kiritadi. Dastur jumladagi birinchi 5 ta belgini substr(0,5) bilan, oxirgi 5 ta belgini esa substr(jumla.length()-5) bilan alohida o‘qib chiqarsin.
 
-### **9.** “GeeksForGeeks” matnida “For” so‘zi qaysi indeksdan boshlanishini find() bilan toping. Agar topilsa – indeksni, topilmasa “Topilmadi” deb chiqaring.
+**9.** “GeeksForGeeks” matnida “For” so‘zi qaysi indeksdan boshlanishini find() bilan toping. Agar topilsa – indeksni, topilmasa “Topilmadi” deb chiqaring.
 
-### **10.** Ikki ismni alohida kiritishni so‘rang. compare() metodi yordamida qaysi ism alifbo tartibida oldin kelishini aniqlang va shunga mos xabar chiqaring.
+**10.** Ikki ismni alohida kiritishni so‘rang. compare() metodi yordamida qaysi ism alifbo tartibida oldin kelishini aniqlang va shunga mos xabar chiqaring.
 
-### **11.** “I like dogs.” matnida “dogs” so‘zini “cats” ga replace() bilan almashtiring. Keyin natijani chiqaring.
+**11.** “I like dogs.” matnida “dogs” so‘zini “cats” ga replace() bilan almashtiring. Keyin natijani chiqaring.
 
-### **12.** Foydalanuvchi biror matn kiritadi. Agar matn uzunligi 10 dan katta bo‘lsa, oxirgi 3 ta belgini o‘chirib, oxiriga “!!!” qo‘shing (erase() + append()). Aks holda “Qisqa matn” deb chiqaring.
+**12.** Foydalanuvchi biror matn kiritadi. Agar matn uzunligi 10 dan katta bo‘lsa, oxirgi 3 ta belgini o‘chirib, oxiriga “!!!” qo‘shing (erase() + append()). Aks holda “Qisqa matn” deb chiqaring.
 
-### **13.** “Apple” va “Banana” so‘zlarini yarating. Ularni swap() metodi bilan o‘zaro almashtiring va har ikkalasini ham ekranga chiqaring.
+**13.** “Apple” va “Banana” so‘zlarini yarating. Ularni swap() metodi bilan o‘zaro almashtiring va har ikkalasini ham ekranga chiqaring.
 
-### **14.** Foydalanuvchi ism kiritadi. Dastur ismning har bir harfini alohida qatorga chiqarsin (range-based for sikli yordamida) va harflar sonini size() bilan hisoblasin.
+**14.** Foydalanuvchi ism kiritadi. Dastur ismning har bir harfini alohida qatorga chiqarsin (range-based for sikli yordamida) va harflar sonini size() bilan hisoblasin.
 
-### **15.** “Hello, World!” matnini yarating. Undan “World” qismini substr() bilan ajratib oling, keyin bu qismni “C++” ga replace() bilan almashtiring va yangi matnni chiqaring.
+**15.** “Hello, World!” matnini yarating. Undan “World” qismini substr() bilan ajratib oling, keyin bu qismni “C++” ga replace() bilan almashtiring va yangi matnni chiqaring.
 
-### **16.** Foydalanuvchi biror jumla kiritadi. Dastur jumla ichida “C++” so‘zi bor-yo‘qligini find() bilan tekshirsin. Agar bo‘lsa – “Dasturlash tili topildi!”, bo‘lmasa – “Boshqa mavzu” deb chiqarsin. Keyin butun jumlani clear() bilan tozalab, “Matn tozalandi” deb xabar bersin.
+**16.** Foydalanuvchi biror jumla kiritadi. Dastur jumla ichida “C++” so‘zi bor-yo‘qligini find() bilan tekshirsin. Agar bo‘lsa – “Dasturlash tili topildi!”, bo‘lmasa – “Boshqa mavzu” deb chiqarsin. Keyin butun jumlani clear() bilan tozalab, “Matn tozalandi” deb xabar bersin.
 
 ## Struct bilan ishlash
 

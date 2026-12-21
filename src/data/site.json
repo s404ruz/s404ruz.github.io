@@ -35,6 +35,28 @@
       "initials": "DA",
       "desc": "Python sintaksisi, ma'lumot tuzilmalari, funksiyalar, fayllar, SQLite va ma'lumotlar tahlili.",
       "about": "Python tilida dasturlashga kirish: sintaksis, shartlar va sikllar, ro'yxat, lug'at va to'plamlar, funksiyalar, modullar, fayllar, SQLite ma'lumotlar bazasi va kutubxonalar yordamida ma'lumotlar tahlili."
+    },
+    {
+      "slug": "malumotlar-bazasi",
+      "title": "Ma'lumotlar bazasi",
+      "notionId": "3abbf1d8d31f80bb84f4f72a525293e5",
+      "testsDatabaseId": "43dbf1d8d31f816893fecd8fb75ce19c",
+      "lang": "SQL",
+      "level": "O'rta",
+      "initials": "MB",
+      "desc": "Relyatsion model, ER-modellashtirish, normalizatsiya, SQL so'rovlari, indekslar va tranzaksiyalar.",
+      "about": "Ma'lumotlar bazalarini loyihalash va SQL: relyatsion model va kalitlar, ER-modellashtirish, normalizatsiya, DDL va DML, JOIN, guruhlash, subquery va window funksiyalari, indekslar, tranzaksiyalar, triggerlar va xavfsizlik. Kurs loyiha taqdimoti bilan yakunlanadi."
+    },
+    {
+      "slug": "ic-design",
+      "title": "IC design",
+      "notionId": "3f1bf1d8d31f80e98a3df1ea098f61e9",
+      "testsDatabaseId": "43dbf1d8d31f81e5a469e5d70951e805",
+      "lang": "Verilog / SystemVerilog",
+      "level": "Ilg'or",
+      "initials": "IC",
+      "desc": "Raqamli mikrosxemalarni loyihalash: Verilog va SystemVerilog, RTL dizayn, simulyatsiya va verifikatsiya.",
+      "about": "Integral mikrosxemalarni loyihalash asoslari: Verilog va SystemVerilog tillarida raqamli sxemalarni RTL darajasida tavsiflash, simulyatsiya va verifikatsiya."
     }
   ]
 }
